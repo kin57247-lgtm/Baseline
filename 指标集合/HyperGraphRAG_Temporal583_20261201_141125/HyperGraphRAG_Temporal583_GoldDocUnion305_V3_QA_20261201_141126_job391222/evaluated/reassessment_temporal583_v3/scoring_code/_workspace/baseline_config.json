@@ -1,0 +1,459 @@
+{
+  "schema": "TEMPORAL583_EXTERNAL_BASELINE_HANDOFF_STRICT_305_V3",
+  "kind": "REFERENCE_SPEC_NOT_A_SHARED_NATIVE_FRAMEWORK_CONFIG",
+  "status": "LOCAL_REQUIREMENTS_ONLY_NO_NEW_EXECUTION",
+  "created_on": "2026-11-27",
+  "executor_scope": {
+    "methods": [
+      "Vanilla_RAG",
+      "GraphRAG_L",
+      "GraphRAG_G",
+      "LightRAG_H",
+      "HyperGraphRAG",
+      "TH_RAG"
+    ],
+    "tasks": [
+      "build_and_run_six_baselines",
+      "score_each_baseline",
+      "deliver_configs_predictions_evidence_costs_and_reproducibility_artifacts"
+    ],
+    "requires_research_paper_or_custom_method_artifacts": false,
+    "custom_method_improvement_or_contribution_analysis_required": false,
+    "cross_comparison_with_unprovided_results_required": false,
+    "later_cross_method_analysis_owner": "COMMISSIONING_PARTY",
+    "is_native_executable_framework_config": false,
+    "is_paid_execution_authorization": false,
+    "handoff_files_index": "baseline_requirements_zh.md"
+  },
+  "dataset": {
+    "corpus_sha256": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f",
+    "questions_sha256": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff",
+    "repository": "https://github.com/yixuantt/MultiHop-RAG",
+    "revision": "71ac0d0bd1f951d2d6b70311f7d2ae404e1ffa82",
+    "profile": "Temporal583-GoldDocUnion305-v3",
+    "corpus_input": "corpus_305.jsonl",
+    "shared_text_units": "windows_381.jsonl",
+    "queries": "questions_583.jsonl",
+    "manifest": "scope_manifest.json",
+    "reference_union_document_count": 305,
+    "raw_source_windows": 381,
+    "question_count": 583,
+    "question_filter": "question_type == temporal_query",
+    "question_identifier": "original_zero_based_array_row_index",
+    "full_corpus_609_allowed": false,
+    "main_score_denominator": 583,
+    "per_question_gold_filtering": false,
+    "build_has_access_to_question_or_gold": false
+  },
+  "model_roles": {
+    "build": {
+      "model": "glm-5.3-flash",
+      "reasoning_effort": "low",
+      "thinking": {
+        "type": "enabled"
+      },
+      "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "output_limit_wire_field": "max_tokens",
+      "keep_native_description_length_targets": true,
+      "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK",
+      "n": 1,
+      "stream": false,
+      "physical_output_limit": 65536
+    },
+    "online": {
+      "model": "gpt-5.6-terra",
+      "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+      "reasoning_effort": "low",
+      "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+      "official_OpenAI_endpoint": false,
+      "temperature": "OMIT_FIELD",
+      "top_p": "OMIT_FIELD",
+      "do_not_send_fields": [
+        "thinking",
+        "max_tokens"
+      ],
+      "stream": false,
+      "n": 1,
+      "max_completion_tokens_by_role": {
+        "topic_navigation": 4096,
+        "subtopic_navigation": 8192,
+        "query_keywords": 8192,
+        "global_map": 8192,
+        "final_answer_or_global_reduce": 65536
+      }
+    },
+    "embedding": {
+      "repo_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "output_mode": "dense_only",
+      "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+      "dtype": "float32",
+      "l2_normalization": true,
+      "similarity": "cosine",
+      "max_seq_length_bge_tokens": 8192,
+      "query_instruction": null,
+      "same_query_document_weights": true,
+      "trust_remote_code": false,
+      "silent_truncation": false,
+      "external_reranker": null,
+      "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+      "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+      "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+      "reference_encoding_environment": {
+        "sentence-transformers": "3.4.1",
+        "transformers": "4.57.6",
+        "numpy": "1.26.4",
+        "torch": "2.12.1+cu130",
+        "batch_size": 16
+      }
+    },
+    "credentials": {
+      "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+      "read_research_workspace_or_historical_credentials": false,
+      "include_secrets_in_returned_artifacts": false,
+      "automatic_endpoint_or_model_fallback": false,
+      "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS"
+    }
+  },
+  "common_capacity": {
+    "tiktoken_version": "0.14.0",
+    "proxy_counting": {
+      "serialization": "json.dumps(x, ensure_ascii=False, sort_keys=True)",
+      "json_separators": "PYTHON_STDLIB_DEFAULT_DO_NOT_OVERRIDE",
+      "encoding": "tiktoken.get_encoding('o200k_base').encode(serialized, disallowed_special=())",
+      "fixed_overhead": 32,
+      "formula": "len(encoded) + 32",
+      "full_request_object": "ACTUAL_HTTP_JSON_BODY_WITHOUT_AUTHENTICATION_HEADERS",
+      "evidence_object": "COMPLETE_ACTUAL_EVIDENCE_OBJECT_OR_NATIVE_CONTEXT_STRING_AS_INJECTED; KEEP_TYPE_IN_LOGS",
+      "requires_internal_project_import": false
+    },
+    "chunk_per_document": true,
+    "no_untracked_second_chunking": true,
+    "evidence_proxy_limit": 65536,
+    "complete_answer_request_proxy_limit": 81920,
+    "answer_physical_output_limit": 65536,
+    "reasoning_and_visible_output_share_physical_limit": true,
+    "include_metadata_tables_and_structured_records_in_evidence": true,
+    "capacity_is_common_ceiling_not_equal_actual_context_length": true,
+    "native_category_quotas": "KEEP_AND_REPORT_AS_METHOD_SELECTION_PARAMS_IN_THIS_PROPOSAL",
+    "hidden_native_total_limits": "ADAPT_TO_COMMON_LIMIT_AND_LOG_EFFECTIVE_VALUES",
+    "record_every_capacity_drop": true,
+    "force_all_methods_to_retrieve_20_chunks": false,
+    "impose_custom_research_evidence_display_format": false,
+    "provider_context_capacity_must_be_checked": true,
+    "proxy_tokenizer": "o200k_base",
+    "chunking_policy": "EXACT_381_FROZEN_VERBATIM_BODY_WINDOWS_NO_FRAMEWORK_RECHUNK; KEEP_NATIVE_DERIVED_COMMUNITY_AND_GRAPH_UNITS"
+  },
+  "runtime": {
+    "max_shared_concurrent_requests": 8,
+    "automatic_retries": 0,
+    "judge": false,
+    "external_instance_knowledge": false,
+    "exact_request_cache_includes": [
+      "method",
+      "code",
+      "corpus",
+      "graph_and_index",
+      "model",
+      "wire_parameters",
+      "prompt",
+      "ordered_evidence",
+      "dependency_hashes"
+    ],
+    "retry_based_on_answer_correctness": false,
+    "reuse_609_graph_or_global_index_as_is": false,
+    "prefer_exact_305_existing_builds": true,
+    "reuse_609_independent_window_extraction_and_vectors": "REQUIRE_EXACT_INPUT_BYTES_AND_STAGE_DEPENDENCIES",
+    "recompute_changed_cross_document_aggregations": true,
+    "answer_result_cache": "REUSE_ONLY_EXACT_ORDERED_DELIVERY_AND_COMPLETE_REQUEST_WITH_COMPATIBLE_DEPENDENCIES"
+  },
+  "baselines": {
+    "Vanilla_RAG": {
+      "implementation": "DENSE_CHUNK_COSINE_BASELINE",
+      "offline_llm": null,
+      "online_llm_roles": [
+        "final_answer"
+      ],
+      "top_k_chunks": 8,
+      "top_k_basis": "TH_RAG_PAPER_APPENDIX_C3_NAIVE_BASELINE",
+      "index_option": "L2_NORMALIZED_FP32_FAISS_INDEX_FLAT_IP",
+      "query_rewrite": false,
+      "reranker": false,
+      "input_windows": "USE_EXACT_381_WINDOWS_WITH_BODY_HASH_AND_ORIGINAL_SOURCE_LINK"
+    },
+    "GraphRAG_shared_build": {
+      "repository": "https://github.com/microsoft/graphrag",
+      "actual_commit_and_patch_must_be_recorded": true,
+      "build_mode": "STANDARD_LLM_NOT_FAST_OR_DRIFT",
+      "offline_llm_roles": [
+        "graph_extraction",
+        "description_summary",
+        "community_reports"
+      ],
+      "build_once_for_local_and_global": true,
+      "max_gleanings": 0,
+      "gleaning_basis": "THIS_RUN_MATCHES_TH_PAPER_COMPARISON_CODE_DEFAULT_IS_1",
+      "extract_claims": false,
+      "cluster_max_size": 10,
+      "cluster_use_lcc": true,
+      "cluster_seed": 3735928559,
+      "report_max_length_target": 2000,
+      "report_max_input_tokens": 8000,
+      "paper_original_llm": "gpt-4-turbo",
+      "paper_original_chunk_and_overlap": [
+        600,
+        100
+      ],
+      "native_chunk_tokenizer": "cl100k_base",
+      "input_windows": "USE_EXACT_381_WINDOWS_WITH_BODY_HASH_AND_ORIGINAL_SOURCE_LINK",
+      "version": "v2.7.0"
+    },
+    "GraphRAG_L": {
+      "shared_build": "GraphRAG_shared_build",
+      "method": "local",
+      "online_llm_roles": [
+        "final_answer"
+      ],
+      "top_k_entities": 10,
+      "top_k_relationships": 10,
+      "text_unit_prop": 0.5,
+      "community_prop": 0.15,
+      "conversation_history": [],
+      "max_context_tokens_adapter_target": 65536,
+      "native_default_max_context_tokens": 12000,
+      "add_non_native_retrieval_enhancements": false
+    },
+    "GraphRAG_G": {
+      "shared_build": "GraphRAG_shared_build",
+      "method": "global",
+      "online_llm_roles": [
+        "global_map",
+        "global_reduce"
+      ],
+      "level_policy": "PRECHECK_ONCE_NO_PER_QUERY_OR_SCORE_BASED_FALLBACK",
+      "dynamic_community_selection": false,
+      "shuffle_data": true,
+      "random_state": 86,
+      "allow_general_knowledge": false,
+      "map_report_batch_context_tokens": 12000,
+      "reduce_data_max_tokens_adapter_target": 65536,
+      "preserve_map_reduce": true,
+      "count_all_map_and_reduce_usage": true,
+      "native_document_rank_metrics": "NA_IF_NO_DEFENSIBLE_DOCUMENT_RANK",
+      "community_level": 2
+    },
+    "LightRAG_H": {
+      "repository": "https://github.com/HKUDS/LightRAG",
+      "requested_repository_revision": "453dce83d6d0354a06e46c8d4029a0895c4e054b",
+      "revision_policy": "FETCH_FROM_OFFICIAL_REPOSITORY_RECORD_RESOLVED_COMMIT_AND_PATCH_REPORT_IF_UNAVAILABLE_NO_FLOATING_MAIN",
+      "mode": "hybrid",
+      "not_mode": "mix",
+      "offline_llm_roles": [
+        "entity_relation_extraction",
+        "description_summary"
+      ],
+      "online_llm_roles": [
+        "high_low_keywords",
+        "final_answer"
+      ],
+      "top_k_entities_or_relations": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "native_default_max_total_tokens_including_prompt": 30000,
+      "max_total_tokens_including_prompt_adapter_target": 81920,
+      "cosine_threshold": 0.2,
+      "entity_extract_max_gleaning": 0,
+      "paper_gleaning": 1,
+      "enable_rerank": false,
+      "paper_llm": "GPT-4o-mini",
+      "source_id_and_context_quota_losses_must_be_reported": true,
+      "input_windows": "USE_EXACT_381_WINDOWS_WITH_BODY_HASH_AND_ORIGINAL_SOURCE_LINK"
+    },
+    "HyperGraphRAG": {
+      "repository": "https://github.com/LHRLAB/HyperGraphRAG",
+      "revision": "d587cdf8c3fe2be7719557f845324cb3a321f5e2",
+      "mode": "hybrid",
+      "offline_llm_roles": [
+        "entities_and_nary_facts",
+        "description_summary"
+      ],
+      "online_llm_roles": [
+        "query_entities_and_hyperedge_keywords",
+        "final_answer"
+      ],
+      "top_k_entities_and_hyperedges": 60,
+      "entity_extract_max_gleaning": 0,
+      "native_default_gleaning": 2,
+      "entity_summary_to_max_tokens_target": 500,
+      "cosine_better_than_threshold": 0.2,
+      "max_token_for_text_unit": 4000,
+      "max_token_for_global_context": 4000,
+      "max_token_for_local_context": 4000,
+      "check_total_after_hybrid_merge": true,
+      "paper_llm": "GPT-4o-mini",
+      "paper_embedding": "text-embedding-3-small",
+      "paper_values_not_claimed_as_implemented_flags": {
+        "kV": 60,
+        "tauV": 50,
+        "kH": 60,
+        "tauH": 5,
+        "kC": 5,
+        "tauC": 0.5
+      },
+      "paper_code_difference": "PINNED_HYBRID_CODE_HAS_SOURCE_ID_CHUNK_BACKTRACKING_NOT_A_VERIFIED_SEPARATE_KC5_DENSE_FUSION_FLAG",
+      "check_actual_llm_callback_not_only_name_string": true,
+      "input_windows": "USE_EXACT_381_WINDOWS_WITH_BODY_HASH_AND_ORIGINAL_SOURCE_LINK"
+    },
+    "TH_RAG": {
+      "repository": "https://github.com/Tiabet/TH-RAG",
+      "requested_repository_revision": "6543fc2a8f5aadecd3032352d7d31dcd5791ec73",
+      "offline_llm_roles": [
+        "triples_topics_subtopics_and_source_sentences"
+      ],
+      "online_llm_roles": [
+        "topic_navigation",
+        "subtopic_navigation",
+        "final_answer"
+      ],
+      "K1_source_sentences_or_edges": 30,
+      "K2_expanded_chunks": 5,
+      "topic_selection_range": [
+        5,
+        10
+      ],
+      "subtopic_selection_range_per_topic": [
+        10,
+        25
+      ],
+      "native_code_default_K1_K2": [
+        50,
+        10
+      ],
+      "K_basis": "PAPER_MAIN_EXPERIMENT_NOT_CODE_DEFAULT",
+      "answer_prompt": "AUTHOR_SHORT_ANSWER",
+      "evidence_serialization": "AUTHOR_NATIVE",
+      "remove_native_64_256_output_clamp_for_reasoning_model": true,
+      "final_physical_output_limit": 65536,
+      "check_DEFAULT_MODEL_and_CHAT_MODEL_by_stage": true,
+      "add_non_native_retrieval_or_external_knowledge": false,
+      "paper_llm": "GPT-4o-mini",
+      "paper_embedding": "text-embedding-3-small",
+      "input_windows": "USE_EXACT_381_WINDOWS_WITH_BODY_HASH_AND_ORIGINAL_SOURCE_LINK"
+    }
+  },
+  "answer_protocol": {
+    "same_literal_prompt_for_all_methods": false,
+    "policy": "AUTHOR_NATIVE_TASK_SHORT_ANSWER_ADAPTATION_TH_KEEPS_AUTHOR_SHORT_PROMPT",
+    "Vanilla_RAG_answer_prompt": "TH_AUTHOR_SHORT_ANSWER_WITH_DENSE_RETRIEVED_CHUNKS_AS_CONTEXT",
+    "disclose_prompt_confound": true,
+    "claim_pure_retriever_causal_effect": false,
+    "require_custom_logic_schema_from_baselines": false,
+    "extract_answer_from_explanation_by_label_search": false,
+    "unambiguous_format_recovery_only": true
+  },
+  "metrics": {
+    "primary": "NORMALIZED_FULL_ANSWER_EM_FIXED_583_DENOMINATOR",
+    "answer": [
+      "EM",
+      "token_macro_precision",
+      "token_macro_recall",
+      "token_macro_F1",
+      "contains_gold_substring_accuracy",
+      "parse_and_failure_rates",
+      "abstention_rate"
+    ],
+    "retrieval_k": [
+      5,
+      10,
+      20
+    ],
+    "retrieval": [
+      "Document_P_at_K",
+      "Document_R_at_K",
+      "Document_nDCG_at_K",
+      "AllDoc_at_K",
+      "MRR_optional"
+    ],
+    "delivery": [
+      "Delivered_document_macro_P_R_F1",
+      "Delivered_P_R_nDCG_at_K",
+      "AllDoc_delivered",
+      "Literal_reference_fact_recall",
+      "AllLiteralFact_delivered",
+      "capacity_drops"
+    ],
+    "require_independent_labels_else_NA": [
+      "Semantic_complete_evidence_chain_accuracy",
+      "Temporal_constraint_consistency_accuracy"
+    ],
+    "paired_analysis": {
+      "unprovided_custom_method_results_required": false,
+      "baseline_vs_baseline_from_returned_records_only": "OPTIONAL_OFFLINE_NO_MODEL_CALLS",
+      "subsequent_cross_method_analysis_owner": "COMMISSIONING_PARTY"
+    },
+    "efficiency": [
+      "build_calls_tokens_walltime",
+      "retrieval_intermediate_calls_tokens_latency",
+      "answer_calls_tokens_latency",
+      "P50_P95",
+      "cache_reuse",
+      "unknown_usage",
+      "cost_or_amount_unknown"
+    ],
+    "unparsed_stays_in_main_denominator": true,
+    "unparsed_is_semantic_false": false,
+    "score_explanation_instead_of_final_answer": false,
+    "literal_match": "UNCHANGED_REFERENCE_SENTENCE_CONTIGUOUS_IN_ACTUALLY_DELIVERED_ORIGINAL_TEXT_FROM_SAME_DOCUMENT",
+    "missing_log_policy": "REPORT_AVAILABLE_CASE_AND_FIXED_COHORT_VERIFIED_COVERAGE_WITH_MISSING_UNCERTAINTY"
+  },
+  "return_artifacts": {
+    "resolved_config_per_method": true,
+    "prediction_records_per_method": 583,
+    "minimum_prediction_fields": [
+      "method",
+      "question_id",
+      "query",
+      "run_id",
+      "corpus_profile",
+      "prediction_status",
+      "final_answer",
+      "request_reference",
+      "response_reference",
+      "native_candidates",
+      "delivered_sources",
+      "ordered_delivered_evidence",
+      "capacity_accounting",
+      "usage",
+      "latency"
+    ],
+    "optional_explanation_field": "NULL_IF_AUTHOR_PROMPT_DOES_NOT_RETURN_EXPLANATION",
+    "question_id": "ORIGINAL_ZERO_BASED_MULTIHOPRAG_JSON_ROW_INDEX",
+    "source_alignment_keys": [
+      "ORIGINAL_ZERO_BASED_CORPUS_JSON_ROW_INDEX",
+      "EXACT_ORIGINAL_CORPUS_URL"
+    ],
+    "preserve_native_source_ids": true,
+    "raw_span_coordinates": "PYTHON_UNICODE_CODEPOINT_HALF_OPEN_START_END_WITH_CHUNK_TO_ARTICLE_MAPPING",
+    "derived_summaries": "MARK_AS_DERIVED_PRESERVE_PROVENANCE_DO_NOT_CLAIM_RAW_TEXT_SPANS",
+    "missing_native_ranks_or_exact_spans": "NULL_WITH_REASON_NOT_FABRICATED",
+    "prediction_statuses": [
+      "OK",
+      "UNPARSED",
+      "EMPTY",
+      "TRUNCATED",
+      "PROVIDER_ERROR",
+      "DISPATCH_UNKNOWN",
+      "CAPACITY_ERROR"
+    ],
+    "return_raw_requests_and_responses_without_credentials": true,
+    "return_actual_prompt_templates_and_hashes": true,
+    "return_build_and_index_artifacts_or_transfer_manifest": true,
+    "return_metric_scripts_dependency_lock_and_adaptation_diff": true,
+    "requires_receiving_any_other_experiment_results": false,
+    "actual_source_index_export_required": "build_source_windows.jsonl PLUS scope_guard.py verify-index RECEIPT",
+    "same_corpus_only": true
+  }
+}

@@ -1,0 +1,44 @@
+COMMAND ['hostname'] EXIT 0
+gpu301
+
+COMMAND ['nvidia-smi'] EXIT 0
+Mon Nov 30 16:11:26 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.211.01             Driver Version: 570.211.01     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        On  |   00000000:61:00.0 Off |                    0 |
+| 30%   24C    P8             20W /  450W |       0MiB /  23028MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+COMMAND ['nvidia-smi', '--query-gpu=index,uuid,name,driver_version,compute_mode', '--format=csv'] EXIT 0
+index, uuid, name, driver_version, compute_mode
+0, GPU-907bb998-453f-7517-81e0-fca9885be096, NVIDIA GeForce RTX 4090, 570.211.01, Default
+
+COMMAND ['ls', '-l', '/dev/nvidia0', '/dev/nvidiactl', '/dev/nvidia-uvm', '/dev/nvidia-uvm-tools'] EXIT 0
+crw-rw-rw- 1 root root 234,   0 Nov 20 09:30 /dev/nvidia-uvm
+crw-rw-rw- 1 root root 234,   1 Nov 20 09:30 /dev/nvidia-uvm-tools
+crw-rw-rw- 1 root root 195,   0 Nov 20 09:30 /dev/nvidia0
+crw-rw-rw- 1 root root 195, 255 Nov 20 09:30 /dev/nvidiactl
+
+CUDA_ENV {"CUDA_VISIBLE_DEVICES": "0", "SLURM_JOB_GPUS": null, "SLURM_STEP_GPUS": "0", "CUDA_DEVICE_ORDER": null, "LD_LIBRARY_PATH": null}
+DRIVER_VERSION NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  570.211.01  Release Build  (dvs-builder@U22-I3-AM27-29-5)  Tue Nov 25 16:23:07 UTC 2025
+GCC version:  gcc version 8.5.0 20210514 (Red Hat 8.5.0-22) (GCC) 
+
+CU_INIT 999 unknown error
+/data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/site-packages/torch/cuda/__init__.py:180: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+TORCH 2.11.0+cu128 CUDA_BUILD 12.8 AVAILABLE False COUNT 1
+CUDA_TENSOR_EXCEPTION RuntimeError('CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.')

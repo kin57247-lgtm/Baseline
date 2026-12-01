@@ -1,0 +1,422 @@
+/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/llm.py:1029: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+  class Model(BaseModel):
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpo8xry8hq/source/index_attempts/2b2c6910122b416090291277f92c9403
+INFO:hypergraphrag:Creating working directory /tmp/tmpo8xry8hq/source/index_attempts/2b2c6910122b416090291277f92c9403
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index_attempts/2b2c6910122b416090291277f92c9403/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index_attempts/2b2c6910122b416090291277f92c9403/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index_attempts/2b2c6910122b416090291277f92c9403/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]WARNING:asyncio:Executing <Task pending name='Task-2' coro=<OnlineTests.test_answer_provider_rejection_does_not_fabricate_zero_delivery() running at /data/user/hd53286/jx/HyperGraphRAG/tests/test_temporal583_online.py:114> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/asyncio/futures.py:387, Task.task_wakeup()] created at /data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/asyncio/base_events.py:428> cb=[_run_until_complete_cb() at /data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/asyncio/base_events.py:181] created at /data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/asyncio/runners.py:100> took 7.424 seconds
+Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 567.95batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 123.49chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2258.65entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 1188.86entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2421.65relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2033.11batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2250.16batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpo8xry8hq/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpo8xry8hq/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpo8xry8hq/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpo8xry8hq/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpo8xry8hq/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:hypergraphrag:kw_prompt result:
+INFO:hypergraphrag:Local query uses 1 entites, 1 relations, 1 text units
+INFO:hypergraphrag:Global query uses 1 entites, 1 relations, 1 text units
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 400 Bad Request"
+("hyper-relation"<|>Aster Labs opened Aster Observatory<|>1)##("entity"<|>ASTER LABS<|>ORG<|>A synthetic research lab.<|>1)<|COMPLETE|>
+[ONLINE] 1/1 qid=0 PROVIDER_ERROR
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp50iv1ugi/source/index_attempts/7253db7606264d06a1d47e82d5eb15b9
+INFO:hypergraphrag:Creating working directory /tmp/tmp50iv1ugi/source/index_attempts/7253db7606264d06a1d47e82d5eb15b9
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index_attempts/7253db7606264d06a1d47e82d5eb15b9/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index_attempts/7253db7606264d06a1d47e82d5eb15b9/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index_attempts/7253db7606264d06a1d47e82d5eb15b9/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1519.12batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 156.06chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2351.07entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2334.06entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2529.74relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2247.75batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2290.72batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp50iv1ugi/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmp50iv1ugi/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp50iv1ugi/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmp50iv1ugi/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp50iv1ugi/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpm3w3pmzk/source/index_attempts/c6c8d88c2a824290a4741658139ab983
+INFO:hypergraphrag:Creating working directory /tmp/tmpm3w3pmzk/source/index_attempts/c6c8d88c2a824290a4741658139ab983
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index_attempts/c6c8d88c2a824290a4741658139ab983/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index_attempts/c6c8d88c2a824290a4741658139ab983/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index_attempts/c6c8d88c2a824290a4741658139ab983/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1583.95batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 152.27chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2309.64entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2337.96entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2545.09relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2173.21batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2289.47batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpm3w3pmzk/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpm3w3pmzk/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpm3w3pmzk/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpm3w3pmzk/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpm3w3pmzk/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[ONLINE] 1/1 qid=0 RETRIEVAL_PROVIDER_ERROR
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpca833wq8/source/index_attempts/c8d3323aaba848088a57574a1eb71716
+INFO:hypergraphrag:Creating working directory /tmp/tmpca833wq8/source/index_attempts/c8d3323aaba848088a57574a1eb71716
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index_attempts/c8d3323aaba848088a57574a1eb71716/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index_attempts/c8d3323aaba848088a57574a1eb71716/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index_attempts/c8d3323aaba848088a57574a1eb71716/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1518.57batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 156.34chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2404.99entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2394.01entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2646.25relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2290.72batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2388.56batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpca833wq8/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpca833wq8/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpca833wq8/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpca833wq8/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpca833wq8/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:hypergraphrag:kw_prompt result:
+INFO:hypergraphrag:Local query uses 1 entites, 1 relations, 1 text units
+INFO:hypergraphrag:Global query uses 1 entites, 1 relations, 1 text units
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+("hyper-relation"<|>Aster Labs opened Aster Observatory<|>1)##("entity"<|>ASTER LABS<|>ORG<|>A synthetic research lab.<|>1)<|COMPLETE|>
+[ONLINE] 1/1 qid=0 OK
+/data/user/hd53286/jx/HyperGraphRAG/tests/test_temporal583_online.py:92: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpca833wq8/online_run/evaluated/reassessment_v1/protocol_metrics.csv' mode='r' encoding='utf-8-sig'>
+  metrics=list(csv.DictReader((out/'protocol_metrics.csv').open(encoding='utf-8-sig')))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+WARNING:asyncio:Executing <Task finished name='Task-63' coro=<OnlineTests.test_native_query_source_trace_readonly_freeze_and_offline_score() done, defined at /data/user/hd53286/jx/HyperGraphRAG/tests/test_temporal583_online.py:49> result=None created at /data/user/hd53286/jx/envs/hypergraphrag-gpu/lib/python3.11/asyncio/runners.py:100> took 0.158 seconds
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp2gg_savx/source/index_attempts/02da0d5bb93b4a6491b956d3042bf0b0
+INFO:hypergraphrag:Creating working directory /tmp/tmp2gg_savx/source/index_attempts/02da0d5bb93b4a6491b956d3042bf0b0
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index_attempts/02da0d5bb93b4a6491b956d3042bf0b0/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index_attempts/02da0d5bb93b4a6491b956d3042bf0b0/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index_attempts/02da0d5bb93b4a6491b956d3042bf0b0/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+冻结检查通过，开始离线评分：1题
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1444.82batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 160.29chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2507.06entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2245.34entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2613.27relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2310.91batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2375.03batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp2gg_savx/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmp2gg_savx/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmp2gg_savx/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmp2gg_savx/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmp2gg_savx/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpql7r9_jm/source/index_attempts/7041ddff6c2b4e67b26e89ac1fb08391
+INFO:hypergraphrag:Creating working directory /tmp/tmpql7r9_jm/source/index_attempts/7041ddff6c2b4e67b26e89ac1fb08391
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index_attempts/7041ddff6c2b4e67b26e89ac1fb08391/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index_attempts/7041ddff6c2b4e67b26e89ac1fb08391/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index_attempts/7041ddff6c2b4e67b26e89ac1fb08391/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1384.72batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 2/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 166.59chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2554.39entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2395.38entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2468.69relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1201.81batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1927.53batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpql7r9_jm/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpql7r9_jm/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpql7r9_jm/source/index/vdb_chunks.json'} 2 data
+./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpf_wjqvsu/source/index_attempts/87752e8dab604d6a9154b297cec677b4
+INFO:hypergraphrag:Creating working directory /tmp/tmpf_wjqvsu/source/index_attempts/87752e8dab604d6a9154b297cec677b4
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index_attempts/87752e8dab604d6a9154b297cec677b4/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index_attempts/87752e8dab604d6a9154b297cec677b4/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index_attempts/87752e8dab604d6a9154b297cec677b4/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1316.07batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 166.13chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2464.34entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2402.24entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2709.50relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2376.38batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2455.68batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpf_wjqvsu/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpf_wjqvsu/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpf_wjqvsu/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:hypergraphrag:kw_prompt result:
+INFO:hypergraphrag:Local query uses 1 entites, 1 relations, 1 text units
+INFO:hypergraphrag:Global query uses 1 entites, 1 relations, 1 text units
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+("hyper-relation"<|>Aster Labs opened Aster Observatory<|>1)##("entity"<|>ASTER LABS<|>ORG<|>A synthetic research lab.<|>1)<|COMPLETE|>
+[ONLINE] 1/1 qid=0 OK
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpf_wjqvsu/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpf_wjqvsu/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+.......[PHASE] online_without_gold
+[PHASE] online_without_gold
+......./data/user/hd53286/jx/HyperGraphRAG/hypergraphrag/hypergraphrag.py:173: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/hd53286/jx/HyperGraphRAG/hypergraphrag.log' mode='a' encoding='UTF-8'>
+  set_logger(log_file)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpmq_l9h2i/source/index_attempts/9838d9052634403baf09577cafec0cc4
+INFO:hypergraphrag:Creating working directory /tmp/tmpmq_l9h2i/source/index_attempts/9838d9052634403baf09577cafec0cc4
+INFO:hypergraphrag:Load KV full_docs with 0 data
+INFO:hypergraphrag:Load KV text_chunks with 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index_attempts/9838d9052634403baf09577cafec0cc4/vdb_entities.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index_attempts/9838d9052634403baf09577cafec0cc4/vdb_hyperedges.json'} 0 data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index_attempts/9838d9052634403baf09577cafec0cc4/vdb_chunks.json'} 0 data
+INFO:hypergraphrag:Inserting 2 vectors to chunks
+Generating embeddings (chunks, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (chunks, batch=16): 100%|██████████| 1/1 [00:00<00:00, 1059.44batch/s]
+Extracting entities from chunks:   0%|          | 0/2 [00:00<?, ?chunk/s]INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+[BUILD extraction] 1/2 chunk-ba47d2d27075ae5047a7cf2f7eb5620f: PROVIDER_ERROR
+INFO:httpx2:HTTP Request: POST https://build.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+⠙ Processed 1 chunks, 1 entities(duplicated), 1 relations(duplicated)Extracting entities from chunks: 100%|██████████| 2/2 [00:00<00:00, 170.06chunk/s]
+INFO:hypergraphrag:Inserting hyperedges into storage...
+Inserting hyperedges:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting hyperedges: 100%|██████████| 1/1 [00:00<00:00, 2441.39entity/s]
+INFO:hypergraphrag:Inserting entities into storage...
+Inserting entities:   0%|          | 0/1 [00:00<?, ?entity/s]Inserting entities: 100%|██████████| 1/1 [00:00<00:00, 2395.38entity/s]
+INFO:hypergraphrag:Inserting relationships into storage...
+Inserting relationships:   0%|          | 0/1 [00:00<?, ?relationship/s]Inserting relationships: 100%|██████████| 1/1 [00:00<00:00, 2686.93relationship/s]
+INFO:hypergraphrag:Inserting 1 vectors to hyperedges
+Generating embeddings (hyperedges, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (hyperedges, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2256.22batch/s]
+INFO:hypergraphrag:Inserting 1 vectors to entities
+Generating embeddings (entities, batch=16):   0%|          | 0/1 [00:00<?, ?batch/s]Generating embeddings (entities, batch=16): 100%|██████████| 1/1 [00:00<00:00, 2321.14batch/s]
+INFO:hypergraphrag:Writing graph with 2 nodes, 1 edges
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpmq_l9h2i/source/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpmq_l9h2i/source/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/source/index/vdb_chunks.json'} 2 data
+INFO:hypergraphrag:Logger initialized for working directory: /tmp/tmpmq_l9h2i/graph/versions/base_job385594/index
+INFO:hypergraphrag:Load KV full_docs with 2 data
+INFO:hypergraphrag:Load KV text_chunks with 2 data
+INFO:hypergraphrag:Loaded graph from /tmp/tmpmq_l9h2i/graph/versions/base_job385594/index/graph_chunk_entity_relation.graphml with 2 nodes, 1 edges
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/graph/versions/base_job385594/index/vdb_entities.json'} 1 data
+INFO:nano-vectordb:Load (1, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/graph/versions/base_job385594/index/vdb_hyperedges.json'} 1 data
+INFO:nano-vectordb:Load (2, 1024) data
+INFO:nano-vectordb:Init {'embedding_dim': 1024, 'metric': 'cosine', 'storage_file': '/tmp/tmpmq_l9h2i/graph/versions/base_job385594/index/vdb_chunks.json'} 2 data
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+INFO:hypergraphrag:kw_prompt result:
+INFO:hypergraphrag:Local query uses 1 entites, 1 relations, 1 text units
+INFO:hypergraphrag:Global query uses 1 entites, 1 relations, 1 text units
+INFO:httpx2:HTTP Request: POST https://online.invalid/v1/chat/completions "HTTP/1.1 200 OK"
+("hyper-relation"<|>Aster Labs opened Aster Observatory<|>1)##("entity"<|>ASTER LABS<|>ORG<|>A synthetic research lab.<|>1)<|COMPLETE|>
+[ONLINE] 1/1 qid=0 OK
+.
+----------------------------------------------------------------------
+Ran 21 tests in 8.265s
+
+OK
+冻结检查通过，开始离线评分：1题

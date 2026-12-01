@@ -1,0 +1,13 @@
+HyperGraphRAG Temporal583 作业启动失败诊断（2026-11-30）
+
+实验作业390978，gpu301，16:09:31至16:10:06，退出码1，处理题数0，在线模型调用0。
+环境归档校验、Python启动、pip check均成功；torch.cuda.is_available()为False。
+PyTorch 2.11.0+cu128 / CUDA12.8，驱动570.211.01，Slurm分配CUDA_VISIBLE_DEVICES=0。
+nvidia-smi正常识别RTX4090，但脱离PyTorch直接调用libcuda.so.1的cuInit(0)返回999。
+诊断作业390979和390980均重复确认CUDA初始化失败。
+/dev/nvidia-uvm及其实际内核主设备号均为234，UVM模块已加载。
+Slurm节点IDLE不能证明CUDA计算可用。具体原因仍需检查驱动/UVM、设备访问配置及内核日志。
+请管理员修复节点并在Slurm分配内验证cuInit=0和CUDA张量创建成功，再重提正式实验。
+原390806结果、共享305篇381窗口图均保留；没有切换CPU或更改模型、精度及实验参数。
+
+进一步定位（16:44）：Xid79 GPU掉总线，8卡Xid154要求节点重启，UVM全局致命错误0x60明确要求OS reboot。详见：/data/user/hd53286/jx/preparation/hypergraphrag/temporal583_v3/gpu_diagnosis_20261130_164102/diagnosis_zh.md

@@ -1,0 +1,78 @@
+Temporal583 六个基线评分与接收规则 V3
+
+一、冻结解析和输入
+
+正式评测使用 scope_guard.py 核验通过的 305 篇／381 窗口索引和固定 583 个官方题号。保留原输出、题目协议、解析规则及版本。解析先于读取 Gold。主表保留全部 583 个位置。检索同时给出日志可核验子集指标、583 题中的已核实覆盖比例和无法核验的数量。609 篇的历史结果单列保存。
+
+二、答案接收与格式恢复
+
+先冻结解析规则、题目协议和解析结果，再接入参考答案。Gold 只进入评分。题目协议只用原问题及原运行声明的答案格式，记录每个独立子问的顺序和允许选项。显式 A or B 或 A/B 选项优先，如 consistent/inconsistent、consistent/changed、earlier/later。没有显式选项的布尔问使用 Yes、No、Insufficient evidence。开放短答保留原有词值。复合题保留所有独立子问，明确为同一合取或析取的判断仍按该题要求的整体输出。
+
+按以下顺序选定答案位置。
+
+1. 原输出有明确、唯一的答案字段或标记时，读取该字段的正文，如 final_answer、short_answer 或单独的 Final answer:。字段名须在规则中先声明，重复字段、多个最终答案冲突或总答与子答矛盾归 UNPARSED。模型的 explanation、reasoning_content、引用和逻辑诊断独立保存。诊断字段缺失可单列，只有主答案本身能独立确定时才计分。
+2. 无明确字段时，TH 短答只看去首尾空白后的第一条非空答复行。对标签题，只读行首题目允许的完整标签，忽略大小写，按标签原形取值。标签结束后可以是行尾或明确标点分隔的解释，支持逗号、句号、冒号、感叹号、问号及已登记的破折号分隔。恢复配对的行首 Markdown 加粗、下划线或反引号，仅用于确定性剥离外壳。整段围栏只在完整配对、内部唯一答复时剥去。禁止从解释中搜索标签，禁止把任意空格当成标签边界。
+3. 复合标签题仅在所有子问按顺序均可唯一解析时接收，可按已声明的分号顺序解析并用同一分隔符保存。对子问给出两个答案、只给一个子问答案，或用兼容某个 Gold 的值覆盖其他子答，均保留未解析。单判断的行首若独立列出两个冲突标签，同样未解析。
+4. 对单个开放短答，优先取明确答案字段。没有字段时，沿用 TH 实验短答接收范围，第一非空行不超过 12 个空白分词且能明确读作完整答案才接收，保留原词值。答复太长或没有唯一答案位置时保留 UNPARSED，不能截前几个词凑答案。
+5. 保留 API 状态、finish_reason 及原始响应。TH 自由短答的 length、repeat 等非正常结束默认记 TRUNCATED，即使某处出现答案词，也不从不完整的长文本抽猜。可选诊断中单列已完整结束、可唯一解析的独立格式恢复，统一主表以本次冻结规则为准。服务商错误、未知派发、无正文、预算拦截、缺记录分别保留。正常明确拒答用题目协议声明的 Insufficient evidence 作为答案计分，并另外计入拒答数。不得把“不知道”自动改为 No，不得用 Changed 代替 Yes 或把 Consistent 映射成 Yes。未识别的同义句、拼写、标签和复合标注争议可列入人工复核附表，原 Gold 和自动分数保留。
+
+格式边界例（仅用于校验规则）
+
+  Did the date change?  →  **Yes — the date was moved.**   →  Yes
+  Did the date change?  →  No, the date stayed the same.   →  No
+  Did the date change?  →  No longer available.             →  UNPARSED
+  Did the date change?  →  The article suggests yes.       →  UNPARSED
+  Did the date change?  →  Yes; No                          →  UNPARSED
+  Were the reports consistent or changed?  →  Yes.         →  UNPARSED
+  Did it ship? Did the price change?  →  Yes; No            →  Yes; No
+  Did it ship? Did the price change?  →  Yes.               →  UNPARSED
+
+三、答案评分
+
+在最终答案字段和官方 Gold 上调用冻结版本的 TH-RAG evaluate/judge_F1.py 的 normalize、compute_metrics，包含式指标沿用该文件的判定。可以直接复用这两个纯函数，并用下面规则汇总。原脚本的命令行自动聚合可保留作原生对照。
+
+  规范化顺序为转小写 → 去英文冠词 a/an/the → 删除 Python string.punctuation 中的字符 → 合并空白。按空白切成 token。预测和 Gold 用同一规则，不另做词干、同义词或标签折叠。
+  EM 为规范化后的完整 token 序列一致。正确题数是 EM 之和。
+  令 O 为两个 token 多重集的交集计数。逐题 P = O / 预测 token 数，R = O / Gold token 数，F1 = 2PR / (P + R)。零重叠或分母为零时按作者函数处理。各指标分别逐题宏平均，不从宏 P 和宏 R 反推宏 F1。
+  Contains-Gold Accuracy 为 normalize(Gold) in normalize(最终答案)。用明确列名报告。它反映字面包含。例中若 Gold 为 Yes，整段理由里出现 Yes 即可触发包含规则，即使该回复最终选了 No。
+  EM、答案 P/R/F1、Contains-Gold Accuracy 全部除以 583。无法获得合格答案的条目对这五项均贡献 0，状态保留原类别。不要将缺失条目作为空答案传入包含判定。复合 Gold 短于预测的情况仍用整条 EM，不能只挑一个子答。
+  同时给出原运行完成回答数、解析成功数、未解析数、恢复数、EM 正确数以及各失败状态计数。主答案格式通过率 = 可唯一解析题数 / 583。原始格式通过与零调用恢复分别计数，有辅助输出合同的方法可另报完整包通过率。
+  拒答率 = 最终答案含至少一个合法明确拒答子答的题数 / 583，同时可另报已解析中的比例及全拒答题数。调用失败率 = Answer 供应方错误或未知派发题数 / 583，超时、截断、空答、缺记录、预算拦截各列题数，避免重复归类。请求层失败率另以实际发送次数为分母并注明。
+  若计算已解析子集分数，只作诊断并注明分母。也可在预先定义的标签题集合上给出混淆矩阵和 macro-class-F1。逐类由 TP、FP、FN 计算分类 P/R/F1 后对真实支持的类别宏平均，未解析保留为预测侧独立列。与答案 token-F1 分别命名。
+
+四、检索与证据交付指标
+
+1. 以官方参考文档为 Gold 集合 G，按 corpus.json 原始 0 基行号或精确 URL 对齐。原生候选顺序、真正进入 Answer 的交付顺序分别按文档首次出现去重，分别出 Native 和 Delivered 两列。保留原有排序，确有同分且框架未给先后时按固定文档 ID 打平。没有可信原生文档顺序时相应 Native 指标记 NA。仅能追溯到社区或超边的广义候选关联另列统计。
+2. 令 D_K 为前 K 个唯一文档，H = |D_K ∩ G|。K = 5、10、20 均报告以下指标。
+   Document P@K = H / K，候选不足 K 时空槽计零。
+   Document R@K = H / |G|。
+   DCG@K = Σ[i=1..K] 1{第 i 文档属于 G} / log2(i+1)。
+   IDCG@K 将 min(K, |G|) 个相关文档排在最前，nDCG@K = DCG@K / IDCG@K。
+   AllDoc@K = 1{G ⊆ D_K}。可选 MRR 为首个参考文档的倒数排名逐题平均，无命中计 0，并声明是否截断排名。
+3. 按完整交付集合 D 算文档 P/R/F1 和 AllDoc-delivered。P = |D∩G| / |D|，空交付时 P = 0。R = |D∩G| / |G|。F1 为该题 P 和 R 的调和平均，P+R 为零时记 0。AllDoc-delivered = 1{G ⊆ D}。所有指标先逐题算，再对有效题宏平均。确认确实无交付的题按空集合计。参考标签缺失或交付日志无法核验时标 NA，并给出有效分母、缺标签数和缺日志数。不要静默丢弃答错或未解析的题。
+4. 用实际交付的原文和来源核对 evidence_list.fact。每题字面参考句 Recall = 命中字面参考事实数 / 带可核验来源的参考事实总数。每题 AllLiteralFact-delivered = 1{所有可核验的参考事实均已命中}，只对参考事实均能核验来源的题汇总全齐率。坐标采用 Python Unicode codepoint 的半开区间 [start,end)。主指标在实际送入且同源、连续的原文中逐字匹配。空白规范化另列附表，跨未送入区间、跨文档拼接、摘要中的改写均不计作字面命中。字面句指标是召回和全齐率。缺少独立逐句相关性标签时，句级 Precision/F1 记 NA。
+5. All-evidence Coverage@K 同时写明 K 的单位和证据定义。有可信排序和已核验的必要证据集合时，逐题记前 K 候选是否覆盖全部必要项并宏平均。仅有官方参考文档可报 AllDoc@K，仅有参考句可报字面覆盖，不将两者改名为语义覆盖。
+6. 语义完整证据链准确率需要独立核验每个必要命题、跨文档连接及范围限定。每题全部通过记 1，经核验缺项记 0。Temporal Consistency/Constraint Accuracy 依赖独立的题级及必要条件标签，在可核验题中逐题计算时间对象、时间角色、边界、作用域和判断结果均正确的比例。可预先按发布时间、事件发生、有效期、预测/实际等类分列。二者都必须公布标注范围与分母。缺独立标签时记 NA，答案命中率和已交付参考句覆盖仍各自报告。
+
+五、容量、效率和费用
+
+1. 分别记录检索候选数、实际交付文档数和原文片段数、交付证据 token，以及完整 Answer 请求输入 token。注明每种计数的 tokenizer、计量位置及使用的是估算还是 provider 实报。按日志统计因容量被裁剪/拒收的题数、候选单元数及裁掉的 token，分别按发生在检索、打包或发送入口标明原因。容量丢弃率以相应阶段原有候选单元为分母，另报受影响题占全部有该阶段日志题数的比例。源文档去重或主动限候选单列。报告因输出上限截断的题数。
+2. 构建、检索中间 LLM、Answer 分阶段报告实际发送次数、成功/失败/未知数、结果复用次数及缓存命中率。缓存命中率 = 有完整请求缓存键且成功复用的次数 / 可核验的逻辑请求数。计费请求数与逻辑回答位置分列，复用结果不重复计费。共用索引或社区构建的成本明确标注共享范围。
+3. 分阶段累计 provider 实报的 prompt/completion/reasoning tokens 及其可观测次数，推理是 completion 的子项时不再相加。记录检索时延、Answer 请求时延 P50/P95、各阶段含等待的墙钟时长，以及可得到的费用。时延以实测秒为单位，注明是否包含网络、等待和缓存，报告分母，分位数计算方法全组一致。provider 未返回的用量或费用记 NA，保留未知请求数。若日志清楚标了原文回读，可补报触发回读的题占比及额外送入 Answer 的 token，分母为回读状态可核验的题。
+
+六、最低交付项
+
+  results_raw.json 保留原生评估结果与原分母。
+  predictions_frozen.jsonl 逐题保留 583 行，字段至少有 method、run_id、corpus_profile、question_id、query、prediction_status、
+  final_answer、explanation（若有）、raw_response_ref/raw_sha256、finish_reason、parse_rule、
+  parse_reason、recovered_format、native_candidates、delivered_sources、ordered_delivered_evidence、
+  capacity_accounting、usage、latency。请求/回执引用及原文哈希随产物提供，移除凭据。
+  同时记录实际进入评分的字段，保留能追溯到原响应的证据位置。解析文件冻结后再生成评分文件。
+  scores_583.json 和 per_question_scores.csv 写入主指标、分母、状态计数、逐题得分及解析变化。
+  retrieval_delivery_metrics.json 汇总 K=5/10/20 的原生和交付指标、句证据覆盖、容量及效率。无法复算的字段统一记 NA，并附原因。
+  交付实际评分脚本、代码版本与配置，列出未解析、格式修复、复合答案争议和任何缺失日志。
+  原成绩与旧产物保留。对通过 V3 范围验收的原回答，合法格式恢复可离线复算。609 篇的原回答保留在历史对照中。
+
+评分参考
+TH-RAG 官方固定快照 6543fc2a8f5aadecd3032352d7d31dcd5791ec73 的 evaluate/judge_F1.py
+https://github.com/Tiabet/TH-RAG/blob/6543fc2a8f5aadecd3032352d7d31dcd5791ec73/evaluate/judge_F1.py
