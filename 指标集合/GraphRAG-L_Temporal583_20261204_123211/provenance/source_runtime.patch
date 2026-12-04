@@ -1,0 +1,13 @@
+diff --git a/graphrag/index/operations/extract_graph/graph_intelligence_strategy.py b/graphrag/index/operations/extract_graph/graph_intelligence_strategy.py
+index b335d19..f101359 100644
+--- a/graphrag/index/operations/extract_graph/graph_intelligence_strategy.py
++++ b/graphrag/index/operations/extract_graph/graph_intelligence_strategy.py
+@@ -65,7 +65,7 @@ async def run_extract_graph(
+             "Entity Extraction Error", exc_info=e, extra={"stack": s, "details": d}
+         ),
+     )
+-    text_list = [doc.text.strip() for doc in docs]
++    text_list = [doc.text for doc in docs]  # V3 requires exact frozen window bytes.
+ 
+     results = await extractor(
+         list(text_list),

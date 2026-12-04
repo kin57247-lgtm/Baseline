@@ -1,0 +1,989 @@
+{
+  "status": "FROZEN_READY_TO_SUBMIT",
+  "prepared_at": "2026-12-04T12:30:46.201449+08:00",
+  "run_id": "official-583-v2",
+  "profile": "Temporal583-GoldDocUnion305-v3",
+  "methods": [
+    "GraphRAG-L",
+    "GraphRAG-G"
+  ],
+  "questions_per_method": 583,
+  "total_answer_positions": 1166,
+  "graph_artifact_hashes": {
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/context.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/text_units.parquet": "cba27b25d3cdd134eda8bab28d4ad0ec595b14d9faa4434225e0271ba9687c56",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/graph.graphml": "341a6d0c5b04221395c05a2263ac20cdda85d3f2b5e62a48616a4597099043f5",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/raw_relationships.parquet": "61ee231f40b99852ad06de2799588640496bf0bb4b1cda6e6f3ad3dcfa251181",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/text_unit_sources.json": "3fb1a0a591f386ad4b6264dfef220ca71cb75124acc131ec1bbe9879f517eeba",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/relationships.parquet": "2379fb15ef38f16e5e037d3f19790367b882008f983da2854a84ec82e4fdb1e8",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/communities.parquet": "57a5dbfd7de27d9dabdd7a0a0c0a412990d3edfcbbe76841a8ab37825c7c3d8b",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/stats.json": "0ec03d3c11a4534554ec483f68616db7554325cffcac1ff699e54567471baf0c",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/embeddings.entity.description.parquet": "d54562950d36f2b9cb4f5d10f504d6f1a5b510710b144505b8abe3e51b4b345d",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/entities.parquet": "fa335edb698418058065ac5fa0a5a63db785b94824801bb24dfbe603e4450a34",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/community_reports.parquet": "7d346073e2a7c8ef0ab5f6af74db3a695bc20e2b1cf644ef1d975ed29e5d8dd3",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/documents.parquet": "5377969e110ebc53de44c3934b419ab550c2142f31fddd77b5a78cdae7b3b2a1",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/input_scope.json": "ee9f1cb98cb05e5de82a43df9fafc8e9519c4f4970c861776326edbb0b02657c",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output/raw_entities.parquet": "45a301aaad89b203820daa2cb7baf958332c455c28bac587a3cafba12c08e497",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/vectors/temporal583-v3-305-381-cuda-fp32-entity-description/index.faiss": "3771a540550d44470586f7fbad92c5c93119105911cb697cd7689811de3afb91",
+    "/data/user/hd53286/jx/experiments/graphrag/v3/shared/vectors/temporal583-v3-305-381-cuda-fp32-entity-description/records.json": "75f291035dbb386f134a52ff0a33c70b6a64c3b2f1990ae77dfc4a39df03ae60"
+  },
+  "original_build_dependencies": {
+    "profile": "Temporal583-GoldDocUnion305-v3",
+    "purpose": "V3_SHARED_FORMAL_GRAPH_BUILD",
+    "source_commit": "fdb7e3835badc483f50605db476d8636aeea7156",
+    "source_patch_sha256": "d670b6d61363c064452786b0e9f94e17f536a04811af5472d2b5a09e81d58e17",
+    "adapter_files": {
+      "experiments/graphrag/src/graphrag_temporal/__init__.py": "1692e9b587734ac1bc67adc18b73549dced2f92c7b129600c4d1b252b4d3a089",
+      "experiments/graphrag/src/graphrag_temporal/cli.py": "9a0db2c6cf84640c5d4a8e0ae9ef9b226ff40333377a6ae58b1741cfa56eed80",
+      "experiments/graphrag/src/graphrag_temporal/common.py": "42aecaa0f6b11e15a20e362b78222d519ebb25b48a9fbad3cb9ad2526b8e1180",
+      "experiments/graphrag/src/graphrag_temporal/config.py": "5f85abc2ff9696f54013821118c702b0591c82d4dcbf941dfaf6499f982d5014",
+      "experiments/graphrag/src/graphrag_temporal/data.py": "cd4366e3e71073849fb451d15a5bc9aa5717264ec27ab7bf351efdb7296ce3d2",
+      "experiments/graphrag/src/graphrag_temporal/embedding.py": "481f664ba7e65e193a1a4a422d3f916b49ee2fe3ac8c2fbd5eab757ceb150f6e",
+      "experiments/graphrag/src/graphrag_temporal/experiment.py": "5d6a79f639ebd66d8dbd1602473d84406f7a8150cc1b1ee7959e983e1b82b65a",
+      "experiments/graphrag/src/graphrag_temporal/gpu_embedding.py": "0b769ac1b1df94c98694ea788ad7ec6799ae633b9d2f4cdb7edbe29d7cc920ae",
+      "experiments/graphrag/src/graphrag_temporal/llm.py": "ac7c2813b3a89d86a3a6ac3e95d1b8a4a7143eb8316ff0901fdbd073a1cbc9b7",
+      "experiments/graphrag/src/graphrag_temporal/native_hooks.py": "3b800b77c2bc7e961e04074de5d372082871ab1011afa7755e15a4d5a5df07bf",
+      "experiments/graphrag/src/graphrag_temporal/pipeline.py": "3dbed48163f4d66c57a29e86b061130455d105e092739a452814c75ba239f062",
+      "experiments/graphrag/src/graphrag_temporal/queries.py": "f01d40e08aa0e5989567d4b72d2e82db85a3177b31dc777cfcdec3ee15a68398",
+      "experiments/graphrag/src/graphrag_temporal/registration.py": "bbf1ef55b6380146b071be0efed423e5cdadbc98e60fbd7d20978412d6f1ef97",
+      "experiments/graphrag/src/graphrag_temporal/vector_store.py": "ddb701715ccfcde1f982f1423ec3fd6aa7cadf21705b9de3550358f3784d44c3"
+    },
+    "prompt_files": {
+      "basic_search_system_prompt.txt": "026b8a1e6029142f056aab9ace58a2b4aecb31340e8d6c366389d3e7a2720211",
+      "community_report_graph.txt": "5cbe6be5b965a5f4ca422d3ac1275df447496cb6e503e4b4aa0a3624d217553d",
+      "community_report_text.txt": "1622c6e0c6cc4951f5a5e63ea49aa9cf39ecd71a3aecaa5bdd6c2fa209aa455b",
+      "drift_reduce_prompt.txt": "792b906898bb4f2c72b0647aa81e20e57155d252fc55754c4a9f31543f33ef17",
+      "drift_search_system_prompt.txt": "141783780fb2d6aff8fe3077aa8b585a072e8b09b4b19cedf31851e020044b07",
+      "extract_claims.txt": "5bfa097332b69708d8a7d5e348f0696d8b7a3a37b3b6d5dd6d1f53f94b4e4f36",
+      "extract_graph.txt": "9335ba5053429004a1d9e1839aa3ab7a66148aec476a541537844041da34ddfe",
+      "global_search_knowledge_system_prompt.txt": "b51eff360b2e08bcbd34d5eeff803b541e5178eaaa1c51da57d16fc36131822c",
+      "global_search_map_system_prompt.txt": "5b0c4a052245d1d2328422184f7bf5ebcd33f124dae8695953d7d68f4440da39",
+      "global_search_reduce_system_prompt.txt": "6bc9e3f23e5509c10d3332f0d19c6cd85ee2d4d7b94e3f60f8ed5f094e717185",
+      "local_search_system_prompt.txt": "52f26f5642a62127245f49ab2e8787a3f143cbb77f74123d834172591f9e9fd5",
+      "question_gen_system_prompt.txt": "cc559f0243f6039c877636a08cc6f39c0e09baa27768a979e2f9ede3adb50e30",
+      "summarize_descriptions.txt": "4f4e4e14a709fb3579197a79f0fab5b786462fbefb216105da89a692b7fb4018"
+    },
+    "native_config": {
+      "root_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared",
+      "models": {
+        "default_chat_model": {
+          "api_key": "READ_FROM_PRIVATE_API_ENV_AT_DISPATCH",
+          "auth_type": "api_key",
+          "type": "temporal_flash_build",
+          "model_provider": null,
+          "model": "glm-5.3-flash",
+          "encoding_model": "o200k_base",
+          "api_base": null,
+          "api_version": null,
+          "deployment_name": null,
+          "organization": null,
+          "proxy": null,
+          "audience": null,
+          "model_supports_json": null,
+          "request_timeout": 180.0,
+          "tokens_per_minute": null,
+          "requests_per_minute": null,
+          "rate_limit_strategy": "static",
+          "retry_strategy": "none",
+          "max_retries": 0,
+          "max_retry_wait": 10.0,
+          "concurrent_requests": 8,
+          "async_mode": "asyncio",
+          "responses": null,
+          "max_tokens": null,
+          "temperature": 0.0,
+          "max_completion_tokens": null,
+          "reasoning_effort": null,
+          "top_p": 1.0,
+          "n": 1,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0
+        },
+        "default_embedding_model": {
+          "api_key": "LOCAL_OFFLINE_NOT_A_KEY",
+          "auth_type": "api_key",
+          "type": "temporal_bge_m3_cuda",
+          "model_provider": null,
+          "model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+          "encoding_model": "o200k_base",
+          "api_base": null,
+          "api_version": null,
+          "deployment_name": null,
+          "organization": null,
+          "proxy": null,
+          "audience": null,
+          "model_supports_json": null,
+          "request_timeout": 180.0,
+          "tokens_per_minute": null,
+          "requests_per_minute": null,
+          "rate_limit_strategy": "static",
+          "retry_strategy": "none",
+          "max_retries": 0,
+          "max_retry_wait": 10.0,
+          "concurrent_requests": 1,
+          "async_mode": "threaded",
+          "responses": null,
+          "max_tokens": null,
+          "temperature": 0.0,
+          "max_completion_tokens": null,
+          "reasoning_effort": null,
+          "top_p": 1.0,
+          "n": 1,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0
+        },
+        "online_model": {
+          "api_key": "READ_FROM_PRIVATE_API_ENV_AT_DISPATCH",
+          "auth_type": "api_key",
+          "type": "temporal_terra_online",
+          "model_provider": null,
+          "model": "gpt-5.6-terra",
+          "encoding_model": "o200k_base",
+          "api_base": null,
+          "api_version": null,
+          "deployment_name": null,
+          "organization": null,
+          "proxy": null,
+          "audience": null,
+          "model_supports_json": null,
+          "request_timeout": 180.0,
+          "tokens_per_minute": null,
+          "requests_per_minute": null,
+          "rate_limit_strategy": "static",
+          "retry_strategy": "none",
+          "max_retries": 0,
+          "max_retry_wait": 10.0,
+          "concurrent_requests": 8,
+          "async_mode": "asyncio",
+          "responses": null,
+          "max_tokens": null,
+          "temperature": 0.0,
+          "max_completion_tokens": null,
+          "reasoning_effort": null,
+          "top_p": 1.0,
+          "n": 1,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0
+        }
+      },
+      "input": {
+        "storage": {
+          "type": "file",
+          "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/inputs/build",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "file_type": "json",
+        "encoding": "utf-8",
+        "file_pattern": "windows_381\\.jsonl",
+        "file_filter": null,
+        "text_column": "body",
+        "title_column": null,
+        "metadata": null
+      },
+      "chunks": {
+        "size": 0,
+        "overlap": 0,
+        "group_by_columns": [
+          "id"
+        ],
+        "strategy": "tokens",
+        "encoding_model": "o200k_base",
+        "prepend_metadata": false,
+        "chunk_size_includes_metadata": false
+      },
+      "output": {
+        "type": "file",
+        "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output",
+        "connection_string": null,
+        "container_name": null,
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+      },
+      "outputs": null,
+      "update_index_output": {
+        "type": "file",
+        "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/update_output",
+        "connection_string": null,
+        "container_name": null,
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+      },
+      "cache": {
+        "type": "none",
+        "base_dir": "cache",
+        "connection_string": null,
+        "container_name": null,
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+      },
+      "reporting": {
+        "type": "file",
+        "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/logs",
+        "connection_string": null,
+        "container_name": null,
+        "storage_account_blob_url": null
+      },
+      "vector_store": {
+        "default_vector_store": {
+          "type": "temporal_faiss_cosine",
+          "db_uri": null,
+          "url": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/vectors",
+          "api_key": null,
+          "audience": null,
+          "container_name": "temporal583-v3-305-381-cuda-fp32",
+          "database_name": null,
+          "overwrite": true,
+          "embeddings_schema": {
+            "entity.description": {
+              "id_field": "id",
+              "vector_field": "vector",
+              "text_field": "text",
+              "attributes_field": "attributes",
+              "vector_size": 1024,
+              "index_name": null
+            }
+          }
+        }
+      },
+      "workflows": [
+        "load_input_documents",
+        "create_base_text_units",
+        "create_final_documents",
+        "extract_graph",
+        "finalize_graph",
+        "extract_covariates",
+        "create_communities",
+        "create_final_text_units",
+        "create_community_reports",
+        "generate_text_embeddings"
+      ],
+      "embed_text": {
+        "model_id": "default_embedding_model",
+        "vector_store_id": "default_vector_store",
+        "batch_size": 1,
+        "batch_max_tokens": 8191,
+        "names": [
+          "entity.description"
+        ],
+        "strategy": {
+          "type": "temporal_bge_m3_full_text",
+          "llm": {
+            "api_key": "LOCAL_OFFLINE_NOT_A_KEY",
+            "auth_type": "api_key",
+            "type": "temporal_bge_m3_cuda",
+            "model_provider": null,
+            "model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+            "encoding_model": "o200k_base",
+            "api_base": null,
+            "api_version": null,
+            "deployment_name": null,
+            "organization": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "none",
+            "max_retries": 0,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 1,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0.0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1.0,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+          }
+        }
+      },
+      "extract_graph": {
+        "model_id": "default_chat_model",
+        "prompt": null,
+        "entity_types": [
+          "organization",
+          "person",
+          "geo",
+          "event"
+        ],
+        "max_gleanings": 0,
+        "strategy": null
+      },
+      "summarize_descriptions": {
+        "model_id": "default_chat_model",
+        "prompt": null,
+        "max_length": 500,
+        "max_input_tokens": 4000,
+        "strategy": null
+      },
+      "extract_graph_nlp": {
+        "normalize_edge_weights": true,
+        "text_analyzer": {
+          "extractor_type": "regex_english",
+          "model_name": "en_core_web_md",
+          "max_word_length": 15,
+          "word_delimiter": " ",
+          "include_named_entities": true,
+          "exclude_nouns": [
+            "stuff",
+            "thing",
+            "things",
+            "bunch",
+            "bit",
+            "bits",
+            "people",
+            "person",
+            "okay",
+            "hey",
+            "hi",
+            "hello",
+            "laughter",
+            "oh"
+          ],
+          "exclude_entity_tags": [
+            "DATE"
+          ],
+          "exclude_pos_tags": [
+            "DET",
+            "PRON",
+            "INTJ",
+            "X"
+          ],
+          "noun_phrase_tags": [
+            "PROPN",
+            "NOUNS"
+          ],
+          "noun_phrase_grammars": {
+            "PROPN,PROPN": "PROPN",
+            "NOUN,NOUN": "NOUNS",
+            "NOUNS,NOUN": "NOUNS",
+            "ADJ,ADJ": "ADJ",
+            "ADJ,NOUN": "NOUNS"
+          }
+        },
+        "concurrent_requests": 25,
+        "async_mode": "threaded"
+      },
+      "prune_graph": {
+        "min_node_freq": 2,
+        "max_node_freq_std": null,
+        "min_node_degree": 1,
+        "max_node_degree_std": null,
+        "min_edge_weight_pct": 40.0,
+        "remove_ego_nodes": true,
+        "lcc_only": false
+      },
+      "cluster_graph": {
+        "max_cluster_size": 10,
+        "use_lcc": true,
+        "seed": 3735928559
+      },
+      "extract_claims": {
+        "enabled": false,
+        "model_id": "default_chat_model",
+        "prompt": null,
+        "description": "Any claims or facts that could be relevant to information discovery.",
+        "max_gleanings": 1,
+        "strategy": null
+      },
+      "community_reports": {
+        "model_id": "default_chat_model",
+        "graph_prompt": null,
+        "text_prompt": null,
+        "max_length": 2000,
+        "max_input_length": 8000,
+        "strategy": null
+      },
+      "embed_graph": {
+        "enabled": false,
+        "dimensions": 1536,
+        "num_walks": 10,
+        "walk_length": 40,
+        "window_size": 2,
+        "iterations": 3,
+        "random_seed": 597832,
+        "use_lcc": true
+      },
+      "umap": {
+        "enabled": false
+      },
+      "snapshots": {
+        "embeddings": true,
+        "graphml": true,
+        "raw_graph": true
+      },
+      "local_search": {
+        "prompt": null,
+        "chat_model_id": "online_model",
+        "embedding_model_id": "default_embedding_model",
+        "text_unit_prop": 0.5,
+        "community_prop": 0.15,
+        "conversation_history_max_turns": 0,
+        "top_k_entities": 10,
+        "top_k_relationships": 10,
+        "max_context_tokens": 65536
+      },
+      "global_search": {
+        "map_prompt": null,
+        "reduce_prompt": null,
+        "chat_model_id": "online_model",
+        "knowledge_prompt": null,
+        "max_context_tokens": 12000,
+        "data_max_tokens": 65536,
+        "map_max_length": 1000,
+        "reduce_max_length": 2000,
+        "dynamic_search_threshold": 1,
+        "dynamic_search_keep_parent": false,
+        "dynamic_search_num_repeats": 1,
+        "dynamic_search_use_summary": false,
+        "dynamic_search_max_level": 2
+      },
+      "drift_search": {
+        "prompt": null,
+        "reduce_prompt": null,
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "data_max_tokens": 12000,
+        "reduce_max_tokens": null,
+        "reduce_temperature": 0.0,
+        "reduce_max_completion_tokens": null,
+        "concurrency": 32,
+        "drift_k_followups": 20,
+        "primer_folds": 5,
+        "primer_llm_max_tokens": 12000,
+        "n_depth": 3,
+        "local_search_text_unit_prop": 0.9,
+        "local_search_community_prop": 0.1,
+        "local_search_top_k_mapped_entities": 10,
+        "local_search_top_k_relationships": 10,
+        "local_search_max_data_tokens": 12000,
+        "local_search_temperature": 0.0,
+        "local_search_top_p": 1.0,
+        "local_search_n": 1,
+        "local_search_llm_max_gen_tokens": null,
+        "local_search_llm_max_gen_completion_tokens": null
+      },
+      "basic_search": {
+        "prompt": null,
+        "chat_model_id": "default_chat_model",
+        "embedding_model_id": "default_embedding_model",
+        "k": 10,
+        "max_context_tokens": 12000
+      }
+    },
+    "packages": {
+      "graphrag": "2.7.0",
+      "torch": "2.11.0+cu128",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "numpy": "1.26.4",
+      "tiktoken": "0.14.0",
+      "httpx": "0.28.1",
+      "socksio": "1.0.0"
+    },
+    "build_scope_sha256": "15fb498e5320b12e0df117f33d971c16058959bae3d1499c06e34982ae24f576",
+    "embedding_config_sha256": "c55310d665acd08647dd6a47b746dd56d2e993d20f5e8b88c10ddbef682f6912"
+  },
+  "query_sha256": "1eb58e0e05621e65b8216fa3a164448cc422d134f88fbe90e2b163935cf9eaa2",
+  "protocol_sha256": "1c0a53dc1d86f27233bc37c2a795792d7538c556e52ea551333ea46adeabec34",
+  "global_batch_plan_sha256": "c2a61081c022e4e7dbf76fb5ebfffe80dc0fb935aeacbf718d755453bd123b90",
+  "scope_receipt": {
+    "profile": "Temporal583-GoldDocUnion305-v3",
+    "status": "PASS",
+    "windows": 381,
+    "documents": 305,
+    "export_sha256": "7f1eda3b385bc90e5bfadf6202a393e8261da4192bb10ce1beb57227fa5ba15a",
+    "stage": "PERSISTED_ORIGINAL_TEXT_INDEX_RELOAD",
+    "verified_at": "2026-12-04T12:30:44.812112+08:00",
+    "window_order_verified": true,
+    "original_urls_verified": true,
+    "documents_parquet_sha256": "5377969e110ebc53de44c3934b419ab550c2142f31fddd77b5a78cdae7b3b2a1",
+    "text_units_parquet_sha256": "cba27b25d3cdd134eda8bab28d4ad0ec595b14d9faa4434225e0271ba9687c56",
+    "source_mapping_sha256": "3fb1a0a591f386ad4b6264dfef220ca71cb75124acc131ec1bbe9879f517eeba"
+  },
+  "scripts_sha256": {
+    "experiments/graphrag/scripts/run_formal_qa.py": "6a42ef4cd87f89fa5194060332b827a968f7f28e83f02224651f25bab8317322",
+    "experiments/graphrag/scripts/score_formal_qa.py": "42c331c608bd911b1a316e368bbbdf737b995ed50e6cc7827ccbe4ffc6617c7b",
+    "experiments/graphrag/scripts/run_formal_qa.sbatch": "0520c796fc4fe1f0d4fe4bebc4b27e42dc9873171060b7b9c5f748c061bd7469",
+    "experiments/graphrag/scripts/qa_support/answer_protocol.py": "0c97c1faf589d1d2d691fa7abe7b1a5e823a9b8bdbcb0303456890e807256102",
+    "experiments/graphrag/scripts/qa_support/metrics.py": "19d9688f16d73719b96f93daffcc4e5a8fee0544eccedc37dc47bc55f6e79748",
+    "experiments/graphrag/scripts/qa_support/runtime.py": "b535d4a18ab8cbe5dae5fcd23f545ea4b823f2a84b052673a2f08fc91f8ee009",
+    "experiments/graphrag/scripts/qa_support/scoring_reference.py": "5cec08a3e3635b08a0056fb183a278434e7480c5b955e4b10f62a92c4fa4e00f",
+    "experiments/graphrag/scripts/qa_support/tunnel.py": "d14c80175aaf1546b91fdc0aa583150226a7d1e417eccccab7ea16ace1639701"
+  },
+  "parser_version": "graphrag-v3-short-answer-20261203-v1",
+  "parser_origin": "Validated Gold-free V3 deterministic short-answer parser; no label folding",
+  "models": {
+    "online": "gpt-5.6-terra",
+    "embedding": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181"
+  },
+  "native_configuration": {
+    "root_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared",
+    "models": {
+      "default_chat_model": {
+        "api_key": "READ_FROM_PRIVATE_API_ENV_AT_DISPATCH",
+        "auth_type": "api_key",
+        "type": "temporal_flash_build",
+        "model_provider": null,
+        "model": "glm-5.3-flash",
+        "encoding_model": "o200k_base",
+        "api_base": null,
+        "api_version": null,
+        "deployment_name": null,
+        "organization": null,
+        "proxy": null,
+        "audience": null,
+        "model_supports_json": null,
+        "request_timeout": 180.0,
+        "tokens_per_minute": null,
+        "requests_per_minute": null,
+        "rate_limit_strategy": "static",
+        "retry_strategy": "none",
+        "max_retries": 0,
+        "max_retry_wait": 10.0,
+        "concurrent_requests": 8,
+        "async_mode": "asyncio",
+        "responses": null,
+        "max_tokens": null,
+        "temperature": 0.0,
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "top_p": 1.0,
+        "n": 1,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0
+      },
+      "default_embedding_model": {
+        "api_key": "LOCAL_OFFLINE_NOT_A_KEY",
+        "auth_type": "api_key",
+        "type": "temporal_bge_m3_cuda",
+        "model_provider": null,
+        "model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+        "encoding_model": "o200k_base",
+        "api_base": null,
+        "api_version": null,
+        "deployment_name": null,
+        "organization": null,
+        "proxy": null,
+        "audience": null,
+        "model_supports_json": null,
+        "request_timeout": 180.0,
+        "tokens_per_minute": null,
+        "requests_per_minute": null,
+        "rate_limit_strategy": "static",
+        "retry_strategy": "none",
+        "max_retries": 0,
+        "max_retry_wait": 10.0,
+        "concurrent_requests": 1,
+        "async_mode": "threaded",
+        "responses": null,
+        "max_tokens": null,
+        "temperature": 0.0,
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "top_p": 1.0,
+        "n": 1,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0
+      },
+      "online_model": {
+        "api_key": "READ_FROM_PRIVATE_API_ENV_AT_DISPATCH",
+        "auth_type": "api_key",
+        "type": "temporal_terra_online",
+        "model_provider": null,
+        "model": "gpt-5.6-terra",
+        "encoding_model": "o200k_base",
+        "api_base": null,
+        "api_version": null,
+        "deployment_name": null,
+        "organization": null,
+        "proxy": null,
+        "audience": null,
+        "model_supports_json": null,
+        "request_timeout": 180.0,
+        "tokens_per_minute": null,
+        "requests_per_minute": null,
+        "rate_limit_strategy": "static",
+        "retry_strategy": "none",
+        "max_retries": 0,
+        "max_retry_wait": 10.0,
+        "concurrent_requests": 8,
+        "async_mode": "asyncio",
+        "responses": null,
+        "max_tokens": null,
+        "temperature": 0.0,
+        "max_completion_tokens": null,
+        "reasoning_effort": null,
+        "top_p": 1.0,
+        "n": 1,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0
+      }
+    },
+    "input": {
+      "storage": {
+        "type": "file",
+        "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/inputs/build",
+        "connection_string": null,
+        "container_name": null,
+        "storage_account_blob_url": null,
+        "cosmosdb_account_url": null
+      },
+      "file_type": "json",
+      "encoding": "utf-8",
+      "file_pattern": "windows_381\\.jsonl",
+      "file_filter": null,
+      "text_column": "body",
+      "title_column": null,
+      "metadata": null
+    },
+    "chunks": {
+      "size": 0,
+      "overlap": 0,
+      "group_by_columns": [
+        "id"
+      ],
+      "strategy": "tokens",
+      "encoding_model": "o200k_base",
+      "prepend_metadata": false,
+      "chunk_size_includes_metadata": false
+    },
+    "output": {
+      "type": "file",
+      "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/output",
+      "connection_string": null,
+      "container_name": null,
+      "storage_account_blob_url": null,
+      "cosmosdb_account_url": null
+    },
+    "outputs": null,
+    "update_index_output": {
+      "type": "file",
+      "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/update_output",
+      "connection_string": null,
+      "container_name": null,
+      "storage_account_blob_url": null,
+      "cosmosdb_account_url": null
+    },
+    "cache": {
+      "type": "none",
+      "base_dir": "cache",
+      "connection_string": null,
+      "container_name": null,
+      "storage_account_blob_url": null,
+      "cosmosdb_account_url": null
+    },
+    "reporting": {
+      "type": "file",
+      "base_dir": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/logs",
+      "connection_string": null,
+      "container_name": null,
+      "storage_account_blob_url": null
+    },
+    "vector_store": {
+      "default_vector_store": {
+        "type": "temporal_faiss_cosine",
+        "db_uri": null,
+        "url": "/data/user/hd53286/jx/experiments/graphrag/v3/shared/vectors",
+        "api_key": null,
+        "audience": null,
+        "container_name": "temporal583-v3-305-381-cuda-fp32",
+        "database_name": null,
+        "overwrite": true,
+        "embeddings_schema": {
+          "entity.description": {
+            "id_field": "id",
+            "vector_field": "vector",
+            "text_field": "text",
+            "attributes_field": "attributes",
+            "vector_size": 1024,
+            "index_name": null
+          }
+        }
+      }
+    },
+    "workflows": [
+      "load_input_documents",
+      "create_base_text_units",
+      "create_final_documents",
+      "extract_graph",
+      "finalize_graph",
+      "extract_covariates",
+      "create_communities",
+      "create_final_text_units",
+      "create_community_reports",
+      "generate_text_embeddings"
+    ],
+    "embed_text": {
+      "model_id": "default_embedding_model",
+      "vector_store_id": "default_vector_store",
+      "batch_size": 1,
+      "batch_max_tokens": 8191,
+      "names": [
+        "entity.description"
+      ],
+      "strategy": {
+        "type": "temporal_bge_m3_full_text",
+        "llm": {
+          "api_key": "LOCAL_OFFLINE_NOT_A_KEY",
+          "auth_type": "api_key",
+          "type": "temporal_bge_m3_cuda",
+          "model_provider": null,
+          "model": "BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181",
+          "encoding_model": "o200k_base",
+          "api_base": null,
+          "api_version": null,
+          "deployment_name": null,
+          "organization": null,
+          "proxy": null,
+          "audience": null,
+          "model_supports_json": null,
+          "request_timeout": 180.0,
+          "tokens_per_minute": null,
+          "requests_per_minute": null,
+          "rate_limit_strategy": "static",
+          "retry_strategy": "none",
+          "max_retries": 0,
+          "max_retry_wait": 10.0,
+          "concurrent_requests": 1,
+          "async_mode": "threaded",
+          "responses": null,
+          "max_tokens": null,
+          "temperature": 0.0,
+          "max_completion_tokens": null,
+          "reasoning_effort": null,
+          "top_p": 1.0,
+          "n": 1,
+          "frequency_penalty": 0.0,
+          "presence_penalty": 0.0
+        }
+      }
+    },
+    "extract_graph": {
+      "model_id": "default_chat_model",
+      "prompt": null,
+      "entity_types": [
+        "organization",
+        "person",
+        "geo",
+        "event"
+      ],
+      "max_gleanings": 0,
+      "strategy": null
+    },
+    "summarize_descriptions": {
+      "model_id": "default_chat_model",
+      "prompt": null,
+      "max_length": 500,
+      "max_input_tokens": 4000,
+      "strategy": null
+    },
+    "extract_graph_nlp": {
+      "normalize_edge_weights": true,
+      "text_analyzer": {
+        "extractor_type": "regex_english",
+        "model_name": "en_core_web_md",
+        "max_word_length": 15,
+        "word_delimiter": " ",
+        "include_named_entities": true,
+        "exclude_nouns": [
+          "stuff",
+          "thing",
+          "things",
+          "bunch",
+          "bit",
+          "bits",
+          "people",
+          "person",
+          "okay",
+          "hey",
+          "hi",
+          "hello",
+          "laughter",
+          "oh"
+        ],
+        "exclude_entity_tags": [
+          "DATE"
+        ],
+        "exclude_pos_tags": [
+          "DET",
+          "PRON",
+          "INTJ",
+          "X"
+        ],
+        "noun_phrase_tags": [
+          "PROPN",
+          "NOUNS"
+        ],
+        "noun_phrase_grammars": {
+          "PROPN,PROPN": "PROPN",
+          "NOUN,NOUN": "NOUNS",
+          "NOUNS,NOUN": "NOUNS",
+          "ADJ,ADJ": "ADJ",
+          "ADJ,NOUN": "NOUNS"
+        }
+      },
+      "concurrent_requests": 25,
+      "async_mode": "threaded"
+    },
+    "prune_graph": {
+      "min_node_freq": 2,
+      "max_node_freq_std": null,
+      "min_node_degree": 1,
+      "max_node_degree_std": null,
+      "min_edge_weight_pct": 40.0,
+      "remove_ego_nodes": true,
+      "lcc_only": false
+    },
+    "cluster_graph": {
+      "max_cluster_size": 10,
+      "use_lcc": true,
+      "seed": 3735928559
+    },
+    "extract_claims": {
+      "enabled": false,
+      "model_id": "default_chat_model",
+      "prompt": null,
+      "description": "Any claims or facts that could be relevant to information discovery.",
+      "max_gleanings": 1,
+      "strategy": null
+    },
+    "community_reports": {
+      "model_id": "default_chat_model",
+      "graph_prompt": null,
+      "text_prompt": null,
+      "max_length": 2000,
+      "max_input_length": 8000,
+      "strategy": null
+    },
+    "embed_graph": {
+      "enabled": false,
+      "dimensions": 1536,
+      "num_walks": 10,
+      "walk_length": 40,
+      "window_size": 2,
+      "iterations": 3,
+      "random_seed": 597832,
+      "use_lcc": true
+    },
+    "umap": {
+      "enabled": false
+    },
+    "snapshots": {
+      "embeddings": true,
+      "graphml": true,
+      "raw_graph": true
+    },
+    "local_search": {
+      "prompt": null,
+      "chat_model_id": "online_model",
+      "embedding_model_id": "default_embedding_model",
+      "text_unit_prop": 0.5,
+      "community_prop": 0.15,
+      "conversation_history_max_turns": 0,
+      "top_k_entities": 10,
+      "top_k_relationships": 10,
+      "max_context_tokens": 65536
+    },
+    "global_search": {
+      "map_prompt": null,
+      "reduce_prompt": null,
+      "chat_model_id": "online_model",
+      "knowledge_prompt": null,
+      "max_context_tokens": 12000,
+      "data_max_tokens": 65536,
+      "map_max_length": 1000,
+      "reduce_max_length": 2000,
+      "dynamic_search_threshold": 1,
+      "dynamic_search_keep_parent": false,
+      "dynamic_search_num_repeats": 1,
+      "dynamic_search_use_summary": false,
+      "dynamic_search_max_level": 2
+    },
+    "drift_search": {
+      "prompt": null,
+      "reduce_prompt": null,
+      "chat_model_id": "default_chat_model",
+      "embedding_model_id": "default_embedding_model",
+      "data_max_tokens": 12000,
+      "reduce_max_tokens": null,
+      "reduce_temperature": 0.0,
+      "reduce_max_completion_tokens": null,
+      "concurrency": 32,
+      "drift_k_followups": 20,
+      "primer_folds": 5,
+      "primer_llm_max_tokens": 12000,
+      "n_depth": 3,
+      "local_search_text_unit_prop": 0.9,
+      "local_search_community_prop": 0.1,
+      "local_search_top_k_mapped_entities": 10,
+      "local_search_top_k_relationships": 10,
+      "local_search_max_data_tokens": 12000,
+      "local_search_temperature": 0.0,
+      "local_search_top_p": 1.0,
+      "local_search_n": 1,
+      "local_search_llm_max_gen_tokens": null,
+      "local_search_llm_max_gen_completion_tokens": null
+    },
+    "basic_search": {
+      "prompt": null,
+      "chat_model_id": "default_chat_model",
+      "embedding_model_id": "default_embedding_model",
+      "k": 10,
+      "max_context_tokens": 12000
+    }
+  },
+  "actual_community_level": 2,
+  "short_response_type": "A short final answer only. Preserve every subquestion in its original order, separated by semicolons. Use the answer labels explicitly offered in the question; otherwise use Yes, No, or Insufficient evidence for Boolean questions. For an open question give a concise answer. Keep source references separate from the final answer.",
+  "effective_dispatch_concurrency": 1,
+  "shared_concurrency_ceiling": 8,
+  "minimum_gap_after_response_seconds": 10,
+  "maximum_explicit_retries_per_request": 5,
+  "http400_retry_then_record_failure_and_continue": true,
+  "automatic_http_transport_retries": 0,
+  "map_output_tokens": 8192,
+  "answer_reduce_output_tokens": 65536,
+  "nonstreaming_http": true,
+  "final_evidence_proxy_limit": 65536,
+  "final_request_proxy_limit": 81920,
+  "formal_queries_read_Gold": false,
+  "Gold_read_only_after_predictions_frozen": true,
+  "scoring_denominator": 583,
+  "judge": false,
+  "slurm_schedule": {
+    "partition": "4090",
+    "array": "0-30%1",
+    "gpus_per_task": 1,
+    "cpus_per_task": 8,
+    "memory_per_task": "32G",
+    "time_limit_per_task": "48:00:00",
+    "local_task": 0,
+    "global_shards": 30,
+    "questions_per_global_shard": 20
+  },
+  "restart_of_array_job": "392443",
+  "restart_diagnosis": "/data/user/hd53286/jx/experiments/graphrag/v3/provenance/qa_restart_diagnosis_20261204.json",
+  "local_sources_validation": "exact native ID and full original unescaped text before answer dispatch",
+  "ssh_startup": {
+    "maximum_additional_retries": 5,
+    "handshake_timeout_seconds": 90,
+    "no_api_dispatch_before_ready": true
+  },
+  "global_batches_per_question": 94,
+  "global_nominal_calls_no_retries": 55385,
+  "local_nominal_calls_no_retries": 583,
+  "online_service_capacity": {
+    "URL": "https://sub2.de5.net/v1/chat/completions",
+    "CONTEXT_TOKENS": 200000,
+    "MAX_OUTPUT_TOKENS": 65536,
+    "CAPACITY_SOURCE": "USER_SPECIFIED_2026-11-19; context=200000; output=65536; channel capability not independently verified"
+  }
+}
