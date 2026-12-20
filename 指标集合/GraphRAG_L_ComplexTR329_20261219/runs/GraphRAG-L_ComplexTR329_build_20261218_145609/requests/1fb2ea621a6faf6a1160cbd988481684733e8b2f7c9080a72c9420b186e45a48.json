@@ -1,0 +1,57 @@
+{
+  "id": "1fb2ea621a6faf6a1160cbd988481684733e8b2f7c9080a72c9420b186e45a48",
+  "logical_id": "b021e47d7b4bfdf1fce90a8aaaece1a76fc9f0e5037f2a82235dbabfdbc0a20b",
+  "attempt": 1,
+  "sample_id": null,
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1797582036.8392956,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DENIS HEALEY\", \"MICHAEL FOOT\"]\nDescription List: [\"Foot narrowly defeated Healey in the 1980 leadership election and appointed him Deputy Leader\", \"Healey lost the 1980 leadership election to Foot and later served as his deputy\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": "UNKNOWN",
+  "slot": 0,
+  "sent_at": 1797582036.851263,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Michael Foot and Denis Healey were key figures in the British Labour Party's 1980 leadership election. In that contest, Foot narrowly defeated Healey to win the party leadership. Following his victory, Foot appointed Healey as Deputy Leader, and Healey subsequently served as Foot's deputy, making the two men the top leadership team of the Labour Party at that time.\",\"reasoning_content\":\"Contradiction: who won/appointed whom. Resolution: Foot won, Healey became Deputy Leader.\",\"role\":\"assistant\"}}],\"created\":1797582039,\"id\":\"20261218162037e862929d52f04517\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261218162037e862929d52f04517\",\"usage\":{\"completion_tokens\":97,\"completion_tokens_details\":{\"reasoning_tokens\":21},\"prompt_tokens\":189,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":286}}",
+  "provider_request_id": "7fb13cb4-84b9-404a-8885-bd71c0889750",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 97,
+    "completion_tokens_details": {
+      "reasoning_tokens": 21
+    },
+    "prompt_tokens": 189,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 286
+  },
+  "provider_id": "20261218162037e862929d52f04517",
+  "content": "Michael Foot and Denis Healey were key figures in the British Labour Party's 1980 leadership election. In that contest, Foot narrowly defeated Healey to win the party leadership. Following his victory, Foot appointed Healey as Deputy Leader, and Healey subsequently served as Foot's deputy, making the two men the top leadership team of the Labour Party at that time.",
+  "reasoning": "Contradiction: who won/appointed whom. Resolution: Foot won, Healey became Deputy Leader.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.040043354034424,
+  "queue_s": 0.01196742057800293
+}
