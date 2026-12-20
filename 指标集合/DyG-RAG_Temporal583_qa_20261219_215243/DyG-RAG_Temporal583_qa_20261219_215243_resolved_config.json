@@ -1,0 +1,185 @@
+{
+  "run_name": "DyG-RAG_Temporal583_qa_20261219_215243",
+  "started_at_local": "2026-12-19T21:52:43",
+  "dataset": "Temporal583",
+  "method": "DyG-RAG",
+  "experiment_config": {
+    "experiment": "DyG-RAG x Temporal583",
+    "dataset": "Temporal583",
+    "repository_commit_expected": "ca37e449f0bfba188644bd5e66809473578c30bf",
+    "inputs": {
+      "documents": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/documents.jsonl",
+      "windows": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/windows.jsonl",
+      "queries": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/queries.jsonl"
+    },
+    "expected_counts": {
+      "documents": 305,
+      "windows": 381,
+      "queries": 583
+    },
+    "window_policy": {
+      "use_supplied_windows_directly": true,
+      "second_chunking": false,
+      "offset_unit": "unicode_codepoints",
+      "preserve_window_id": "chunk_id",
+      "preserve_document_id": "document_id",
+      "preserve_offsets": [
+        "start",
+        "end"
+      ]
+    },
+    "dydg": {
+      "mode": "dynamic",
+      "query_reference_date": "2023-12-24",
+      "top_k": 20,
+      "et_top_k": 20,
+      "topk1": 500,
+      "max_token_for_text_unit": 65536,
+      "event_extract_max_gleaning": 0,
+      "enable_graph_traversal": true,
+      "walk_depth": 2,
+      "walk_nodes": 5,
+      "walk_n": 3,
+      "max_links": 6,
+      "ent_factor": 0.3,
+      "ent_ratio": 0.75,
+      "time_ratio": 0.25,
+      "decay_rate": 0.02,
+      "time_weight": 0.1,
+      "time_factor": 1.0,
+      "enable_bm25_reranking": false,
+      "enable_ce_rerank": true,
+      "ce_weight": 0.8,
+      "ce_ent_weight": 0.2,
+      "ce_max_len": 512,
+      "ce_truncate_len": 400,
+      "ce_batch_size": 16,
+      "ce_dynamic_batch": true,
+      "response_type": "short and concise answer",
+      "preserve_native_time_cot": true
+    },
+    "models": {
+      "embedding": {
+        "repo_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "local_path": "D:/Desktop/jxc实验/models/BAAI/bge-m3/5617a9f61b028005a4858fdac845db406aefb181",
+        "dimension": 1024,
+        "pooling": "CLS",
+        "dtype": "float32",
+        "normalize_embeddings": true,
+        "max_seq_length": 8192,
+        "trust_remote_code": false
+      },
+      "cross_encoder": {
+        "repo_id": "cross-encoder/ms-marco-TinyBERT-L-2-v2",
+        "revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+        "local_path": "../../models/cross-encoder_ms-marco-TinyBERT-L-2-v2"
+      },
+      "ner": {
+        "repo_id": "dslim/bert-base-NER",
+        "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+        "local_path": "../../models/dslim_bert_base_ner"
+      },
+      "build_llm": {
+        "model": "glm-5.3-flash",
+        "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
+        "api_key_env": "GRAPH_BUILD_API_KEY",
+        "reasoning_effort": "low",
+        "thinking": "enabled",
+        "max_tokens": 65536
+      },
+      "online_llm": {
+        "model": "gpt-5.6-terra",
+        "base_url": "https://sub2.de5.net/v1",
+        "api_key_env": "ANSWER_API_KEY",
+        "reasoning_effort": "low",
+        "automatic_retries": 0,
+        "max_completion_tokens_by_role": {
+          "topic_navigation": 4096,
+          "subtopic_navigation": 8192,
+          "query_keywords": 8192,
+          "global_map": 8192,
+          "final_answer_or_global_reduce": 65536
+        }
+      }
+    },
+    "time_policy": {
+      "document_time_field": "metadata.published_at",
+      "document_time_missing_count": 0,
+      "query_time_source": "question text parsed by native DyG-RAG parser",
+      "query_reference_date": "2023-12-24",
+      "query_reference_date_basis": "latest metadata.published_at date among the 305 supplied corpus documents",
+      "current_datetime_fallback": "replaced by fixed query_reference_date in the experiment source patch"
+    },
+    "safety": {
+      "labels_are_not_an_input": true,
+      "queries_are_written_without_unrecognized_fields": true,
+      "no_model_calls_during_prepare": true,
+      "no_index_build_during_prepare": true
+    },
+    "execution_controls": {
+      "max_concurrent_api_calls_per_account": 2,
+      "window_processing_concurrency": 2,
+      "automatic_retries": 0,
+      "request_ledger": "<unique_run_directory>/request_ledger.jsonl",
+      "new_run_directory_required": true,
+      "do_not_reuse_existing_indexes": true,
+      "credential_env_file": "D:/Desktop/jxc实验/.env"
+    }
+  },
+  "query_parameters": {
+    "mode": "dynamic",
+    "top_k": 20,
+    "et_top_k": 20,
+    "topk1": 500,
+    "max_token_for_text_unit": 65536,
+    "response_type": "short and concise answer"
+  },
+  "query_reference_date": "2023-12-24",
+  "graph_info": {
+    "build_run": "D:\\Desktop\\jxc实验\\DyG-RAG\\runs\\DyG-RAG_Temporal583_full_20261219_204150",
+    "build_metrics": {
+      "windows_total": 381,
+      "windows_processed_or_reused": 381,
+      "windows_reused": 0,
+      "windows_succeeded_this_run": 381,
+      "windows_failed": 0,
+      "events_extracted": 3511,
+      "raw_events": 3517,
+      "event_extraction_success_rate": 100.0
+    },
+    "build_status": {
+      "finished_at_local": "2026-12-19T21:08:53+08:00",
+      "status": "completed_with_failures",
+      "elapsed_hms": "00:27:02",
+      "elapsed_seconds": 1622.672,
+      "processed": 381,
+      "total": 381,
+      "reused": 0,
+      "current_success": 381,
+      "failures": 0,
+      "extraction_stats": {
+        "total_chunks": 381,
+        "failed_chunks": 0,
+        "success_rate": 100.0,
+        "raw_events": 3517,
+        "ner_extracted_entities": 4298,
+        "unique_events": 3511,
+        "task_exceptions": [],
+        "extraction_mode": "event_first_ner",
+        "phase_times": {
+          "event_extraction": 1404.5754232406616,
+          "ner_extraction": 114.48843932151794,
+          "event_merging": 0.21670746803283691,
+          "relationship_computation": 40.76402306556702,
+          "events_vdb_update": 61.69095754623413
+        },
+        "total_extraction_time": 1621.7832906246185
+      },
+      "index_dir": "D:\\Desktop\\jxc实验\\DyG-RAG\\runs\\DyG-RAG_Temporal583_full_20261219_204150\\index"
+    }
+  },
+  "query_input_sha256": "deb9462135a16f1111914d89bd5128de147d6a5655bcc97500cf1282d5472c01",
+  "labels_read": false,
+  "credentials_included": false
+}

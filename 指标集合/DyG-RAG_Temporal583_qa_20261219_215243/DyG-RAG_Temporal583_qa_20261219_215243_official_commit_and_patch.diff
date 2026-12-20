@@ -1,0 +1,1660 @@
+Expected official commit ca37e449f0bfba188644bd5e66809473578c30bf
+Actual repository HEAD ca37e449f0bfba188644bd5e66809473578c30bf
+diff --git a/graphrag/_op.py b/graphrag/_op.py
+index 2fb9e50..28d7892 100644
+--- a/graphrag/_op.py
++++ b/graphrag/_op.py
+@@ -480,10 +480,66 @@ async def extract_events(
+     failed_chunks = 0
+ 
+     async def _process_events_only(chunk_key_dp: tuple[str, TextChunkSchema]):
+-        nonlocal already_processed, already_events
+-        
++        nonlocal already_processed, already_events, failed_chunks
++
++        chunk_key = chunk_key_dp[0]
++        chunk_started = time.perf_counter()
++        record_dir = global_config.get("chunk_record_dir")
++        record_prefix = global_config.get("chunk_record_prefix", "")
++        progress_callback = global_config.get("progress_callback")
++
++        def write_record(status: str, events: dict | None = None, error: str | None = None) -> bool:
++            if not record_dir:
++                return True
++            try:
++                record_path = Path(record_dir) / f"{record_prefix}{chunk_key}.json"
++                record_path.parent.mkdir(parents=True, exist_ok=True)
++                temporary_path = record_path.with_suffix(record_path.suffix + ".tmp")
++                record = {
++                    "sample_id": chunk_key,
++                    "timestamp_local": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++                    "phase": "event_extraction",
++                    "status": status,
++                    "events": events or {},
++                    "error": error,
++                    "elapsed_seconds": round(time.perf_counter() - chunk_started, 3),
++                }
++                temporary_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
++                temporary_path.replace(record_path)
++                return True
++            except Exception as record_error:
++                logger.exception("Could not write checkpoint for chunk %s: %s", chunk_key, record_error)
++                return False
++
++        def report_completion(status: str, reused: bool = False, error: str | None = None):
++            if progress_callback:
++                try:
++                    progress_callback(
++                        sample_id=chunk_key,
++                        status=status,
++                        elapsed_seconds=round(time.perf_counter() - chunk_started, 3),
++                        reused=reused,
++                        error=error,
++                    )
++                except Exception as progress_error:
++                    logger.exception("Progress callback failed for chunk %s: %s", chunk_key, progress_error)
++
+         try:
+-            chunk_key = chunk_key_dp[0]
++            if record_dir and global_config.get("resume_chunk_records", True):
++                record_path = Path(record_dir) / f"{record_prefix}{chunk_key}.json"
++                if record_path.is_file():
++                    try:
++                        checkpoint = json.loads(record_path.read_text(encoding="utf-8"))
++                        if (checkpoint.get("sample_id") == chunk_key
++                                and checkpoint.get("status") == "success"
++                                and isinstance(checkpoint.get("events"), dict)):
++                            already_processed += 1
++                            already_events += sum(len(items) for items in checkpoint["events"].values())
++                            report_completion("success", reused=True)
++                            return checkpoint["events"]
++                    except (OSError, json.JSONDecodeError, TypeError):
++                        logger.warning("Ignoring invalid checkpoint for chunk %s", chunk_key)
++
+             chunk_dp = chunk_key_dp[1]
+             doc_title = chunk_dp.get("doc_title", "")
+             content = f"Title: {doc_title}\n\n{chunk_dp['content']}" if doc_title else chunk_dp["content"]
+@@ -499,6 +555,10 @@ async def extract_events(
+             if not current_event_result or not str(current_event_result).strip():
+                 logger.error(f"Empty response from LLM for chunk {chunk_key}")
+                 logger.error(f"Raw response: '{current_event_result}'")
++                already_processed += 1
++                failed_chunks += 1
++                write_record("failed", error="empty event-extraction response")
++                report_completion("failed", error="empty event-extraction response")
+                 return {}
+             
+             event_history = pack_user_ass_to_openai_messages(event_hint_prompt, current_event_result, using_amazon_bedrock)
+@@ -616,6 +676,10 @@ async def extract_events(
+             logger.info(f"Successfully processed {len(maybe_events)} unique events for chunk {chunk_key}")
+             
+             already_processed += 1
++
++            extracted = dict(maybe_events)
++            write_record("success", events=extracted)
++            report_completion("success")
+             
+             now_ticks = PROMPTS["process_tickers"][already_processed % len(PROMPTS["process_tickers"])]
+             print(f"{now_ticks} Event extraction: {already_processed}({already_processed*100//len(ordered_chunks)}%) chunks, "
+@@ -625,39 +689,108 @@ async def extract_events(
+             
+         except Exception as e:
+             already_processed += 1
++            failed_chunks += 1
++            error_text = f"{type(e).__name__}: {e}"
++            write_record("failed", error=error_text)
++            report_completion("failed", error=error_text)
+             logger.error(f"Failed to extract events from chunk {chunk_key_dp[0]}: {e}")
+             return {}
+ 
+     event_extraction_start = time.time()
++    task_exceptions = []
+     try:
+-        event_results = await asyncio.gather(
+-            *[_process_events_only(c) for c in ordered_chunks],
+-            return_exceptions=True
++        # Feed one source window to each worker at a time. This avoids
++        # scheduling hundreds of pending LLM coroutines in one gather call.
++        # The configured worker count is also the maximum simultaneous
++        # event-extraction request count for this build.
++        event_queue = asyncio.Queue()
++        for item in ordered_chunks:
++            event_queue.put_nowait(item)
++
++        worker_count = min(
++            max(1, int(global_config.get("event_extraction_concurrency", 2))),
++            len(ordered_chunks),
+         )
++        event_results = []
++
++        async def _event_worker(worker_id: int):
++            nonlocal already_processed, failed_chunks
++            while True:
++                item = await event_queue.get()
++                try:
++                    if item is None:
++                        return
++                    try:
++                        result = await _process_events_only(item)
++                    except Exception as task_error:
++                        # Keep an explicit result for every window even if an
++                        # error escapes the inner per-window handler.
++                        chunk_id = item[0]
++                        error_text = f"{type(task_error).__name__}: {task_error}"
++                        failed_chunks += 1
++                        already_processed += 1
++                        event_results.append((chunk_id, RuntimeError(error_text)))
++                        write_path = global_config.get("chunk_record_dir")
++                        if write_path:
++                            try:
++                                record_file = Path(write_path) / f"{global_config.get('chunk_record_prefix', '')}{chunk_id}.json"
++                                record_file.parent.mkdir(parents=True, exist_ok=True)
++                                record_file.write_text(json.dumps({
++                                    "sample_id": chunk_id,
++                                    "timestamp_local": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++                                    "phase": "event_extraction",
++                                    "status": "failed",
++                                    "events": {},
++                                    "error": error_text,
++                                }, ensure_ascii=False), encoding="utf-8")
++                            except Exception:
++                                logger.exception("Could not save escaped worker failure for %s", chunk_id)
++                        if progress_callback:
++                            try:
++                                progress_callback(sample_id=chunk_id, status="failed", elapsed_seconds=0.0, error=error_text)
++                            except Exception:
++                                logger.exception("Progress update failed for escaped worker error %s", chunk_id)
++                    else:
++                        event_results.append((item[0], result))
++                finally:
++                    event_queue.task_done()
++
++        workers = [asyncio.create_task(_event_worker(worker_id)) for worker_id in range(worker_count)]
++        await event_queue.join()
++        for _ in workers:
++            event_queue.put_nowait(None)
++        await asyncio.gather(*workers)
+         logger.info(f"\nEvent extraction completed, processing {len(event_results)} results")
+         
+         # Merge all event results
+         all_maybe_events = defaultdict(list)
+-        for result in event_results:
++        for chunk_key, result in event_results:
+             if isinstance(result, Exception):
+-                logger.error(f"Event extraction task failed: {result}")
++                error_text = f"{type(result).__name__}: {result}"
++                task_exceptions.append({"sample_id": chunk_key, "error": error_text})
++                logger.error(f"Event extraction task failed for {chunk_key}: {error_text}")
+                 continue
+                 
+             for k, v in result.items():
+                 all_maybe_events[k].extend(v)
+                 
+-        logger.info(f"Event extraction complete: {len(all_maybe_events)} unique events")
++        logger.info(
++            f"Event extraction complete: {len(all_maybe_events)} unique events, "
++            f"{len(task_exceptions)} uncaught task exceptions"
++        )
+         
+     except Exception as e:
+         logger.error(f"Error during event extraction phase: {e}")
+-        return None, {"failed": True, "phase": "event_extraction"}
++        return None, {"failed": True, "phase": "event_extraction", "task_exceptions": task_exceptions}
+     
+     phase_times["event_extraction"] = time.time() - event_extraction_start
+     
+     ner_extraction_start = time.time()
+     logger.info("=== NER ENTITY EXTRACTION PHASE ===")
+     try:
+-        all_maybe_events = ner_extractor.extract_entities_from_events(all_maybe_events)
++        all_maybe_events = await asyncio.to_thread(
++            ner_extractor.extract_entities_from_events, all_maybe_events
++        )
+         logger.info("NER entity extraction completed")
+         
+         # Build entity node data from entities extracted by NER
+@@ -706,7 +839,12 @@ async def extract_events(
+     
+     if not len(all_events_data):
+         logger.warning("No events found, maybe your LLM is not working")
+-        return None, {}
++        return None, {
++            "failed": True,
++            "phase": "event_extraction",
++            "error": "no events were extracted",
++            "task_exceptions": task_exceptions,
++        }
+         
+     events_vdb_update_start = time.time()
+     if events_vdb is not None and len(all_events_data) > 0:
+@@ -763,6 +901,7 @@ async def extract_events(
+         "raw_events": already_events,
+         "ner_extracted_entities": len(all_entities),
+         "unique_events": len(maybe_events),
++        "task_exceptions": task_exceptions,
+         "extraction_mode": "event_first_ner",
+         "phase_times": phase_times,
+         "total_extraction_time": total_extraction_time
+diff --git a/graphrag/_utils.py b/graphrag/_utils.py
+index bd69c66..c6d02f5 100644
+--- a/graphrag/_utils.py
++++ b/graphrag/_utils.py
+@@ -255,9 +255,13 @@ def limit_async_func_call(max_size: int, waitting_time: float = 0.0001):
+             while __current_size >= max_size:
+                 await asyncio.sleep(waitting_time)
+             __current_size += 1
+-            result = await func(*args, **kwargs)
+-            __current_size -= 1
+-            return result
++            try:
++                return await func(*args, **kwargs)
++            finally:
++                # A failed request must release its slot. Without this
++                # finally block, one exception permanently consumes a slot
++                # and can stall the remaining event-extraction tasks.
++                __current_size -= 1
+ 
+         return wait_func
+ 
+diff --git a/graphrag/graphrag.py b/graphrag/graphrag.py
+index 8235b90..be2e371 100644
+--- a/graphrag/graphrag.py
++++ b/graphrag/graphrag.py
+@@ -106,6 +106,8 @@ class GraphRAG:
+     time_weight: float = 0.1  # time retrieval weight
+     time_factor: float = 1.0  # Maximum weight for time-based relationship scoring
+     max_links: int = 6  # Max relationships to create for each event.
++    # Optional fixed date for reproducible temporal parsing/retrieval.
++    query_reference_date: Optional[str] = None
+ 
+     # --- Dynamic Query: Graph Traversal ---
+     # Settings for how we explore the event graph during a query.
+@@ -543,12 +545,30 @@ class GraphRAG:
+ 
+     async def dynamic_query(self, query: str, param: QueryParam):
+         logger.info(f"Executing dynamic event query: {query}")
++        # Reset per-query trace. The controlled Temporal583 runner invokes
++        # queries sequentially so this trace remains isolated per question.
++        self.last_query_trace = {
++            "query": query,
++            "native_candidates": [],
++            "native_seed_ranking": [],
++            "graph_traversal_event_ids": [],
++            "final_events": [],
++            "native_source_ranking": [],
++            "delivered_evidence": [],
++            "context": None,
++            "prompt_template": None,
++            "time_constraints": None,
++            "entities": [],
++            "capacity_drops": [],
++        }
+         
+         time_constraints, entities = await self.parse_query_time_and_entities(
+             query, param, self.llm_response_cache
+         )
+         logger.info(f"Extracted time constraints: {time_constraints}")
+         logger.info(f"Extracted entities: {entities}")
++        self.last_query_trace["time_constraints"] = time_constraints
++        self.last_query_trace["entities"] = entities
+         
+         topk1 = param.topk1 or 2000  
+         et_top_k = param.et_top_k or 20   
+@@ -561,7 +581,7 @@ class GraphRAG:
+ 
+             start_time = time_constraints.get("start_time")
+             end_time = time_constraints.get("end_time")
+-            current_timestamp = datetime.now().strftime("%Y-%m-%d")
++            current_timestamp = self.query_reference_date or datetime.now().strftime("%Y-%m-%d")
+ 
+             if not start_time:
+                 start_time = "0"
+@@ -640,6 +660,7 @@ class GraphRAG:
+                 # logger.info(f"Found {len(found_results)} events using regular query")
+         
+         top_k_seed_events = []
++        self.last_query_trace["native_candidates"] = found_results
+         if found_results:
+             logger.info(f"Starting cross-encoder filtering to select top_{et_top_k} seed events from {len(found_results)} candidates")
+             
+@@ -671,6 +692,7 @@ class GraphRAG:
+                 logger.info(f"No reranking enabled, selected top_{et_top_k} events by distance")
+         else:
+             logger.info("No filtered candidates available for seed selection")
++        self.last_query_trace["native_seed_ranking"] = top_k_seed_events
+ 
+         logger.info(f"Starting graph traversal from {len(top_k_seed_events)} seed events")
+         
+@@ -700,6 +722,7 @@ class GraphRAG:
+             logger.info("Graph traversal is disabled in configuration")
+         else:
+             logger.info("Skipping graph traversal: no valid seeds or graph not available")
++        self.last_query_trace["graph_traversal_event_ids"] = list(graph_traversed_event_ids)
+         
+         final_results = []
+         if graph_traversed_event_ids:
+@@ -744,6 +767,7 @@ class GraphRAG:
+         # logger.info(f"Using {len(final_results)} events from graph traversal for context building")
+         
+         sorted_final_results = sorted(final_results, key=lambda x: x.get('timestamp', '0'))
++        self.last_query_trace["final_events"] = final_results
+         
+         question = query
+ 
+@@ -766,6 +790,15 @@ class GraphRAG:
+         if source_id_frequency:
+             sorted_source_ids = [sid for sid, freq in source_id_frequency.most_common()]
+             limited_source_ids = sorted_source_ids[:param.top_k]
++            self.last_query_trace["native_source_ranking"] = [
++                {"window_id": source_id, "event_frequency": source_id_frequency[source_id], "rank": rank}
++                for rank, source_id in enumerate(sorted_source_ids, 1)
++            ]
++            self.last_query_trace["capacity_drops"] = [
++                {"window_id": source_id, "reason": "native_top_k_source_window_limit", "rank": rank}
++                for rank, source_id in enumerate(sorted_source_ids, 1)
++                if source_id not in set(limited_source_ids)
++            ]
+             
+             logger.info(f"Found {len(source_id_frequency)} unique source_ids")
+             # logger.info(f"Top {len(limited_source_ids)} source_ids by frequency: {dict(source_id_frequency.most_common(param.top_k))}")
+@@ -785,11 +818,27 @@ class GraphRAG:
+                     logger.debug(f"Chunk {i+1}: keys={chunk_keys}, has_content={has_content}, content_length={content_length}")
+             
+             valid_chunks = []
+-            for chunk in retrieved_chunks:
++            delivered_evidence = []
++            for source_id, chunk in zip(limited_source_ids, retrieved_chunks):
+                 if chunk is not None and isinstance(chunk, dict):
+                     content = chunk.get('content', '').strip()
+                     if content:
+                         valid_chunks.append(content)
++                        delivered_evidence.append({
++                            "window_id": chunk.get("source_window_id", source_id),
++                            "document_id": chunk.get("source_document_id", chunk.get("full_doc_id")),
++                            "start": chunk.get("source_start"),
++                            "end": chunk.get("source_end"),
++                            "content": content,
++                        })
++                    else:
++                        self.last_query_trace["capacity_drops"].append({
++                            "window_id": source_id, "reason": "empty_window_content"
++                        })
++                else:
++                    self.last_query_trace["capacity_drops"].append({
++                        "window_id": source_id, "reason": "missing_window_record"
++                    })
+             
+             logger.debug(f"Extracted {len(valid_chunks)} valid chunks with content")
+             
+@@ -799,6 +848,19 @@ class GraphRAG:
+                 max_token_size=param.max_token_for_text_unit
+             )
+             logger.debug(f"After token truncation: {len(truncated_chunks)} chunks remain")
++            truncated_content = set(truncated_chunks)
++            for evidence in delivered_evidence:
++                evidence["delivered"] = evidence["content"] in truncated_content
++                evidence["delivered_order"] = (
++                    next((i for i, chunk_text in enumerate(truncated_chunks, 1)
++                          if chunk_text == evidence["content"]), None)
++                )
++                if not evidence["delivered"]:
++                    self.last_query_trace["capacity_drops"].append({
++                        "window_id": evidence["window_id"],
++                        "reason": "max_token_for_text_unit_capacity",
++                    })
++            self.last_query_trace["delivered_evidence"] = delivered_evidence
+             
+             events_section = ""
+             if final_results and self.if_timeline_events:
+@@ -831,22 +893,15 @@ class GraphRAG:
+                     chunks_data=chunks_section
+                 )
+                 logger.debug("Using dynamic_QA_wo_timeline prompt template with chunks only (ablation study)")
++            self.last_query_trace["context"] = context
++            self.last_query_trace["prompt_template"] = "dynamic_QA" if self.if_timeline_events else "dynamic_QA_wo_timeline"
+         except Exception as e:
+             logger.error(f"Error retrieving chunks: {e}")
+-            # Fall back to original method if chunk retrieval fails
+-            events_section = ""
+-            if final_results:
+-                events_section = self.build_time_CoT(
+-                    events=final_results,
+-                    query=question,
+-                    time_constraints=time_constraints,
+-                    entities=entities
+-                )
+-            
+-            context = PROMPTS["short_answer"].format(
+-                content_data=events_section, 
+-                response_type=param.response_type
+-            )
++            # The pinned native prompt set has no short_answer template. Do
++            # not substitute a fabricated fallback prompt when evidence
++            # assembly fails. Preserve the native dynamic-QA protocol and let
++            # the outer runner record this question as a failure.
++            raise RuntimeError(f"Native DyG evidence assembly failed: {e}") from e
+         
+         response = await self.best_model_func(context)
+         return response
+@@ -1550,7 +1605,7 @@ class GraphRAG:
+             else:
+                 examples = "\n".join(PROMPTS["time_entity_extraction_examples"])
+         
+-        current_date = datetime.now().strftime("%Y-%m-%d")
++        current_date = self.query_reference_date or datetime.now().strftime("%Y-%m-%d")
+         
+         te_prompt = PROMPTS["time_entity_extraction"]
+         te_prompt = te_prompt.replace("{query}", query)
+diff --git a/experiments/temporal583/run_qa_temporal583.py b/experiments/temporal583/run_qa_temporal583.py
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/run_qa_temporal583.py
+@@ -0,0 +1,495 @@
++"""Run gold-free Temporal583 QA against a completed DyG-RAG event graph.
++
++This is the execution entry point. Importing it or using --help makes no
++requests. Passing --run starts paid online inference and writes a new run dir.
++Evaluation labels are never opened here.
++"""
++
++from __future__ import annotations
++
++import argparse
++import asyncio
++import hashlib
++import json
++import os
++import re
++import subprocess
++import time
++from collections import Counter
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Any
++
++from graphrag.base import QueryParam
++from graphrag.prompt import PROMPTS
++
++from .api_client import get_last_provider_response_id, online_complete, reset_active_query_id, set_active_query_id
++from .config_loader import load_config
++from .controlled_build import make_graph
++from .job_progress import JobProgress, create_run_directory, write_json
++from .controlled_build import switch_to_query_model
++
++
++HERE = Path(__file__).resolve().parent
++REPO = HERE.parents[1]
++CONFIG = load_config()
++HANDOFF = Path(r"D:\Desktop\jxc实验\Temporal583_ComplexTR329_基线补实验交接_20261207")
++
++
++def read_jsonl(path: Path) -> list[dict[str, Any]]:
++    with path.open("r", encoding="utf-8") as stream:
++        return [json.loads(line) for line in stream if line.strip()]
++
++
++def sha256_bytes(value: bytes) -> str:
++    return hashlib.sha256(value).hexdigest()
++
++
++def sha256_file(path: Path) -> str:
++    return sha256_bytes(path.read_bytes())
++
++
++def extract_final_answer(raw: str) -> dict[str, Any]:
++    """Gold-free deterministic answer span extraction, parser v1."""
++    if not raw or not raw.strip():
++        return {"status": "UNPARSED", "final_answer": "", "start": None, "end": None,
++                "parse_rule_version": "dygrag_temporal583_parser_v1", "reason": "empty_visible_content"}
++    explicit = list(re.finditer(
++        r"(?im)^\s*(?:\*\*)?\s*(?:final\s+answer|answer)\s*:?\s*(?:\*\*)?\s*",
++        raw,
++    ))
++    if len(explicit) == 1:
++        start = explicit[0].end()
++        while start < len(raw) and raw[start].isspace():
++            start += 1
++        end = len(raw)
++        for marker in ("\n\n", "\nExplanation:", "\nReasoning:"):
++            found = raw.find(marker, start)
++            if found >= 0:
++                end = min(end, found)
++        while end > start and raw[end - 1].isspace():
++            end -= 1
++        if end > start:
++            answer = raw[start:end]
++            return {"status": "PARSED", "final_answer": answer, "start": start, "end": end,
++                    "parse_rule_version": "dygrag_temporal583_parser_v1", "reason": "single_explicit_answer_field"}
++    elif len(explicit) > 1:
++        return {"status": "UNPARSED", "final_answer": "", "start": None, "end": None,
++                "parse_rule_version": "dygrag_temporal583_parser_v1", "reason": "multiple_answer_fields"}
++
++    paragraphs = [m for m in re.finditer(r"[^\n]+", raw) if m.group(0).strip()]
++    if len(paragraphs) == 1:
++        span = paragraphs[0]
++        start, end = span.start(), span.end()
++        while start < end and raw[start].isspace():
++            start += 1
++        while end > start and raw[end - 1].isspace():
++            end -= 1
++        answer = raw[start:end]
++        return {"status": "PARSED", "final_answer": answer, "start": start, "end": end,
++                "parse_rule_version": "dygrag_temporal583_parser_v1", "reason": "whole_response_is_single_answer"}
++    return {"status": "UNPARSED", "final_answer": "", "start": None, "end": None,
++            "parse_rule_version": "dygrag_temporal583_parser_v1", "reason": "no_unique_final_answer_span"}
++
++
++def _append_jsonl(path: Path, row: dict[str, Any]) -> None:
++    with path.open("a", encoding="utf-8", newline="\n") as stream:
++        stream.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
++        stream.flush()
++
++
++def _write_record(records_dir: Path, stem: str, query_id: str, record: dict[str, Any]) -> None:
++    records_dir.mkdir(parents=True, exist_ok=True)
++    target = records_dir / f"{stem}_record_{query_id}.json"
++    temporary = target.with_suffix(".json.tmp")
++    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    temporary.replace(target)
++
++
++def _write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
++    temporary = path.with_suffix(path.suffix + ".tmp")
++    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
++        for row in rows:
++            stream.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
++    temporary.replace(path)
++
++
++def _template_digest(value: Any) -> str:
++    if isinstance(value, bytes):
++        payload = value
++    elif isinstance(value, str):
++        payload = value.encode("utf-8")
++    else:
++        payload = json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
++    return sha256_bytes(payload)
++
++
++def _write_prompt_manifest(run_dir: Path, stem: str) -> dict[str, Any]:
++    prompt_path = REPO / "graphrag" / "prompt.py"
++    manifest = {
++        "official_commit": CONFIG["repository_commit_expected"],
++        "prompt_source_path": str(prompt_path),
++        "prompt_source_sha256": sha256_file(prompt_path),
++        "native_prompts_unchanged": True,
++        "roles": [
++            {
++                "role": "query_time_entity_planning",
++                "official_template_path": "graphrag/prompt.py:PROMPTS[time_entity_extraction]",
++                "official_commit": CONFIG["repository_commit_expected"],
++                "template_sha256": _template_digest(PROMPTS["time_entity_extraction"]),
++                "native_response_type": None,
++                "expanded_system_and_user_messages_reference": f"{stem}_expanded_prompts.jsonl",
++                "allowed_adapter_diff": "fixed current-date placeholder set to 2023-12-24; provider callback and request ledger adapter",
++            },
++            {
++                "role": "final_answer",
++                "official_template_path": "graphrag/prompt.py:PROMPTS[dynamic_QA]",
++                "official_commit": CONFIG["repository_commit_expected"],
++                "template_sha256": _template_digest(PROMPTS["dynamic_QA"]),
++                "native_response_type": CONFIG["dydg"]["response_type"],
++                "expanded_system_and_user_messages_reference": f"{stem}_expanded_prompts.jsonl",
++                "allowed_adapter_diff": "provider callback and request ledger adapter; no prompt instruction changes",
++            },
++        ],
++        "parse_rule_version": "dygrag_temporal583_parser_v1",
++        "parse_rule_sha256": _template_digest(extract_final_answer.__code__.co_code),
++    }
++    write_json(run_dir / f"{stem}_prompt_manifest.json", manifest)
++    return manifest
++
++
++def _check_graph(index_dir: Path) -> dict[str, Any]:
++    build_runs = sorted(
++        (p for p in (REPO / "runs").glob("DyG-RAG_Temporal583_full_*") if (p / "index").resolve() == index_dir.resolve()),
++        key=lambda p: p.stat().st_mtime,
++        reverse=True,
++    )
++    if not build_runs:
++        raise FileNotFoundError(f"No matching completed graph build run found for {index_dir}")
++    run = build_runs[0]
++    metrics_path = run / f"{run.name}_metrics.json"
++    status_path = run / f"{run.name}_graph_build.json"
++    if not metrics_path.is_file() or not status_path.is_file():
++        raise RuntimeError("Graph build is missing its metrics/status summary")
++    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
++    status = json.loads(status_path.read_text(encoding="utf-8"))
++    if metrics.get("windows_total") != 381 or metrics.get("windows_succeeded_this_run") != 381:
++        raise RuntimeError(f"Refusing QA against incomplete graph metrics: {metrics}")
++    if not (index_dir / "graph_event_dynamic_graph.graphml").is_file():
++        raise FileNotFoundError("Dynamic event graph file is missing")
++    if not (index_dir / "vdb_events.json").is_file():
++        raise FileNotFoundError("Event vector index is missing")
++    return {"build_run": str(run), "build_metrics": metrics, "build_status": status}
++
++
++async def run_queries(run_dir: Path, index_dir: Path, resume: bool = True) -> dict[str, Any]:
++    started_monotonic = time.monotonic()
++    input_path = HANDOFF / "data" / "temporal305" / "queries.jsonl"
++    queries = read_jsonl(input_path)
++    if len(queries) != CONFIG["expected_counts"]["queries"]:
++        raise ValueError(f"Expected 583 queries, found {len(queries)}")
++    if any(any(key in row for key in ("answer", "gold", "reference_document_ids", "evidence")) for row in queries):
++        raise ValueError("Query input contains evaluation-only fields")
++    graph_info = _check_graph(index_dir)
++    run_dir, stem, started_local = create_run_directory(run_dir, "DyG-RAG", "Temporal583", "qa")
++    prompt_manifest = _write_prompt_manifest(run_dir, stem)
++    os.environ["DYGRAG_RUN_DIR"] = str(run_dir)
++    write_json(run_dir / f"{stem}_resolved_config.json", {
++        "run_name": stem,
++        "started_at_local": started_local,
++        "dataset": "Temporal583",
++        "method": "DyG-RAG",
++        "experiment_config": CONFIG,
++        "query_parameters": {
++            "mode": "dynamic", "top_k": 20, "et_top_k": 20, "topk1": 500,
++            "max_token_for_text_unit": 65536,
++            "response_type": CONFIG["dydg"]["response_type"],
++        },
++        "query_reference_date": CONFIG["dydg"]["query_reference_date"],
++        "graph_info": graph_info,
++        "query_input_sha256": sha256_file(input_path),
++        "labels_read": False,
++        "credentials_included": False,
++    })
++    samples = [{"index": i, "query_id": str(row["query_id"]), "question_id": row["question_id"], "question": row["question"]}
++               for i, row in enumerate(queries, 1)]
++    write_json(run_dir / f"{stem}_samples.json", {"samples": samples})
++
++    expected_source_files = {
++        "graphrag/graphrag.py": REPO / "graphrag" / "graphrag.py",
++        "graphrag/_op.py": REPO / "graphrag" / "_op.py",
++        "graphrag/_utils.py": REPO / "graphrag" / "_utils.py",
++        "experiments/temporal583/run_qa_temporal583.py": HERE / "run_qa_temporal583.py",
++        "experiments/temporal583/api_client.py": HERE / "api_client.py",
++        "experiments/temporal583/config.json": HERE / "config.json",
++        "experiments/temporal583/fixed_window_adapter.py": HERE / "fixed_window_adapter.py",
++        "experiments/temporal583/job_progress.py": HERE / "job_progress.py",
++        "experiments/temporal583/finalize_temporal583.py": HERE / "finalize_temporal583.py",
++    }
++    repo_safe = REPO.as_posix()
++    tracked_diff = subprocess.run(
++        ["git", "-c", f"safe.directory={repo_safe}", "diff", "--binary", "HEAD"],
++        cwd=REPO, capture_output=True, text=True, check=False,
++    ).stdout
++    new_file_diffs = []
++    for name, path in expected_source_files.items():
++        relative = path.relative_to(REPO).as_posix()
++        tracked = subprocess.run(
++            ["git", "-c", f"safe.directory={repo_safe}", "ls-files", "--error-unmatch", relative],
++            cwd=REPO, capture_output=True, text=True, check=False,
++        )
++        if tracked.returncode != 0:
++            content = path.read_text(encoding="utf-8").splitlines()
++            new_file_diffs.extend([
++                f"diff --git a/{relative} b/{relative}",
++                "new file mode 100644",
++                "--- /dev/null",
++                f"+++ b/{relative}",
++                f"@@ -0,0 +1,{len(content)} @@",
++                *[f"+{line}" for line in content],
++                "",
++            ])
++    (run_dir / f"{stem}_official_commit_and_patch.diff").write_text(
++        f"Expected official commit {CONFIG['repository_commit_expected']}\n"
++        f"Actual repository HEAD {subprocess.run(['git','-c',f'safe.directory={repo_safe}','rev-parse','HEAD'],cwd=REPO,capture_output=True,text=True,check=False).stdout.strip()}\n"
++        + tracked_diff + "\n".join(new_file_diffs), encoding="utf-8"
++    )
++
++    progress = JobProgress(run_dir, stem, len(queries), started_monotonic)
++    progress.set_stage("问答作业启动，检查索引并加载 DyG 查询组件")
++    rag = await asyncio.to_thread(make_graph, index_dir)
++    rag.best_model_func = online_complete
++    rag.cheap_model_func = online_complete
++    rag.best_model_max_async = CONFIG["execution_controls"]["max_concurrent_api_calls_per_account"]
++    rag.cheap_model_max_async = CONFIG["execution_controls"]["max_concurrent_api_calls_per_account"]
++
++    prediction_path = run_dir / f"{stem}_raw_predictions.jsonl"
++    native_path = run_dir / f"{stem}_native_ranking.jsonl"
++    evidence_path = run_dir / f"{stem}_delivered_evidence.jsonl"
++    capacity_path = run_dir / f"{stem}_capacity_drops.jsonl"
++    expanded_prompts_path = run_dir / f"{stem}_expanded_prompts.jsonl"
++    failures_path = run_dir / f"{stem}_failures.jsonl"
++    records_dir = run_dir / "records"
++    records_dir.mkdir(exist_ok=True)
++    for path in (prediction_path, native_path, evidence_path, capacity_path,
++                 expanded_prompts_path, failures_path):
++        path.touch()
++
++    existing = {}
++    if resume and prediction_path.stat().st_size:
++        existing = {row["query_id"]: row for row in read_jsonl(prediction_path)}
++    query_param = QueryParam(
++        mode="dynamic",
++        response_type=CONFIG["dydg"]["response_type"],
++        top_k=20,
++        et_top_k=20,
++        topk1=500,
++        max_token_for_text_unit=65536,
++    )
++    progress.set_stage("逐题检索与生成")
++    async def heartbeat():
++        while True:
++            await asyncio.sleep(30)
++            progress.sample_complete(sample_id="", status="", elapsed_seconds=0.0, heartbeat=True)
++    heartbeat_task = asyncio.create_task(heartbeat())
++    try:
++      for row in queries:
++        qid = str(row["query_id"])
++        if qid in existing and existing[qid].get("status") in ("PARSED", "UNPARSED", "REFUSAL"):
++            progress.sample_complete(sample_id=qid, status="success", elapsed_seconds=0.001, reused=True)
++            continue
++        question_started = time.perf_counter()
++        query_context_token = set_active_query_id(qid)
++        try:
++            raw = await rag.aquery(row["question"], query_param)
++            response_text = raw if isinstance(raw, str) else str(raw)
++            response_id = get_last_provider_response_id()
++            parsed = extract_final_answer(response_text)
++            record = {
++                "query_id": qid,
++                "question_id": row["question_id"],
++                "question": row["question"],
++                "status": parsed["status"],
++                "raw_response_id": response_id,
++                "raw_response": response_text,
++                "final_answer": parsed["final_answer"],
++                "start": parsed["start"],
++                "end": parsed["end"],
++                "parse_rule_version": parsed["parse_rule_version"],
++                "parse_reason": parsed["reason"],
++            }
++            _append_jsonl(prediction_path, record)
++            trace = getattr(rag, "last_query_trace", {}) or {}
++            _append_jsonl(native_path, {
++                "query_id": qid,
++                "native_candidates": trace.get("native_candidates", []),
++                "native_seed_ranking": trace.get("native_seed_ranking", []),
++                "graph_traversal_event_ids": trace.get("graph_traversal_event_ids", []),
++                "final_events": trace.get("final_events", []),
++                "native_source_ranking": trace.get("native_source_ranking", []),
++            })
++            _append_jsonl(evidence_path, {
++                "query_id": qid,
++                "evidence": trace.get("delivered_evidence", []),
++                "prompt_template": trace.get("prompt_template"),
++                "prompt_context_sha256": _template_digest(trace.get("context") or ""),
++                "prompt_context": trace.get("context"),
++                "time_constraints": trace.get("time_constraints"),
++                "entities": trace.get("entities", []),
++                "context_build_error": trace.get("context_build_error"),
++            })
++            _append_jsonl(capacity_path, {"query_id": qid, "drops": trace.get("capacity_drops", [])})
++            _append_jsonl(expanded_prompts_path, {
++                "query_id": qid,
++                "template": trace.get("prompt_template"),
++                "template_sha256": _template_digest(PROMPTS.get(
++                    "short_answer" if trace.get("prompt_template") == "short_answer_fallback" else trace.get("prompt_template"), ""
++                )),
++                "expanded_user_message_sha256": _template_digest(trace.get("context") or ""),
++                "expanded_user_message": trace.get("context"),
++            })
++            _write_record(records_dir, stem, qid, {
++                "query_id": qid,
++                "status": parsed["status"],
++                "question": row["question"],
++                "raw_response": response_text,
++                "final_answer": parsed["final_answer"],
++                "start": parsed["start"],
++                "end": parsed["end"],
++                "native_ranking": trace.get("native_source_ranking", []),
++                "delivered_evidence": trace.get("delivered_evidence", []),
++            })
++            progress.sample_complete(sample_id=qid, status="success", elapsed_seconds=time.perf_counter() - question_started)
++        except Exception as exc:
++            failure = {
++                "query_id": qid,
++                "question": row["question"],
++                "status": "FAILED",
++                "failure_type": type(exc).__name__,
++                "failure": str(exc),
++            }
++            _append_jsonl(failures_path, failure)
++            _append_jsonl(prediction_path, {
++                "query_id": qid, "question_id": row["question_id"], "question": row["question"],
++                "status": "FAILED", "raw_response": "", "final_answer": "",
++                "start": None, "end": None,
++                "parse_rule_version": "dygrag_temporal583_parser_v1",
++            })
++            _write_record(records_dir, stem, qid, failure)
++            progress.sample_complete(sample_id=qid, status="failed", elapsed_seconds=time.perf_counter() - question_started, error=str(exc))
++        finally:
++            reset_active_query_id(query_context_token)
++    finally:
++        heartbeat_task.cancel()
++        try:
++            await heartbeat_task
++        except asyncio.CancelledError:
++            pass
++
++    predictions = read_jsonl(prediction_path)
++    if len({str(item["query_id"]) for item in predictions}) != len(predictions):
++        raise RuntimeError("Duplicate query_id in raw predictions")
++    if len(predictions) != len(queries):
++        raise RuntimeError(f"Expected {len(queries)} frozen predictions, found {len(predictions)}")
++    frozen_path = run_dir / f"{stem}_predictions_frozen.json"
++    write_json(frozen_path, {
++        "frozen_at_utc": datetime.now(timezone.utc).isoformat(),
++        "prediction_count": len(predictions),
++        "raw_predictions_sha256": sha256_file(prediction_path),
++        "labels_read": False,
++        "parser_version": "dygrag_temporal583_parser_v1",
++    })
++    _write_jsonl(run_dir / f"{stem}_final_answers_with_spans.jsonl", predictions)
++    ledger_path = run_dir / f"{stem}_request_ledger.jsonl"
++    requests = read_jsonl(ledger_path) if ledger_path.is_file() and ledger_path.stat().st_size else []
++    successes = [request for request in requests if request.get("status") == "success"]
++    failed_requests = [request for request in requests if request.get("status") != "success"]
++    elapsed_values = sorted(float(request.get("latency_ms", 0)) for request in successes)
++    usage = [request.get("usage") or {} for request in requests]
++    intervals = []
++    for request in requests:
++        try:
++            start_ts = datetime.fromisoformat(request["timestamp_utc"].replace("Z", "+00:00")).timestamp()
++            intervals.extend(((start_ts, 1), (start_ts + float(request.get("latency_ms", 0)) / 1000, -1)))
++        except (KeyError, ValueError, TypeError):
++            pass
++    active = peak_concurrency = 0
++    for _, delta in sorted(intervals, key=lambda item: (item[0], item[1])):
++        active += delta
++        peak_concurrency = max(peak_concurrency, active)
++    usage_summary = {
++        "request_count": len(requests),
++        "success_count": len(successes),
++        "failure_count": len(failed_requests),
++        "input_tokens": sum(int(item.get("prompt_tokens", 0) or 0) for item in usage),
++        "output_tokens": sum(int(item.get("completion_tokens", 0) or 0) for item in usage),
++        "reasoning_tokens": sum(int((item.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0) for item in usage),
++        "provider_reported_total_tokens": sum(int(item.get("total_tokens", 0) or 0) for item in usage),
++        "mean_latency_ms": (sum(elapsed_values) / len(elapsed_values)) if elapsed_values else None,
++        "p50_latency_ms": elapsed_values[(len(elapsed_values)-1)//2] if elapsed_values else None,
++        "p95_latency_ms": elapsed_values[min(len(elapsed_values)-1, int(0.95*len(elapsed_values)))] if elapsed_values else None,
++        "observed_peak_concurrency": peak_concurrency,
++        "amount": "NA_NOT_EXPOSED_BY_PROVIDER_USAGE",
++    }
++    write_json(run_dir / f"{stem}_provider_usage_and_latency.json", usage_summary)
++    build_ledger_path = Path(graph_info["build_run"]) / f"{Path(graph_info['build_run']).name}_request_ledger.jsonl"
++    build_requests = read_jsonl(build_ledger_path) if build_ledger_path.is_file() and build_ledger_path.stat().st_size else []
++    build_usage = [request.get("usage") or {} for request in build_requests]
++    write_json(run_dir / f"{stem}_construction_cost.json", {
++        "graph_build_run": graph_info["build_run"],
++        "graph_build_request_count": len(build_requests),
++        "graph_build_success_count": sum(request.get("status") == "success" for request in build_requests),
++        "graph_build_provider_reported_input_tokens": sum(int(item.get("prompt_tokens", 0) or 0) for item in build_usage),
++        "graph_build_provider_reported_output_tokens": sum(int(item.get("completion_tokens", 0) or 0) for item in build_usage),
++        "graph_build_provider_reported_total_tokens": sum(int(item.get("total_tokens", 0) or 0) for item in build_usage),
++        "graph_build_cost_amount": "NA_NOT_EXPOSED_BY_PROVIDER_USAGE",
++        "qa_requests": len(requests),
++        "qa_provider_reported_total_tokens": usage_summary["provider_reported_total_tokens"],
++    })
++    write_json(run_dir / f"{stem}_retrieval_metrics.json", {
++        "reference_document_metrics": "computed only by post-freeze evaluation step",
++        "native_and_delivered_rankings_saved": True,
++        "unknown_metrics": ["document P/R/F1", "P@5/10/20", "R@5/10/20", "nDCG@5/10/20", "MRR", "AllDoc", "literal evidence coverage"],
++    })
++    failed_questions = sum(item.get("status") == "FAILED" for item in predictions)
++    finished = progress.finish("success" if not failed_questions else "completed_with_failures", {
++        "prediction_count": len(predictions),
++        "request_count": len(requests),
++        "failed_question_count": failed_questions,
++        "predictions_sha256": sha256_file(prediction_path),
++    })
++    write_json(run_dir / f"{stem}_run_manifest.json", {
++        "run_name": stem,
++        "dataset": "Temporal583",
++        "method": "DyG-RAG",
++        "run_dir": str(run_dir),
++        "query_input_sha256": sha256_file(input_path),
++        "graph_info": graph_info,
++        "prediction_file": prediction_path.name,
++        "prediction_sha256": sha256_file(prediction_path),
++        "predictions_frozen": True,
++        "labels_read": False,
++        "query_count": len(queries),
++        "run_status": finished["status"],
++        "finished_at_local": finished["finished_at_local"],
++        "elapsed_seconds": finished["elapsed_seconds"],
++    })
++    return {"run_dir": str(run_dir), "stem": stem, "status": finished["status"], "predictions": len(predictions)}
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--graph-index", type=Path, required=True)
++    parser.add_argument("--runs-root", type=Path, default=REPO / "runs")
++    parser.add_argument("--run", action="store_true", help="Start paid online QA. Without this flag the script only validates arguments.")
++    parser.add_argument("--fresh", action="store_true", help="Disable query prediction resume in this newly created run")
++    args = parser.parse_args()
++    if not args.run:
++        print("No QA started. Pass --run explicitly to query the graph and call the online model.")
++        return
++    result = asyncio.run(run_queries(args.runs_root, args.graph_index, resume=not args.fresh))
++    print(json.dumps(result, ensure_ascii=False, indent=2))
++
++
++if __name__ == "__main__":
++    main()
+
+diff --git a/experiments/temporal583/api_client.py b/experiments/temporal583/api_client.py
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/api_client.py
+@@ -0,0 +1,172 @@
++"""No-retry OpenAI-compatible model callbacks with a request usage ledger.
++
++The module does not make requests when imported. Credentials are read only when
++a callback is invoked, from GRAPH_BUILD_API_KEY and ANSWER_API_KEY in the
++configured .env file or process environment.
++"""
++
++from __future__ import annotations
++
++import asyncio
++from contextvars import ContextVar
++import json
++import os
++import time
++import uuid
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Any
++
++from openai import AsyncOpenAI
++
++from .config_loader import load_config, load_credential_values
++
++
++CONFIG = load_config()
++_DOTENV_CREDENTIALS = load_credential_values(CONFIG)
++_CLIENTS: dict[str, AsyncOpenAI] = {}
++_ACCOUNT_LIMITER = asyncio.Semaphore(
++    CONFIG["execution_controls"]["max_concurrent_api_calls_per_account"]
++)
++_ACTIVE_QUERY_ID: ContextVar[str | None] = ContextVar("dygrag_active_query_id", default=None)
++_LAST_PROVIDER_RESPONSE_ID: ContextVar[str | None] = ContextVar("dygrag_last_provider_response_id", default=None)
++
++
++def set_active_query_id(query_id: str | None):
++    return _ACTIVE_QUERY_ID.set(query_id), _LAST_PROVIDER_RESPONSE_ID.set(None)
++
++
++def reset_active_query_id(token) -> None:
++    query_token, response_token = token
++    _ACTIVE_QUERY_ID.reset(query_token)
++    _LAST_PROVIDER_RESPONSE_ID.reset(response_token)
++
++
++def get_last_provider_response_id() -> str | None:
++    return _LAST_PROVIDER_RESPONSE_ID.get()
++
++
++def _client(role: str) -> AsyncOpenAI:
++    if role not in _CLIENTS:
++        section = CONFIG["models"]["build_llm" if role == "build" else "online_llm"]
++        key_name = section["api_key_env"]
++        api_key = os.environ.get(key_name) or _DOTENV_CREDENTIALS.get(key_name)
++        if not api_key:
++            raise RuntimeError(f"Required credential environment variable is unset: {key_name}")
++        _CLIENTS[role] = AsyncOpenAI(
++            api_key=api_key,
++            base_url=section["base_url"],
++            max_retries=0,
++        )
++    return _CLIENTS[role]
++
++
++def _ledger_path() -> Path:
++    run_dir = os.environ.get("DYGRAG_RUN_DIR")
++    if not run_dir:
++        raise RuntimeError("DYGRAG_RUN_DIR must point to a new, pre-created run directory")
++    path = Path(run_dir).resolve()
++    if not path.is_dir():
++        raise RuntimeError("DYGRAG_RUN_DIR does not exist")
++    # The run directory is selected and checked before execution. Repeated and
++    # concurrent requests within that same run must append to one ledger.
++    return path / f"{path.name}_request_ledger.jsonl"
++
++
++def _append_ledger(record: dict[str, Any]) -> None:
++    path = _ledger_path()
++    with path.open("a", encoding="utf-8", newline="\n") as stream:
++        stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
++
++
++async def _complete(role: str, prompt: str, system_prompt: str | None = None,
++                    history_messages: list[dict[str, Any]] | None = None,
++                    **kwargs: Any) -> str:
++    section = CONFIG["models"]["build_llm" if role == "build" else "online_llm"]
++    request_id = str(uuid.uuid4())
++    messages: list[dict[str, Any]] = []
++    if system_prompt:
++        messages.append({"role": "system", "content": system_prompt})
++    messages.extend(history_messages or [])
++    messages.append({"role": "user", "content": prompt})
++
++    # Exclude cache plumbing and prohibit generic sampling overrides.
++    kwargs.pop("hashing_kv", None)
++    for forbidden in ("temperature", "top_p", "max_tokens", "thinking"):
++        kwargs.pop(forbidden, None)
++    if role == "build":
++        params: dict[str, Any] = {
++            "max_tokens": section["max_tokens"],
++            "reasoning_effort": section["reasoning_effort"],
++            "extra_body": {"thinking": {"type": section["thinking"]}},
++        }
++    else:
++        online_role = "query_keywords" if "response_format" in kwargs else "final_answer_or_global_reduce"
++        role_limit = section["max_completion_tokens_by_role"][online_role]
++        requested_limit = int(kwargs.pop("max_completion_tokens", role_limit))
++        if requested_limit > role_limit:
++            raise ValueError(f"max_completion_tokens={requested_limit} exceeds frozen {online_role} limit {role_limit}")
++        params = {
++            "max_completion_tokens": requested_limit,
++            "reasoning_effort": section["reasoning_effort"],
++        }
++    params.update(kwargs)
++    start = time.perf_counter()
++    record: dict[str, Any] = {
++        "client_request_id": request_id,
++        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
++        "role": role,
++        "query_id": _ACTIVE_QUERY_ID.get(),
++        "online_subrole": online_role if role == "online" else None,
++        "model": section["model"],
++        "messages": messages,
++        "parameters": params,
++        "automatic_retries": 0,
++        "status": "started",
++    }
++    async with _ACCOUNT_LIMITER:
++        try:
++            response = await _client(role).chat.completions.create(
++                model=section["model"],
++                messages=messages,
++                stream=False,
++                extra_headers={"X-Client-Request-Id": request_id},
++                **params,
++            )
++            record.update({
++                "status": "success",
++                "provider_request_id": getattr(response, "_request_id", None) or response.id,
++                "finish_reason": response.choices[0].finish_reason,
++                "visible_content": response.choices[0].message.content,
++                "reasoning_content": (
++                    getattr(response.choices[0].message, "reasoning_content", None)
++                    or (getattr(response.choices[0].message, "model_extra", {}) or {}).get("reasoning_content")
++                ),
++                "latency_ms": round((time.perf_counter() - start) * 1000, 3),
++                "usage": response.usage.model_dump() if response.usage else None,
++            })
++            _LAST_PROVIDER_RESPONSE_ID.set(record["provider_request_id"])
++            _append_ledger(record)
++            return response.choices[0].message.content or ""
++        except Exception as exc:
++            record.update({
++                "status": "failure",
++                "provider_request_id": getattr(exc, "request_id", None),
++                "latency_ms": round((time.perf_counter() - start) * 1000, 3),
++                "failure_type": type(exc).__name__,
++                "failure_status_code": getattr(exc, "status_code", None),
++            })
++            _append_ledger(record)
++            raise
++
++
++async def build_complete(prompt: str, system_prompt: str | None = None,
++                         history_messages: list[dict[str, Any]] | None = None,
++                         **kwargs: Any) -> str:
++    return await _complete("build", prompt, system_prompt, history_messages, **kwargs)
++
++
++async def online_complete(prompt: str, system_prompt: str | None = None,
++                          history_messages: list[dict[str, Any]] | None = None,
++                          **kwargs: Any) -> str:
++    return await _complete("online", prompt, system_prompt, history_messages, **kwargs)
+
+diff --git a/experiments/temporal583/config.json b/experiments/temporal583/config.json
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/config.json
+@@ -0,0 +1,121 @@
++{
++  "experiment": "DyG-RAG x Temporal583",
++  "dataset": "Temporal583",
++  "repository_commit_expected": "ca37e449f0bfba188644bd5e66809473578c30bf",
++  "inputs": {
++    "documents": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/documents.jsonl",
++    "windows": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/windows.jsonl",
++    "queries": "D:/Desktop/jxc实验/Temporal583_ComplexTR329_基线补实验交接_20261207/data/temporal305/queries.jsonl"
++  },
++  "expected_counts": {
++    "documents": 305,
++    "windows": 381,
++    "queries": 583
++  },
++  "window_policy": {
++    "use_supplied_windows_directly": true,
++    "second_chunking": false,
++    "offset_unit": "unicode_codepoints",
++    "preserve_window_id": "chunk_id",
++    "preserve_document_id": "document_id",
++    "preserve_offsets": ["start", "end"]
++  },
++  "dydg": {
++    "mode": "dynamic",
++    "query_reference_date": "2023-12-24",
++    "top_k": 20,
++    "et_top_k": 20,
++    "topk1": 500,
++    "max_token_for_text_unit": 65536,
++    "event_extract_max_gleaning": 0,
++    "enable_graph_traversal": true,
++    "walk_depth": 2,
++    "walk_nodes": 5,
++    "walk_n": 3,
++    "max_links": 6,
++    "ent_factor": 0.3,
++    "ent_ratio": 0.75,
++    "time_ratio": 0.25,
++    "decay_rate": 0.02,
++    "time_weight": 0.1,
++    "time_factor": 1.0,
++    "enable_bm25_reranking": false,
++    "enable_ce_rerank": true,
++    "ce_weight": 0.8,
++    "ce_ent_weight": 0.2,
++    "ce_max_len": 512,
++    "ce_truncate_len": 400,
++    "ce_batch_size": 16,
++    "ce_dynamic_batch": true,
++    "response_type": "short and concise answer",
++    "preserve_native_time_cot": true
++  },
++  "models": {
++    "embedding": {
++      "repo_id": "BAAI/bge-m3",
++      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
++      "local_path": "D:/Desktop/jxc实验/models/BAAI/bge-m3/5617a9f61b028005a4858fdac845db406aefb181",
++      "dimension": 1024,
++      "pooling": "CLS",
++      "dtype": "float32",
++      "normalize_embeddings": true,
++      "max_seq_length": 8192,
++      "trust_remote_code": false
++    },
++    "cross_encoder": {
++      "repo_id": "cross-encoder/ms-marco-TinyBERT-L-2-v2",
++      "revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
++      "local_path": "../../models/cross-encoder_ms-marco-TinyBERT-L-2-v2"
++    },
++    "ner": {
++      "repo_id": "dslim/bert-base-NER",
++      "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
++      "local_path": "../../models/dslim_bert_base_ner"
++    },
++    "build_llm": {
++      "model": "glm-5.3-flash",
++      "base_url": "https://open.bigmodel.cn/api/coding/paas/v4",
++      "api_key_env": "GRAPH_BUILD_API_KEY",
++      "reasoning_effort": "low",
++      "thinking": "enabled",
++      "max_tokens": 65536
++    },
++    "online_llm": {
++      "model": "gpt-5.6-terra",
++      "base_url": "https://sub2.de5.net/v1",
++      "api_key_env": "ANSWER_API_KEY",
++      "reasoning_effort": "low",
++      "automatic_retries": 0,
++      "max_completion_tokens_by_role": {
++        "topic_navigation": 4096,
++        "subtopic_navigation": 8192,
++        "query_keywords": 8192,
++        "global_map": 8192,
++        "final_answer_or_global_reduce": 65536
++      }
++    }
++  },
++  "time_policy": {
++    "document_time_field": "metadata.published_at",
++    "document_time_missing_count": 0,
++    "query_time_source": "question text parsed by native DyG-RAG parser",
++    "query_reference_date": "2023-12-24",
++    "query_reference_date_basis": "latest metadata.published_at date among the 305 supplied corpus documents",
++    "current_datetime_fallback": "replaced by fixed query_reference_date in the experiment source patch"
++  },
++  "safety": {
++    "labels_are_not_an_input": true,
++    "queries_are_written_without_unrecognized_fields": true,
++    "no_model_calls_during_prepare": true,
++    "no_index_build_during_prepare": true
++  },
++  "execution_controls": {
++    "max_concurrent_api_calls_per_account": 2,
++    "window_processing_concurrency": 2,
++    "automatic_retries": 0,
++    "request_ledger": "<unique_run_directory>/request_ledger.jsonl",
++    "new_run_directory_required": true,
++    "do_not_reuse_existing_indexes": true,
++    "credential_env_file": "D:/Desktop/jxc实验/.env"
++  }
++}
+
+diff --git a/experiments/temporal583/fixed_window_adapter.py b/experiments/temporal583/fixed_window_adapter.py
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/fixed_window_adapter.py
+@@ -0,0 +1,51 @@
++"""Map supplied source windows into DyG-RAG chunk records without re-chunking."""
++
++from __future__ import annotations
++
++from typing import Any
++
++import tiktoken
++
++
++def to_dyg_records(documents: list[dict[str, Any]],
++                   windows: list[dict[str, Any]]) -> tuple[dict[str, dict], dict[str, dict]]:
++    """Return DyG full-document and text-chunk mappings with source provenance.
++
++    This is a structural adapter only. It makes no model calls and does not
++    build/update any DyG storage. Window text is passed through byte-for-byte
++    at the Unicode string level without invoking the repository chunker.
++    """
++    docs_by_id = {doc["document_id"]: doc for doc in documents}
++    tokenizer = tiktoken.get_encoding("o200k_base")
++    full_docs: dict[str, dict] = {}
++    for doc_id, doc in docs_by_id.items():
++        full_docs[doc_id] = {
++            "content": doc["text"],
++            "document_id": doc_id,
++            "title": doc.get("title", ""),
++            "metadata": doc.get("metadata", {}),
++            "source_text_sha256": doc.get("text_sha256"),
++        }
++
++    chunks: dict[str, dict] = {}
++    for window in windows:
++        window_id = window["chunk_id"]
++        doc_id = window["document_id"]
++        if doc_id not in docs_by_id:
++            raise ValueError(f"Unknown source document for window {window_id}: {doc_id}")
++        doc = docs_by_id[doc_id]
++        start, end = window["start"], window["end"]
++        if doc["text"][start:end] != window["text"]:
++            raise ValueError(f"Source offset mismatch for fixed window {window_id}")
++        chunks[window_id] = {
++            "tokens": len(tokenizer.encode(window["text"], disallowed_special=())),
++            "content": window["text"],
++            "full_doc_id": doc_id,
++            "chunk_order_index": window.get("source_window", 0),
++            "doc_title": doc.get("title", ""),
++            "source_window_id": window_id,
++            "source_document_id": doc_id,
++            "source_start": start,
++            "source_end": end,
++        }
++    return full_docs, chunks
+
+diff --git a/experiments/temporal583/job_progress.py b/experiments/temporal583/job_progress.py
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/job_progress.py
+@@ -0,0 +1,128 @@
++"""UTF-8 progress, timing, and run-directory helpers for graph construction."""
++
++from __future__ import annotations
++
++import json
++import sys
++import time
++from datetime import datetime
++from pathlib import Path
++from threading import Lock
++from typing import Any
++
++
++def _duration(seconds: float) -> str:
++    seconds = max(0, int(seconds))
++    hours, remainder = divmod(seconds, 3600)
++    minutes, secs = divmod(remainder, 60)
++    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
++
++
++def create_run_directory(runs_root: Path, method: str, dataset: str, scope: str = "full") -> tuple[Path, str, str]:
++    runs_root.mkdir(parents=True, exist_ok=True)
++    started_at = datetime.now()
++    base = f"{method}_{dataset}_{scope}_{started_at:%Y%m%d_%H%M%S}"
++    name, suffix = base, 0
++    while (runs_root / name).exists():
++        suffix += 1
++        name = f"{base}_{suffix:02d}"
++    run_dir = runs_root / name
++    run_dir.mkdir()
++    return run_dir, name, started_at.isoformat(timespec="seconds")
++
++
++class JobProgress:
++    def __init__(self, run_dir: Path, stem: str, total: int, started_monotonic: float | None = None):
++        self.run_dir = run_dir
++        self.stem = stem
++        self.total = total
++        self.started = started_monotonic if started_monotonic is not None else time.monotonic()
++        self.processed = 0
++        self.reused = 0
++        self.current_success = 0
++        self.failures = 0
++        self.durations: list[float] = []
++        self.lock = Lock()
++        self.path = run_dir / f"{stem}_progress.log"
++        if hasattr(sys.stdout, "reconfigure"):
++            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
++
++    def log(self, message: str) -> None:
++        line = f"{datetime.now():%Y-%m-%d %H:%M:%S} | {message}"
++        with self.lock:
++            print(line, flush=True)
++            with self.path.open("a", encoding="utf-8", newline="\n") as stream:
++                stream.write(line + "\n")
++                stream.flush()
++
++    def _progress_line(self, stage: str, sample: str | None = None,
++                       sample_status: str | None = None,
++                       sample_seconds: float | None = None) -> str:
++        elapsed = time.monotonic() - self.started
++        percent = self.processed / self.total * 100 if self.total else 100.0
++        remaining = max(0, self.total - self.processed)
++        average = sum(self.durations) / len(self.durations) if self.durations else None
++        eta = _duration(average * remaining) if average is not None else "估算中"
++        details = stage
++        if sample is not None:
++            details += f" | 样本 {sample} {sample_status}"
++            if sample_seconds is not None:
++                details += f"，单条耗时 {sample_seconds:.2f} 秒"
++        details += (
++            f" | {self.processed}/{self.total} ({percent:.2f}%)"
++            f" | 复用 {self.reused} | 本次成功 {self.current_success} 失败 {self.failures}"
++            f" | 已用 {_duration(elapsed)} | 预计剩余 {eta}"
++        )
++        return details
++
++    def set_stage(self, stage: str) -> None:
++        self.log(self._progress_line(stage))
++
++    def sample_complete(self, *, sample_id: str, status: str,
++                        elapsed_seconds: float, reused: bool = False,
++                        error: str | None = None, heartbeat: bool = False) -> None:
++        if heartbeat:
++            self.log(self._progress_line("等待当前阶段完成"))
++            return
++        self.processed += 1
++        if reused:
++            self.reused += 1
++        else:
++            self.durations.append(max(elapsed_seconds, 0.001))
++            if status == "success":
++                self.current_success += 1
++            else:
++                self.failures += 1
++        details = self._progress_line(
++            "逐窗口事件抽取",
++            sample=sample_id,
++            sample_status="复用成功" if reused else status,
++            sample_seconds=elapsed_seconds,
++        )
++        if error:
++            details += f" | 原因 {error[:240]}"
++        self.log(details)
++
++    def finish(self, status: str, extra: dict[str, Any] | None = None) -> dict[str, Any]:
++        elapsed = time.monotonic() - self.started
++        result = {
++            "finished_at_local": datetime.now().astimezone().isoformat(timespec="seconds"),
++            "status": status,
++            "elapsed_hms": _duration(elapsed),
++            "elapsed_seconds": round(elapsed, 3),
++            "processed": self.processed,
++            "total": self.total,
++            "reused": self.reused,
++            "current_success": self.current_success,
++            "failures": self.failures,
++        }
++        if extra:
++            result.update(extra)
++        self.log(self._progress_line(f"作业结束，状态 {status}，总耗时 {result['elapsed_hms']}（{elapsed:.2f} 秒）"))
++        return result
++
++
++def write_json(path: Path, value: Any) -> None:
++    temporary = path.with_suffix(path.suffix + ".tmp")
++    temporary.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    temporary.replace(path)
+
+diff --git a/experiments/temporal583/finalize_temporal583.py b/experiments/temporal583/finalize_temporal583.py
+new file mode 100644
+--- /dev/null
++++ b/experiments/temporal583/finalize_temporal583.py
+@@ -0,0 +1,211 @@
++"""Post-freeze scoring and retrieval diagnostics for a Temporal583 QA run.
++
++This script reads evaluation labels only after the QA runner has created an
++immutable predictions_frozen.json marker. It makes no model/API calls.
++"""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import hashlib
++import importlib.util
++import json
++import math
++import re
++from collections import Counter
++from pathlib import Path
++from typing import Any
++
++from .config_loader import load_config
++from .run_qa_temporal583 import read_jsonl, sha256_file, write_json
++
++
++HERE = Path(__file__).resolve().parent
++HANDOFF = Path(r"D:\Desktop\jxc实验\Temporal583_ComplexTR329_基线补实验交接_20261207")
++
++
++def _reciprocal_rank(ranked: list[str], relevant: set[str]) -> float:
++    for i, doc_id in enumerate(ranked, 1):
++        if doc_id in relevant:
++            return 1.0 / i
++    return 0.0
++
++
++def _ndcg(ranked: list[str], relevant: set[str], k: int) -> float:
++    dcg = sum((1.0 / math.log2(i + 1)) for i, doc_id in enumerate(ranked[:k], 1) if doc_id in relevant)
++    ideal_count = min(k, len(relevant))
++    ideal = sum(1.0 / math.log2(i + 1) for i in range(1, ideal_count + 1))
++    return dcg / ideal if ideal else 0.0
++
++
++def _doc_row(ranked: list[str], relevant: set[str]) -> dict[str, Any]:
++    unique = list(dict.fromkeys(ranked))
++    hits = sum(doc in relevant for doc in unique)
++    p = hits / len(unique) if unique else 0.0
++    r = hits / len(relevant) if relevant else 0.0
++    f1 = 2*p*r/(p+r) if p+r else 0.0
++    row: dict[str, Any] = {"P": p, "R": r, "F1": f1, "MRR": _reciprocal_rank(unique, relevant),
++                           "AllDoc": int(bool(relevant) and relevant.issubset(set(unique))), "ranked_docs": unique}
++    for k in (5, 10, 20):
++        top = unique[:k]
++        row[f"P@{k}"] = sum(doc in relevant for doc in top) / k
++        row[f"R@{k}"] = sum(doc in relevant for doc in top) / len(relevant) if relevant else 0.0
++        row[f"nDCG@{k}"] = _ndcg(unique, relevant, k)
++    return row
++
++
++def _normalized_space(text: str) -> str:
++    return " ".join(text.split())
++
++
++def _literal_fact_coverage(fact: str, delivered: list[dict[str, Any]], docs: dict[str, dict]) -> tuple[bool, bool]:
++    strict = False
++    whitespace_normalized = False
++    if not fact:
++        return strict, whitespace_normalized
++    norm_fact = _normalized_space(fact)
++    for evidence in delivered:
++        if not evidence.get("delivered"):
++            continue
++        doc_id = evidence.get("document_id")
++        doc = docs.get(str(doc_id))
++        if not doc:
++            continue
++        text = doc["text"]
++        start, end = evidence.get("start"), evidence.get("end")
++        if not isinstance(start, int) or not isinstance(end, int):
++            continue
++        search_from = 0
++        while True:
++            pos = text.find(fact, search_from)
++            if pos < 0:
++                break
++            if start <= pos and pos + len(fact) <= end:
++                strict = True
++                whitespace_normalized = True
++                break
++            search_from = pos + 1
++        if not strict:
++            window_text = text[start:end]
++            if norm_fact and norm_fact in _normalized_space(window_text):
++                whitespace_normalized = True
++    return strict, whitespace_normalized
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--run-dir", type=Path, required=True)
++    args = parser.parse_args()
++    run_dir = args.run_dir.resolve()
++    stem = run_dir.name
++    frozen_path = run_dir / f"{stem}_predictions_frozen.json"
++    raw_path = run_dir / f"{stem}_raw_predictions.jsonl"
++    if not frozen_path.is_file() or not raw_path.is_file():
++        raise RuntimeError("Predictions are not frozen. Run the gold-free QA stage first.")
++    frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
++    if frozen.get("labels_read") is not False or frozen.get("raw_predictions_sha256") != sha256_file(raw_path):
++        raise RuntimeError("Frozen prediction hash/label-isolation check failed")
++
++    # Only after the frozen hash is verified do evaluation labels enter memory.
++    label_path = HANDOFF / "evaluation" / "temporal583_labels.jsonl"
++    labels = read_jsonl(label_path)
++    predictions_path = raw_path
++    score_script = HANDOFF / "score_answers.py"
++    spec = importlib.util.spec_from_file_location("temporal583_handoff_scorer", score_script)
++    scorer = importlib.util.module_from_spec(spec)
++    assert spec and spec.loader
++    spec.loader.exec_module(scorer)
++    score_report = scorer.score(HANDOFF, "Temporal583", predictions_path)
++    write_json(run_dir / f"{stem}_scores.json", score_report)
++
++    answer_rows = {str(row["query_id"]): row for row in score_report["per_question"]}
++    label_rows = {str(row["query_id"]): row for row in labels}
++    native_path = run_dir / f"{stem}_native_ranking.jsonl"
++    delivered_path = run_dir / f"{stem}_delivered_evidence.jsonl"
++    native = {str(row["query_id"]): row for row in read_jsonl(native_path)}
++    delivered = {str(row["query_id"]): row for row in read_jsonl(delivered_path)}
++    source_windows = read_jsonl(HANDOFF / "data" / "temporal305" / "windows.jsonl")
++    window_to_doc = {row["chunk_id"]: str(row["document_id"]) for row in source_windows}
++    documents = {str(row["document_id"]): row for row in read_jsonl(HANDOFF / "data" / "temporal305" / "documents.jsonl")}
++
++    rows_for_csv = []
++    aggregate: dict[str, dict[str, Any]] = {"Native": {}, "Delivered": {}}
++    metric_names = ["P", "R", "F1", "MRR", "AllDoc"] + [f"{metric}@{k}" for k in (5, 10, 20) for metric in ("P", "R", "nDCG")]
++    literal_strict_values, literal_ws_values, literal_known = [], [], []
++    for qid, label in label_rows.items():
++        refs = set(map(str, label.get("reference_document_ids", [])))
++        native_windows = native.get(qid, {}).get("native_source_ranking", [])
++        native_docs = list(dict.fromkeys(window_to_doc.get(str(item.get("window_id"))) for item in native_windows))
++        native_docs = [doc for doc in native_docs if doc is not None]
++        evidence_record = delivered.get(qid, {})
++        evidence = evidence_record.get("evidence", [])
++        delivered_docs = list(dict.fromkeys(str(item.get("document_id")) for item in evidence if item.get("delivered") and item.get("document_id")))
++        native_score = _doc_row(native_docs, refs)
++        delivered_score = _doc_row(delivered_docs, refs)
++        answer_score = answer_rows.get(qid, {})
++        csv_row = {"query_id": qid, "answer_status": answer_score.get("status", "MISSING"),
++                   "final_answer": answer_score.get("final_answer", "")}
++        for prefix, scores in (("Native", native_score), ("Delivered", delivered_score)):
++            csv_row.update({f"{prefix}_{key}": value for key, value in scores.items() if key != "ranked_docs"})
++
++        facts = [item.get("fact", "") for item in label.get("evidence", []) if item.get("fact")]
++        strict_hits, ws_hits = [], []
++        for fact in facts:
++            strict_hit, ws_hit = _literal_fact_coverage(fact, evidence, documents)
++            strict_hits.append(int(strict_hit)); ws_hits.append(int(ws_hit))
++        if facts:
++            strict_cov = sum(strict_hits) / len(facts)
++            ws_cov = sum(ws_hits) / len(facts)
++            all_strict = int(all(strict_hits))
++            all_ws = int(all(ws_hits))
++            literal_known.append(1)
++            literal_strict_values.append(strict_cov)
++            literal_ws_values.append(ws_cov)
++            csv_row.update({"literal_fact_recall_strict": strict_cov,
++                            "literal_fact_recall_whitespace_normalized": ws_cov,
++                            "AllLiteralFact_strict": all_strict,
++                            "AllLiteralFact_whitespace_normalized": all_ws})
++        else:
++            csv_row.update({"literal_fact_recall_strict": "NA", "literal_fact_recall_whitespace_normalized": "NA",
++                            "AllLiteralFact_strict": "NA", "AllLiteralFact_whitespace_normalized": "NA"})
++        rows_for_csv.append(csv_row)
++        for name, scores in (("Native", native_score), ("Delivered", delivered_score)):
++            for metric in metric_names:
++                aggregate[name].setdefault(metric, []).append(scores[metric])
++
++    for name in aggregate:
++        aggregate[name] = {
++            "denominator": len(labels),
++            "effective_queries": len(labels),
++            "unknown_queries": 0,
++            **{metric: sum(values) / len(labels) for metric, values in aggregate[name].items()},
++        }
++    retrieval = {
++        "dataset": "Temporal583",
++        "denominator": len(labels),
++        "Native": aggregate["Native"],
++        "Delivered": aggregate["Delivered"],
++        "literal_evidence": {
++            "known_queries": len(literal_known),
++            "unknown_queries": len(labels) - len(literal_known),
++            "Strict_mean_fact_recall": sum(literal_strict_values) / len(literal_strict_values) if literal_strict_values else None,
++            "Whitespace_normalized_mean_fact_recall": sum(literal_ws_values) / len(literal_ws_values) if literal_ws_values else None,
++            "AllLiteralFact_strict": sum(1 for row in rows_for_csv if row.get("AllLiteralFact_strict") == 1) / len(labels),
++            "AllLiteralFact_whitespace_normalized": sum(1 for row in rows_for_csv if row.get("AllLiteralFact_whitespace_normalized") == 1) / len(labels),
++        },
++        "limitations": ["No semantic evidence-claim judge is used", "The separately reported document retrieval metrics use released reference_document_ids"],
++    }
++    write_json(run_dir / f"{stem}_retrieval_metrics.json", retrieval)
++    csv_path = run_dir / f"{stem}_per_question_scores.csv"
++    fieldnames = list(dict.fromkeys(key for row in rows_for_csv for key in row))
++    with csv_path.open("w", encoding="utf-8-sig", newline="") as stream:
++        writer = csv.DictWriter(stream, fieldnames=fieldnames)
++        writer.writeheader(); writer.writerows(rows_for_csv)
++    print(json.dumps({"status": "scored_after_freeze", "score_file": str(run_dir / f"{stem}_scores.json"),
++                      "retrieval_file": str(run_dir / f"{stem}_retrieval_metrics.json"),
++                      "per_question_csv": str(csv_path), "denominator": len(labels)}, ensure_ascii=False, indent=2))
++
++
++if __name__ == "__main__":
++    main()
