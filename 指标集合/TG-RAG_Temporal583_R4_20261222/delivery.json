@@ -1,0 +1,44 @@
+{
+  "method": "TG-RAG",
+  "dataset": "Temporal583",
+  "denominator": 583,
+  "scope": "One method × dataset only",
+  "status": "REVIEW_WITH_EXCEPTIONS",
+  "original": "results/TG-RAG_Temporal583_QA_20261222_154838",
+  "candidate": "results/TG-RAG_Temporal583_R4_v2_20261222_221624",
+  "notes": [
+    "Repeated attempts are included. Both editions share one graph and one request ledger.",
+    "Candidate uses deterministic replay. Other methods were not checked here.",
+    "No mandatory response schema. See audit/acceptance.json for reception and recovery definitions."
+  ],
+  "deviations": [
+    {
+      "item": "automatic_retries",
+      "protocol": 0,
+      "build": 10,
+      "online": 10,
+      "online_extra_attempts": 11,
+      "online_questions_affected": 9
+    },
+    {
+      "item": "build_refusal_recovery",
+      "source": "chunk-00146",
+      "actual": "4 HTTP 400 code 1301; GLM succeeded on attempt 5. No Terra substitution.",
+      "protocol": "Fallback limited to saved provider refusal via Terra, once."
+    },
+    {
+      "item": "truncation_retry",
+      "source": "community 1993",
+      "actual": "One truncated response retried successfully."
+    }
+  ],
+  "additional_online_calls_replay": 0,
+  "raw_ledger_shared": true,
+  "contains_gold_percent": {
+    "original": 21.269296740994854,
+    "candidate": 15.95197255574614
+  },
+  "graph_included": false,
+  "labels_included": false,
+  "created_local": "2026-12-22T22:42:07+08:00"
+}

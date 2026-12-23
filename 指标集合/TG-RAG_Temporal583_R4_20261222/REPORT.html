@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TG-RAG · Temporal583 实验交付报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;color:#172f43;background:#eff3f5;font:15px/1.72 'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}main{max-width:1010px;background:#fff;margin:28px auto;padding:52px 6%;box-shadow:0 3px 28px #14364b0c}header{border-top:5px solid #146c67;padding:21px 0 14px}small,footer{color:#526a7a;font-size:13px}header small{letter-spacing:1.5px}h1{font-size:32px;line-height:1.35;margin:12px 0}h2{margin:32px 0 10px;font-size:20px}h2 b{font:600 14px monospace;color:#16766e;padding-right:12px}p{margin:8px 0 12px}aside{padding:14px 18px;background:#fff5e3;border-left:4px solid #c67a13;color:#694315}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.kpis div{padding:14px;background:#edf6f4}.kpis strong{display:block;color:#086c63;font-size:29px;line-height:1.4}.scroll{overflow-x:auto}table{width:100%;font-size:14px;border-collapse:collapse;text-align:right;white-space:nowrap}td,th{padding:7px 10px;border-bottom:1px solid #dae3e8}th{background:#ecf1f5}td:first-child,th:first-child{text-align:left}.focus{background:#eaf7f2;color:#09665b;font-weight:600}a{color:#126b73;text-decoration:underline;text-underline-offset:3px}footer{border-top:1px solid #c7d5db;padding-top:14px;margin-top:28px}li{margin:6px 0}.bar{display:flex;height:13px;overflow:hidden;border-radius:2px;margin:15px 0 4px}.bar i{background:#14796e}.bar i+i{background:#bb7621}.bar i+i+i{background:#778999}code{overflow-wrap:anywhere}.note{color:#526a7a;font-size:14px}
+@media(max-width:650px){main{padding:20px;margin:0}h1{font-size:24px}.kpis{grid-template-columns:1fr}.kpis strong{font-size:24px}}
+@media print{@page{size:A4;margin:15mm}body,main{margin:0;padding:0;box-shadow:none;background:white;font-size:10pt;print-color-adjust:exact}header{padding:12px 0 6px}h1{font-size:22pt}h2{margin:16px 0 5px;font-size:14pt}td,th{font-size:9pt;padding:4px 6px}.next{break-before:page;padding-top:10px}table,aside,.kpis{break-inside:avoid}.scroll{overflow:visible}.note,small,footer{font-size:9pt}}
+</style>
+<main><header><small>基线补实验　 /　TEMPORAL583　　 2026.12.22</small>
+<h1>TG-RAG 实验交付报告</h1>
+受限语料共 305 篇文章、381 个固定窗口。全部 583 题共用同一索引。本次交付仅覆盖 TG-RAG × Temporal583。</header>
+<aside><strong>提交审核 · 存在协议偏差</strong>　构图和在线阶段均配置最多 10 次自动重试，交接要求为 0。构图中的供应商拒绝由原模型重试恢复。严格同协议比较前，需确认是否接受这两项例外，并核对各方法的解析版本。</aside>
+<div class="kpis"><div>候选版包含式命中率<strong>15.95%</strong><small>93 / 583 题</small></div><div>候选版精确匹配 EM<strong>14.58%</strong><small>85 / 583 题</small></div><div>候选版 Token F1<strong>14.78%</strong><small>按题宏平均</small></div></div>
+<h2><b>01</b>答案评分与版本差异</h2>
+<div class="scroll"><table><tr><th>版本</th><th>EM</th><th>精确率</th><th>召回率</th><th>F1</th><th>包含式命中率</th></tr>
+<tr class="focus"><td>R4 v2 · 候选</td><td>14.58%</td><td>14.69%</td><td>15.78%</td><td>14.78%</td><td>93 / 583　15.95%</td></tr>
+<tr><td>原始版 · 留档</td><td>7.38%</td><td>7.52%</td><td>13.38%</td><td>7.66%</td><td>124 / 583　21.27%</td></tr>
+<tr><td>全文诊断</td><td>0.00%</td><td>0.44%</td><td>39.05%</td><td>0.86%</td><td>60.55%</td></tr></table></div>
+<p>两版使用同一批回复、检索结果与请求账本。v2 只读问题与可见回复，先冻结解析结果，再按交接包脚本评分。主指标仅使用最终答案，全文仅作诊断。包含式命中率衡量规范化字符串匹配，不能据此推断语义正确率。</p>
+<p>原版把 91 条拒答原句保留在答案字段，其中 48 条包含参考字符串。v2 将拒答和未解析项按空答案计分，保留拒答原句及字符跨度。两版对比新增 44 次命中、减少 75 次命中，净减 31 次。变化来自解析规则。</p>
+<h2><b>02</b>回复接收与解析</h2>
+<div class="bar"><i style="width:24.87%"></i><i style="width:72.90%"></i><i style="width:2.23%"></i></div>
+<div class="scroll"><table><tr><th>版本</th><th>已解析</th><th>判定拒答</th><th>未解析</th></tr>
+<tr class="focus"><td>R4 v2</td><td>145　24.87%</td><td>425　72.90%</td><td>13　2.23%</td></tr>
+<tr><td>原始版</td><td>145</td><td>91</td><td>347</td></tr></table></div>
+<p>583 条最终回复均正常结束且正文非空，最终接口拒绝为 0。原生 Multiple Paragraphs 没有强制结构，固定格式通过率记为 NA。将原版未解析转为 v2 已解析定义为确定性恢复，共 46/347（13.26%），占全量 7.89%。原版已解析中也有 45 条转为拒答、1 条转为未解析。</p>
+<p class="note">425 条由规则标记的拒答中，292 条来自明确拒答规则，132 条来自正文证据不足规则，1 条来自复合问题规则。132 条可能包含带保留意见的结论，未人工择答。完整回复平均 907.84 字符，v2 已解析答案平均 24.45 字符。不同方法的原生提示、回答长度与实际上下文可能不同。</p>
+<section class="next"><h2><b>03</b>检索与证据交付</h2>
+<div class="scroll"><table><tr><th>唯一文档口径</th><th>P</th><th>R</th><th>F1</th><th>MRR</th><th>AllDoc</th></tr>
+<tr><td>Native　配额前</td><td>3.08%</td><td>51.86%</td><td>5.63%</td><td>0.2338</td><td>24.01%</td></tr>
+<tr><td>Delivered　实发</td><td>12.78%</td><td>6.20%</td><td>8.10%</td><td>0.1415</td><td>0.00%</td></tr></table></div>
+<p>原生排名按 Top-50 窗口排序，再按文档首次出现去重。回答上下文仅含原文窗口，加入下一个完整窗口会超过 4000 Token 时停止。实际交付共 639 个窗口片段，91 道题交付了至少一篇参考文档，完整覆盖参考文档的题数为 0。严格字面及空白归一参考句召回均为 6.03%。</p>
+<p>在 425 条判定拒答中，112 条候选未命中参考文档，273 条候选命中但相关窗口均在原文配额外，40 条收到部分参考文档。这是评分后对证据覆盖的分组，不能单凭该分组认定每道题的拒答原因。</p>
+<p class="note">使用官方金融实体类型及原提示，非金融主题覆盖可能受限。509 题的对齐时间戳列表为空。保留原生时间归一逻辑及 local、relations、sub_graph=true、mix_relation=false，社区摘要开启，增强检索、季节匹配和增量构建关闭。局部原文、实体关系、社区配额分别为 4000、6000、2000。实测最大证据及完整请求代理值为 4269、4921，包含序列化开销。详见 <a href="results/TG-RAG_Temporal583_R4_v2_20261222_221624/retrieval_metrics.json">完整检索指标</a>。</p>
+<h2><b>04</b>请求、成本与协议例外</h2>
+<div class="scroll"><table><tr><th>阶段</th><th>尝试</th><th>HTTP 2xx</th><th>成功</th><th>已知输入 Token</th><th>已知输出 Token</th><th>峰值</th></tr>
+<tr><td>构图</td><td>880</td><td>876</td><td>875</td><td>2,606,215</td><td>1,158,348</td><td>1</td></tr>
+<tr><td>在线</td><td>1,760</td><td>1,749</td><td>1,749</td><td>2,276,368</td><td>235,855</td><td>1</td></tr>
+<tr><td>离线重评</td><td>0</td><td>—</td><td>—</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<ul><li><strong>构图</strong>　glm-5.3-flash / low。窗口 chunk-00146 共 4 次 HTTP 400（1301），第 5 次使用同一模型成功，偏离保留原提示由 Terra 补判一次的政策。社区 1993 截断后补发成功。共 5 次关联补发，含跨作业恢复 1 次，原账本按重试序号大于 0 统计为 4 次。</li>
+<li><strong>在线</strong>　gpt-5.6-terra / low。9 题涉及 11 次 HTTP 502，补发后均成功。两阶段均保留成功及失败尝试，未发现无回执记录。构图两次作业累计 9925.63 秒，在线墙钟 19436.70 秒。</li>
+<li><strong>计费边界</strong>　两版共享上述成本，只统计一次。4 条构图及 11 条在线错误缺少用量，实付金额无法核验，记为 NA。推理 Token 包含在输出中，未重复相加。</li></ul>
+<footer>建议先查看 <a href="README.md">交付清单与校验方法</a>　·　<a href="audit/question_audit.csv">583 题审计表</a>　·　<a href="audit/attempt_exceptions.csv">异常与恢复记录</a>　·　<a href="results/TG-RAG_Temporal583_R4_v2_20261222_221624/comparison.csv">逐题版本对照</a><br>交接协议 2026-12-07　 /　仅供实验接收与复核　 /　两版评分均已使用交接脚本复算</footer></section></main></html>
