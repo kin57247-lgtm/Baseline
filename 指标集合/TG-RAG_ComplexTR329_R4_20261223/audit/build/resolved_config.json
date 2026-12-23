@@ -1,0 +1,204 @@
+{
+  "application_retries": 0,
+  "build_attempts": 1,
+  "build_inputs": [
+    "documents.jsonl",
+    "windows.jsonl"
+  ],
+  "common": {
+    "actual_max_window_tokens": 3000,
+    "actual_overlap_tokens": 300,
+    "additional_external_reranker": false,
+    "answer_output_limit": 65536,
+    "answer_request_proxy_limit": 81920,
+    "automatic_retries": 0,
+    "build_gleaning": 0,
+    "construction_fallback": "TERRA_ONLY_FOR_SAVED_PROVIDER_REFUSAL; KEEP_NATIVE_PROMPT; RECORD_MIXED_BUILD_AND_EACH_CALL",
+    "do_not_add_parametric_facts_to_corpus": true,
+    "evidence_proxy_limit": 65536,
+    "force_json_answer": false,
+    "force_shared_short_answer_prompt": false,
+    "judge": false,
+    "keep_native_prompt_templates_and_fewshot": true,
+    "max_concurrent_api_calls_per_account": 8,
+    "model_roles": {
+      "build": {
+        "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+        "keep_native_description_length_targets": true,
+        "model": "glm-5.3-flash",
+        "n": 1,
+        "output_limit_wire_field": "max_tokens",
+        "physical_output_limit": 65536,
+        "reasoning_effort": "low",
+        "stream": false,
+        "thinking": {
+          "type": "enabled"
+        },
+        "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK"
+      },
+      "credentials": {
+        "automatic_endpoint_or_model_fallback": false,
+        "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS",
+        "include_secrets_in_returned_artifacts": false,
+        "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+        "read_research_workspace_or_historical_credentials": false
+      },
+      "embedding": {
+        "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+        "dimension": 1024,
+        "dtype": "float32",
+        "external_reranker": null,
+        "l2_normalization": true,
+        "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+        "max_seq_length_bge_tokens": 8192,
+        "output_mode": "dense_only",
+        "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+        "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+        "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+        "query_instruction": null,
+        "reference_encoding_environment": {
+          "batch_size": 16,
+          "numpy": "1.26.4",
+          "sentence-transformers": "3.4.1",
+          "torch": "2.12.1+cu130",
+          "transformers": "4.57.6"
+        },
+        "repo_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "same_query_document_weights": true,
+        "silent_truncation": false,
+        "similarity": "cosine",
+        "trust_remote_code": false
+      },
+      "online": {
+        "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+        "do_not_send_fields": [
+          "thinking",
+          "max_tokens"
+        ],
+        "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+        "max_completion_tokens_by_role": {
+          "final_answer_or_global_reduce": 65536,
+          "global_map": 8192,
+          "query_keywords": 8192,
+          "subtopic_navigation": 8192,
+          "topic_navigation": 4096
+        },
+        "model": "gpt-5.6-terra",
+        "n": 1,
+        "official_OpenAI_endpoint": false,
+        "reasoning_effort": "low",
+        "stream": false,
+        "temperature": "OMIT_FIELD",
+        "top_p": "OMIT_FIELD"
+      }
+    },
+    "native_method_reranker_exception": "DyG native cross-encoder retained",
+    "navigation_output_limits": {
+      "keywords": 8192,
+      "subtopic": 8192,
+      "topic": 4096
+    },
+    "planning_output_limit": 32768,
+    "preserve_native_response_type": true,
+    "source_windows": "USE_BUNDLED_EXACT_WINDOWS_NO_SECOND_CHUNKING",
+    "tiktoken_version": "0.14.0",
+    "tokenizer": "o200k_base",
+    "web_search": false
+  },
+  "data": {
+    "documents": 112,
+    "full_document_coverage_verified": true,
+    "max_window_tokens": 3000,
+    "overlap_token_counts": {
+      "300": 48
+    },
+    "questions": 329,
+    "summed_window_tokens": 251758,
+    "windows": 160
+  },
+  "dataset": "ComplexTR329",
+  "entity_type_note": "Official financial defaults retained. Biography coverage is unverified.",
+  "entity_types": [
+    "financial concept",
+    "business segment",
+    "event",
+    "company",
+    "person",
+    "product",
+    "location",
+    "organization"
+  ],
+  "inject_reference_date": false,
+  "method": "TG-RAG",
+  "method_config": {
+    "actual_queryparam_must_receive_all_above_fields": true,
+    "commit": "58a57e0bc173064fa0ad7ccf595cf6e266523619",
+    "do_not_use_groundtruth_mode": true,
+    "enable_community_summary": true,
+    "enable_incremental": false,
+    "enable_seasonal_matching": false,
+    "entity_extract_max_gleaning": 0,
+    "entity_types": "KEEP_PINNED_OFFICIAL_PROMPTS_YAML_DEFAULTS",
+    "global_max_token_for_community_report": 16384,
+    "local_max_token_for_community_report": 2000,
+    "local_max_token_for_local_context": 6000,
+    "local_max_token_for_text_unit": 4000,
+    "mix_relation": false,
+    "mode": "local",
+    "repository": "https://github.com/hanjiale/Temporal-GraphRAG",
+    "response_type": "Multiple Paragraphs",
+    "seed_node_method": "relations",
+    "sub_graph": true,
+    "top_k": 50,
+    "use_enhanced_retrieval": false
+  },
+  "official_commit": "58a57e0bc173064fa0ad7ccf595cf6e266523619",
+  "online_fields": [
+    "query_id",
+    "question"
+  ],
+  "published_at": null,
+  "query_param": {
+    "global_max_consider_community": 512,
+    "global_max_token_for_community_report": 16384,
+    "global_min_community_rating": 0,
+    "global_special_community_map_llm_kwargs": {
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "level": 2,
+    "local_community_single_one": false,
+    "local_max_token_for_community_report": 2000,
+    "local_max_token_for_local_context": 6000,
+    "local_max_token_for_text_unit": 4000,
+    "mix_relation": false,
+    "mode": "local",
+    "naive_max_token_for_text_unit": 12000,
+    "only_need_context": false,
+    "response_type": "Multiple Paragraphs",
+    "retrieval_details": null,
+    "seed_node_method": "relations",
+    "sub_graph": true,
+    "temporal_granularity": null,
+    "top_k": 50,
+    "use_enhanced_retrieval": false
+  },
+  "retrieval_scope": "One shared 112-document index. No question-specific source filtering.",
+  "scoring_families": [
+    "Common",
+    "DyG_native",
+    "OriginalReference_ANY_ALL_coverage"
+  ],
+  "scoring_protocol": {
+    "original_multi_answer_questions": 70,
+    "primary": "RELEASED_SCALAR_GOLD_UNCHANGED",
+    "released_scalar_is_first_reference_for_all_70": true,
+    "report_original_reference_any_all_and_coverage": true
+  },
+  "sdk_retries": 0,
+  "secondary_chunking": false,
+  "snapshot_date": null,
+  "status": "PREPARATION_ONLY"
+}

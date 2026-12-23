@@ -1,0 +1,34 @@
+统一离线评分与接收规则（R4，保留各原方法提示，2026-12-07）
+
+目的：每方法各数据集独立评分并交回逐题证据；不要求执行者评判未提供的自研方法。所有标签只在预测与解析器冻结后读取。禁止模型judge、联网评分或人工挑答案。旧V3分数保留，R4派生重评另存。
+
+一、接收与最终答案提取
+保存完整provider回执、实际模型、finish_reason、usage、可见content与另列reasoning；不要将隐藏reasoning拼成答案。原方法输出允许多段、引文和原Time-CoT，不新增统一JSON/短答提示。
+解析器只读问题与可见回复，不读Gold或逐题证据关联。按预先冻结优先级：原生明确Answer/Final Answer等字段或结论段→明确结论句中回答片段→整段本身是唯一答案。若有多处答案冲突且无明确最终结论，标UNPARSED。最终片段必须能以[start,end)精确复制原回复；去格式/来源引用需记录确定性规则，不生成新值。
+Yes/No及题面提供标签可位于明确结论句内，不必在行首；别把解释中的假设、引文或否定猜测当答案。复合问题按题面子问顺序提取，不能遗漏子问或选择Gold匹配的一项。开放答案不用12词上限或“多段一律失败”的规则；能唯一定位最终实体/列表就接受。真正歧义仍UNPARSED，拒答与格式失败分开。
+合法拒答记录独立状态及原标签。不可因为句子含某实体就挑它作答案；更不可扫描Gold在全文中是否出现来决定提取位置。不增添别名、翻译或参数知识。任何解析规则修复应统一回放所有方法，不按答对情况决定重问。
+
+二、答案主指标（每题后宏平均，Temporal分母583、ComplexTR分母329）
+主评分只用final_answer。另附native full-response诊断，两个口径分别列，不把长推理全文包含Gold的命中作为主结果。
+Common_*规范化及token匹配采用所附score_answers.py：小写、ASCII标点、英文冠词和空白的同一处理。EM=规范化预测与Gold完全相同。Token P=多重集重叠token数/预测token数，R=重叠/Gold token数，F1=2PR/(P+R)，每题计算后宏平均。零重叠F1=0；空字符串按代码处理，不删除该题。
+Contains-Gold Accuracy=规范化Gold字符串是规范化预测的子串；名称为包含式字面命中率，不宣称语义正确率。报告命中题数及百分比。UNPARSED、无回执、失败、未执行留固定分母，答案视空；财务UNKNOWN与语义FALSE是不同字段。
+ComplexTR主分保留release_answer_raw，不依据本轮结果扩展Gold别名或改University of Leipzig等拼写。原始329题有70道多答案题，DyG发布版对这70题全部只保留首个答案，历史主分因此只检查该指定标量，不要求答全，也不是任意原始答案均可命中。不能将它称为完整多答案正确率。
+另用original_reference_answers报告OriginalReference_ANY（至少一个参考答案字面命中）、OriginalReference_ALL（全部参考答案字面命中）、OriginalReference_coverage（每题命中的参考数/参考总数，再宏平均）。这些是完整标注的补充诊断，不是新模型答案，不替换历史主分；若多个值是共同答案，ANY不代表题目答全。
+ComplexTR还须并列报告DyG_native_*，调用所附逐字复制的native_dyg_evaluate.py中的Evaluator.short_eval，与历史DyG及当前ComplexTR成绩保持一致。源码确有按逗号/竖线解析且要求全部覆盖的分支，多答案P/R/F1直接等于覆盖比例，EM也有不同于常规完整字符串EM的分支；但这不等于70道原始多答案题实际都走该分支，因为它们发布时已变单标量。不得将原生P/R/F1一概标作普通token指标，也不得只对DyG用这一规则、其他方法换规则。Common、DyG-native、OriginalReference三组分栏，保留代码hash，不覆盖旧评分或把改变评分口径当作方法增益。
+运行示例：python score_answers.py --dataset ComplexTR329 --predictions final_answers_with_spans.jsonl --output scores.json。Temporal用--dataset Temporal583。Common评分仅Python标准库；DyG-native额外需要pandas，不需模型或网络。输入须已完成Gold-free解析，脚本不替你从长答中依据Gold选取答案。
+
+三、检索与证据交付
+Native与Delivered分别保存。Native只能来自该方法真实有序检索，不能把无序图来源关联伪造成排名；Delivered按实际输入中唯一原文文档首次出现顺序计算。K单位为唯一文档，至少K=5/10/20；文档去重后算，排名不足K时P@K分母仍K。
+每题文档P=|检索∩参考|/|检索|，R=|交集|/|参考|，F1按P/R计算；空检索记0。P@K=TopK命中/K，R@K=TopK命中/参考数。二元nDCG@K=Σ(relevance_i/log2(i+1))/理想TopK折损和。MRR=首个相关文档名次倒数。AllDoc=全部参考文档均被交付的题目比例。
+Temporal参考文档/原句来自evaluation中的evidence。字面参考句召回=实际交付的同文档连续原文范围覆盖的参考句数/参考句数；可合并真实相邻或重叠跨度，不拼接不相邻片段制造句子。AllLiteralFact为全部参考句被覆盖的题目比例；严格字面与空白归一结果分开。结构化摘要、超边来源ID、标题本身不算原句交付。
+ComplexTR附带的是原数据集单个context所对应文档，只能称Context-document P/R/F1、@K、context覆盖率；不是完备多跳Gold证据集。没有人工事实句或完整链标签，句级Precision/F1、全部必要事实覆盖、语义证据链准确率、独立Temporal Constraint Accuracy均NA。若报告Gold答案的原文可见率，明确是答案字面诊断，不能当Faithfulness或支持率。
+无可核验来源/排序时记UNKNOWN/NA，同时报告有效与未知题数；不要删除失败问题后声称全分母指标。可另报有效子集均值，必须标其分母。
+
+四、接收、成本、容量与效率
+分别报告HTTP成功/超时/无回执/截断/拒绝，原格式通过、确定性格式恢复、PARSED、UNPARSED、合法拒答及各类比率。报告语料/原文窗口可读取覆盖率，图缺项/未结构化不等于删除原文。
+构建、查询解析/导航/关键词/时间归一、图检索、回答、可选原生map/reduce分阶段统计请求次数、provider输入/输出/推理token、金额（不可核实时NA）、均值/P50/P95时延、真实墙钟总时长、实际并发峰值。推理token若已包含在输出中不重复相加。失败缺usage保留未知，输出预留不是实际消费。
+保存证据代理token、完整HTTP输入代理token、provider实报输入；原生Top-K未入选、类别配额、去重、共同容量裁剪、发送前拒收分开记对象ID/原因/保留与丢弃数量。Native统计不要混入扩展chunk或额外排名。保留构图复用成本和共享构建计费边界。
+
+五、结果返回
+逐题固定ID、原问题、最终答案、原始回复、精确抽取跨度、解析状态、来源文档/窗口/offset、Native/Delivered有序列表、实际证据及提示引用、各指标、模型/usage/时延/失败状态；汇总五项答案、完整检索及交付指标、容量效率和NA说明。
+不能将“输入没有超限”“图覆盖全部文章”“标签解析成功”写成语义回答正确。原提示与回答长度差异应在结果表注释中披露。

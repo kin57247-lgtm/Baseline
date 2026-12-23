@@ -1,0 +1,33 @@
+逐方法原生实现、参数与适配要求
+
+共同原则：baseline_config.json给出固定提交及数值；不要浮动main。所有方法从附带完整文档/窗口构建自己的图或索引，不导入自研图、共享本体、事实块、别组社区或按Gold整理事实。未知数据不填值。所有提示模板、原示例、原Time-CoT原样保留；response_type用作者默认，记录展开后的完整实际消息和模板hash。不加统一短答/JSON/TH提示。不删除原提示中的通用知识条款后却称原提示不变；这类条款如存在须披露，仍不得接入外部网页或写回无来源事实。
+
+资源与分块：
+BUILD glm-5.3-flash/low，thinking enabled，max_tokens65536；ONLINE gpt-5.6-terra/low，省略temperature、top_p、thinking、max_tokens，使用max_completion_tokens。最终回答65536；查询规划/分解最多32768；主题4096、子主题/关键词8192。输出含推理和正文，解释不是免费无限输出。所有在线LLM子调用都计入Terra，不只替换最后Answer。
+Embedding BAAI/bge-m3@5617a9f61b028005a4858fdac845db406aefb181，dense only/CLS/FP32/1024维/L2归一化/cosine/max8192，无query前缀、无静默截断。显存不足减batch或CPU，不静默改精度或权重。
+数据窗口已固定：Temporal305/381，Complex112/160，实际3000/300，o200k_base。禁止默认二次切成各框架的1000/1200块；保留原生事件、社区、超边等派生组织。将完整原文和固定窗口分别接入原生document/text_chunk存储，保持可逆doc_id/offset。原生描述摘要长度目标照旧，非模型物理输出限额。
+证据上限65536；完整实际Answer HTTP body上限81920。计数为len(o200k_base.encode(json.dumps(x,ensure_ascii=False,sort_keys=True),disallowed_special=()))+32，Python默认JSON分隔符；实际证据对象或原生上下文字符串须记明类型。全部元数据、表格、引用和结构都计入；另记provider实报token。类别配额保留配置，不要求用满共同容量。
+构建与在线缓存按模型、提示、数据、分块及图依赖分别绑定。SDK及应用层自动重试0；合法成功、UNKNOWN不重问；无回执保留原占用、先隔离，补项另记尝试。供应商拒绝可按共同政策用Terra保持原提示补一次，必须披露混合构图；限流不改请求语义、不轮换Key逃避配额。
+
+TH-RAG（Tiabet/TH-RAG）：
+保留topic→subtopic→来源句/边→chunk扩展，K1=30/K2=5。topic选择5—10、每topic子主题10—25。固定作者short-answer入口，别用长答文件。保留提示与证据展示，不加额外补检索、时间算子或本体。原64—256输出clamp只改物理输出容纳思考，短答指令不改。此30/5为论文主设置，代码默认50/10不能混标。
+
+GraphRAG-L（Microsoft v2.7.0）：
+原生standard LLM图、Leiden社区、社区报告及local query。实体/关系top10，text_unit_prop=.5/community_prop=.15/max_context65536，无会话。gleaning0、claims关、max_cluster_size10、use_lcc真、seed0xDEADBEEF。保留原提示及默认Multiple Paragraphs；不沿用协助者历史short_response_type。LCC及社区未覆盖对象如实记录，不把丢掉文档从语料分母删掉。复用同条件旧构图可行，提示或数据变更后的Answer不伪装为相同请求缓存。
+
+LightRAG-H（HKUDS）：
+显式hybrid，不是mix或naive。top_k40、chunk_top_k20、实体6000、关系8000、max_total60000、cosine.2、gleaning0、额外rerank关。保留原高低层关键词与hybrid组织、原提示和默认响应类型；不要把top_k40理解为40篇文章。
+
+HyperGraphRAG（LHRLAB）：
+hybrid/top_k60，实体—超边及来源回取不删；三类原文/全局/局部各4000，cosine.2，gleaning0，摘要目标500，默认Multiple Paragraphs。论文kV/kH/kC与发布代码参数并非一一对应，按冻结源码执行并披露，不添加不存在的kC配置后声称已生效。检查真正llm_model_func而非仅改model_name字符串。元数据只来自已选来源，发布时间不当事件时间。
+
+DyG-RAG（RingBDStack）：
+使用dynamic事件检索与作者Time-CoT原提示。top_k20、et_top_k20、topk1=500；保留图游走depth2/nodes5/n3、max_links6及代码中的实体/时间权重。BM25关，作者CE重排真；TinyBERT-L-2-v2和bert-base-NER固定版本在JSON内，不用BGE替代NER或CE。本轮gleaning0与公共构建对齐，原代码1；chunk源改固定窗口，原1200/64；max_token_for_text_unit从原12000提升至共同65536，明确为容量适配。动态时间解析只读问题和原文，不能注入Gold日期、fact_context或逐题reference context。不因官方reproduce脚本方便而改变共享112篇检索条件。
+
+TG-RAG（hanjiale/Temporal-GraphRAG）：
+这是“RAG Meets Temporal Graphs”，不是T-GRAG。保留双层时间图、关系种子与子图检索、原时间归一和原提示。mode=local，top_k50、seed_node_method=relations、sub_graph真/mix_relation假；局部原文4000、实体关系6000、社区2000；社区摘要真，增强检索false、seasonal false、incremental false。显式把所有字段传到实际QueryParam，否则YAML50可能实际20。原官方实体类型表来自prompts.yaml，记录金融领域默认类型的适用性，不混入自研本体。原生中间摘要/截断记录内层配额，不能用groundtruth模式。分解、时间归一、摘要与最终回答分别核实模型职责。
+
+T-GRAG（Arvin0313）：
+这是“Resolving Temporal Conflicts and Redundancy”，不可和TG-RAG混写。固定top_k10、level2、原文5200/局部1000，默认Multiple Paragraphs，gleaning0。源码完整性问题见整改文档，先完成支持全题型的时间路由和原生mode分支验收，再冻结模式/修补diff后运行。不能靠将mode统一改1或删掉分支使程序能跑，就宣称完整方法复现。文章发布时间、快照时间、事实有效时间分别记载；Complex没有公共发布时间，不用2026构建时钟或Gold作为替代。无法恢复原算法时报告方法不可完整复现，不编造分数。
+
+正式启动前每组检查：全部文档/窗口可重载且hash一致；query输入无答案/Gold证据/Gold日期；原提示可定位官方提交并保存hash；实发HTTP各角色模型/字段正确；实际检索参数而非仅YAML正确；来源和实际证据可追溯；最终答案抽取不需要模型或Gold；账本可恢复且不重复发送；官方不可执行项已处理或明确阻塞。预检是接线/来源核验，不是QA效果证明。

@@ -1,0 +1,403 @@
+diff --git a/query_graph.py b/query_graph.py
+index 9093c55..85ea8e6 100644
+--- a/query_graph.py
++++ b/query_graph.py
+@@ -142,22 +142,8 @@ def main():
+     # Get query mode (command line override takes precedence)
+     query_mode = args.mode or raw_config.get('mode', 'global')
+     
+-    # Get token limits from config (use defaults if not specified)
+-    local_max_token_for_text_unit = raw_config.get('local_max_token_for_text_unit', 4000)
+-    local_max_token_for_local_context = raw_config.get('local_max_token_for_local_context', 6000)
+-    local_max_token_for_community_report = raw_config.get('local_max_token_for_community_report', 2000)
+-    global_max_token_for_community_report = raw_config.get('global_max_token_for_community_report', 16384)
+-    naive_max_token_for_text_unit = raw_config.get('naive_max_token_for_text_unit', 12000)
+-    
+-    # Create QueryParam with all settings
+-    query_param = QueryParam(
+-        mode=query_mode,
+-        local_max_token_for_text_unit=local_max_token_for_text_unit,
+-        local_max_token_for_local_context=local_max_token_for_local_context,
+-        local_max_token_for_community_report=local_max_token_for_community_report,
+-        global_max_token_for_community_report=global_max_token_for_community_report,
+-        naive_max_token_for_text_unit=naive_max_token_for_text_unit,
+-    )
++    query_param = QueryParam.from_config(raw_config, mode=query_mode)
++    print(f"Resolved QueryParam: {query_param}")
+     
+     # Query the graph
+     print("\n" + "="*60)
+diff --git a/tgrag/src/core/building.py b/tgrag/src/core/building.py
+index d0f0a1c..0699dd6 100644
+--- a/tgrag/src/core/building.py
++++ b/tgrag/src/core/building.py
+@@ -5,6 +5,7 @@ from __future__ import annotations
+ import re
+ import json
+ import asyncio
++import time
+ from typing import Union, List, Optional, Dict, Any
+ from collections import Counter, defaultdict
+ import logging
+@@ -117,12 +118,15 @@ async def _handle_entity_relation_summary(
+     use_prompt = prompt_template.format(**context_base)
+     logger.debug(f"Trigger summary: {entity_or_relation_name}")
+     try:
+-        summary = await use_llm_func(use_prompt, max_tokens=summary_max_tokens)
++        source = {"build_source": str(entity_or_relation_name)} if global_config.get("addon_params", {}).get("trace_build") else {}
++        summary = await use_llm_func(use_prompt, max_tokens=summary_max_tokens, **source)
+         if summary is None or len(summary) == 0:
+             logger.warning(f"LLM returned None or empty result for entity {entity_or_relation_name}, using original description")
+             return description
+         return summary[0] if isinstance(summary, (list, tuple)) else str(summary)
+     except Exception as e:
++        if global_config.get("addon_params", {}).get("trace_build"):
++            raise
+         logger.warning(f"An error occurred during entity summary for {entity_or_relation_name}: {e}")
+         return description
+ 
+@@ -774,6 +778,7 @@ async def extract_entities(
+ ) -> tuple[BaseGraphStorage, list[str], List[TemporalQuadruple]]:
+     use_llm_func: callable = global_config["best_model_func"]
+     entity_extract_max_gleaning = global_config["entity_extract_max_gleaning"]
++    trace_build = global_config.get("addon_params", {}).get("trace_build")
+ 
+     ordered_chunks = list(chunks.items())
+     entity_extract_prompt = PROMPTS["temporal_entity_extraction_new"]
+@@ -798,9 +803,19 @@ async def extract_entities(
+         chunk_key = chunk_key_dp[0]
+         chunk_dp = chunk_key_dp[1]
+         content = chunk_dp["content"]
++        chunk_started = time.monotonic()
++
++        def record_window(success, detail=None):
++            callback = global_config.get("window_callback")
++            if callback:
++                getter = global_config.get("window_event_getter")
++                event = getter(chunk_key) if getter else {}
++                callback(chunk_key, success=success, reused=event.get("reused", False),
++                         elapsed=time.monotonic() - chunk_started,
++                         detail=dict(extraction=detail, api=event))
+         
+         # Retry logic for extraction
+-        max_retries = 3
++        max_retries = global_config.get("addon_params", {}).get("build_attempts", 3)
+         for attempt in range(max_retries):
+             logger.info(f"Processing chunk {chunk_key}: Attempt {attempt + 1}/{max_retries}")
+             try:
+@@ -825,7 +840,8 @@ Extract in this format:
+ Output:"""
+                     hint_prompt = basic_prompt.format(input_text=content)
+                 
+-                raw_llm_result = await use_llm_func(hint_prompt)
++                source = {"build_source": chunk_key} if trace_build else {}
++                raw_llm_result = await use_llm_func(hint_prompt, **source)
+                 logger.info(f"Raw use_llm_func result for chunk {chunk_key}: type={type(raw_llm_result)}, content={repr(raw_llm_result)}")
+                 
+                 # Handle the response based on its type
+@@ -911,6 +927,8 @@ Output:"""
+                 
+                 # Check if response is too short or malformed
+                 if len(final_result) < 10:
++                    if trace_build:
++                        raise ValueError(f"No structured records returned for window {chunk_key}")
+                     logger.error(f"LLM response is too short for chunk {chunk_key}: length={len(final_result)}, content={repr(final_result)}")
+                     logger.error(f"Original use_llm_func result type: {type(final_result)}")
+                     logger.warning(f"Skipping chunk {chunk_key} due to malformed LLM response")
+@@ -1026,18 +1044,26 @@ Output:"""
+                         continue
+                     else:
+                         logger.error(f"Failed to extract valid records after {max_retries} attempts for chunk {chunk_key}")
++                        if trace_build:
++                            raise ValueError(f"No valid entity or relation records for window {chunk_key}")
++                        record_window(False, "no_valid_records")
+                         return dict(), dict()
+                         
+             except Exception as e:
+                 logger.warning(f"Attempt {attempt + 1} failed for chunk {chunk_key}: {e}")
++                if trace_build:
++                    record_window(False, dict(type=type(e).__name__, message=str(e)))
++                    raise
+                 if attempt < max_retries - 1:
+                     await asyncio.sleep(2 ** attempt)
+                     continue
+                 else:
+                     logger.error(f"Failed to process chunk {chunk_key} after {max_retries} attempts: {e}")
++                    record_window(False, dict(type=type(e).__name__, message=str(e)))
+                     return dict(), dict()
+         
+         already_processed += 1
++        record_window(True, dict(entities=len(maybe_nodes), relations=len(maybe_edges)))
+         already_entities += len(maybe_nodes)
+         already_relations += len(maybe_edges)
+         now_ticks = PROMPTS["process_tickers"][
+@@ -1057,13 +1083,19 @@ Output:"""
+ 
+     # use_llm_func is wrapped in ascynio.Semaphore, limiting max_async callings
+     results = await asyncio.gather(
+-        *[_process_single_content(c) for c in ordered_chunks]
++        *[_process_single_content(c) for c in ordered_chunks], return_exceptions=bool(trace_build)
+     )
+     print()  # clear the progress bar
+     logger.info("Entity extraction completed. Processing extracted data...")
+     maybe_nodes = defaultdict(list)
+     maybe_edges = defaultdict(list)
+-    for m_nodes, m_edges in results:
++    for item in results:
++        if isinstance(item, BaseException):
++            if global_config.get("addon_params", {}).get("continue_on_window_error"):
++                logger.error(f"Skipping failed source window after its retry budget: {item}")
++                continue
++            raise item
++        m_nodes, m_edges = item
+         for k, v in m_nodes.items():
+             maybe_nodes[k].extend(v)
+         for k, v in m_edges.items():
+@@ -1142,6 +1174,8 @@ Output:"""
+         for i, result in enumerate(batch_results):
+             if isinstance(result, Exception):
+                 logger.error(f"Exception in entity processing batch {batch_idx + 1}, item {i}: {result}")
++                if trace_build:
++                    raise result
+                 batch_results[i] = None
+         
+         valid_results = [r for r in batch_results if r is not None]
+@@ -1176,6 +1210,8 @@ Output:"""
+         for i, result in enumerate(batch_results):
+             if isinstance(result, Exception):
+                 logger.error(f"Exception in relation processing batch {batch_idx + 1}, item {i}: {result}")
++                if trace_build:
++                    raise result
+                 batch_results[i] = None
+         
+         valid_results = [r for r in batch_results if r is not None]
+@@ -1880,10 +1916,10 @@ async def generate_temporal_report(
+     already_processed = 0
+ 
+     async def _form_single_timestamp_report(
+-            community: SingleTemporalSchema, already_reports: dict[str, CommunitySchema]
++            community: SingleTemporalSchema, already_reports: dict[str, CommunitySchema], timestamp_key
+     ):
+         nonlocal already_processed
+-        max_retries = 3
++        max_retries = global_config.get("addon_params", {}).get("build_attempts", 3)
+         retry_count = 0
+         
+         while retry_count < max_retries:
+@@ -1897,7 +1933,8 @@ async def generate_temporal_report(
+                 )
+                 prompt = community_report_prompt.format(input_text=describe)
+                 
+-                response = await use_llm_func(prompt, response_format={'type': 'json_object'})
++                source = {"build_source": str(timestamp_key)} if global_config.get("addon_params", {}).get("trace_build") else {}
++                response = await use_llm_func(prompt, response_format={'type': 'json_object'}, **source)
+                 
+                 if isinstance(response, (list, tuple)) and len(response) > 0:
+                     response = response[0]
+@@ -1916,6 +1953,8 @@ async def generate_temporal_report(
+                 missing_fields = [field for field in required_fields if field not in data]
+                 
+                 if missing_fields:
++                    if global_config.get("addon_params", {}).get("trace_build"):
++                        raise ValueError(f"Missing community fields: {missing_fields}")
+                     logger.warning(f"Missing required fields in community report: {missing_fields}")
+                     if "title" not in data:
+                         data["title"] = f"Community Report for {community.get('name', 'Unknown')}"
+@@ -1947,6 +1986,8 @@ async def generate_temporal_report(
+                 
+             except Exception as e:
+                 retry_count += 1
++                if global_config.get("addon_params", {}).get("trace_build"):
++                    raise
+                 logger.warning(f"Attempt {retry_count} failed for community report: {str(e)}")
+                 
+                 if retry_count >= max_retries:
+@@ -1974,10 +2015,13 @@ async def generate_temporal_report(
+         )
+         this_level_communities_reports = await asyncio.gather(
+             *[
+-                _form_single_timestamp_report(c, community_datas)
+-                for c in this_level_community_values
+-            ]
++                _form_single_timestamp_report(c, community_datas, k)
++                for k, c in zip(this_level_community_keys, this_level_community_values)
++            ], return_exceptions=bool(global_config.get("addon_params", {}).get("trace_build"))
+         )
++        for report in this_level_communities_reports:
++            if isinstance(report, BaseException):
++                raise report
+         logger.info(f"[DEBUG - generate_temporal_report] this_level_communities_reports: {this_level_communities_reports}")
+         community_datas.update(
+             {
+diff --git a/tgrag/src/core/querying.py b/tgrag/src/core/querying.py
+index 6aa1c2f..72b55e1 100644
+--- a/tgrag/src/core/querying.py
++++ b/tgrag/src/core/querying.py
+@@ -1281,7 +1281,8 @@ async def _extract_temporal_granularity(query: str,
+             logger.warning("LLM function returned None for temporal granularity, using empty string")
+             llm_temporal_granularity = ("",)
+         
+-        llm_temporal_granularity = llm_temporal_granularity[0]
++        if isinstance(llm_temporal_granularity, (list, tuple)):
++            llm_temporal_granularity = llm_temporal_granularity[0]
+         if isinstance(llm_temporal_granularity, list):
+             llm_temporal_granularity = llm_temporal_granularity[0]["text"]
+         records = split_string_by_multi_markers(
+@@ -1503,6 +1504,10 @@ async def _retrieve_chunks_with_ppr_algorithm(
+     logger.info(f"Top K relations to retrieve: {top_k_relations}")
+     logger.info(f"Query will be embedded and compared to relation embeddings via cosine similarity")
+     relations_query_result = await relations_vdb.query(query, top_k=top_k_relations)
++    if query_param.retrieval_details is not None:
++        query_param.retrieval_details.update(
++            relation_ids=[r.get("id") for r in relations_query_result],
++            aligned_timestamps=list(aligned_timestamp_in_query or ()), ranked=[])
+     logger.info(f"Retrieved {len(relations_query_result)} relation edges")
+     if relations_query_result:
+         logger.info(f"Top 10 relation results:")
+@@ -1726,6 +1731,10 @@ async def _retrieve_chunks_with_ppr_algorithm(
+     
+     # Step 6: Select chunks in descending order of s(c) until token count reaches L_ctx
+     sorted_chunks = sorted(doc_scores.items(), key=lambda x: x[1], reverse=True)
++    if query_param.retrieval_details is not None:
++        query_param.retrieval_details.update(
++            ranked=[(cid, float(score)) for cid, score in sorted_chunks],
++            seed_nodes=sorted(seed_nodes), ppr_nodes=[node for node, _ in ppr_results])
+     logger.info(f"Scored {len(sorted_chunks)} chunks total")
+     if sorted_chunks:
+         logger.info(f"Top 10 chunk scores:")
+@@ -1762,6 +1771,8 @@ async def _retrieve_chunks_with_ppr_algorithm(
+             
+             # Check if adding this chunk would exceed token limit
+             if total_tokens + chunk_tokens > max_tokens:
++                if query_param.retrieval_details is not None:
++                    query_param.retrieval_details["quota_stop"] = i
+                 logger.info(f"Reached token limit ({total_tokens}/{max_tokens}), stopping chunk retrieval")
+                 logger.info(f"  Would add {chunk_tokens} tokens from chunk {chunk_id}, but limit exceeded")
+                 break
+@@ -2090,7 +2101,7 @@ async def _build_local_query_context(
+     min_evidence_required = 4
+     current_evidence_count = len(node_datas) + len(use_relations) + len(use_communities) + len(use_text_units)
+     
+-    if current_evidence_count < min_evidence_required:
++    if query_param.use_enhanced_retrieval and current_evidence_count < min_evidence_required:
+         logger.warning(f"Insufficient evidence retrieved ({current_evidence_count} < {min_evidence_required}). Attempting additional retrieval...")
+         
+         # Additional retrieval strategies
+@@ -2191,6 +2202,9 @@ Chunk Content:
+     
+     # Combine all chunks into context 
+     context = "".join(processed_chunks)
++    if query_param.retrieval_details is not None:
++        query_param.retrieval_details.update(
++            context=context, selected=[chunk["chunk_id"] for chunk in use_text_units])
+     
+     logger.info(f"[BUILD CONTEXT] Final context built: {len(use_text_units)} text chunks formatted")
+     logger.info(f"[BUILD CONTEXT] Skipped {len(node_datas)} entities, {len(use_relations)} relations, {len(use_communities)} communities")
+diff --git a/tgrag/src/core/types.py b/tgrag/src/core/types.py
+index 197222a..a35c63c 100644
+--- a/tgrag/src/core/types.py
++++ b/tgrag/src/core/types.py
+@@ -106,6 +106,23 @@ class QueryParam:
+         default_factory=lambda: {"response_format": {"type": "json_object"}}
+     )
+     retrieval_details: dict = None
++    use_enhanced_retrieval: bool = True
++
++    @classmethod
++    def from_config(cls, config, mode=None):
++        """Translate both the official YAML and the frozen native field names."""
++        keys = (
++            "top_k", "seed_node_method", "response_type", "use_enhanced_retrieval",
++            "local_max_token_for_text_unit", "local_max_token_for_local_context",
++            "local_max_token_for_community_report", "global_max_token_for_community_report",
++            "naive_max_token_for_text_unit",
++        )
++        return cls(
++            mode=mode or config.get("mode", "global"),
++            sub_graph=config.get("sub_graph", config.get("enable_subgraph", False)),
++            mix_relation=config.get("mix_relation", config.get("enable_mixed_relationship", False)),
++            **{key: config[key] for key in keys if key in config},
++        )
+ 
+ 
+ # TypedDict schemas for data structures
+diff --git a/tgrag/src/storage/vector_nanovectordb.py b/tgrag/src/storage/vector_nanovectordb.py
+index e31cd67..4727e70 100644
+--- a/tgrag/src/storage/vector_nanovectordb.py
++++ b/tgrag/src/storage/vector_nanovectordb.py
+@@ -61,6 +61,8 @@ class NanoVectorDBStorage(BaseVectorStorage):
+         """
+         Enhance query with additional context for better semantic matching.
+         """
++        if self.global_config.get("addon_params", {}).get("use_enhanced_retrieval") is False:
++            return query
+         enhanced_parts = [query]
+         
+         # Add financial context if query mentions financial terms
+@@ -353,4 +355,4 @@ class NanoVectorDBStorage(BaseVectorStorage):
+         with open(self._storage_file, 'w') as f:
+             json.dump(save_data, f, indent=2)
+         
+-        logger.info(f"Saved {len(self._embeddings)} embeddings to {self._storage_file}") 
+\ No newline at end of file
++        logger.info(f"Saved {len(self._embeddings)} embeddings to {self._storage_file}")
+diff --git a/tgrag/src/temporal_graphrag.py b/tgrag/src/temporal_graphrag.py
+index e5cf6f1..8a44fc9 100644
+--- a/tgrag/src/temporal_graphrag.py
++++ b/tgrag/src/temporal_graphrag.py
+@@ -383,18 +383,29 @@ class TemporalGraphRAG:
+         await self._query_done()
+         return response
+ 
+-    async def ainsert(self, dict_or_dicts):
++    async def ainsert(self, dict_or_dicts, *, fixed_chunks=None):
+         """Insert documents asynchronously.
+         
+         Args:
+             dict_or_dicts: Document(s) in format {"title": "", "doc": ""}
+         """
++        # Fixed inputs are already keyed by corpus IDs. Never strip, re-hash or
++        # re-split them, or reuse a staged KV store as a completed graph.
++        if fixed_chunks is not None:
++            if not fixed_chunks or not isinstance(dict_or_dicts, dict):
++                raise ValueError("Expected keyed documents and nonempty fixed chunks")
++            if await self.full_docs.all_keys() or await self.text_chunks.all_keys():
++                raise ValueError("Fixed-window indexing requires a fresh graph directory")
++            for chunk in fixed_chunks.values():
++                doc = dict_or_dicts[chunk["full_doc_id"]]["doc"]
++                if doc[chunk["start"]:chunk["end"]] != chunk["content"]:
++                    raise ValueError("Window does not match the source document")
+         await self._insert_start()
+         try:
+-            if isinstance(dict_or_dicts, dict):
++            if fixed_chunks is None and isinstance(dict_or_dicts, dict):
+                 dict_or_dicts = [dict_or_dicts]
+             # ---------- new docs
+-            new_doc_dicts = {
++            new_doc_dicts = dict_or_dicts if fixed_chunks is not None else {
+                 compute_mdhash_id(c['doc'].strip(), prefix="doc-"): {"doc": c['doc'].strip(), "title": c['title'].strip()}
+                 for c in dict_or_dicts
+             }
+@@ -406,7 +417,7 @@ class TemporalGraphRAG:
+             logger.info(f"[New Docs] inserting {len(new_doc_dicts)} docs")
+ 
+             # ---------- chunking
+-            inserting_chunks = get_chunks(
++            inserting_chunks = fixed_chunks if fixed_chunks is not None else get_chunks(
+                 new_doc_dicts=new_doc_dicts,
+                 chunk_func=self.chunk_func,
+                 overlap_token_size=self.chunk_overlap_token_size,
+@@ -453,7 +464,12 @@ class TemporalGraphRAG:
+                         entity_vdb=self.entities_vdb,
+                         entity_vdb_new=self.entities_vdb_new,
+                         relation_vdb=self.relations_vdb,
+-                        global_config=asdict(self),
++                        global_config={
++                            **asdict(self),
++                            **({"window_callback": self.window_callback,
++                                "window_event_getter": self.window_event_getter}
++                               if getattr(self, "window_callback", None) else {}),
++                        },
+                         using_amazon_bedrock=self.using_amazon_bedrock,
+                     ),
+                     timeout=21600  

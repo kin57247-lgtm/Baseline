@@ -1,0 +1,19 @@
+协助者现有结果核查与本轮整改
+核查仓库：kin57247-lgtm/Baseline，提交d080b4a6cc49f2883d3cd2aeff444a2e20d00313。
+证据：四组报告、冻结scores、HyperGraphRAG与GraphRAG-L配置、GraphRAG-L正式manifest及实际HTTP请求样本。核验程度不同，不声称已审完所有大型原始回执。
+
+1. 语料范围本次正确：近期TH、LightRAG-H、HyperGraphRAG、GraphRAG-L均声明305篇/381窗口/583题。不能再沿用早期609篇或仅197篇的结果作同组比较。Corpus305本身是全局Gold文档并集，须披露受限语料，不逐题选Gold库。
+2. 已实际复算窗口：Temporal381窗口最大3000 tokens，325个超过1200，76次跨窗口重叠均为300；ComplexTR160窗口最大3000，48次重叠均为300。两者无原文缺口。早期1200/100建议不等于当前V3的实际配置。本轮固定直接使用所附窗口；不需推倒已有合格构图。
+3. 模型/容量总体声明对齐：在线Terra/low、Answer65536、证据65536/完整请求81920、固定BGE-M3。GraphRAG-L实际HTTP样本确认low及max_completion_tokens=65536，未发送temperature/top_p/thinking/max_tokens。框架resolved_config中存在的默认值不能直接当作实发参数。
+4. 构图例外必须如实标记：TH历史有1次Terra例外；LightRAG有3篇文档、5次Terra恢复；HyperGraphRAG有1个GPT窗口；不能统称纯Flash。它们已有披露，不据此宣布无效或要求重跑全图。本轮统一有限拒绝补判政策，并交回按阶段/模型的实际次数。
+5. 原生提示条件并非完全相同：GraphRAG-L正式请求实际包含额外短答及分号子问规则。它是历史适配，不能称为原始默认response_type。本轮ComplexTR保留作者默认Multiple Paragraphs，不能复制这段自定义短答规则；其他方法亦保留自己的原提示，不统一换成TH短答。历史分数保留并标注，只有请求确实变化才新答，不因改解析器重构图。
+6. 大量解析损失不是已证实的语义错误：TH79、LightRAG-H141、GraphRAG-L46题UNPARSED。LightRAG报告中132题仅因允许标签不在行首，另有12词上限、多段等拒收；这与原生长答形式可能冲突。先在冻结原回复上作Gold-free、确定性的最终答案片段提取，再按新版本另算。不能改原提示强迫通过，也不能用Gold在整段里找答案。主分母仍583，旧评分不覆盖。
+7. LightRAG原生总量60000用于给65536共同上限留序列化余量；实体6000、关系8000、chunk_top_k20等仍在。HyperGraphRAG三类4000、TH K1=30/K2=5亦属方法自身选择。共同上限不等于每组实际交付量或内层配额相同；分别记录丢弃原因，不能仅因发送入口未超限就称零裁剪。
+8. 实测HTTP并发1而上限8，不直接构成质量配置错误，但不能按8并发声称效率。保留实际峰值、各阶段和队列/恢复耗时。显式补发及失败消费不因automatic_retries=0而消失。
+9. GraphRAG-L的resolved_config是共享构建完成时的历史记录，formal_queries_read_Gold、正式模型、响应格式以manifest和实发请求为准。本次已补查实发，避免把历史status字段误报为QA未跑。
+10. DyG原生CE重排/NER属于方法组成，不能按“所有外部reranker关闭”误删；本轮仅不额外加新reranker。纯文本112篇没有的事实，不能借原始fact_context、联网或参数知识写回图来补。
+11. TG-RAG官网query_graph.py未把YAML的top_k、seed_node_method、subgraph等都传给QueryParam；默认20/entities/False可能覆盖YAML50/relations/True。必须显式传本包配置，并记录实际值；不能只改YAML。
+12. T-GRAG固定官方提交的默认mode=5不在aquery支持列表；mode10调用many_time_query、mode11调用time_interval，公开文件未定义/导入这两个符号。时间标签又来自外部数据快照时间。Temporal有公开published_at，ComplexTR没有发布时间，不能用当前日期、Gold日期或问题参照时间代填。先恢复作者完整入口/依据官方算法做最小可审计修补并冻结；保留作者提示。无法完成时提交阻塞记录，不能以单时点/naive/自研替代版报完整T-GRAG。
+13. ComplexTR有70道原始多答案题，而DyG发布Question.json对这70题都只保留首个答案。历史单标量Gold命中不要求答全，也不是命中任意原始答案都计对。不要把源码中“多答案全部覆盖”分支误说成这70题实际都按ALL计分。保留原发布版主分，同时补原始完整参考的ANY/ALL/平均覆盖比例，二者分栏不替换。完整参考答案仅供离线评分。
+
+处理优先级：先零调用修解析和核对参数→再跑这次新增10组。旧Temporal四组不要求无条件全重跑；缺实发证据、提示变更等分别登记后决定复用。本文不宣称这些配置差异解释了全部分数差异。
