@@ -1,0 +1,68 @@
+{
+  "request_id": "0b9772674a99dbfd5b03a22b0f274a152fd650a62c93b9234453690716091ff3",
+  "item": "complextr_dygrag_release329:doc:56",
+  "branch": [
+    "fb942c72d588f962637796570131bf8597e739d1c0bf7ee9124372057691c11d",
+    0
+  ],
+  "stage": "build",
+  "fingerprint": "3dfdd9f1cea5c423dbd39da0aa7eeac898d89bcb75648aadd1e01b31c38bba88",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - For each entity, extract:\n    - `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `entity_type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - If a single statement describes a relationship involving more than two entities, decompose it into multiple binary relationships.\n  - For each binary relationship, extract:\n    - `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `relationship_keywords`: One or more high-level keywords summarizing the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n    - `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities.\n\n3. **Record Types:**\n  - `entity` is used only for entity rows and those rows always contain exactly 4 tuple parts total.\n  - `relation` is used only for relationship rows and those rows always contain exactly 5 tuple parts total.\n  - A row with two entity names plus relationship keywords and a relationship description must start with `relation`, never `entity`.\n  - After the last entity row, switch prefixes to `relation` for every relationship row.\n\n4. **Output Format:**\n  - Entity row: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n  - Relation row: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n  - Wrong: `entity<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n  - Correct: `relation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n\n5. **Delimiter Usage:**\n  - The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n  - Incorrect: `entity<|#|><entity_name><|entity_type|><entity_description>`\n  - Correct: `entity<|#|><entity_name><|#|><entity_type><|#|><entity_description>`\n\n6. **Output Order & Deduplication:**\n  - Output all extracted entities first, followed by all extracted relationships.\n  - Output at most 100 total rows across entities and relationships in this response.\n  - Output at most 40 entity rows in this response.\n  - Output fewer rows if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship rows whose source and target entities are both included in the selected entity rows for this response.\n  - If the limit is reached, stop adding new rows immediately and output `<|COMPLETE|>`.\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n  - Within the list of relationships, output the relationships that are **most significant** to the core meaning of the input text first.\n\n7. **Context & Language:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains output format templates only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n9. **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships have been completely extracted and outputted.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\nentity<|#|><entity_name><|#|><entity_type><|#|><entity_description>\nrelation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>\n<|COMPLETE|>"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\n2. **Quantity Limits:** In this response, output at most 100 total rows and at most 40 entity rows. Output fewer rows if fewer high-value items are present. Only output relationship rows whose source and target entities are both included in this response.\n3. **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n4. **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented. If the row limit is reached, output `<|COMPLETE|>` immediately after the last allowed row.\n5. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Input Text---\n```\nDidier MotchaneDidier Motchane (17 September 1931 – 29 October 2017) was a French politician who served as a member of the European Parliament from 1979 to 1989.He was born in Paris on 17 September 1931 to mathematician Léon Motchane. Didier Motchane later married actress and film director Dominique Cabrera.Motchane cofounded the in 1965, and was active in the Socialist Party and the Union of the Left. He was credited with the fist and rose design used by socialist political organizations worldwide. Motchane was a member of the European Parliament from 1979 to 1989, representing the Socialist Party. He left the party in 1993 after a disagreement with François Mitterrand, and helped establish the Citizen and Republican Movement.Motchane died of cancer at the age of 86 on 29 October 2017.\n```\n\n---Output---"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1797511814.1586528,
+  "status": "OK",
+  "request_tokens": 2182,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "started_at": 1797511814.1586528,
+  "ended_at": 1797511820.3054576,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "entity<|#|>Didier Motchane<|#|>Person<|#|>French politician (17 September 1931 – 29 October 2017) who served as a member of the European Parliament from 1979 to 1989, cofounded a political organization in 1965, was active in the Socialist Party and the Union of the Left, and was credited with the fist and rose design used by socialist political organizations worldwide. He died of cancer at age 86.\nentity<|#|>Léon Motchane<|#|>Person<|#|>Mathematician and father of Didier Motchane.\nentity<|#|>Dominique Cabrera<|#|>Person<|#|>Actress and film director, wife of Didier Motchane.\nentity<|#|>Paris<|#|>Location<|#|>City where Didier Motchane was born on 17 September 1931.\nentity<|#|>European Parliament<|#|>Organization<|#|>Institution in which Didier Motchane served as a member from 1979 to 1989.\nentity<|#|>Socialist Party<|#|>Organization<|#|>Political party Didier Motchane represented in the European Parliament; he left it in 1993 after a disagreement with François Mitterrand.\nentity<|#|>Union of the Left<|#|>Organization<|#|>Political coalition in which Didier Motchane was active.\nentity<|#|>Citizen and Republican Movement<|#|>Organization<|#|>Political movement that Didier Motchane helped establish after leaving the Socialist Party in 1993.\nentity<|#|>François Mitterrand<|#|>Person<|#|>Political figure with whom Didier Motchane had a disagreement that led to Motchane leaving the Socialist Party in 1993.\nrelation<|#|>Didier Motchane<|#|>Léon Motchane<|#|>family, parent-child<|#|>Didier Motchane was the son of mathematician Léon Motchane.\nrelation<|#|>Didier Motchane<|#|>Dominique Cabrera<|#|>marriage, family<|#|>Didier Motchane married actress and film director Dominique Cabrera.\nrelation<|#|>Didier Motchane<|#|>Paris<|#|>born in<|#|>Didier Motchane was born in Paris on 17 September 1931.\nrelation<|#|>Didier Motchane<|#|>European Parliament<|#|>member of, political service<|#|>Didier Motchane served as a member of the European Parliament from 1979 to 1989.\nrelation<|#|>Didier Motchane<|#|>Socialist Party<|#|>membership, representation<|#|>Didier Motchane was active in the Socialist Party and represented it in the European Parliament before leaving in 1993.\nrelation<|#|>Didier Motchane<|#|>Union of the Left<|#|>membership, activism<|#|>Didier Motchane was active in the Union of the Left.\nrelation<|#|>Didier Motchane<|#|>Citizen and Republican Movement<|#|>founding, establishment<|#|>Didier Motchane helped establish the Citizen and Republican Movement after leaving the Socialist Party.\nrelation<|#|>Didier Motchane<|#|>François Mitterrand<|#|>disagreement, political conflict<|#|>Didier Motchane left the Socialist Party in 1993 after a disagreement with François Mitterrand.\n<|COMPLETE|>",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1797511650,
+    "id": "20261217204724cb7b477545dd4c63",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261217204724cb7b477545dd4c63",
+    "usage": {
+      "completion_tokens": 797,
+      "completion_tokens_details": {
+        "reasoning_tokens": 796
+      },
+      "prompt_tokens": 1958,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2755
+    }
+  },
+  "finish_reason": "stop"
+}

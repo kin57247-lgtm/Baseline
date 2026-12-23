@@ -1,0 +1,68 @@
+{
+  "request_id": "91344ee7dc3cb67c0906671face71be97abe8c65d6077fc4eb96faf8d3966781",
+  "item": "complextr_dygrag_release329:doc:18",
+  "branch": [
+    "d817434199d7f6197051e54d853530cb1ded1b31c5c7a433722c13ca7f596e85",
+    0
+  ],
+  "stage": "build",
+  "fingerprint": "32dfd7dcd9826f239fa8e8563c83e618d44cf1b762de5aa18dffe7d45db345a8",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - For each entity, extract:\n    - `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `entity_type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - If a single statement describes a relationship involving more than two entities, decompose it into multiple binary relationships.\n  - For each binary relationship, extract:\n    - `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `relationship_keywords`: One or more high-level keywords summarizing the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n    - `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities.\n\n3. **Record Types:**\n  - `entity` is used only for entity rows and those rows always contain exactly 4 tuple parts total.\n  - `relation` is used only for relationship rows and those rows always contain exactly 5 tuple parts total.\n  - A row with two entity names plus relationship keywords and a relationship description must start with `relation`, never `entity`.\n  - After the last entity row, switch prefixes to `relation` for every relationship row.\n\n4. **Output Format:**\n  - Entity row: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n  - Relation row: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n  - Wrong: `entity<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n  - Correct: `relation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n\n5. **Delimiter Usage:**\n  - The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n  - Incorrect: `entity<|#|><entity_name><|entity_type|><entity_description>`\n  - Correct: `entity<|#|><entity_name><|#|><entity_type><|#|><entity_description>`\n\n6. **Output Order & Deduplication:**\n  - Output all extracted entities first, followed by all extracted relationships.\n  - Output at most 100 total rows across entities and relationships in this response.\n  - Output at most 40 entity rows in this response.\n  - Output fewer rows if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship rows whose source and target entities are both included in the selected entity rows for this response.\n  - If the limit is reached, stop adding new rows immediately and output `<|COMPLETE|>`.\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n  - Within the list of relationships, output the relationships that are **most significant** to the core meaning of the input text first.\n\n7. **Context & Language:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains output format templates only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n9. **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships have been completely extracted and outputted.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\nentity<|#|><entity_name><|#|><entity_type><|#|><entity_description>\nrelation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>\n<|COMPLETE|>"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\n2. **Quantity Limits:** In this response, output at most 100 total rows and at most 40 entity rows. Output fewer rows if fewer high-value items are present. Only output relationship rows whose source and target entities are both included in this response.\n3. **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n4. **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented. If the row limit is reached, output `<|COMPLETE|>` immediately after the last allowed row.\n5. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Input Text---\n```\nAndres AmmasAndres Ammas (25 February 1962, Tallinn – 4 April 2018) was an Estonian politician, representing the Estonian Free Party in the Riigikogu. He was elected with 1,859 votes in the 2015 election.In 1990–1992, Ammas was a member of the Supreme Council of the Republic of Estonia and voted for the Estonian restoration of Independence on 20 August 1991.\n```\n\n---Output---"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1797510443.9804342,
+  "status": "OK",
+  "request_tokens": 2090,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "started_at": 1797510443.9814355,
+  "ended_at": 1797510449.5055954,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "entity<|#|>Andres Ammas<|#|>Person<|#|>Andres Ammas (25 February 1962, Tallinn – 4 April 2018) was an Estonian politician representing the Estonian Free Party in the Riigikogu. He was elected with 1,859 votes in the 2015 election and in 1990–1992 was a member of the Supreme Council of the Republic of Estonia, voting for the Estonian restoration of Independence on 20 August 1991.\nentity<|#|>Tallinn<|#|>Location<|#|>Tallinn is the birthplace of Andres Ammas, where he was born on 25 February 1962.\nentity<|#|>Estonian Free Party<|#|>Organization<|#|>The Estonian Free Party is a political party in Estonia that Andres Ammas represented in the Riigikogu.\nentity<|#|>Riigikogu<|#|>Organization<|#|>The Riigikogu is the parliament of Estonia in which Andres Ammas served as a representative of the Estonian Free Party.\nentity<|#|>Supreme Council Of The Republic Of Estonia<|#|>Organization<|#|>The Supreme Council of the Republic of Estonia was a governing body of which Andres Ammas was a member from 1990 to 1992.\nentity<|#|>2015 Election<|#|>Event<|#|>The 2015 election was an Estonian election in which Andres Ammas was elected to the Riigikogu with 1,859 votes.\nentity<|#|>Estonian Restoration Of Independence<|#|>Event<|#|>The Estonian restoration of Independence occurred on 20 August 1991, and Andres Ammas voted in favor of it as a member of the Supreme Council.\nrelation<|#|>Andres Ammas<|#|>Estonian Free Party<|#|>member of, represented by<|#|>Andres Ammas represented the Estonian Free Party in the Riigikogu.\nrelation<|#|>Andres Ammas<|#|>Riigikogu<|#|>member of, politician of<|#|>Andres Ammas served as a representative in the Riigikogu.\nrelation<|#|>Andres Ammas<|#|>Tallinn<|#|>born in<|#|>Andres Ammas was born in Tallinn on 25 February 1962.\nrelation<|#|>Andres Ammas<|#|>2015 Election<|#|>elected in<|#|>Andres Ammas was elected with 1,859 votes in the 2015 election.\nrelation<|#|>Andres Ammas<|#|>Supreme Council Of The Republic Of Estonia<|#|>member of<|#|>Andres Ammas was a member of the Supreme Council of the Republic of Estonia from 1990 to 1992.\nrelation<|#|>Andres Ammas<|#|>Estonian Restoration Of Independence<|#|>voted for<|#|>Andres Ammas voted for the Estonian restoration of Independence on 20 August 1991.\n<|COMPLETE|>",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1797510280,
+    "id": "20261217202434dafe1977b9634090",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261217202434dafe1977b9634090",
+    "usage": {
+      "completion_tokens": 694,
+      "completion_tokens_details": {
+        "reasoning_tokens": 693
+      },
+      "prompt_tokens": 1862,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2556
+    }
+  },
+  "finish_reason": "stop"
+}

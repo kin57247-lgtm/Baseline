@@ -1,0 +1,68 @@
+{
+  "request_id": "a451b0f6a9b16742f582a8e7742e7711c2a9fbb2be9fa49a7046b0ca6a53f7e2",
+  "item": "complextr_dygrag_release329:doc:73",
+  "branch": [
+    "991330246197f31652ed6007d44c05b7357c6d58c9cd14db654d065f5e489522",
+    0
+  ],
+  "stage": "build",
+  "fingerprint": "5842d86851b93dc757633c3bd3e04f988a08e700d8f5490cbe3d3c61082ecb38",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the `---Input Text---` section of user prompt.\n\n---Instructions---\n1. **Entity Extraction:**\n  - Identify clearly defined and meaningful entities only in the current user prompt's fenced `---Input Text---` section.\n  - For each entity, extract:\n    - `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n    - `entity_type`: Categorize the entity using the type guidance provided in the `---Entity Types---` section below. If none of the provided entity types apply, classify it as `Other`.\n    - `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n\n2. **Relationship Extraction:**\n  - Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n  - If a single statement describes a relationship involving more than two entities, decompose it into multiple binary relationships.\n  - For each binary relationship, extract:\n    - `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n    - `relationship_keywords`: One or more high-level keywords summarizing the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n    - `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities.\n\n3. **Record Types:**\n  - `entity` is used only for entity rows and those rows always contain exactly 4 tuple parts total.\n  - `relation` is used only for relationship rows and those rows always contain exactly 5 tuple parts total.\n  - A row with two entity names plus relationship keywords and a relationship description must start with `relation`, never `entity`.\n  - After the last entity row, switch prefixes to `relation` for every relationship row.\n\n4. **Output Format:**\n  - Entity row: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n  - Relation row: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n  - Wrong: `entity<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n  - Correct: `relation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>`\n\n5. **Delimiter Usage:**\n  - The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n  - Incorrect: `entity<|#|><entity_name><|entity_type|><entity_description>`\n  - Correct: `entity<|#|><entity_name><|#|><entity_type><|#|><entity_description>`\n\n6. **Output Order & Deduplication:**\n  - Output all extracted entities first, followed by all extracted relationships.\n  - Output at most 100 total rows across entities and relationships in this response.\n  - Output at most 40 entity rows in this response.\n  - Output fewer rows if fewer high-value items are present. Do not try to fill the limit.\n  - Only output relationship rows whose source and target entities are both included in the selected entity rows for this response.\n  - If the limit is reached, stop adding new rows immediately and output `<|COMPLETE|>`.\n  - Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n  - Avoid outputting duplicate relationships.\n  - Within the list of relationships, output the relationships that are **most significant** to the core meaning of the input text first.\n\n7. **Context & Language:**\n  - If the user prompt contains a `---Section Context---` section, it gives the document's section hierarchy (e.g. `h1 → h2 → h3`) that the input text belongs to. Use it **only as background** to disambiguate references and ground entity and relationship descriptions in the correct context. **Do NOT** extract entities or relationships from the section heading text itself, and do not mention the headings unless they also appear in the input text.\n  - Ensure all entity names and descriptions are written in the **third person**.\n  - Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n  - The entire output (entity names, keywords, and descriptions) must be written in `English`.\n  - Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8. **Output Format Template Safety:**\n  - The `---Output Format Template---` section contains output format templates only. It is never source text.\n  - Do not extract, infer, or copy entities or relationships from the output format template.\n  - Angle-bracket tokens such as `<entity_name>` are placeholders. Replace them with values extracted from the current `---Input Text---` section and never output the placeholders literally.\n\n9. **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships have been completely extracted and outputted.\n\n---Entity Types---\nClassify each entity using one of the following types. If no type fits, use `Other`.\n\n- Person: Human individuals, real or fictional\n- Creature: Non-human living beings (animals, mythical beings, etc.)\n- Organization: Companies, institutions, government bodies, groups\n- Location: Geographic places (cities, countries, buildings, regions)\n- Event: Occurrences, incidents, ceremonies, meetings\n- Concept: Abstract ideas, theories, principles, beliefs\n- Method: Procedures, techniques, algorithms, workflows\n- Content: Creative or informational works (books, articles, films, reports)\n- Data: Quantitative or structured information (statistics, datasets, measurements)\n- Artifact: Physical or digital objects created by humans (tools, software, devices)\n- NaturalObject: Natural non-living objects (minerals, celestial bodies, chemical compounds)\n\n---Output Format Template---\nThe following content is an output format template only. It is not source text and must never be used as extraction content.\n\nentity<|#|><entity_name><|#|><entity_type><|#|><entity_description>\nrelation<|#|><source_entity><|#|><target_entity><|#|><relationship_keywords><|#|><relationship_description>\n<|COMPLETE|>"
+      },
+      {
+        "role": "user",
+        "content": "---Task---\nExtract entities and relationships from the `---Input Text---` section below.\n\n---Instructions---\n1. **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\n2. **Quantity Limits:** In this response, output at most 100 total rows and at most 40 entity rows. Output fewer rows if fewer high-value items are present. Only output relationship rows whose source and target entities are both included in this response.\n3. **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n4. **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented. If the row limit is reached, output `<|COMPLETE|>` immediately after the last allowed row.\n5. **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Input Text---\n```\nElias TillandzElias Tillandz (1640–1693), born \"Tillander\", was a Swedish born doctor and botanist in Finland. He was the professor of medicine at the Academy of Turku. He wrote the country's first botanical work, the \"Catalogus Plantarum\", which was first published in 1673. As a doctor he also prepared medicines for his patients by using his extensive knowledge of plants.According to legend Tillandz (\"\"Till lands\"\" means \"by land\" in Swedish) changed his name from Tillander to Tillandz when, as a student, he travelled by boat from Turku to Stockholm. On the way he became so seasick that he returned by walking around the Gulf of Bothnia, a distance of some 1000 kilometers.A genus of epiphytic plants, \"Tillandsia\", was named after Tillandz by Carl Linnaeus.This botanist is denoted by the author abbreviation Tillandz when citing a botanical name.\n```\n\n---Output---"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1797512193.9801798,
+  "status": "OK",
+  "request_tokens": 2199,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "started_at": 1797512193.9801798,
+  "ended_at": 1797512201.2213204,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "entity<|#|>Elias Tillandz<|#|>Person<|#|>Swedish-born doctor and botanist in Finland (1640–1693), born \"Tillander\". He was professor of medicine at the Academy of Turku, wrote Finland's first botanical work \"Catalogus Plantarum\" (1673), and prepared medicines for patients using his knowledge of plants. He changed his name from Tillander to Tillandz after walking around the Gulf of Bothnia to avoid sea travel. The plant genus \"Tillandsia\" was named after him by Carl Linnaeus, and he is denoted by the author abbreviation Tillandz.<|#|>\nentity<|#|>Academy Of Turku<|#|>Organization<|#|>The academy in Turku where Elias Tillandz served as professor of medicine.<|#|>\nentity<|#|>Catalogus Plantarum<|#|>Content<|#|>Finland's first botanical work, written by Elias Tillandz and first published in 1673.<|#|>\nentity<|#|>Tillandsia<|#|>Creature<|#|>A genus of epiphytic plants named after Elias Tillandz by Carl Linnaeus.<|#|>\nentity<|#|>Carl Linnaeus<|#|>Person<|#|>The botanist who named the plant genus Tillandsia after Elias Tillandz.<|#|>\nentity<|#|>Gulf Of Bothnia<|#|>Location<|#|>The gulf around which Elias Tillandz reportedly walked a distance of some 1000 kilometers to return after becoming seasick.<|#|>\nentity<|#|>Turku<|#|>Location<|#|>The Finnish city where Elias Tillandz worked and from which he travelled by boat to Stockholm.<|#|>\nentity<|#|>Stockholm<|#|>Location<|#|>The city to which Elias Tillandz travelled by boat as a student when he became seasick.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Academy Of Turku<|#|>professor, employment<|#|>Elias Tillandz was the professor of medicine at the Academy of Turku.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Catalogus Plantarum<|#|>authorship<|#|>Elias Tillandz wrote the Catalogus Plantarum, Finland's first botanical work.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Tillandsia<|#|>namesake<|#|>The plant genus Tillandsia was named after Elias Tillandz.<|#|>\nrelation<|#|>Carl Linnaeus<|#|>Tillandsia<|#|>naming<|#|>Carl Linnaeus named the genus Tillandsia after Elias Tillandz.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Gulf Of Bothnia<|#|>travel, legend<|#|>According to legend, Elias Tillandz walked around the Gulf of Bothnia, some 1000 kilometers, to avoid travelling by sea.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Turku<|#|>residence, work<|#|>Elias Tillandz worked in Turku as professor of medicine and departed from Turku by boat in the legend of his name change.<|#|>\nrelation<|#|>Elias Tillandz<|#|>Stockholm<|#|>travel<|#|>Elias Tillandz travelled by boat from Turku to Stockholm as a student, an experience that led to his name change.<|#|>\n<|COMPLETE|>",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1797512031,
+    "id": "20261217205344851b24a931f14719",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261217205344851b24a931f14719",
+    "usage": {
+      "completion_tokens": 802,
+      "completion_tokens_details": {
+        "reasoning_tokens": 801
+      },
+      "prompt_tokens": 1973,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2775
+    }
+  },
+  "finish_reason": "stop"
+}

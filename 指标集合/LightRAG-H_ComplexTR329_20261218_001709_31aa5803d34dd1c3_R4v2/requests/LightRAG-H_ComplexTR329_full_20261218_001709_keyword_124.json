@@ -1,0 +1,58 @@
+{
+  "request_id": "0091bd29ec3e7fe78de6a1a9d4a593e09df5d7a4713beeb4d62daae397c543c1",
+  "item": "complextr_dygrag_release329:query:124",
+  "stage": "keyword",
+  "status": "OK",
+  "fingerprint": "76da3149cb798ea439eed5329024e105728239d3277e1b7d4c0b846b552fea3e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: Which employer did Gustav Ludwig Hertz work for 8 years and 2 months before April 1926?\n\n---Output---\nOutput:"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1797525923.5828059,
+  "request_tokens": 788,
+  "evidence_tokens": null,
+  "started_at": 1797525923.5828059,
+  "ended_at": 1797525931.4717236,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_1bcf07ecb7548730d10719ce2d235ddcb8de1d8d7b7b80ad",
+    "object": "chat.completion",
+    "created": 1797525762,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"high_level_keywords\":[\"employment history\",\"biographical question\"],\"low_level_keywords\":[\"Gustav Ludwig Hertz\",\"8 years and 2 months\",\"April 1926\"]}",
+          "reasoning_content": "**Extracting employment history**"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 651,
+      "completion_tokens": 90,
+      "total_tokens": 741,
+      "completion_tokens_details": {
+        "reasoning_tokens": 45
+      }
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

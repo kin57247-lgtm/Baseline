@@ -1,0 +1,57 @@
+{
+  "request_id": "d920829c073272dcb2f9eb0c2ea607bcc52da7ac0a8bd78943817a61e4bedd6e",
+  "item": "complextr_dygrag_release329:query:179",
+  "stage": "keyword",
+  "status": "OK",
+  "fingerprint": "baf29c5ddbd4e7b72c1913fb4dee72f0fb17ce8ac2ab60261e23a4ce8692dde5",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: Which position did Francis Grosvenor, 8th Earl of Wilton hold before he/she was married to Gillian Elfrida Astley Soames?\n\n---Output---\nOutput:"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1797526756.8972564,
+  "request_tokens": 799,
+  "evidence_tokens": null,
+  "started_at": 1797526756.8972564,
+  "ended_at": 1797526761.4186344,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08b78c29f5024f3eaebbcc8a37da022d5c959b817633a6b15a",
+    "object": "chat.completion",
+    "created": 1797526592,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"high_level_keywords\":[\"position held before marriage\",\"biographical history\",\"marriage\"],\"low_level_keywords\":[\"Francis Grosvenor\",\"8th Earl of Wilton\",\"Gillian Elfrida Astley Soames\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 659,
+      "completion_tokens": 89,
+      "total_tokens": 748,
+      "completion_tokens_details": {
+        "reasoning_tokens": 43
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}
