@@ -1,0 +1,40 @@
+{
+  "request_id": "aa263a06628d786dcd7c9a279db9cfee635fcb39f79c636cfac3e4c2912d8073",
+  "item": "ectqa:local:base:137",
+  "branch": "topic_production",
+  "stage": "subtopic",
+  "fingerprint": "ca42ee2752c5cb8ce39e35ea88e44b36a55ce77673fa62ff65aa6f0aaa3f7033",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 12 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Decline Rate\", \"Shut-in Production\", \"New Wells\", \"Well Count Target\", \"Q4 2020 Production\", \"Production Forecast\", \"Base Decline\", \"Base Decline Rate\", \"Wells Online\", \"Production Trend\", \"Reported Production\", \"Oil Mix\"].\n2. Read the question in What were Marathon Petroleum Corporation's total share repurchases, initial production capabilities, and share repurchase program objective in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nProduction\n\nQuestion:\nWhat were Marathon Petroleum Corporation's total share repurchases, initial production capabilities, and share repurchase program objective in 2022?\n\nAllowed subtopics:\n[\"Decline Rate\", \"Shut-in Production\", \"New Wells\", \"Well Count Target\", \"Q4 2020 Production\", \"Production Forecast\", \"Base Decline\", \"Base Decline Rate\", \"Wells Online\", \"Production Trend\", \"Reported Production\", \"Oil Mix\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798040334.440346,
+  "status": "HTTP_ERROR",
+  "request_tokens": 466,
+  "evidence_tokens": null,
+  "started_at": 1798040338.3024187,
+  "ended_at": 1798040342.1611128,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

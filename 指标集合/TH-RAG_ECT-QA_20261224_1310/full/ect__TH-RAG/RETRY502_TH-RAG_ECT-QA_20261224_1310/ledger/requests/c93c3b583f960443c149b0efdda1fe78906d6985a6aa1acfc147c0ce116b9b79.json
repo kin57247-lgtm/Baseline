@@ -1,0 +1,61 @@
+{
+  "request_id": "c93c3b583f960443c149b0efdda1fe78906d6985a6aa1acfc147c0ce116b9b79",
+  "item": "ectqa:local:base:510",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "aa29b86c5a4ffb20ff36292807df8d4066d08cf7b5423a677f9dbbdf40ed3922",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in What were IDEXX Laboratories, Inc.'s free cash flow generation quality, adjusted EBIT margin, diluted earnings per share, and organic growth in 2023-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhat were IDEXX Laboratories, Inc.'s free cash flow generation quality, adjusted EBIT margin, diluted earnings per share, and organic growth in 2023-Q1?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048147.377536,
+  "status": "OK",
+  "request_tokens": 427,
+  "evidence_tokens": null,
+  "started_at": 1798048149.7771142,
+  "ended_at": 1798048151.9984448,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0ce9439ecbea521d02a34c4f0006fc6858a292e8502e1269b5",
+    "object": "chat.completion",
+    "created": 1798048152,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth\",\"Operating Margin\",\"Revenue\",\"Operating Profit\",\"Sales Target\",\"User Growth\",\"User Metrics\",\"Operating Loss Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 296,
+      "completion_tokens": 53,
+      "total_tokens": 349,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

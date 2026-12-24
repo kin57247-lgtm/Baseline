@@ -1,0 +1,61 @@
+{
+  "request_id": "e2976d46135a7cc123ad42eb5482e596e9f7d987f91dc805ffe96c040900ec77",
+  "item": "ectqa:local:base:76",
+  "branch": "topic_financial_reporting",
+  "stage": "subtopic",
+  "fingerprint": "05b8c436411dfdbe1a7fc1040207ab98907f344fd5afb808441f966f678e9287",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"].\n2. Read the question in Which year was the highest adjusted diluted earnings per share achieved by Crocs, Inc. before 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Reporting\n\nQuestion:\nWhich year was the highest adjusted diluted earnings per share achieved by Crocs, Inc. before 2023?\n\nAllowed subtopics:\n[\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798038370.55178,
+  "status": "OK",
+  "request_tokens": 409,
+  "evidence_tokens": null,
+  "started_at": 1798038376.3179047,
+  "ended_at": 1798038379.7256093,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_09063798c9a0245d429b35d4efca59817ef4991fab41aaf3d4",
+    "object": "chat.completion",
+    "created": 1798038379,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Performance Metric\",\"Financial Guidance\",\"Fourth Quarter\",\"Segment Reporting\",\"Regional Segments\",\"Accounting Treatment\",\"Accounting Standard\",\"Free Cash Flow Presentation\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 91,
+      "total_tokens": 369,
+      "completion_tokens_details": {
+        "reasoning_tokens": 59
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

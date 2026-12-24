@@ -1,0 +1,61 @@
+{
+  "request_id": "2ac9f999c7701de3b18161873c535b7fc928b9bc50ca58744a59fbdd1919f984",
+  "item": "ectqa:local:base:204",
+  "branch": "topic_business_growth",
+  "stage": "subtopic",
+  "fingerprint": "c424fab38f50c38fd0355fa2795706cfee49e586b36af6140f14c3bfe589cc94",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Market Penetration\", \"Customer Acquisition\", \"Prime Day Performance\"].\n2. Read the question in How many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBusiness Growth\n\nQuestion:\nHow many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?\n\nAllowed subtopics:\n[\"Market Penetration\", \"Customer Acquisition\", \"Prime Day Performance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042365.6863823,
+  "status": "OK",
+  "request_tokens": 367,
+  "evidence_tokens": null,
+  "started_at": 1798042370.1031606,
+  "ended_at": 1798042372.3579996,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_057130260e168726551ed12b1ceae0454a7e32c4cab6454538",
+    "object": "chat.completion",
+    "created": 1798042372,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Market Penetration\",\"Customer Acquisition\",\"Prime Day Performance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 236,
+      "completion_tokens": 46,
+      "total_tokens": 282,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

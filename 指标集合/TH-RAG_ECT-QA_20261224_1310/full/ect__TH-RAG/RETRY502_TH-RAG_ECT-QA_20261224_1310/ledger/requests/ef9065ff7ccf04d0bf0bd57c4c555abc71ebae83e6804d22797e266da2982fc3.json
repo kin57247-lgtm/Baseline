@@ -1,0 +1,57 @@
+{
+  "request_id": "ef9065ff7ccf04d0bf0bd57c4c555abc71ebae83e6804d22797e266da2982fc3",
+  "item": "ectqa:local:base:386",
+  "branch": "topic_energy_operations",
+  "stage": "subtopic",
+  "fingerprint": "460cad4b9eacefbc87e49b90ce9e05d923bab9a6388a33738c6927d0b7e99a4a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 16 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Well Count\", \"Production Growth Forecast\", \"Reserve Replacement\", \"Drilling Efficiency\", \"Completion Efficiency\", \"Production Rate\", \"Volume\", \"Well Productivity\", \"Production Volume\", \"Operating Portfolio\", \"Well Performance Improvement\", \"Production Coverage\", \"Well Completions\", \"Rig Schedule\", \"Throughput Volumes\", \"Turnaround Costs\"].\n2. Read the question in What were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEnergy Operations\n\nQuestion:\nWhat were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?\n\nAllowed subtopics:\n[\"Well Count\", \"Production Growth Forecast\", \"Reserve Replacement\", \"Drilling Efficiency\", \"Completion Efficiency\", \"Production Rate\", \"Volume\", \"Well Productivity\", \"Production Volume\", \"Operating Portfolio\", \"Well Performance Improvement\", \"Production Coverage\", \"Well Completions\", \"Rig Schedule\", \"Throughput Volumes\", \"Turnaround Costs\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045912.702204,
+  "status": "OK",
+  "request_tokens": 511,
+  "evidence_tokens": null,
+  "started_at": 1798045915.0689318,
+  "ended_at": 1798045917.876054,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0ecdb001f12ca270016b2c00dc993087d0b097a7dd9df83e97",
+    "object": "chat.completion",
+    "created": 1798045918,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"subtopics\": [\"Volume\", \"Production Volume\", \"Throughput Volumes\", \"Production Coverage\", \"Operating Portfolio\", \"Production Growth Forecast\", \"Well Productivity\", \"Production Rate\", \"Well Performance Improvement\", \"Well Count\"]\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 380,
+      "completion_tokens": 57,
+      "total_tokens": 437
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

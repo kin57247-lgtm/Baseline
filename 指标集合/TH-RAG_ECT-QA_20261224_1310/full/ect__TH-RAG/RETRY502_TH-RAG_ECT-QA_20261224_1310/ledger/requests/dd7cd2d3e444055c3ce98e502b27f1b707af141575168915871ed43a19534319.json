@@ -1,0 +1,61 @@
+{
+  "request_id": "dd7cd2d3e444055c3ce98e502b27f1b707af141575168915871ed43a19534319",
+  "item": "ectqa:local:base:255",
+  "branch": "topic_sales_performance",
+  "stage": "subtopic",
+  "fingerprint": "fc1ff8d14a7ac6309ec6aaa7e1ea7ffccf44f4026abd981df9a44c786dbf8d1c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"].\n2. Read the question in What was Yum China's system sales growth in each quarter from 2020-Q3 to 2021-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales Performance\n\nQuestion:\nWhat was Yum China's system sales growth in each quarter from 2020-Q3 to 2021-Q1?\n\nAllowed subtopics:\n[\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043395.8718517,
+  "status": "OK",
+  "request_tokens": 373,
+  "evidence_tokens": null,
+  "started_at": 1798043396.921968,
+  "ended_at": 1798043398.6352377,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0c42ced4d3d795e92fd4f93fb2785ba1aee7a5aa04ce43226f",
+    "object": "chat.completion",
+    "created": 1798043398,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Store Performance\",\"Product Categories\",\"Customer Segment\",\"US Regions\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 242,
+      "completion_tokens": 37,
+      "total_tokens": 279,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,40 @@
+{
+  "request_id": "d85ba37f073cf795726682d3db8ae632af7515ab37a89de7f6659040871e88bb",
+  "item": "ectqa:local:base:370",
+  "branch": "topic_dividends",
+  "stage": "subtopic",
+  "fingerprint": "b4a3032eed1badb439ccda6bd8c0f26729d731d23658c188618ae3c87f99753b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Dividend Increase\", \"Dividend Growth\", \"Dividend History\", \"Dividend Growth Rate\"].\n2. Read the question in What were Prudential's run-rate cost savings, share repurchases and dividends, pre-tax adjusted operating income, and annual gross capital deployment (private businesses) in 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nDividends\n\nQuestion:\nWhat were Prudential's run-rate cost savings, share repurchases and dividends, pre-tax adjusted operating income, and annual gross capital deployment (private businesses) in 2021?\n\nAllowed subtopics:\n[\"Dividend Increase\", \"Dividend Growth\", \"Dividend History\", \"Dividend Growth Rate\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045545.940199,
+  "status": "HTTP_ERROR",
+  "request_tokens": 402,
+  "evidence_tokens": null,
+  "started_at": 1798045546.1463587,
+  "ended_at": 1798045549.8808737,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

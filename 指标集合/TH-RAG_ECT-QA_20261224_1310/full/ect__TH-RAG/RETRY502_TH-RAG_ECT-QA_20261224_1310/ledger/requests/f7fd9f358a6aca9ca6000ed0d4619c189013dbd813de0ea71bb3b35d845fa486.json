@@ -1,0 +1,61 @@
+{
+  "request_id": "f7fd9f358a6aca9ca6000ed0d4619c189013dbd813de0ea71bb3b35d845fa486",
+  "item": "ectqa:local:base:611",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "2c2332cd36e4f030f5055ac0fea6773adefd8dc32304dc653018454d794096be",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What was Warner Music Group Corp.'s net income in each quarter before 2021 Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat was Warner Music Group Corp.'s net income in each quarter before 2021 Q1?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050799.15259,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798050805.3469577,
+  "ended_at": 1798050807.1122181,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0b11ba0725ae07181659de16774b5ab4877e06ad62a2ee19e4",
+    "object": "chat.completion",
+    "created": 1798050807,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 32,
+      "total_tokens": 258,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

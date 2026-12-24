@@ -1,0 +1,61 @@
+{
+  "request_id": "956f708b80702b56810d7a0e9556746d6f3c75d469cba7ecebba19802216012b",
+  "item": "ectqa:local:base:144",
+  "branch": "topic_baidu_financials",
+  "stage": "subtopic",
+  "fingerprint": "3b4d3b7661fb4ae787e29e9b147422ab0365e3e30aa9a85536e8d744211ad2a4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"].\n2. Read the question in What were Baidu Inc's total revenue, operating margin, net income, non-GAAP net income, and non-GAAP net margin in 2023-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu Financials\n\nQuestion:\nWhat were Baidu Inc's total revenue, operating margin, net income, non-GAAP net income, and non-GAAP net margin in 2023-Q2?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798040675.8437376,
+  "status": "OK",
+  "request_tokens": 679,
+  "evidence_tokens": null,
+  "started_at": 1798040678.975115,
+  "ended_at": 1798040680.9957912,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0dbbb6a89e716337d3320cf5e432052e7c9829edf65222b643",
+    "object": "chat.completion",
+    "created": 1798040681,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Revenue\",\"Operating Expenses\",\"Net Income\",\"Non-GAAP Net Income\",\"Quarterly Costs\",\"Non-GAAP Operating Income\",\"Cost of Revenue\",\"Quarterly Expenses\",\"Quarterly Income\",\"Operating Profitability\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 548,
+      "completion_tokens": 68,
+      "total_tokens": 616,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

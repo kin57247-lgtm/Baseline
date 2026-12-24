@@ -1,0 +1,61 @@
+{
+  "request_id": "fcf1a746017338541206460d4df1e392f13cd4b7e8a121b67b0a48317e3ebd6a",
+  "item": "ectqa:local:base:386",
+  "branch": "topic_natural_gas_storage",
+  "stage": "subtopic",
+  "fingerprint": "7c5651df399ad183d42c0291ca7cbc2ef692be6a70eb7f5c41c6dff37893285d",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Texas Natural Gas Storage Capacity\", \"Systemwide Storage Capacity\", \"Capacity Level\"].\n2. Read the question in What were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nNatural Gas Storage\n\nQuestion:\nWhat were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?\n\nAllowed subtopics:\n[\"Texas Natural Gas Storage Capacity\", \"Systemwide Storage Capacity\", \"Capacity Level\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045926.820864,
+  "status": "OK",
+  "request_tokens": 404,
+  "evidence_tokens": null,
+  "started_at": 1798045928.7267625,
+  "ended_at": 1798045930.3820975,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_07aec7560b997e7690d04baad00f79edda005c15b4dcbad43a",
+    "object": "chat.completion",
+    "created": 1798045930,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Systemwide Storage Capacity\",\"Capacity Level\",\"Texas Natural Gas Storage Capacity\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 273,
+      "completion_tokens": 40,
+      "total_tokens": 313,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

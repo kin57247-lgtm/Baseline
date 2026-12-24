@@ -1,0 +1,61 @@
+{
+  "request_id": "775f143b2f6fc64a5a5fed46b94975341156090d5ce0df559f8a47a25a312d6d",
+  "item": "ectqa:local:base:264",
+  "branch": "topic_footwear_companies",
+  "stage": "subtopic",
+  "fingerprint": "7ca6495cd2c6d6646cc890c0af84b812f7c2358f1046d1b0fe6a0b4e360039d6",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Crocs Brand\", \"HEYDUDE Brand\", \"Crocs, Inc.\"].\n2. Read the question in What was Crocs, Inc.'s adjusted diluted earnings per share in each year before 2024?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFootwear Companies\n\nQuestion:\nWhat was Crocs, Inc.'s adjusted diluted earnings per share in each year before 2024?\n\nAllowed subtopics:\n[\"Crocs Brand\", \"HEYDUDE Brand\", \"Crocs, Inc.\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043584.4592214,
+  "status": "OK",
+  "request_tokens": 373,
+  "evidence_tokens": null,
+  "started_at": 1798043586.3995342,
+  "ended_at": 1798043588.482711,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0858833d519fbb1977f59f6f3ca0d38a91096ff55c9f4814a5",
+    "object": "chat.completion",
+    "created": 1798043588,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Crocs, Inc.\",\"Crocs Brand\",\"HEYDUDE Brand\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 242,
+      "completion_tokens": 45,
+      "total_tokens": 287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

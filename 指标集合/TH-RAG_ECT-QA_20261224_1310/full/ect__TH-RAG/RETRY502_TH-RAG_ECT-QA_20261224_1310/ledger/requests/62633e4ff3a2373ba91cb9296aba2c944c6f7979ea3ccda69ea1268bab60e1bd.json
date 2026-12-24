@@ -1,0 +1,61 @@
+{
+  "request_id": "62633e4ff3a2373ba91cb9296aba2c944c6f7979ea3ccda69ea1268bab60e1bd",
+  "item": "ectqa:local:base:356",
+  "branch": "topic_covid-19_impact",
+  "stage": "subtopic",
+  "fingerprint": "9a1011e93cffbd93a655ed07f0a32773245d351274a4010504818751afc201d4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Store Closure\", \"Store Reopening\"].\n2. Read the question in What were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2019-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCOVID-19 Impact\n\nQuestion:\nWhat were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2019-Q1?\n\nAllowed subtopics:\n[\"Store Closure\", \"Store Reopening\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045264.5749226,
+  "status": "OK",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798045264.5749226,
+  "ended_at": 1798045266.768405,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08de8334c9af1b985623b372c108f855034a0920309420ad34",
+    "object": "chat.completion",
+    "created": 1798045266,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Store Closure\",\"Store Reopening\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 34,
+      "total_tokens": 300,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

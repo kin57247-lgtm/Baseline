@@ -1,0 +1,57 @@
+{
+  "request_id": "1702304f1e6f1cdc6722dac5a7eda83fedc881adde9cc131f602b68d3b1ea2f5",
+  "item": "ectqa:local:base:339",
+  "branch": "topic_cash_flow",
+  "stage": "subtopic",
+  "fingerprint": "0719adeaf47e4d57e50e5a3df3cb4a3ec32e02b75ae6bc0d48bd2b461110b275",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 15 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Free Cash Flow\", \"Cash Flow\", \"Operating Cash Flow\", \"Cash Flow from Operations\", \"Cash Flow Impact\", \"Debt Payment\", \"Cash Outflow\", \"Tax Payments\", \"Free Cash Flow Guidance\", \"Cash flow amount\", \"Payment\", \"Quarterly Lease Payment\", \"Payment Reduction\", \"Quarterly Cash Outflow\", \"Quarterly Free Cash Flow\"].\n2. Read the question in What were Baidu Inc's total revenue, net income, non-GAAP net income, and free cash flow in 2023 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCash Flow\n\nQuestion:\nWhat were Baidu Inc's total revenue, net income, non-GAAP net income, and free cash flow in 2023 Q2?\n\nAllowed subtopics:\n[\"Free Cash Flow\", \"Cash Flow\", \"Operating Cash Flow\", \"Cash Flow from Operations\", \"Cash Flow Impact\", \"Debt Payment\", \"Cash Outflow\", \"Tax Payments\", \"Free Cash Flow Guidance\", \"Cash flow amount\", \"Payment\", \"Quarterly Lease Payment\", \"Payment Reduction\", \"Quarterly Cash Outflow\", \"Quarterly Free Cash Flow\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044838.3889651,
+  "status": "OK",
+  "request_tokens": 505,
+  "evidence_tokens": null,
+  "started_at": 1798044841.1365051,
+  "ended_at": 1798044889.3085785,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08a98fa334fe2005016b2bfcd7c73087d28f1cd65e04d2ddc9",
+    "object": "chat.completion",
+    "created": 1798044889,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Free Cash Flow\",\"Quarterly Free Cash Flow\",\"Cash flow amount\",\"Cash Flow\",\"Operating Cash Flow\",\"Cash Flow from Operations\",\"Cash Flow Impact\",\"Cash Outflow\",\"Quarterly Cash Outflow\",\"Free Cash Flow Guidance\",\"Payment\",\"Debt Payment\",\"Tax Payments\",\"Quarterly Lease Payment\",\"Payment Reduction\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 374,
+      "completion_tokens": 73,
+      "total_tokens": 447
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

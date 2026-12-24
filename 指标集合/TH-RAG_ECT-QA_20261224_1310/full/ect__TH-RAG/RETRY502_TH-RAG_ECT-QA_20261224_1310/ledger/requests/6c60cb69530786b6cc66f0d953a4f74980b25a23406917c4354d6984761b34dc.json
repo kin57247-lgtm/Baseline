@@ -1,0 +1,40 @@
+{
+  "request_id": "6c60cb69530786b6cc66f0d953a4f74980b25a23406917c4354d6984761b34dc",
+  "item": "ectqa:local:base:610",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "b76de174e0369a0dae618391e120ec6c1945e0f083fb12b7a2e3e6b42c8a70d7",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What were The Macerich Company's renewal rates in each quarter before 2022-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat were The Macerich Company's renewal rates in each quarter before 2022-q4?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050660.523895,
+  "status": "HTTP_ERROR",
+  "request_tokens": 395,
+  "evidence_tokens": null,
+  "started_at": 1798050660.523895,
+  "ended_at": 1798050675.3086371,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

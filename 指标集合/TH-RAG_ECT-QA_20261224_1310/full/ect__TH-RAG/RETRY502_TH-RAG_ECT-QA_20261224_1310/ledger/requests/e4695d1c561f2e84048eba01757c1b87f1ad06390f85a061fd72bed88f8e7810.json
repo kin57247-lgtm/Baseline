@@ -1,0 +1,61 @@
+{
+  "request_id": "e4695d1c561f2e84048eba01757c1b87f1ad06390f85a061fd72bed88f8e7810",
+  "item": "ectqa:local:base:388",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "39ce84f4827112be41cb34180bcd354820c0dfa52faaea3e27ba19fa32d03e5f",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in What were jd.com’s annual active users, total revenue growth, and revenue growth for JDL in 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nWhat were jd.com’s annual active users, total revenue growth, and revenue growth for JDL in 2021?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045953.1507707,
+  "status": "OK",
+  "request_tokens": 468,
+  "evidence_tokens": null,
+  "started_at": 1798045955.3564649,
+  "ended_at": 1798045957.4392684,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0c448974c9d13de926171921688a4e0cf739bf90a0e05cd4e1",
+    "object": "chat.completion",
+    "created": 1798045957,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Product Revenue\",\"Direct-to-Consumer Business\",\"Wholesale Business\",\"Wholesale Sales\",\"Direct Revenue\",\"Quarterly Sales\",\"Revenue Share\",\"Subscription Revenue\",\"Manufacturing Revenue\",\"AEC Revenue\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 337,
+      "completion_tokens": 67,
+      "total_tokens": 404,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

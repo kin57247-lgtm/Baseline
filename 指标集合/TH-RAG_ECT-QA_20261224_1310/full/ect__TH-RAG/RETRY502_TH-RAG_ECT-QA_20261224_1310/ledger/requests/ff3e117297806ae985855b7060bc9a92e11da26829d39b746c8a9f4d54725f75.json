@@ -1,0 +1,43 @@
+{
+  "request_id": "ff3e117297806ae985855b7060bc9a92e11da26829d39b746c8a9f4d54725f75",
+  "item": "ectqa:local:base:193",
+  "branch": {
+    "original_branch": "topic_china",
+    "retry_502": 1
+  },
+  "stage": "subtopic",
+  "fingerprint": "628a9ac57c9034d14acb93fdfbc5480863627a14c04a9743061fcb65303f04ef",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in What were Skechers U.S.A., Inc.'s EMEA sales growth, China sales growth, and operating expenses as a percentage of sales in Q2 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nWhat were Skechers U.S.A., Inc.'s EMEA sales growth, China sales growth, and operating expenses as a percentage of sales in Q2 2023?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798091834.2995722,
+  "status": "HTTP_ERROR",
+  "request_tokens": 372,
+  "evidence_tokens": null,
+  "started_at": 1798091836.702526,
+  "ended_at": 1798091840.6627257,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

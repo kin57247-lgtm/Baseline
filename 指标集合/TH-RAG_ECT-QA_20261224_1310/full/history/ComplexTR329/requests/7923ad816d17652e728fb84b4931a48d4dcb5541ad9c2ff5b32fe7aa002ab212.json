@@ -1,0 +1,57 @@
+{
+  "request_id": "7923ad816d17652e728fb84b4931a48d4dcb5541ad9c2ff5b32fe7aa002ab212",
+  "item": "complextr_dygrag_release329:query:147",
+  "branch": "topic_places",
+  "stage": "subtopic",
+  "fingerprint": "d6c75f20ff36ccc0bda2d1394eb3fafe9da134e2cb00998f461fe28c356ed0b7",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 9 and 9 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Church\", \"Airport\", \"Hospital\", \"Cemetery\", \"Residence\", \"Medical Center\", \"Cathedral\", \"Pub\", \"Palace\"].\n2. Read the question in Where was Johnnetta B. Cole educated 26 years and 5 months before December 1978?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 9 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPlaces\n\nQuestion:\nWhere was Johnnetta B. Cole educated 26 years and 5 months before December 1978?\n\nAllowed subtopics:\n[\"Church\", \"Airport\", \"Hospital\", \"Cemetery\", \"Residence\", \"Medical Center\", \"Cathedral\", \"Pub\", \"Palace\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797514325.6988342,
+  "status": "OK",
+  "request_tokens": 400,
+  "evidence_tokens": null,
+  "started_at": 1797514347.0557415,
+  "ended_at": 1797514350.1122694,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_3a421914ec2f124d165138f702439c3205d3b0626078881a",
+    "object": "chat.completion",
+    "created": 1797514180,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Church\",\"Airport\",\"Hospital\",\"Cemetery\",\"Residence\",\"Medical Center\",\"Cathedral\",\"Pub\",\"Palace\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 34,
+      "total_tokens": 303
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "4def0f2be88a8ccbac2806aa36770b2c53c7c45054014f834b26e7950f258c5f",
+  "item": "ectqa:local:base:564",
+  "branch": "topic_regional_sales",
+  "stage": "subtopic",
+  "fingerprint": "e2c6489d34bc0d997284d61ccc8b614a9c98755ee54434a94616e91d7a5962ab",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 5 and 5 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Americas Region\", \"EMEA Region\", \"China Market\", \"APAC Region\", \"APAC Excluding China\"].\n2. Read the question in What were EPAM Systems Inc.'s financial services growth, Americas revenue growth, non-GAAP income from operations, and expected excess tax benefits in 2022-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 5 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRegional Sales\n\nQuestion:\nWhat were EPAM Systems Inc.'s financial services growth, Americas revenue growth, non-GAAP income from operations, and expected excess tax benefits in 2022-Q4?\n\nAllowed subtopics:\n[\"Americas Region\", \"EMEA Region\", \"China Market\", \"APAC Region\", \"APAC Excluding China\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048987.6546528,
+  "status": "OK",
+  "request_tokens": 417,
+  "evidence_tokens": null,
+  "started_at": 1798048989.1800916,
+  "ended_at": 1798048990.9754446,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0f7f5351ec06530cbb928fb2c560080f30e46eaa18adcb58f6",
+    "object": "chat.completion",
+    "created": 1798048991,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Americas Region\",\"EMEA Region\",\"China Market\",\"APAC Region\",\"APAC Excluding China\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 286,
+      "completion_tokens": 48,
+      "total_tokens": 334,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

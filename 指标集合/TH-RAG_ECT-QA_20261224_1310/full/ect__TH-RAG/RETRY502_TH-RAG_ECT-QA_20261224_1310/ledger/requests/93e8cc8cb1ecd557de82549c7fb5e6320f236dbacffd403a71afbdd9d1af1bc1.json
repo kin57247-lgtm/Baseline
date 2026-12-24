@@ -1,0 +1,61 @@
+{
+  "request_id": "93e8cc8cb1ecd557de82549c7fb5e6320f236dbacffd403a71afbdd9d1af1bc1",
+  "item": "ectqa:local:base:550",
+  "branch": "topic_jd.com",
+  "stage": "subtopic",
+  "fingerprint": "644b3f54d453a37bb8ff8cc541d6feb4b8b5fb427b94ebdef27e86eaec0c3c5e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\"].\n2. Read the question in What were jd.com's net revenue growth, product revenue growth, gross margin, non-GAAP operating margin, and operating profit in 2023-q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nJD.com\n\nQuestion:\nWhat were jd.com's net revenue growth, product revenue growth, gross margin, non-GAAP operating margin, and operating profit in 2023-q2?\n\nAllowed subtopics:\n[\"Company\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048773.4426315,
+  "status": "OK",
+  "request_tokens": 363,
+  "evidence_tokens": null,
+  "started_at": 1798048775.5871098,
+  "ended_at": 1798048777.4931188,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_05dad4f25704772059dc9bea6992b0b745acc0f2edb5b7a1eb",
+    "object": "chat.completion",
+    "created": 1798048777,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 232,
+      "completion_tokens": 30,
+      "total_tokens": 262,
+      "completion_tokens_details": {
+        "reasoning_tokens": 23
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

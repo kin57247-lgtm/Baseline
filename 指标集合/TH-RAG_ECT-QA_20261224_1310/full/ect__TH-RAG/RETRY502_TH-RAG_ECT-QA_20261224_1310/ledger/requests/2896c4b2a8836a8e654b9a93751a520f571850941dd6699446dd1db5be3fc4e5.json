@@ -1,0 +1,61 @@
+{
+  "request_id": "2896c4b2a8836a8e654b9a93751a520f571850941dd6699446dd1db5be3fc4e5",
+  "item": "ectqa:local:base:474",
+  "branch": "topic_securities",
+  "stage": "subtopic",
+  "fingerprint": "06f3ff1fa0a0a43fbe0615dc079abbce776183b21a2bf2c24b3ce4478125f935",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Common Stock\", \"Common Units\"].\n2. Read the question in What were Tripadvisor, Inc.'s net income growth, net equity securities purchases, fixed maturity securities purchases, and underwriting profit in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSecurities\n\nQuestion:\nWhat were Tripadvisor, Inc.'s net income growth, net equity securities purchases, fixed maturity securities purchases, and underwriting profit in 2022?\n\nAllowed subtopics:\n[\"Common Stock\", \"Common Units\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047560.1547348,
+  "status": "OK",
+  "request_tokens": 369,
+  "evidence_tokens": null,
+  "started_at": 1798047565.3320465,
+  "ended_at": 1798047566.76371,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04ecd28f3dcdf5786e125770d0484cf70b4eb20995f35e2154",
+    "object": "chat.completion",
+    "created": 1798047566,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Common Stock\",\"Common Units\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 238,
+      "completion_tokens": 29,
+      "total_tokens": 267,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

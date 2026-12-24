@@ -1,0 +1,61 @@
+{
+  "request_id": "f87a80748420dd27441cddef809a8d8bf0bcc1fa8f7df4c956df60c98262a580",
+  "item": "ectqa:local:base:356",
+  "branch": "topic_restaurant_brands",
+  "stage": "subtopic",
+  "fingerprint": "2efc9abd0427a143f79b76d9c4ac9666d7ec589ff6ddbbe5f9411b24631cea17",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"KFC\", \"Pizza Hut\", \"Taco Bell\"].\n2. Read the question in What were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2019-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRestaurant Brands\n\nQuestion:\nWhat were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2019-Q1?\n\nAllowed subtopics:\n[\"KFC\", \"Pizza Hut\", \"Taco Bell\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045275.085914,
+  "status": "OK",
+  "request_tokens": 403,
+  "evidence_tokens": null,
+  "started_at": 1798045276.6808755,
+  "ended_at": 1798045279.6362276,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_022ac02b59b508abb3328e9acb28e341d2da42d54727d2abf1",
+    "object": "chat.completion",
+    "created": 1798045278,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"KFC\",\"Pizza Hut\",\"Taco Bell\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 272,
+      "completion_tokens": 36,
+      "total_tokens": 308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

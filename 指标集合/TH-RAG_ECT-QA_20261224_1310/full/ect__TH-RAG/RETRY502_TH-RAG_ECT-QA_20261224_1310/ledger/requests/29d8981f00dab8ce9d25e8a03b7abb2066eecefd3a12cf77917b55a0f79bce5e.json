@@ -1,0 +1,60 @@
+{
+  "request_id": "29d8981f00dab8ce9d25e8a03b7abb2066eecefd3a12cf77917b55a0f79bce5e",
+  "item": "ectqa:local:base:345",
+  "branch": "topic_taxes",
+  "stage": "subtopic",
+  "fingerprint": "81a5e6cfcb0994cfd573f570aa5c945d7f4b9c3cbe1d77ad61f795ac80cfdf90",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 10 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Tax Rate\", \"Tax Rate Guidance\", \"Percentage\", \"Effective Tax Rate\", \"Rate\", \"Tax Rate Forecast\", \"Tax Payment\", \"Tax Offset\", \"CARES Tax Refund\", \"CARES Act Refund\"].\n2. Read the question in What were Crocs, Inc.’s revenue, adjusted operating income, and underlying non-GAAP effective tax rate in 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTaxes\n\nQuestion:\nWhat were Crocs, Inc.’s revenue, adjusted operating income, and underlying non-GAAP effective tax rate in 2021 Q2?\n\nAllowed subtopics:\n[\"Tax Rate\", \"Tax Rate Guidance\", \"Percentage\", \"Effective Tax Rate\", \"Rate\", \"Tax Rate Forecast\", \"Tax Payment\", \"Tax Offset\", \"CARES Tax Refund\", \"CARES Act Refund\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092271.0251057,
+  "status": "OK",
+  "request_tokens": 442,
+  "evidence_tokens": null,
+  "started_at": 1798092272.1441953,
+  "ended_at": 1798092320.912392,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_1b97a65dcb1ff6b8b4a4ba88e6022b6d1149bdbbfe7951cd",
+    "object": "chat.completion",
+    "created": 1798092321,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Tax Rate\",\"Tax Rate Guidance\",\"Percentage\",\"Effective Tax Rate\",\"Rate\",\"Tax Rate Forecast\",\"Tax Payment\",\"Tax Offset\",\"CARES Tax Refund\",\"CARES Act Refund\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4703,
+      "completion_tokens": 69,
+      "total_tokens": 4772,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

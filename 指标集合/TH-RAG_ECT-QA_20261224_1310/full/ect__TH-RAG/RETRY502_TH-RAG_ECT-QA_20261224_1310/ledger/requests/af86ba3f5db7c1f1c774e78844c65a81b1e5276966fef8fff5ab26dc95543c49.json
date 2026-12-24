@@ -1,0 +1,61 @@
+{
+  "request_id": "af86ba3f5db7c1f1c774e78844c65a81b1e5276966fef8fff5ab26dc95543c49",
+  "item": "ectqa:local:base:492",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "ce03bb31d56b4aef04910e8068514060ab01fbbb2c19047b90383b128a440b87",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in What were Amdocs Limited’s AFFO growth, EBITDA, adjusted EBITDA, constant currency revenue growth, and adjusted EBITDA margin in 2022-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhat were Amdocs Limited’s AFFO growth, EBITDA, adjusted EBITDA, constant currency revenue growth, and adjusted EBITDA margin in 2022-q1?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047873.2520006,
+  "status": "OK",
+  "request_tokens": 423,
+  "evidence_tokens": null,
+  "started_at": 1798047874.7819214,
+  "ended_at": 1798047876.6137064,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0bab954fb119fb0b9db0afb66255c9dc9e5c57679d2583cc2e",
+    "object": "chat.completion",
+    "created": 1798047876,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth\",\"Operating Margin\",\"Revenue\",\"Operating Profit\",\"Sales Target\",\"User Growth\",\"User Metrics\",\"Operating Loss Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 292,
+      "completion_tokens": 45,
+      "total_tokens": 337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

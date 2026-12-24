@@ -1,0 +1,61 @@
+{
+  "request_id": "73d988e829ed4e875cf7283ecc42aa8f3364a5bf6444d74a470c44f0bb0f853f",
+  "item": "ectqa:local:base:242",
+  "branch": "topic_operating_expenses",
+  "stage": "subtopic",
+  "fingerprint": "ea8e1c1ff73aa7d9e13bcdad596b1a3d9d21bc98135e25420fc8930b0e8f70b0",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"SG&A\", \"Acquisition Expense\", \"Fourth Quarter Expense\", \"GAAP SG&A\", \"Non-GAAP SG&A\", \"Severance Expense\", \"Stock-Based Compensation\"].\n2. Read the question in What was EPAM Systems Inc.’s non-GAAP SG&A as a percentage of revenue in each quarter before 2020 Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nOperating Expenses\n\nQuestion:\nWhat was EPAM Systems Inc.’s non-GAAP SG&A as a percentage of revenue in each quarter before 2020 Q4?\n\nAllowed subtopics:\n[\"SG&A\", \"Acquisition Expense\", \"Fourth Quarter Expense\", \"GAAP SG&A\", \"Non-GAAP SG&A\", \"Severance Expense\", \"Stock-Based Compensation\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043120.8437276,
+  "status": "OK",
+  "request_tokens": 427,
+  "evidence_tokens": null,
+  "started_at": 1798043126.6342275,
+  "ended_at": 1798043128.6645668,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_022b49cded88f5769a474c56f99402d51b5c57d87fdb2b839a",
+    "object": "chat.completion",
+    "created": 1798043128,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"SG&A\",\"Acquisition Expense\",\"Fourth Quarter Expense\",\"GAAP SG&A\",\"Non-GAAP SG&A\",\"Severance Expense\",\"Stock-Based Compensation\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 296,
+      "completion_tokens": 55,
+      "total_tokens": 351,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

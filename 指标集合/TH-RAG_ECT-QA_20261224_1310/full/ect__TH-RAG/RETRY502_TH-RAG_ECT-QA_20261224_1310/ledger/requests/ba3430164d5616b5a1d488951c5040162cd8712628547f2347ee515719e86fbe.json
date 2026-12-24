@@ -1,0 +1,61 @@
+{
+  "request_id": "ba3430164d5616b5a1d488951c5040162cd8712628547f2347ee515719e86fbe",
+  "item": "ectqa:local:base:54",
+  "branch": "topic_leasing_metrics",
+  "stage": "subtopic",
+  "fingerprint": "c477d7412c0b39b84e3a2c6f8e2891839c3d44fedb64da6678c2350f1ae298b4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 19 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Percentage\", \"Number\", \"Square Footage\", \"Dollar Amount\", \"Leasing Activity\", \"Leasing Spreads\", \"Average Rent\", \"Lease Volume\", \"Deal Count\", \"2020 Lease Expirations\", \"Leasing Pipeline\", \"Pipeline Size\", \"Pipeline Attrition\", \"Tenant Openings\", \"Opening Volume\", \"Tenant Openings (Prior Year)\", \"Leasing Velocity\", \"Lease Expirations\", \"Historical Comparison\"].\n2. Read the question in What were Iron Mountain Incorporated’s adjusted EBITDA, property acquisition details, and net lease adjusted leverage in 2022-q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nLeasing Metrics\n\nQuestion:\nWhat were Iron Mountain Incorporated’s adjusted EBITDA, property acquisition details, and net lease adjusted leverage in 2022-q3?\n\nAllowed subtopics:\n[\"Percentage\", \"Number\", \"Square Footage\", \"Dollar Amount\", \"Leasing Activity\", \"Leasing Spreads\", \"Average Rent\", \"Lease Volume\", \"Deal Count\", \"2020 Lease Expirations\", \"Leasing Pipeline\", \"Pipeline Size\", \"Pipeline Attrition\", \"Tenant Openings\", \"Opening Volume\", \"Tenant Openings (Prior Year)\", \"Leasing Velocity\", \"Lease Expirations\", \"Historical Comparison\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037920.2026572,
+  "status": "OK",
+  "request_tokens": 532,
+  "evidence_tokens": null,
+  "started_at": 1798037923.8595464,
+  "ended_at": 1798037927.4160192,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0ad9466ada18eb4c15adccfee3f053c8b1b1c332dc94400ec8",
+    "object": "chat.completion",
+    "created": 1798037926,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Dollar Amount\",\"Percentage\",\"Number\",\"Square Footage\",\"Leasing Activity\",\"Lease Volume\",\"Deal Count\",\"Leasing Pipeline\",\"Pipeline Size\",\"Historical Comparison\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 422,
+      "completion_tokens": 61,
+      "total_tokens": 483,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

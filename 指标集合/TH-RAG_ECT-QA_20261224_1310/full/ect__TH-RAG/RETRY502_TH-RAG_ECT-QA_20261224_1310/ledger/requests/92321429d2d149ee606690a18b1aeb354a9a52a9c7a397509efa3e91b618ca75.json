@@ -1,0 +1,61 @@
+{
+  "request_id": "92321429d2d149ee606690a18b1aeb354a9a52a9c7a397509efa3e91b618ca75",
+  "item": "ectqa:local:base:592",
+  "branch": "topic_financial_planning",
+  "stage": "subtopic",
+  "fingerprint": "477a6528216ff7fd5f9764c9ed913567132a1d5a6bf9549c3b6d83f4ac78a85b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Target\", \"Brand Revenue Target\", \"Capital Expenditure Target\", \"2021 Target Details\"].\n2. Read the question in Which year did Novonesis A/S have the highest expected growth capital expenditures?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Planning\n\nQuestion:\nWhich year did Novonesis A/S have the highest expected growth capital expenditures?\n\nAllowed subtopics:\n[\"Revenue Target\", \"Brand Revenue Target\", \"Capital Expenditure Target\", \"2021 Target Details\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050093.9351492,
+  "status": "OK",
+  "request_tokens": 369,
+  "evidence_tokens": null,
+  "started_at": 1798050095.486881,
+  "ended_at": 1798050097.4667811,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0cf9acd3fc9662b4ef2144bc9d42f7bb1d821a96cde5c4cb12",
+    "object": "chat.completion",
+    "created": 1798050097,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Capital Expenditure Target\",\"2021 Target Details\",\"Revenue Target\",\"Brand Revenue Target\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 238,
+      "completion_tokens": 47,
+      "total_tokens": 285,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

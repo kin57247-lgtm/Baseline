@@ -1,0 +1,63 @@
+{
+  "request_id": "45a87b9f54df8885fab4be843b5d8ac14180795240d0b70c2dcfc46a6f78f55d",
+  "item": "ectqa-HD US-2022-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "d135e9bfba35b08f1cbcd509c59fe098e0fa81a9bfc70d63f756f6991302442e",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n form of share repurchases. Computed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 45.6%, up from 44.7% in the second quarter of fiscal 2021. Now I'll comment on our guidance for fiscal 2022.\nAs you heard from Ted, we're very pleased with the strong performance we saw during the second quarter, which was in line with our expectations. Today, we are reaffirming our guidance for 2022. We expect sales growth and comp sales growth of approximately 3% for fiscal 2022. We expect comp sales to be stronger in the first half of the year than in the second half of the year.\nWe expect our fiscal 2022 operating margin to be approximately 15.4% for the year. And we expect mid-single digit percent growth in diluted earnings per share compared to fiscal 2021. We find ourselves in a unique environment with many cross-currents. We're operating in a broad-based inflationary environment not seen in four decades, while managing through constrained global supply chain conditions, all against a backdrop of monetary policy shifts intended to moderate demand.\nWe also see engaged and resilient homeowners who have strong balance sheets, consumer spending more time in their homes, and continued structural support for home improvement project demand. We feel confident that we will continue to manage with flexibility through a dynamic environment while growing faster than our market and delivering exceptional shareholder value. Thank you for your participation in today's call. And Christine, we are now ready for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798013697.584807,
+  "status": "OK",
+  "request_tokens": 912,
+  "evidence_tokens": null,
+  "started_at": 1798013697.584807,
+  "ended_at": 1798013705.7994084,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"return on invested capital\", \"was approximately\", \"45.6%\"],\n    \"sentence\": \"Computed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 45.6%, up from 44.7% in the second quarter of fiscal 2021.\",\n    \"subject\": {\n      \"subtopic\": \"Return on Invested Capital\",\n      \"main_topic\": \"Financial Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Financial Metric\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"return on invested capital\", \"up from\", \"44.7% in the second quarter of fiscal 2021\"],\n    \"sentence\": \"Computed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 45.6%, up from 44.7% in the second quarter of fiscal 2021.\",\n    \"subject\": {\n      \"subtopic\": \"Return on Invested Capital\",\n      \"main_topic\": \"Financial Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Historical Financial Metric\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"is reaffirming\", \"guidance for 2022\"],\n    \"sentence\": \"Today, we are reaffirming our guidance for 2022.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Fiscal Guidance\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects\", \"sales growth and comp sales growth of approximately 3% for fiscal 2022\"],\n    \"sentence\": \"We expect sales growth and comp sales growth of approximately 3% for fiscal 2022.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Sales Growth Guidance\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"comp sales\", \"will be stronger in\", \"the first half of the year than in the second half of the year\"],\n    \"sentence\": \"We expect comp sales to be stronger in the first half of the year than in the second half of the year.\",\n    \"subject\": {\n      \"subtopic\": \"Comparable Sales\",\n      \"main_topic\": \"Financial Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Seasonal Trend\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"fiscal 2022 operating margin\", \"is expected to be approximately\", \"15.4%\"],\n    \"sentence\": \"We expect our fiscal 2022 operating margin to be approximately 15.4% for the year.\",\n    \"subject\": {\n      \"subtopic\": \"Operating Margin\",\n      \"main_topic\": \"Financial Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Margin Guidance\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects\", \"mid-single digit percent growth in diluted earnings per share compared to fiscal 2021\"],\n    \"sentence\": \"And we expect mid-single digit percent growth in diluted earnings per share compared to fiscal 2021.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Earnings Per Share Guidance\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"is operating in\", \"a broad-based inflationary environment not seen in four decades\"],\n    \"sentence\": \"We're operating in a broad-based inflationary environment not seen in four decades, while managing through constrained global supply chain conditions, all against a backdrop of monetary policy shifts intended to moderate demand.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Inflationary Environment\",\n      \"main_topic\": \"Economy\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"is managing through\", \"constrained global supply chain conditions\"],\n    \"sentence\": \"We're operating in a broad-based inflationary environment not seen in four decades, while managing through constrained global supply chain conditions, all against a backdrop of monetary policy shifts intended to moderate demand.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Supply Chain Conditions\",\n      \"main_topic\": \"Economy\"\n    }\n  },\n  {\n    \"triple\": [\"homeowners\", \"have\", \"strong balance sheets\"],\n    \"sentence\": \"We also see engaged and resilient homeowners who have strong balance sheets, consumer spending more time in their homes, and continued structural support for home improvement project demand.\",\n    \"subject\": {\n      \"subtopic\": \"Homeowners\",\n      \"main_topic\": \"Consumers\"\n    },\n    \"object\": {\n      \"subtopic\": \"Balance Sheet Strength\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"will grow faster than\", \"our market\"],\n    \"sentence\": \"We feel confident that we will continue to manage with flexibility through a dynamic environment while growing faster than our market and delivering exceptional shareholder value.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Market Growth\",\n      \"main_topic\": \"Business\"\n    }\n  }\n]\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798013705,
+    "id": "20261223161457cf176f0a4e3d454a",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223161457cf176f0a4e3d454a",
+    "usage": {
+      "completion_tokens": 1265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1264
+      },
+      "prompt_tokens": 740,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2005
+    }
+  },
+  "finish_reason": "stop"
+}

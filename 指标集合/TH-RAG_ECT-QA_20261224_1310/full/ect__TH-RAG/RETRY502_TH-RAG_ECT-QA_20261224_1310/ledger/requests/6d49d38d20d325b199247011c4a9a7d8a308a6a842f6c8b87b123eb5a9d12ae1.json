@@ -1,0 +1,61 @@
+{
+  "request_id": "6d49d38d20d325b199247011c4a9a7d8a308a6a842f6c8b87b123eb5a9d12ae1",
+  "item": "ectqa:local:base:275",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "568fe39c38766d0b7aaee4a7be5fd6fa409f9b74dca77487d8d0559a4e89644f",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in Which company reported the highest non-GAAP earnings per share among Crocs, Inc., Cincinnati Financial Corporation, Markel Group Inc., and Prudential Financial, Inc. in 2021-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhich company reported the highest non-GAAP earnings per share among Crocs, Inc., Cincinnati Financial Corporation, Markel Group Inc., and Prudential Financial, Inc. in 2021-q4?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043744.2287908,
+  "status": "OK",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798043745.4213061,
+  "ended_at": 1798043747.3099942,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_06e238fe555125f867c319b7d49e33afcacd33cf1a6874b857",
+    "object": "chat.completion",
+    "created": 1798043747,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 33,
+      "total_tokens": 299,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,63 @@
+{
+  "request_id": "de7c0ac32b836591c59092c0e4d07600c4d7b2e0b284d69102a5d993140ae131",
+  "item": "ectqa-IRM-2023-q1-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "09c29cbe80b84aae066844cbd75780fd38671775175bbe0d9bb0a0680f69c2c6",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n stabilizing. Given the current environment that Bill described, we are planning for ALM revenue to be consistent in the second quarter with the first quarter. And with the pipeline activity we are seeing, we are well-positioned for improving trends in the back half of the year, driven by volume and new bookings.\nIn particular, our OEM business is developing well with the team growing our pipeline and delivering key new wins. For example, we recently signed a deal with one of the largest technology end-user device manufacturers to partner with them in the decommissioning needs of their customers. Turning to capital. In the first quarter, we invested $302 million, of which $274 million was growth and $28 million was recurring.\nTurning to the balance sheet. With strong EBITDA performance, we ended the quarter with net lease-adjusted leverage of 5.1 times, reflecting a significant improvement from last year, this marks our lowest leverage level since 2017. We expect to operate within our target leverage range, which is four and a half to five and a half times. Our board of directors declared our quarterly dividend of $0.62 per share to be paid in early July.\nOn a trailing four-quarter basis, our payout ratio is now 64%, settling into our long-term target range of low to mid-60s percent. Now turning to our outlook. With strong performance in the quarter, we are well on track for the year, and we are pleased to reiterate our full-year guidance. For the second quarter, we expect revenue of approximately $1.35 billion, adjusted EBITDA of approximately $475 million, AFFO of approximately $270 million, and AFFO per share of approximately $0.92.\nIn summary, our team is executing well on our Matterhorn growth initiatives. We are investing in our business. We remain focused on driving increased levels of cross-selling and exceeding the expectations of our customers. I would like to take this opportunity to thank our entire team for their continued dedication and commitment to Iron Mountain and our customers.\nWith that, operator, would you please open the line for Q&A.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798019242.9881794,
+  "status": "OK",
+  "request_tokens": 1020,
+  "evidence_tokens": null,
+  "started_at": 1798019242.9881794,
+  "ended_at": 1798019252.96959,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"Iron Mountain\", \"plans for ALM revenue to be consistent in\", \"second quarter\"],\n    \"sentence\": \"Given the current environment that Bill described, we are planning for ALM revenue to be consistent in the second quarter with the first quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"ALM Revenue Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"recently signed a deal with\", \"one of the largest technology end-user device manufacturers\"],\n    \"sentence\": \"For example, we recently signed a deal with one of the largest technology end-user device manufacturers to partner with them in the decommissioning needs of their customers.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Technology Device Manufacturer\",\n      \"main_topic\": \"Business Partner\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"invested $302 million in\", \"the first quarter\"],\n    \"sentence\": \"In the first quarter, we invested $302 million, of which $274 million was growth and $28 million was recurring.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Investment\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"ended the quarter with net lease-adjusted leverage of\", \"5.1 times\"],\n    \"sentence\": \"With strong EBITDA performance, we ended the quarter with net lease-adjusted leverage of 5.1 times, reflecting a significant improvement from last year, this marks our lowest leverage level since 2017.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Net Lease-Adjusted Leverage\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"expects to operate within target leverage range of\", \"four and a half to five and a half times\"],\n    \"sentence\": \"We expect to operate within our target leverage range, which is four and a half to five and a half times.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Target Leverage Range\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain's board of directors\", \"declared quarterly dividend of\", \"$0.62 per share\"],\n    \"sentence\": \"Our board of directors declared our quarterly dividend of $0.62 per share to be paid in early July.\",\n    \"subject\": {\n      \"subtopic\": \"Board of Directors\",\n      \"main_topic\": \"Corporate Governance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Quarterly Dividend\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"has trailing four-quarter payout ratio of\", \"64%\"],\n    \"sentence\": \"On a trailing four-quarter basis, our payout ratio is now 64%, settling into our long-term target range of low to mid-60s percent.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Payout Ratio\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"reiterated\", \"full-year guidance\"],\n    \"sentence\": \"With strong performance in the quarter, we are well on track for the year, and we are pleased to reiterate our full-year guidance.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Full-Year Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"expects second quarter revenue of approximately\", \"$1.35 billion\"],\n    \"sentence\": \"For the second quarter, we expect revenue of approximately $1.35 billion, adjusted EBITDA of approximately $475 million, AFFO of approximately $270 million, and AFFO per share of approximately $0.92.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Second Quarter Revenue Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"expects second quarter adjusted EBITDA of approximately\", \"$475 million\"],\n    \"sentence\": \"For the second quarter, we expect revenue of approximately $1.35 billion, adjusted EBITDA of approximately $475 million, AFFO of approximately $270 million, and AFFO per share of approximately $0.92.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Adjusted EBITDA Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"expects second quarter AFFO of approximately\", \"$270 million\"],\n    \"sentence\": \"For the second quarter, we expect revenue of approximately $1.35 billion, adjusted EBITDA of approximately $475 million, AFFO of approximately $270 million, and AFFO per share of approximately $0.92.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"AFFO Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"expects second quarter AFFO per share of approximately\", \"$0.92\"],\n    \"sentence\": \"For the second quarter, we expect revenue of approximately $1.35 billion, adjusted EBITDA of approximately $475 million, AFFO of approximately $270 million, and AFFO per share of approximately $0.92.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"AFFO Per Share Guidance\",\n      \"main_topic\": \"Financial Guidance\"\n    }\n  },\n  {\n    \"triple\": [\"Iron Mountain\", \"is executing well on\", \"Matterhorn growth initiatives\"],\n    \"sentence\": \"In summary, our team is executing well on our Matterhorn growth initiatives.\",\n    \"subject\": {\n      \"subtopic\": \"Iron Mountain\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Matterhorn Growth Initiatives\",\n      \"main_topic\": \"Corporate Strategy\"\n    }\n  }\n]\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798019253,
+    "id": "20261223174723f6e6218211704ab0",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223174723f6e6218211704ab0",
+    "usage": {
+      "completion_tokens": 1538,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1537
+      },
+      "prompt_tokens": 849,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2387
+    }
+  },
+  "finish_reason": "stop"
+}

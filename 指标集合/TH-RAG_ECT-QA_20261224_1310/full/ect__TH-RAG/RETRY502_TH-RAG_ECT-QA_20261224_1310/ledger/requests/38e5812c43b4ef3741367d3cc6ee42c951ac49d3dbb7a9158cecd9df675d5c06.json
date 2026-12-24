@@ -1,0 +1,61 @@
+{
+  "request_id": "38e5812c43b4ef3741367d3cc6ee42c951ac49d3dbb7a9158cecd9df675d5c06",
+  "item": "ectqa:local:base:578",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "e3e7e5b8d7b074377d137c8ccf03dd01111ed0d71e560f93c211d123c3d1af25",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What was Iron Mountain Incorporated's AFFO per share in each quarter from Q3 2020 to Q1 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat was Iron Mountain Incorporated's AFFO per share in each quarter from Q3 2020 to Q1 2021?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798049263.6337485,
+  "status": "OK",
+  "request_tokens": 369,
+  "evidence_tokens": null,
+  "started_at": 1798049289.0854776,
+  "ended_at": 1798049292.676343,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0cd5c222875039f50917e16c8c502ccb19f21a48f1648bf979",
+    "object": "chat.completion",
+    "created": 1798049292,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"AFFO per Share\",\"Earnings Guidance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 238,
+      "completion_tokens": 36,
+      "total_tokens": 274,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

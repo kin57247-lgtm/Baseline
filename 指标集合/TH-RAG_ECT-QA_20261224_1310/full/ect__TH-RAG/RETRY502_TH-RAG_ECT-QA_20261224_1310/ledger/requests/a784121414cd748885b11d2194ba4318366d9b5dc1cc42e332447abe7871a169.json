@@ -1,0 +1,61 @@
+{
+  "request_id": "a784121414cd748885b11d2194ba4318366d9b5dc1cc42e332447abe7871a169",
+  "item": "ectqa:local:base:619",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "a1d78c10287aa69299da3859bbd4d9b4a483ae8bc4d6c6cfee849c1415890f52",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What was Western Digital Corporation's non-GAAP earnings per share in each quarter from 2022 Q1 to Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat was Western Digital Corporation's non-GAAP earnings per share in each quarter from 2022 Q1 to Q3?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050955.1000078,
+  "status": "OK",
+  "request_tokens": 367,
+  "evidence_tokens": null,
+  "started_at": 1798050956.9269197,
+  "ended_at": 1798050958.4999416,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0514dfe131c038111209f9e5bb0cdb116e25a5c8e95ded0d6e",
+    "object": "chat.completion",
+    "created": 1798050958,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 236,
+      "completion_tokens": 31,
+      "total_tokens": 267,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

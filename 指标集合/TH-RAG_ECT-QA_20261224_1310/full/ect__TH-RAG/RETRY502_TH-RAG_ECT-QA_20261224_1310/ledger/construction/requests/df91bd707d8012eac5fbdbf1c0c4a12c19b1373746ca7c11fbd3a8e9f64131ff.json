@@ -1,0 +1,64 @@
+{
+  "request_id": "df91bd707d8012eac5fbdbf1c0c4a12c19b1373746ca7c11fbd3a8e9f64131ff",
+  "item": "ectqa-ADSK US-2023-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "0f8c34d37518062f67c636a6387fe54fb718180b7b6fa6b2ba841194e61cff98",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n seat that proves passenger comfort and safety while reducing the weight and number of parts. Using Autodesk design tools like Alias Conceptual Design and Fusion 360 design, it was able to redefine the seat design with thinner seat sections and improved comfort and safety.\nFusion 360's commercial subscribers grew steadily, ending the quarter with 205,000 subscribers, and demand for our new extensions, including machining, generative design, and nesting and fabrication continuing to grow at an exceptional pace. In education, engineering students are using Fusion 360 to learn the skills of the future in institutions like Grwp Llandrillo Menai, the largest further education college group in Wales. Students there are applying their studies to benefit local industry partners and businesses. For example, students recently used Fusion 360's cloud-based data management and advanced 3D machining to help a local RV manufacturer improve its output by about 50%.\nThe college is now planning to integrate Fusion 360 across its 11 campuses due to its ease of use, modern user interface, accessibility across devices, and ability to collaborate on team projects and share data. And finally, we continue to bring more users into our ecosystem through business model innovation and license compliance initiatives. When one of our EMEA customers realized that some usage from its international offices was noncompliant, it needed time and data to better understand its users before purchasing subscriptions. By purchasing our first-ever 100,000-pack of Flex tokens, the customer gained instant access to Autodesk's portfolio of products and usage data to make informed decisions on its future subscription purchases while also opening up new competitive opportunities for Autodesk.\nDuring the quarter, we closed seven deals over $500,000 with our license compliance initiatives, three of which were over $1 million. Flex and Premium are also helping customers transition from multiuser to named user contracts. A leading supplier of concrete formwork and scaffolding systems in Europe has been unifying internally around BIM to accelerate its digital transformation. It added Premium plan to its transitions and named trade-ins to centralize software management, enable user-based analytics and license optimization and benefit from single sign-on security.\nIt can also purchase Flex token to cover its occasional user needs. Let me finish where I started. Strong demand and robust competitive performance delivered excellent Q2 results. Our subscription business continues to demonstrate its growth potential and resilience.\nBy accelerating the convergence of workflows within and between the industries we serve, we are accelerating the digital transformation of our customers and creating broader and deeper partnerships with them. And by moving from products to platforms and capabilities and bringing those capabilities to any device anywhere through the cloud, we are expanding our opportunity horizon. Look for us to talk more about that over the coming weeks, months, and years. We look forward to seeing many of you at Autodesk University in a few weeks.\nOperator, we would now like to open the call for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798017518.1653783,
+  "status": "OK",
+  "request_tokens": 1173,
+  "evidence_tokens": null,
+  "started_at": 1798017518.1653783,
+  "ended_at": 1798017528.6855707,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"Autodesk design tools like Alias Conceptual Design and Fusion 360\", \"enabled redefinition of\", \"a seat design with thinner sections, improved comfort and safety\"],\n    \"sentence\": \"Using Autodesk design tools like Alias Conceptual Design and Fusion 360 design, it was able to redefine the seat design with thinner seat sections and improved comfort and safety.\",\n    \"subject\": {\n      \"subtopic\": \"Design Software\",\n      \"main_topic\": \"Autodesk Products\"\n    },\n    \"object\": {\n      \"subtopic\": \"Seat Design\",\n      \"main_topic\": \"Product Engineering\"\n    }\n  },\n  {\n    \"triple\": [\"Fusion 360\", \"had\", \"205,000 commercial subscribers at end of quarter\"],\n    \"sentence\": \"Fusion 360's commercial subscribers grew steadily, ending the quarter with 205,000 subscribers.\",\n    \"subject\": {\n      \"subtopic\": \"Design Software\",\n      \"main_topic\": \"Autodesk Products\"\n    },\n    \"object\": {\n      \"subtopic\": \"Subscriber Count\",\n      \"main_topic\": \"Business Metrics\"\n    }\n  },\n  {\n    \"triple\": [\"Engineering students at Grwp Llandrillo Menai\", \"are using\", \"Fusion 360\"],\n    \"sentence\": \"In education, engineering students are using Fusion 360 to learn the skills of the future in institutions like Grwp Llandrillo Menai, the largest further education college group in Wales.\",\n    \"subject\": {\n      \"subtopic\": \"Engineering Students\",\n      \"main_topic\": \"Education\"\n    },\n    \"object\": {\n      \"subtopic\": \"Design Software\",\n      \"main_topic\": \"Autodesk Products\"\n    }\n  },\n  {\n    \"triple\": [\"Grwp Llandrillo Menai\", \"is\", \"the largest further education college group in Wales\"],\n    \"sentence\": \"In education, engineering students are using Fusion 360 to learn the skills of the future in institutions like Grwp Llandrillo Menai, the largest further education college group in Wales.\",\n    \"subject\": {\n      \"subtopic\": \"Further Education College Group\",\n      \"main_topic\": \"Education\"\n    },\n    \"object\": {\n      \"subtopic\": \"Institution Ranking\",\n      \"main_topic\": \"Education\"\n    }\n  },\n  {\n    \"triple\": [\"Students at Grwp Llandrillo Menai\", \"helped improve output by about 50% for\", \"a local RV manufacturer\"],\n    \"sentence\": \"Students recently used Fusion 360's cloud-based data management and advanced 3D machining to help a local RV manufacturer improve its output by about 50%.\",\n    \"subject\": {\n      \"subtopic\": \"Engineering Students\",\n      \"main_topic\": \"Education\"\n    },\n    \"object\": {\n      \"subtopic\": \"RV Manufacturer\",\n      \"main_topic\": \"Manufacturing\"\n    }\n  },\n  {\n    \"triple\": [\"Grwp Llandrillo Menai\", \"is planning to integrate Fusion 360 across\", \"11 campuses\"],\n    \"sentence\": \"The college is now planning to integrate Fusion 360 across its 11 campuses due to its ease of use, modern user interface, accessibility across devices, and ability to collaborate on team projects and share data.\",\n    \"subject\": {\n      \"subtopic\": \"Further Education College Group\",\n      \"main_topic\": \"Education\"\n    },\n    \"object\": {\n      \"subtopic\": \"Campuses\",\n      \"main_topic\": \"Education\"\n    }\n  },\n  {\n    \"triple\": [\"An EMEA customer\", \"purchased\", \"Autodesk's first-ever 100,000-pack of Flex tokens\"],\n    \"sentence\": \"By purchasing our first-ever 100,000-pack of Flex tokens, the customer gained instant access to Autodesk's portfolio of products and usage data.\",\n    \"subject\": {\n      \"subtopic\": \"EMEA Customer\",\n      \"main_topic\": \"Autodesk Customers\"\n    },\n    \"object\": {\n      \"subtopic\": \"Flex Tokens\",\n      \"main_topic\": \"Autodesk Products\"\n    }\n  },\n  {\n    \"triple\": [\"Autodesk\", \"closed\", \"seven deals over $500,000 with license compliance initiatives during the quarter\"],\n    \"sentence\": \"During the quarter, we closed seven deals over $500,000 with our license compliance initiatives, three of which were over $1 million.\",\n    \"subject\": {\n      \"subtopic\": \"Autodesk\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"License Compliance Deals\",\n      \"main_topic\": \"Business Metrics\"\n    }\n  },\n  {\n    \"triple\": [\"A leading supplier of concrete formwork and scaffolding systems in Europe\", \"added\", \"Premium plan and named trade-ins to centralize software management\"],\n    \"sentence\": \"It added Premium plan to its transitions and named trade-ins to centralize software management, enable user-based analytics and license optimization and benefit from single sign-on security.\",\n    \"subject\": {\n      \"subtopic\": \"Formwork and Scaffolding Supplier\",\n      \"main_topic\": \"Autodesk Customers\"\n    },\n    \"object\": {\n      \"subtopic\": \"Premium Plan\",\n      \"main_topic\": \"Autodesk Products\"\n    }\n  },\n  {\n    \"triple\": [\"A leading supplier of concrete formwork and scaffolding systems in Europe\", \"can purchase Flex tokens to cover\", \"occasional user needs\"],\n    \"sentence\": \"It can also purchase Flex token to cover its occasional user needs.\",\n    \"subject\": {\n      \"subtopic\": \"Formwork and Scaffolding Supplier\",\n      \"main_topic\": \"Autodesk Customers\"\n    },\n    \"object\": {\n      \"subtopic\": \"Flex Tokens\",\n      \"main_topic\": \"Autodesk Products\"\n    }\n  },\n  {\n    \"triple\": [\"Autodesk\", \"delivered\", \"excellent Q2 results through strong demand and robust competitive performance\"],\n    \"sentence\": \"Strong demand and robust competitive performance delivered excellent Q2 results.\",\n    \"subject\": {\n      \"subtopic\": \"Autodesk\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Quarterly Results\",\n      \"main_topic\": \"Business Metrics\"\n    }\n  }\n]\n```",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798017528,
+    "id": "202612231718386999a23b78214fbe",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612231718386999a23b78214fbe",
+    "usage": {
+      "completion_tokens": 1335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 996,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2331
+    }
+  },
+  "finish_reason": "stop"
+}

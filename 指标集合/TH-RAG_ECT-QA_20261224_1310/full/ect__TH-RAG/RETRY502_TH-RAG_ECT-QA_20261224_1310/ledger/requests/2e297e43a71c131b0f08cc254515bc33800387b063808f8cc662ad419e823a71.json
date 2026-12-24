@@ -1,0 +1,61 @@
+{
+  "request_id": "2e297e43a71c131b0f08cc254515bc33800387b063808f8cc662ad419e823a71",
+  "item": "ectqa:local:base:188",
+  "branch": "topic_pandemic_impact",
+  "stage": "subtopic",
+  "fingerprint": "1af6881f784d2661dfa45425334945458056d9bd355904568c27a3210beef069",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Mortality Impact\", \"COVID-19 Operating Costs\", \"COVID-19 Claims\", \"Pandemic Mortality Sensitivity\", \"COVID-19 Fatalities\", \"Fatality Count\", \"Operating Income Sensitivity\"].\n2. Read the question in What were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2021-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPandemic Impact\n\nQuestion:\nWhat were Yum China’s system sales growth, KFC same-store sales growth, average ticket growth, net income, adjusted net income, and the impact of COVID-19 in 2021-Q1?\n\nAllowed subtopics:\n[\"Mortality Impact\", \"COVID-19 Operating Costs\", \"COVID-19 Claims\", \"Pandemic Mortality Sensitivity\", \"COVID-19 Fatalities\", \"Fatality Count\", \"Operating Income Sensitivity\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042031.2011523,
+  "status": "OK",
+  "request_tokens": 466,
+  "evidence_tokens": null,
+  "started_at": 1798042035.4906375,
+  "ended_at": 1798042038.2570415,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0b987fcada8c7b8066293be2bba760acdc607a706791d514e5",
+    "object": "chat.completion",
+    "created": 1798042038,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Mortality Impact\",\"COVID-19 Operating Costs\",\"COVID-19 Claims\",\"Pandemic Mortality Sensitivity\",\"COVID-19 Fatalities\",\"Fatality Count\",\"Operating Income Sensitivity\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 335,
+      "completion_tokens": 65,
+      "total_tokens": 400,
+      "completion_tokens_details": {
+        "reasoning_tokens": 23
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

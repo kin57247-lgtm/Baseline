@@ -1,0 +1,61 @@
+{
+  "request_id": "230efa55dbe018975d5f3e64bde6b335682ccfdeca73879f018c56217ddcf23b",
+  "item": "ectqa:local:base:51",
+  "branch": "topic_capital_investment",
+  "stage": "subtopic",
+  "fingerprint": "2ec6657a9203e3b5598c5d9642b603c34f1756b17b6b7dc5e2de52e07bb4af2f",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 5 and 5 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Low Carbon Projects\", \"Los Angeles Refinery Project\", \"Emerging Opportunities Projects\", \"Traditional Refining Projects\", \"Marketing Projects\"].\n2. Read the question in What were Yum China's store openings target, capital expenditures, and investment plans in 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 5 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCapital Investment\n\nQuestion:\nWhat were Yum China's store openings target, capital expenditures, and investment plans in 2018?\n\nAllowed subtopics:\n[\"Low Carbon Projects\", \"Los Angeles Refinery Project\", \"Emerging Opportunities Projects\", \"Traditional Refining Projects\", \"Marketing Projects\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037862.426389,
+  "status": "OK",
+  "request_tokens": 389,
+  "evidence_tokens": null,
+  "started_at": 1798037862.4283962,
+  "ended_at": 1798037864.5886974,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0faf87b797be1bc3345dbf3a2c13e904bc2fd94390bbc244a7",
+    "object": "chat.completion",
+    "created": 1798037864,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Low Carbon Projects\",\"Los Angeles Refinery Project\",\"Emerging Opportunities Projects\",\"Traditional Refining Projects\",\"Marketing Projects\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 281,
+      "completion_tokens": 65,
+      "total_tokens": 346,
+      "completion_tokens_details": {
+        "reasoning_tokens": 37
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

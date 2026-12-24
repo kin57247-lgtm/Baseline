@@ -1,0 +1,61 @@
+{
+  "request_id": "1c03b2a6604a41b7669170926c29731d3172c8c50b696d71bf8b5949666a203b",
+  "item": "ectqa:local:base:634",
+  "branch": "topic_reporting_period",
+  "stage": "subtopic",
+  "fingerprint": "ac086268d8e72561eea5eff0b3d197e0071435dc2691fba77c1459aa68648154",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in In which quarter before 2020 Q4 did Iron Mountain Incorporated report the highest AFFO?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nIn which quarter before 2020 Q4 did Iron Mountain Incorporated report the highest AFFO?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798051476.2985837,
+  "status": "OK",
+  "request_tokens": 347,
+  "evidence_tokens": null,
+  "started_at": 1798051480.3549411,
+  "ended_at": 1798051482.1813407,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_006e584d9fe6a27b6bf2f839fc1e2b4f6c4a8a2321cad9ee53",
+    "object": "chat.completion",
+    "created": 1798051482,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"First Quarter 2022\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 216,
+      "completion_tokens": 31,
+      "total_tokens": 247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

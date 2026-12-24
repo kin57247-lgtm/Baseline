@@ -1,0 +1,61 @@
+{
+  "request_id": "9b782da8e5e1c65174e9f46dc64fb467f0e341252e4a96486ca71f16a362a71e",
+  "item": "ectqa:local:base:327",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "226645c85c2d1cdbdf2e1f44744ebe5d3b5ad551276446373eb09288c5ff5723",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in Which quarter did Realty Income Corporation achieve the highest AFFO per share before 2021-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhich quarter did Realty Income Corporation achieve the highest AFFO per share before 2021-Q1?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044612.2076626,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798044616.3566854,
+  "ended_at": 1798044619.0115104,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04d25fc337bfcb787e55c0cc03a9005e9915f1f26f17ff23bb",
+    "object": "chat.completion",
+    "created": 1798044619,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"AFFO per Share\",\"Earnings Guidance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 55,
+      "total_tokens": 281,
+      "completion_tokens_details": {
+        "reasoning_tokens": 41
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

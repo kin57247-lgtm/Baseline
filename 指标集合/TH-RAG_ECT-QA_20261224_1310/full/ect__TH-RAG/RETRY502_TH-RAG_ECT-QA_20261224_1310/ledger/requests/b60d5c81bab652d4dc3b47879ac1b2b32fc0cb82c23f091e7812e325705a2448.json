@@ -1,0 +1,61 @@
+{
+  "request_id": "b60d5c81bab652d4dc3b47879ac1b2b32fc0cb82c23f091e7812e325705a2448",
+  "item": "ectqa:local:base:87",
+  "branch": "topic_epam_systems",
+  "stage": "subtopic",
+  "fingerprint": "45950b5e96032b3a14ee2ee489c0327d631c8982e26e3b47c12c12cb143ebcb9",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\"].\n2. Read the question in What was EPAM Systems Inc.'s GAAP effective tax rate in each quarter of 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEPAM Systems\n\nQuestion:\nWhat was EPAM Systems Inc.'s GAAP effective tax rate in each quarter of 2018?\n\nAllowed subtopics:\n[\"Company\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798038601.2152934,
+  "status": "OK",
+  "request_tokens": 344,
+  "evidence_tokens": null,
+  "started_at": 1798038602.7584682,
+  "ended_at": 1798038604.6858685,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0f40bc4b5946448a4c56628f6de01e2c0edb9da3d8c6bbed32",
+    "object": "chat.completion",
+    "created": 1798038604,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 213,
+      "completion_tokens": 23,
+      "total_tokens": 236,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

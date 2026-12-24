@@ -1,0 +1,61 @@
+{
+  "request_id": "3b2db4a8a08bdc224a183d01484a35e305c8f3b166da7c17748a74340d8193e2",
+  "item": "ectqa:local:base:15",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "535ea3c52b76305b6ad6546c1d1f30c49e62af4e2248b524d21f5f4010c2b97c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in In which quarter before 2021-Q1 did EPAM Systems Inc. record the highest Non-GAAP income from operations as a percentage of revenue?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nIn which quarter before 2021-Q1 did EPAM Systems Inc. record the highest Non-GAAP income from operations as a percentage of revenue?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037193.6867547,
+  "status": "OK",
+  "request_tokens": 480,
+  "evidence_tokens": null,
+  "started_at": 1798037198.2434473,
+  "ended_at": 1798037201.2345152,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04790fae5b5119639011b751d0811e88934467e7a4216f1e3b",
+    "object": "chat.completion",
+    "created": 1798037200,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Sales\",\"Revenue Share\",\"Product Revenue\",\"Direct Revenue\",\"Subscription Revenue\",\"Non-Advertising Revenue\",\"AEC Revenue\",\"Manufacturing Revenue\",\"Wholesale Sales\",\"Wholesale Business\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 349,
+      "completion_tokens": 67,
+      "total_tokens": 416,
+      "completion_tokens_details": {
+        "reasoning_tokens": 28
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

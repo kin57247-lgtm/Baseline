@@ -1,0 +1,40 @@
+{
+  "request_id": "d11cf8825774aad0bb6bee1480513943f060d7335074ed46524877f0ebb9d1fc",
+  "item": "ectqa:local:base:202",
+  "branch": "topic_insurance_financials",
+  "stage": "subtopic",
+  "fingerprint": "53f63162bdd0573d92f4b883ca54700e5ab5618754b04cc2fda6b9c1e903efa4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Growth Rate\", \"Combined Ratio\", \"Premium Volume\", \"Loss Ratio\"].\n2. Read the question in What were Prudential Financial, Inc.’s expected effective tax rate normalization, asset management fees, and pre-tax adjusted operating income in 2019-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nInsurance Financials\n\nQuestion:\nWhat were Prudential Financial, Inc.’s expected effective tax rate normalization, asset management fees, and pre-tax adjusted operating income in 2019-Q4?\n\nAllowed subtopics:\n[\"Growth Rate\", \"Combined Ratio\", \"Premium Volume\", \"Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042353.9086435,
+  "status": "HTTP_ERROR",
+  "request_tokens": 392,
+  "evidence_tokens": null,
+  "started_at": 1798042356.2481563,
+  "ended_at": 1798042360.24562,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "534b36df53acbe9ba348d99e46cd3dcf63a626558a39b2d65f9a33da02138fbb",
+  "item": "ectqa:local:base:518",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "28f7b81f27924daddaea0a8a10e82fc1f94c9e4c6fd9e28586972de9da6e411a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in Which quarter did Vici Properties Inc. have the highest AFFO per share from 2022-Q1 to 2023-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhich quarter did Vici Properties Inc. have the highest AFFO per share from 2022-Q1 to 2023-Q1?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048288.8796175,
+  "status": "OK",
+  "request_tokens": 415,
+  "evidence_tokens": null,
+  "started_at": 1798048290.7698514,
+  "ended_at": 1798048292.6759539,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08369f5c918e5cfc7110c0b2d8dd14abea5c5c64ba664db7bc",
+    "object": "chat.completion",
+    "created": 1798048292,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth\",\"Operating Margin\",\"Revenue\",\"Operating Profit\",\"Sales Target\",\"User Growth\",\"User Metrics\",\"Operating Loss Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 284,
+      "completion_tokens": 48,
+      "total_tokens": 332,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

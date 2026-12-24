@@ -1,0 +1,61 @@
+{
+  "request_id": "3bccfb66bbc24466adf45fbd0c2b0118d5a9dc21fa32e16c42eda5641ebd3f84",
+  "item": "ectqa:local:base:51",
+  "branch": "topic_business_expansion",
+  "stage": "subtopic",
+  "fingerprint": "4770cd9a9b1bb894d7f2bb48684028b0e6f60a05be5456fdb3d2d9383f58c44d",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 10 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Store Openings\", \"Store Count\", \"New Store Openings\", \"Store Opening\", \"Geographic Markets\", \"Store Milestone\", \"Market Expansion Opportunity\", \"Store Model Pilot\", \"Coffee Brand Expansion\", \"Platform Formation\"].\n2. Read the question in What were Yum China's store openings target, capital expenditures, and investment plans in 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBusiness Expansion\n\nQuestion:\nWhat were Yum China's store openings target, capital expenditures, and investment plans in 2018?\n\nAllowed subtopics:\n[\"Store Openings\", \"Store Count\", \"New Store Openings\", \"Store Opening\", \"Geographic Markets\", \"Store Milestone\", \"Market Expansion Opportunity\", \"Store Model Pilot\", \"Coffee Brand Expansion\", \"Platform Formation\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037855.921727,
+  "status": "OK",
+  "request_tokens": 429,
+  "evidence_tokens": null,
+  "started_at": 1798037859.5424097,
+  "ended_at": 1798037862.4173744,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_01ab8b2dce6733c8e5cdc8998ac3b200a12e90110f910eb736",
+    "object": "chat.completion",
+    "created": 1798037861,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Store Openings\",\"Store Count\",\"New Store Openings\",\"Store Opening\",\"Geographic Markets\",\"Store Milestone\",\"Market Expansion Opportunity\",\"Store Model Pilot\",\"Coffee Brand Expansion\",\"Platform Formation\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 298,
+      "completion_tokens": 69,
+      "total_tokens": 367,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

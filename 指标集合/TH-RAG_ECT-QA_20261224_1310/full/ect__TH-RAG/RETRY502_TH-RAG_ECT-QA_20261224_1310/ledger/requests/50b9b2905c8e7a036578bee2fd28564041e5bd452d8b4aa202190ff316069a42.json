@@ -1,0 +1,40 @@
+{
+  "request_id": "50b9b2905c8e7a036578bee2fd28564041e5bd452d8b4aa202190ff316069a42",
+  "item": "ectqa:local:base:98",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "2ac38ff52389d4357cae9496636d641a1706e01cce85bd60e166effc9c28de56",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What were Crocs, Inc.'s e-commerce growth, earnings per share, and non-GAAP EPS in 2018-q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat were Crocs, Inc.'s e-commerce growth, earnings per share, and non-GAAP EPS in 2018-q2?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798039064.7103527,
+  "status": "HTTP_ERROR",
+  "request_tokens": 373,
+  "evidence_tokens": null,
+  "started_at": 1798039080.1245039,
+  "ended_at": 1798039093.014334,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

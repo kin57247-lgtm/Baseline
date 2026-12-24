@@ -1,0 +1,414 @@
+diff --git a/config.py b/config.py
+index b0b2654..d593a93 100644
+--- a/config.py
++++ b/config.py
+@@ -8,8 +8,9 @@ from pathlib import Path
+ from typing import Any
+ 
+ from dotenv import load_dotenv
++import complextr
+ 
+-load_dotenv()
++load_dotenv(Path(__file__).resolve().with_name('.env'))
+ 
+ 
+ class THRAGConfig:
+@@ -75,6 +76,10 @@ class THRAGConfig:
+         self.enable_cache = os.getenv("ENABLE_CACHE", "true").lower() == "true"
+         self.cache_ttl = int(os.getenv("CACHE_TTL", "3600"))
+ 
++        if self.dataset_name == complextr.DATASET:
++            import complextr_api
++            complextr_api.configure(self)
++
+     def _ensure_directories(self) -> None:
+         for path in [
+             self.data_dir,
+@@ -94,9 +99,12 @@ class THRAGConfig:
+         return name
+ 
+     def get_dataset_dir(self, dataset_name: str | None = None) -> Path:
+-        return self.data_dir / self._require_dataset_name(dataset_name)
++        name = self._require_dataset_name(dataset_name)
++        return complextr.DATA if name == complextr.DATASET else self.data_dir / name
+ 
+     def get_input_file(self, dataset_name: str | None = None) -> Path:
++        if self._require_dataset_name(dataset_name) == complextr.DATASET:
++            return complextr.DATA / "windows.jsonl"
+         return self.get_dataset_dir(dataset_name) / "contexts.txt"
+ 
+     def get_contexts_file(self, dataset_name: str | None = None) -> Path:
+@@ -106,6 +114,8 @@ class THRAGConfig:
+         return self.get_dataset_dir(dataset_name) / "qa.json"
+ 
+     def get_questions_file(self, dataset_name: str | None = None) -> Path:
++        if self._require_dataset_name(dataset_name) == complextr.DATASET:
++            return complextr.DATA / "queries.jsonl"
+         return self.get_qa_file(dataset_name)
+ 
+     def get_graph_json_file(self, dataset_name: str | None = None) -> Path:
+@@ -183,7 +193,9 @@ class THRAGConfig:
+             for item in self.data_dir.iterdir()
+             if item.is_dir() and (item / "contexts.txt").exists()
+         ]
+-        return sorted(datasets)
++        if all((complextr.DATA / name).is_file() for name in complextr.SHA256):
++            datasets.append(complextr.DATASET)
++        return sorted(set(datasets))
+ 
+     def list_indexed_datasets(self) -> list[str]:
+         datasets: set[str] = set()
+diff --git a/index/edge_embedding.py b/index/edge_embedding.py
+index 33930ad..2f76e6b 100644
+--- a/index/edge_embedding.py
++++ b/index/edge_embedding.py
+@@ -70,12 +70,13 @@ class EdgeEmbedderFAISS:
+         payload_path: str,
+         client: OpenAI | None = None,
+     ) -> None:
+-        if not openai_api_key:
++        self.local_bge = embedding_model == "BAAI/bge-m3"
++        if not self.local_bge and not openai_api_key:
+             raise ValueError("OPENAI_API_KEY must be configured before building embeddings.")
+ 
+         self.graph = nx.read_gexf(gexf_path)
+         self.embedding_model = embedding_model
+-        self.client = client or OpenAI(api_key=openai_api_key)
++        self.client = None if self.local_bge else (client or OpenAI(api_key=openai_api_key))
+         self.index_path = str(index_path)
+         self.payload_path = str(payload_path)
+         self.sent2chunk = build_sent2chunk(json_path)
+@@ -119,6 +120,9 @@ class EdgeEmbedderFAISS:
+         return records
+ 
+     def _embed(self, text: str) -> np.ndarray:
++        if self.local_bge:
++            from index.bge_m3 import encode
++            return encode([text])[0]
+         response = self.client.embeddings.create(input=[text], model=self.embedding_model)
+         embedding = np.array(response.data[0].embedding, dtype="float32")
+         norm = np.linalg.norm(embedding)
+@@ -128,6 +132,18 @@ class EdgeEmbedderFAISS:
+         if not self.edge_records:
+             raise ValueError("No predicate-edge sentences were found in the graph.")
+ 
++        if self.local_bge:
++            from index.bge_m3 import encode
++            self.index = faiss.IndexFlatIP(1024)
++            for pos in range(0, len(self.edge_records), 16):
++                batch = self.edge_records[pos:pos + 16]
++                self.index.add(encode([item["sentence"] for item in batch]))
++            self.payloads = self.edge_records.copy()
++            # NumPy handles non-ASCII Windows workspace paths.
++            faiss.serialize_index(self.index).tofile(self.index_path)
++            np.save(self.payload_path, np.array(self.payloads, dtype=object))
++            return
++
+         first_vector = self._embed(self.edge_records[0]["sentence"])
+         self.index = faiss.IndexFlatIP(len(first_vector))
+ 
+@@ -156,7 +172,12 @@ class EdgeEmbedderFAISS:
+         np.save(self.payload_path, np.array(self.payloads, dtype=object))
+ 
+     def load_index(self) -> None:
+-        self.index = faiss.read_index(self.index_path)
++        if self.local_bge:
++            self.index = faiss.deserialize_index(np.fromfile(self.index_path, dtype=np.uint8))
++            if self.index.d != 1024:
++                raise ValueError("Expected a 1024-dimensional BGE-M3 index")
++        else:
++            self.index = faiss.read_index(self.index_path)
+         self.payloads = np.load(self.payload_path, allow_pickle=True).tolist()
+ 
+     def search(
+@@ -173,7 +194,7 @@ class EdgeEmbedderFAISS:
+ 
+         config = get_config()
+         top_k = top_k or config.embedding_top_k
+-        overretrieve = overretrieve or config.overretrieve_factor
++        overretrieve = overretrieve or (5 if self.local_bge else config.overretrieve_factor)
+         search_k = min(self.index.ntotal, top_k * overretrieve if filter_entities else top_k)
+         if search_k == 0:
+             return []
+@@ -207,6 +228,26 @@ class EdgeEmbedderFAISS:
+             if len(results) >= top_k:
+                 break
+ 
++        if self.local_bge:
++            from complextr_log import CURRENT
++            state = CURRENT.get()
++            if state is not None:
++                candidates = []
++                selected = 0
++                for idx in indices[0]:
++                    if idx < 0:
++                        continue
++                    item = self.payloads[idx]
++                    if selected >= top_k:
++                        reason = 'K1'
++                    elif filter_entities and not {item['source_id'], item['target_id']} & filter_entities:
++                        reason = 'entity_filter'
++                    else:
++                        selected += 1
++                        reason = 'selected'
++                    candidates.append(dict(edge_index=int(idx), chunk_id=item.get('chunk_id'), decision=reason))
++                state.setdefault('searches', []).append(dict(candidates=candidates, kept=selected,
++                    rejected=len(candidates)-selected, outside_search=int(self.index.ntotal)-len(candidates)))
+         return results
+ 
+ 
+diff --git a/index/graph_construction.py b/index/graph_construction.py
+index a8c54e9..3b33e03 100644
+--- a/index/graph_construction.py
++++ b/index/graph_construction.py
+@@ -25,6 +25,7 @@ from openai import OpenAI
+ from tqdm import tqdm
+ 
+ from config import THRAGConfig, get_config
++import complextr
+ from prompt.extract_graph import EXTRACTION_PROMPT
+ 
+ 
+@@ -46,7 +47,7 @@ def chunk_text(text: str, max_tokens: int, overlap: int, model_name: str) -> lis
+     return chunks
+ 
+ 
+-def parse_triples_response(response_text: str) -> list[dict[str, Any]]:
++def parse_triples_response(response_text: str, *, strict: bool = False) -> list[dict[str, Any]]:
+     """Parse a model response into a list of triple dictionaries."""
+ 
+     cleaned = response_text.strip()
+@@ -63,6 +64,8 @@ def parse_triples_response(response_text: str) -> list[dict[str, Any]]:
+     else:
+         raise ValueError("The extraction response must be a JSON list or an object with a 'triples' field.")
+ 
++    if strict and (not isinstance(triples, list) or (isinstance(payload, dict) and "triples" not in payload)):
++        raise ValueError("Invalid triple container")
+     validated: list[dict[str, Any]] = []
+     for item in triples:
+         if not isinstance(item, dict):
+@@ -75,6 +78,14 @@ def parse_triples_response(response_text: str) -> list[dict[str, Any]]:
+         if not isinstance(subject, dict) or not isinstance(object_, dict):
+             continue
+         validated.append(item)
++    if strict:
++        from complextr_log import CURRENT
++        state = CURRENT.get()
++        if state is not None:
++            state['format'] = dict(native=isinstance(payload, list) and cleaned == response_text.strip(),
++                                   kept=len(validated), invalid=len(triples) - len(validated))
++        if triples and not validated:
++            raise ValueError("No valid triples in nonempty extraction")
+     return validated
+ 
+ 
+@@ -108,20 +119,23 @@ def load_existing_blocks(output_path: Path) -> dict[str, dict[str, Any]]:
+ 
+ 
+ 
+-def call_model(client: OpenAI, model_name: str, chunk_text_value: str, chunk_id: str) -> dict[str, Any]:
+-    prompt = EXTRACTION_PROMPT.replace("{{document}}", chunk_text_value.strip())
+-    response = client.chat.completions.create(
+-        model=model_name,
+-        messages=[
+-            {"role": "system", "content": "You extract factual triples from text and return valid JSON."},
+-            {"role": "user", "content": prompt},
+-        ],
+-        temperature=0.0,
+-        max_tokens=get_config().max_tokens_response,
+-        response_format={"type": "text"},
+-    )
+-    content = response.choices[0].message.content or "[]"
+-    triples = parse_triples_response(content)
++def call_model(client: OpenAI, model_name: str, chunk_text_value: str, chunk_id: str,
++               preserve_window: bool = False) -> dict[str, Any]:
++    text = chunk_text_value if preserve_window else chunk_text_value.strip()
++    prompt = EXTRACTION_PROMPT.replace("{{document}}", text)
++    messages = [
++        {"role": "system", "content": "You extract factual triples from text and return valid JSON."},
++        {"role": "user", "content": prompt},
++    ]
++    if preserve_window:
++        content = client.complete("build", messages)
++    else:
++        response = client.chat.completions.create(
++            model=model_name, messages=messages, temperature=0.0,
++            max_tokens=get_config().max_tokens_response, response_format={"type": "text"},
++        )
++        content = response.choices[0].message.content or "[]"
++    triples = parse_triples_response(content, strict=preserve_window)
+     return {
+         "chunk_id": chunk_id,
+         "content": chunk_text_value,
+@@ -137,7 +151,7 @@ def save_blocks(output_path: Path, blocks: list[dict[str, Any]]) -> None:
+ 
+ 
+ 
+-def save_kv_store(output_path: Path, kv_store: dict[str, dict[str, str]]) -> None:
++def save_kv_store(output_path: Path, kv_store: dict[str, dict[str, Any]]) -> None:
+     output_path.parent.mkdir(parents=True, exist_ok=True)
+     with output_path.open("w", encoding="utf-8") as handle:
+         json.dump(kv_store, handle, indent=2, ensure_ascii=False)
+@@ -145,7 +159,10 @@ def save_kv_store(output_path: Path, kv_store: dict[str, dict[str, str]]) -> Non
+ 
+ 
+ def run_graph_construction(config: THRAGConfig, force_rebuild: bool = False) -> str:
+-    if not config.openai_api_key:
++    if config.dataset_name == complextr.DATASET:
++        from complextr_api import client_for
++        client = client_for("build")
++    elif not config.openai_api_key:
+         raise ValueError("OPENAI_API_KEY must be configured before running graph construction.")
+ 
+     input_path = config.get_contexts_file()
+@@ -155,9 +172,23 @@ def run_graph_construction(config: THRAGConfig, force_rebuild: bool = False) ->
+     if not input_path.exists():
+         raise FileNotFoundError(f"Input file not found: {input_path}")
+ 
+-    full_text = input_path.read_text(encoding="utf-8")
+-    chunks = chunk_text(full_text, config.max_tokens, config.overlap, config.default_model)
+-    kv_store = build_kv_store(chunks)
++    if config.dataset_name == complextr.DATASET:
++        documents, kv_store = complextr.load_corpus(input_path)
++        save_kv_store(config.index_results_dir / f"{config.dataset_name}_documents.json", documents)
++        from complextr_run import batch
++        from complextr_log import write
++        write(kv_store_path, kv_store)
++        def extract(cid, window):
++            return call_model(client, config.default_model, window['content'], cid, preserve_window=True)
++        final_blocks = batch(config, False, kv_store, extract)
++        write(output_path, final_blocks)
++        complextr.check_batch(config, "graph_construction", final_blocks)
++        config.mark_step_completed("graph_construction", chunks=len(final_blocks), output_file=str(output_path))
++        return str(output_path)
++    else:
++        full_text = input_path.read_text(encoding="utf-8")
++        chunks = chunk_text(full_text, config.max_tokens, config.overlap, config.default_model)
++        kv_store = build_kv_store(chunks)
+     save_kv_store(kv_store_path, kv_store)
+ 
+     chunk_ids = list(kv_store.keys())
+diff --git a/index/subtopic_choice.py b/index/subtopic_choice.py
+index 1d72b8a..d818968 100644
+--- a/index/subtopic_choice.py
++++ b/index/subtopic_choice.py
+@@ -48,12 +48,15 @@ def choose_subtopics_for_topic(
+     model: str = DEFAULT_MODEL,
+     max_subtopics: int = SUBTOPIC_CHOICE_MAX,
+     min_subtopics: int = SUBTOPIC_CHOICE_MIN,
++    experiment=None,
+ ) -> list[str]:
+     """Return the ordered list of subtopics chosen by the LLM."""
+ 
+     if graph.nodes[topic_nid].get("type") != "topic":
+         raise ValueError(f"Node {topic_nid} is not a topic node.")
+ 
++    if experiment is not None:
++        min_subtopics, max_subtopics = experiment.subtopic_choice_min, experiment.subtopic_choice_max
+     subtopics = extract_subtopics_for_topic(graph, topic_nid)
+     if not subtopics:
+         return []
+@@ -74,18 +77,21 @@ def choose_subtopics_for_topic(
+         .replace("{max_subtopics}", str(max_subtopics))
+     )
+ 
+-    for attempt in range(1, MAX_RETRIES + 1):
++    messages = [
++        {"role": "system", "content": "You select relevant subtopics from a fixed list."},
++        {"role": "user", "content": prompt},
++    ]
++    attempts = 1 + experiment.max_retries if experiment is not None else MAX_RETRIES
++    for attempt in range(1, attempts + 1):
++        if experiment is not None:
++            content = client.complete("subtopic", messages, branch=topic_nid)
+         try:
+-            response = client.chat.completions.create(
+-                model=model,
+-                messages=[
+-                    {"role": "system", "content": "You select relevant subtopics from a fixed list."},
+-                    {"role": "user", "content": prompt},
+-                ],
+-                response_format={"type": "json_object"},
+-                temperature=config.answer_temperature,
+-            )
+-            content = response.choices[0].message.content or "{}"
++            if experiment is None:
++                response = client.chat.completions.create(
++                    model=model, messages=messages, response_format={"type": "json_object"},
++                    temperature=config.answer_temperature,
++                )
++                content = response.choices[0].message.content or "{}"
+             payload = json.loads(content)
+             chosen = payload.get("subtopics", [])
+             if not isinstance(chosen, list):
+@@ -97,6 +103,10 @@ def choose_subtopics_for_topic(
+ 
+             raise ValueError("The model did not return any valid subtopics.")
+         except Exception as exc:
++            if experiment is not None:
++                from complextr_log import note_fallback
++                note_fallback("subtopic")
++                break  # Preserve the native local fallback without repeating the request.
+             print(f"Subtopic selection attempt {attempt} failed: {exc}")
+             if attempt < MAX_RETRIES:
+                 time.sleep(RETRY_BACKOFF)
+diff --git a/index/topic_choice.py b/index/topic_choice.py
+index 38a7829..88d20d5 100644
+--- a/index/topic_choice.py
++++ b/index/topic_choice.py
+@@ -50,9 +50,13 @@ def choose_topics_from_graph(
+     max_topics: int = TOPIC_CHOICE_MAX,
+     min_topics: int = TOPIC_CHOICE_MIN,
+     max_retries: int = MAX_RETRIES,
++    experiment=None,
+ ) -> List[str]:
+     """Ask the LLM to select relevant topic labels from the graph."""
+ 
++    if experiment is not None:
++        min_topics, max_topics = experiment.topic_choice_min, experiment.topic_choice_max
++        max_retries = 1 + experiment.max_retries
+     topic_labels = extract_graph_topic_labels(graph)
+     if not topic_labels:
+         raise ValueError("The graph does not contain any topic nodes.")
+@@ -68,18 +72,20 @@ def choose_topics_from_graph(
+         .replace("{max_topics}", str(max_topics))
+     )
+ 
++    messages = [
++        {"role": "system", "content": "You select relevant topic labels from a fixed list."},
++        {"role": "user", "content": prompt},
++    ]
+     last_error: Exception | None = None
+     for attempt in range(1, max_retries + 1):
+-        response = client.chat.completions.create(
+-            model=model,
+-            messages=[
+-                {"role": "system", "content": "You select relevant topic labels from a fixed list."},
+-                {"role": "user", "content": prompt},
+-            ],
+-            response_format={"type": "json_object"},
+-            temperature=config.answer_temperature,
+-        )
+-        content = response.choices[0].message.content or "{}"
++        if experiment is not None:
++            content = client.complete("topic", messages)
++        else:
++            response = client.chat.completions.create(
++                model=model, messages=messages, response_format={"type": "json_object"},
++                temperature=config.answer_temperature,
++            )
++            content = response.choices[0].message.content or "{}"
+ 
+         try:
+             payload = json.loads(content)
+@@ -93,6 +99,10 @@ def choose_topics_from_graph(
+ 
+             return deduplicated[:max_topics]
+         except Exception as exc:
++            if experiment is not None:
++                from complextr_log import note_fallback
++                note_fallback("topic")
++                break  # Preserve the native local fallback without repeating the request.
+             last_error = exc
+             print(f"Topic selection attempt {attempt} failed: {exc}")
+ 

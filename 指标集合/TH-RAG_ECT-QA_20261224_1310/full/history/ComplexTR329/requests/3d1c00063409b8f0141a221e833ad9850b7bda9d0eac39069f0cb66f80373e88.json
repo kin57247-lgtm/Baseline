@@ -1,0 +1,61 @@
+{
+  "request_id": "3d1c00063409b8f0141a221e833ad9850b7bda9d0eac39069f0cb66f80373e88",
+  "item": "complextr_dygrag_release329:query:155",
+  "branch": "topic_companies",
+  "stage": "subtopic",
+  "fingerprint": "13f737ebba73f73c03cac617f62a4d5e25b3d4e88ebafec701c47f2313072654",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Automotive company\", \"Tunnel Construction Company\", \"AI Research Company\", \"Solar Energy Company\", \"Electronics Company\", \"Energy Division\", \"Neurotechnology Startup\"].\n2. Read the question in Which employer did Robyn Denholm work for 12 years and 7 months before July 2012?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCompanies\n\nQuestion:\nWhich employer did Robyn Denholm work for 12 years and 7 months before July 2012?\n\nAllowed subtopics:\n[\"Automotive company\", \"Tunnel Construction Company\", \"AI Research Company\", \"Solar Energy Company\", \"Electronics Company\", \"Energy Division\", \"Neurotechnology Startup\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797514685.9740596,
+  "status": "OK",
+  "request_tokens": 408,
+  "evidence_tokens": null,
+  "started_at": 1797514740.0358253,
+  "ended_at": 1797514752.2974393,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0bf5bec973bd3f30016b23e54c4dbc87d0b3d1dc2656f99873",
+    "object": "chat.completion",
+    "created": 1797514582,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Automotive company\",\"Tunnel Construction Company\",\"AI Research Company\",\"Solar Energy Company\",\"Electronics Company\",\"Energy Division\",\"Neurotechnology Startup\"]}",
+          "reasoning_content": "**Finalizing selection of seven items**"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 277,
+      "completion_tokens": 60,
+      "total_tokens": 337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

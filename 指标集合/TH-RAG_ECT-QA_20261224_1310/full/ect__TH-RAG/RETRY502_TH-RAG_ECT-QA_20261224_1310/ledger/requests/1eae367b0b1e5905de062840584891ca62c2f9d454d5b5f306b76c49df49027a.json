@@ -1,0 +1,61 @@
+{
+  "request_id": "1eae367b0b1e5905de062840584891ca62c2f9d454d5b5f306b76c49df49027a",
+  "item": "ectqa:local:base:527",
+  "branch": "topic_china",
+  "stage": "subtopic",
+  "fingerprint": "9b860f099db4e3987394ef7cee10abf9db86339c2d95da4c9bcd7eacbca5b355",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in In which quarter of 2022 did Yum China's KFC brand achieve the highest same-store sales as a percentage of the prior year's level?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nIn which quarter of 2022 did Yum China's KFC brand achieve the highest same-store sales as a percentage of the prior year's level?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048423.1093593,
+  "status": "OK",
+  "request_tokens": 358,
+  "evidence_tokens": null,
+  "started_at": 1798048427.3555202,
+  "ended_at": 1798048428.960572,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_084f80ca32957a1d443f803476ec22001ac92146f424de01ff",
+    "object": "chat.completion",
+    "created": 1798048429,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Lockdowns\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 227,
+      "completion_tokens": 26,
+      "total_tokens": 253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

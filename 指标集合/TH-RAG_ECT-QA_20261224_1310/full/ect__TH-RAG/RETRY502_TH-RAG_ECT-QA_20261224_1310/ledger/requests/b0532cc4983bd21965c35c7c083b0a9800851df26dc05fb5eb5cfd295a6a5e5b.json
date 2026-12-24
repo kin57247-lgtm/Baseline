@@ -1,0 +1,61 @@
+{
+  "request_id": "b0532cc4983bd21965c35c7c083b0a9800851df26dc05fb5eb5cfd295a6a5e5b",
+  "item": "ectqa:local:base:630",
+  "branch": "topic_cost_program",
+  "stage": "subtopic",
+  "fingerprint": "f14216309979a0ed45a968d02cfbb911fa1691ff371f58761c082250b5ac501a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Project Summit\"].\n2. Read the question in What were Iron Mountain Incorporated's margin expansion, adjusted EBITDA, organic revenue growth, and cost savings target in 2020-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCost Program\n\nQuestion:\nWhat were Iron Mountain Incorporated's margin expansion, adjusted EBITDA, organic revenue growth, and cost savings target in 2020-Q2?\n\nAllowed subtopics:\n[\"Project Summit\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798051364.1525667,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798051366.2983837,
+  "ended_at": 1798051367.9022434,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_00e8a0e2fcf98ecc387e6507fd776a2d0646ce9151b9a491d6",
+    "object": "chat.completion",
+    "created": 1798051368,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Project Summit\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 25,
+      "total_tokens": 251,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

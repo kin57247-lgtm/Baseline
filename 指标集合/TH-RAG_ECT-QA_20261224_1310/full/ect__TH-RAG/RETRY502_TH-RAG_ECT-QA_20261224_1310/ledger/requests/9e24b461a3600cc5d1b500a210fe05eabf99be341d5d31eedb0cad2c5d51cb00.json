@@ -1,0 +1,40 @@
+{
+  "request_id": "9e24b461a3600cc5d1b500a210fe05eabf99be341d5d31eedb0cad2c5d51cb00",
+  "item": "ectqa:local:base:128",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "67aabd3bcb648b9a552f9a55a5327054258ef089afdf2c188b15bb95362c3840",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in In which quarter before 2021 did Crocs, Inc. achieve the highest e-commerce growth?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nIn which quarter before 2021 did Crocs, Inc. achieve the highest e-commerce growth?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798090476.4291534,
+  "status": "HTTP_ERROR",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798090478.6265497,
+  "ended_at": 1798090488.2324948,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

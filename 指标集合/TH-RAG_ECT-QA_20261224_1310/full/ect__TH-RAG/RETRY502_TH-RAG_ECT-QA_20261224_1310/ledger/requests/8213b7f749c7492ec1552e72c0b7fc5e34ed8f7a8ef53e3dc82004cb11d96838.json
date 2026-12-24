@@ -1,0 +1,61 @@
+{
+  "request_id": "8213b7f749c7492ec1552e72c0b7fc5e34ed8f7a8ef53e3dc82004cb11d96838",
+  "item": "ectqa:local:base:366",
+  "branch": "topic_capital_markets",
+  "stage": "subtopic",
+  "fingerprint": "5c2503684fc931f0148c0e8134084510d78a442ee85c2b8d6ac4874c02ed9e3e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 14 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Shares\", \"Share Issuance\", \"Secondary Listing in Hong Kong\", \"Preferred Shares Offering\", \"Equity Raise\", \"Green Bond\", \"Bond Issuance\", \"Term Loan\", \"Follow-on Offering\", \"Gross Proceeds\", \"Equity Offering\", \"Forward Sale Agreement\", \"ATM Sale Agreements\", \"Bond Offering\"].\n2. Read the question in As of September 2021, what were Vici Properties Inc.’s net debt to LTM adjusted EBITDA ratio, liquidity, and the largest REIT common-only equity offering?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCapital Markets\n\nQuestion:\nAs of September 2021, what were Vici Properties Inc.’s net debt to LTM adjusted EBITDA ratio, liquidity, and the largest REIT common-only equity offering?\n\nAllowed subtopics:\n[\"Shares\", \"Share Issuance\", \"Secondary Listing in Hong Kong\", \"Preferred Shares Offering\", \"Equity Raise\", \"Green Bond\", \"Bond Issuance\", \"Term Loan\", \"Follow-on Offering\", \"Gross Proceeds\", \"Equity Offering\", \"Forward Sale Agreement\", \"ATM Sale Agreements\", \"Bond Offering\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045479.874421,
+  "status": "OK",
+  "request_tokens": 505,
+  "evidence_tokens": null,
+  "started_at": 1798045482.0842257,
+  "ended_at": 1798045484.370807,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0669d6aead8a5eb43a905cf2b3da56bc39d7c98070a32fa821",
+    "object": "chat.completion",
+    "created": 1798045484,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Shares\",\"Share Issuance\",\"Preferred Shares Offering\",\"Equity Raise\",\"Bond Issuance\",\"Term Loan\",\"Follow-on Offering\",\"Gross Proceeds\",\"Equity Offering\",\"Forward Sale Agreement\",\"ATM Sale Agreements\",\"Bond Offering\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 374,
+      "completion_tokens": 67,
+      "total_tokens": 441,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,63 @@
+{
+  "request_id": "25431b31039d38b2b16455e5e8860cd173f6a75558e9956c11ea8bab327ac07e",
+  "item": "ectqa-CROX-2020-q3-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "28c5d7f1398c457d9127a6beec1e7917a314a178cd16d0d80cfe3f6c1e4574e6",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n year. Third-quarter non-GAAP adjusted diluted earnings per share increased 64.9% to $0.94 compared to $0.57 a year ago. With record third-quarter free cash flow, our liquidity position is strong with $123.6 million of cash and cash equivalents in addition to $364.4 million of borrowing capacity available on our revolver. We did not repurchase any shares during the quarter and given our strong balance sheet and liquidity, we may opportunistically resume share repurchases.\nInventory at September 30, 2020, was $174.1 million, up from $139.8 million in the third quarter last year. We ran lean inventory throughout Q3 with significant receipts later in the quarter and high in-transit inventory. We anticipate a strong fourth quarter and do not expect the same degree of inventory constraints that we saw this past quarter. Turning to the future.\nAs we have said, we will share our expectations when visibility allows. I would like to share our current outlook for the balance of 2020. Barring significant additional COVID-related closures, we expect fourth-quarter revenue to grow between 20% and 30%. This will translate to full-year 2020 revenue growth of approximately 5% to 7%.\nIn summary, we delivered incredible third-quarter profitability with exceptional cash flow, further strengthening our balance sheet and positioning ourselves for sustained profitable growth. At this time, I'll turn the call back over to Andrew for his final thoughts.\nAndrew Rees\n--\nChief Executive Officer\nThank you, Anne. The Crocs brand has never been stronger with iconic products, great storytelling, and global distribution. As you can see from our third-quarter results, we have great momentum in our business, and we're excited about the future. Operator, please open the call for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798013193.0817325,
+  "status": "OK",
+  "request_tokens": 963,
+  "evidence_tokens": null,
+  "started_at": 1798013193.0817325,
+  "ended_at": 1798013202.096342,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"Third-quarter non-GAAP adjusted diluted earnings per share\", \"increased to\", \"$0.94\"],\n    \"sentence\": \"Third-quarter non-GAAP adjusted diluted earnings per share increased 64.9% to $0.94 compared to $0.57 a year ago.\",\n    \"subject\": {\n      \"subtopic\": \"Earnings Per Share\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"EPS Value\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"Third-quarter non-GAAP adjusted diluted earnings per share\", \"increased 64.9% compared to\", \"$0.57 a year ago\"],\n    \"sentence\": \"Third-quarter non-GAAP adjusted diluted earnings per share increased 64.9% to $0.94 compared to $0.57 a year ago.\",\n    \"subject\": {\n      \"subtopic\": \"Earnings Per Share\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Prior Year EPS\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"Company\", \"has cash and cash equivalents of\", \"$123.6 million\"],\n    \"sentence\": \"With record third-quarter free cash flow, our liquidity position is strong with $123.6 million of cash and cash equivalents in addition to $364.4 million of borrowing capacity available on our revolver.\",\n    \"subject\": {\n      \"subtopic\": \"Liquidity Position\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cash and Cash Equivalents\",\n      \"main_topic\": \"Balance Sheet\"\n    }\n  },\n  {\n    \"triple\": [\"Company\", \"has borrowing capacity of\", \"$364.4 million on its revolver\"],\n    \"sentence\": \"With record third-quarter free cash flow, our liquidity position is strong with $123.6 million of cash and cash equivalents in addition to $364.4 million of borrowing capacity available on our revolver.\",\n    \"subject\": {\n      \"subtopic\": \"Liquidity Position\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Revolving Credit Facility\",\n      \"main_topic\": \"Balance Sheet\"\n    }\n  },\n  {\n    \"triple\": [\"Company\", \"did not repurchase any shares during\", \"the third quarter\"],\n    \"sentence\": \"We did not repurchase any shares during the quarter and given our strong balance sheet and liquidity, we may opportunistically resume share repurchases.\",\n    \"subject\": {\n      \"subtopic\": \"Share Repurchases\",\n      \"main_topic\": \"Capital Allocation\"\n    },\n    \"object\": {\n      \"subtopic\": \"Quarter\",\n      \"main_topic\": \"Time Period\"\n    }\n  },\n  {\n    \"triple\": [\"Inventory at September 30, 2020\", \"was\", \"$174.1 million\"],\n    \"sentence\": \"Inventory at September 30, 2020, was $174.1 million, up from $139.8 million in the third quarter last year.\",\n    \"subject\": {\n      \"subtopic\": \"Inventory\",\n      \"main_topic\": \"Balance Sheet\"\n    },\n    \"object\": {\n      \"subtopic\": \"Inventory Value\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"Inventory at September 30, 2020\", \"increased from\", \"$139.8 million in the third quarter last year\"],\n    \"sentence\": \"Inventory at September 30, 2020, was $174.1 million, up from $139.8 million in the third quarter last year.\",\n    \"subject\": {\n      \"subtopic\": \"Inventory\",\n      \"main_topic\": \"Balance Sheet\"\n    },\n    \"object\": {\n      \"subtopic\": \"Prior Year Inventory\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"Company\", \"expects fourth-quarter revenue growth of\", \"20% to 30%\"],\n    \"sentence\": \"Barring significant additional COVID-related closures, we expect fourth-quarter revenue to grow between 20% and 30%.\",\n    \"subject\": {\n      \"subtopic\": \"Revenue Guidance\",\n      \"main_topic\": \"Outlook\"\n    },\n    \"object\": {\n      \"subtopic\": \"Growth Rate\",\n      \"main_topic\": \"Outlook\"\n    }\n  },\n  {\n    \"triple\": [\"Company\", \"expects full-year 2020 revenue growth of\", \"approximately 5% to 7%\"],\n    \"sentence\": \"This will translate to full-year 2020 revenue growth of approximately 5% to 7%.\",\n    \"subject\": {\n      \"subtopic\": \"Revenue Guidance\",\n      \"main_topic\": \"Outlook\"\n    },\n    \"object\": {\n      \"subtopic\": \"Growth Rate\",\n      \"main_topic\": \"Outlook\"\n    }\n  },\n  {\n    \"triple\": [\"Crocs brand\", \"has\", \"iconic products, great storytelling, and global distribution\"],\n    \"sentence\": \"The Crocs brand has never been stronger with iconic products, great storytelling, and global distribution.\",\n    \"subject\": {\n      \"subtopic\": \"Brand\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Brand Attributes\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"Andrew Rees\", \"is\", \"Chief Executive Officer\"],\n    \"sentence\": \"Andrew Rees\\n--\\nChief Executive Officer\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Job Title\",\n      \"main_topic\": \"People\"\n    }\n  }\n]",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798013202,
+    "id": "202612231606336ff8ce4f02a44c67",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612231606336ff8ce4f02a44c67",
+    "usage": {
+      "completion_tokens": 1259,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1258
+      },
+      "prompt_tokens": 787,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2046
+    }
+  },
+  "finish_reason": "stop"
+}

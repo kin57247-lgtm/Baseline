@@ -1,0 +1,61 @@
+{
+  "request_id": "273db8312d635e515fc6bb1a599637ff5a6118b9fd41518d8bf1679804f4a026",
+  "item": "complextr_dygrag_release329:query:234",
+  "branch": "topic_academia",
+  "stage": "subtopic",
+  "fingerprint": "c112b5825745918d4354fc2ac7bbec3ca653811b2a3f6928023ed659dc13ad51",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 22 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Academic\", \"Research institute\", \"Academy\", \"Doctoral advisor\", \"Academic Position\", \"Scholar\", \"Political Scientist\", \"Cultural Historian\", \"Publications\", \"Professor\", \"Administrative Role\", \"Directorship\", \"Academic Chair\", \"Citation Metrics\", \"International Relations Scholar\", \"Field of Study\", \"Fellowship\", \"Historian\", \"Historians\", \"Researcher\", \"Doctoral Students\", \"Conference\"].\n2. Read the question in Where was Abraham Fraenkel educated before he/she studied at University of Wrocław?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nAcademia\n\nQuestion:\nWhere was Abraham Fraenkel educated before he/she studied at University of Wrocław?\n\nAllowed subtopics:\n[\"Academic\", \"Research institute\", \"Academy\", \"Doctoral advisor\", \"Academic Position\", \"Scholar\", \"Political Scientist\", \"Cultural Historian\", \"Publications\", \"Professor\", \"Administrative Role\", \"Directorship\", \"Academic Chair\", \"Citation Metrics\", \"International Relations Scholar\", \"Field of Study\", \"Fellowship\", \"Historian\", \"Historians\", \"Researcher\", \"Doctoral Students\", \"Conference\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797518615.8282888,
+  "status": "OK",
+  "request_tokens": 515,
+  "evidence_tokens": null,
+  "started_at": 1797518624.3731172,
+  "ended_at": 1797518658.4695857,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_021e1798d9955348016b23f48ede0487d1999052fbd2185d66",
+    "object": "chat.completion",
+    "created": 1797518489,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Academic\",\"Academy\",\"Scholar\",\"Researcher\",\"Professor\",\"Field of Study\",\"Historian\",\"Academic Position\",\"Research institute\",\"Fellowship\"]}",
+          "reasoning_content": "**Selecting education biography fields**"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 384,
+      "completion_tokens": 114,
+      "total_tokens": 498,
+      "completion_tokens_details": {
+        "reasoning_tokens": 71
+      }
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

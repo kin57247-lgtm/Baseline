@@ -1,0 +1,61 @@
+{
+  "request_id": "9710bf5550e4c7dbd9b1069360004447ab385a09955884168fb37a2a4d0da712",
+  "item": "ectqa:local:base:607",
+  "branch": "topic_securities",
+  "stage": "subtopic",
+  "fingerprint": "18d59dbfe0fd33997dcf6db534996821390235a8df364ceabd48ffe0df4ac176",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Common Stock\", \"Common Units\"].\n2. Read the question in In which quarter did Home Depot Inc. return the most to shareholders in the form of share repurchases between 2021 and early 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSecurities\n\nQuestion:\nIn which quarter did Home Depot Inc. return the most to shareholders in the form of share repurchases between 2021 and early 2022?\n\nAllowed subtopics:\n[\"Common Stock\", \"Common Units\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798093152.936703,
+  "status": "OK",
+  "request_tokens": 371,
+  "evidence_tokens": null,
+  "started_at": 1798093157.147256,
+  "ended_at": 1798093158.720439,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0437b30ae5645787139634330c4b90c31cfdd4e3fb7c96bfc6",
+    "object": "chat.completion",
+    "created": 1798093159,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Common Stock\",\"Common Units\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 263,
+      "completion_tokens": 31,
+      "total_tokens": 294,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

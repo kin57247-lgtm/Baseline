@@ -1,0 +1,57 @@
+{
+  "request_id": "aeb83d04d3b5bc0361f87c70eda429ec2fb03ef731e7f13e2a91513d655f2261",
+  "item": "complextr_dygrag_release329:query:155",
+  "branch": "topic_career",
+  "stage": "subtopic",
+  "fingerprint": "4ca9ca0e91c21936cdcdd3d326d9b19dff83382d4d1f7dc793352a0e228c664b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"University\", \"Research institute\", \"Profession\", \"Occupation\", \"Job Position\", \"Directorship\", \"Historical First\", \"Leadership Role\", \"Recognition\", \"Professional Experience\", \"Film Roles\", \"Reputation\", \"Academic Position\", \"Academy of sciences\", \"Institution\", \"Employment Departure\", \"Job Title\", \"Academic title\", \"Fellowship\", \"Government Service\", \"Political Organizer\", \"Diplomat\", \"Co-founder\", \"Organization Director\", \"Political Advisor\", \"Foreign Policy Advisor\", \"Policy Strategist\", \"Tenure\", \"Title\", \"Advisory Role\", \"Committee Membership\", \"Banker\", \"Education\", \"Wartime Role\"].\n2. Read the question in Which employer did Robyn Denholm work for 12 years and 7 months before July 2012?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCareer\n\nQuestion:\nWhich employer did Robyn Denholm work for 12 years and 7 months before July 2012?\n\nAllowed subtopics:\n[\"University\", \"Research institute\", \"Profession\", \"Occupation\", \"Job Position\", \"Directorship\", \"Historical First\", \"Leadership Role\", \"Recognition\", \"Professional Experience\", \"Film Roles\", \"Reputation\", \"Academic Position\", \"Academy of sciences\", \"Institution\", \"Employment Departure\", \"Job Title\", \"Academic title\", \"Fellowship\", \"Government Service\", \"Political Organizer\", \"Diplomat\", \"Co-founder\", \"Organization Director\", \"Political Advisor\", \"Foreign Policy Advisor\", \"Policy Strategist\", \"Tenure\", \"Title\", \"Advisory Role\", \"Committee Membership\", \"Banker\", \"Education\", \"Wartime Role\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797514685.9582863,
+  "status": "OK",
+  "request_tokens": 614,
+  "evidence_tokens": null,
+  "started_at": 1797514689.2320862,
+  "ended_at": 1797514694.025457,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_7bf74147f94cf336f643e30402a236b3293bb1121af000ca",
+    "object": "chat.completion",
+    "created": 1797514524,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Professional Experience\",\"Employment Departure\",\"Tenure\",\"Occupation\",\"Profession\",\"Job Position\",\"Job Title\",\"Title\",\"Leadership Role\",\"Directorship\",\"Institution\",\"Organization Director\",\"Recognition\",\"Education\",\"University\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 483,
+      "completion_tokens": 50,
+      "total_tokens": 533
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

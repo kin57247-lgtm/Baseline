@@ -1,0 +1,61 @@
+{
+  "request_id": "4a911133f292e15393e27e5467b8a99778fbed56e9f803ccc896c788a8dcc3ee",
+  "item": "ectqa:local:base:369",
+  "branch": "topic_financial_targets",
+  "stage": "subtopic",
+  "fingerprint": "011c01ecb83eecb29aab83b0bfeb150694231cd3cd7de4e7a8e567cbe4a7c0eb",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth Target\"].\n2. Read the question in What were Iron Mountain Incorporated’s cost savings target, margin expansion, adjusted EBITDA, and organic revenue growth in March 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Targets\n\nQuestion:\nWhat were Iron Mountain Incorporated’s cost savings target, margin expansion, adjusted EBITDA, and organic revenue growth in March 2018?\n\nAllowed subtopics:\n[\"Revenue Growth Target\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045515.7487104,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798045517.5483508,
+  "ended_at": 1798045519.3419712,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08880d3abcb3a5e506360d40cb428612e48920657616343870",
+    "object": "chat.completion",
+    "created": 1798045519,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth Target\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 29,
+      "total_tokens": 255,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

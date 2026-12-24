@@ -1,0 +1,61 @@
+{
+  "request_id": "5aed608e1334775d934cbcd7265ec608b985a1d656938e94ae0ad45020b5731a",
+  "item": "ectqa:local:base:51",
+  "branch": "topic_retail_expansion",
+  "stage": "subtopic",
+  "fingerprint": "b96830763515cc3fef2367f72d25acdea493224fb9cb1179ce654fd9377f0726",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 6 and 6 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Store Count\", \"Third-Party Stores\", \"Company-Owned Store Openings\", \"Third-Party Store Openings\", \"E-commerce Launches\", \"Store Opening Plan\"].\n2. Read the question in What were Yum China's store openings target, capital expenditures, and investment plans in 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 6 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRetail Expansion\n\nQuestion:\nWhat were Yum China's store openings target, capital expenditures, and investment plans in 2018?\n\nAllowed subtopics:\n[\"Store Count\", \"Third-Party Stores\", \"Company-Owned Store Openings\", \"Third-Party Store Openings\", \"E-commerce Launches\", \"Store Opening Plan\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037852.3049684,
+  "status": "OK",
+  "request_tokens": 405,
+  "evidence_tokens": null,
+  "started_at": 1798037853.611134,
+  "ended_at": 1798037855.9074996,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_079f28c8220a707d45abe4df5a92b9dba48a67d218f6df5f78",
+    "object": "chat.completion",
+    "created": 1798037855,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Store Opening Plan\",\"Company-Owned Store Openings\",\"Third-Party Store Openings\",\"Store Count\",\"Third-Party Stores\",\"E-commerce Launches\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 274,
+      "completion_tokens": 61,
+      "total_tokens": 335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

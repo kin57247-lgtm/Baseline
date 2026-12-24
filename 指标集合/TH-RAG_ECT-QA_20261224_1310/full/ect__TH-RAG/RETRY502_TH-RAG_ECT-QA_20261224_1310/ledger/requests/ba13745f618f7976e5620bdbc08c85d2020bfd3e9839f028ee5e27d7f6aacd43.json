@@ -1,0 +1,61 @@
+{
+  "request_id": "ba13745f618f7976e5620bdbc08c85d2020bfd3e9839f028ee5e27d7f6aacd43",
+  "item": "ectqa:local:base:46",
+  "branch": "topic_financial_reporting",
+  "stage": "subtopic",
+  "fingerprint": "ff8ef88351cbc8acd0f59a7f067bd9d8f0f0988cb8aff0720f70c5a435ad44f4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"].\n2. Read the question in What are the effective tax rates for Yum China, Skechers U.S.A., Inc., and Home Depot Inc in 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Reporting\n\nQuestion:\nWhat are the effective tax rates for Yum China, Skechers U.S.A., Inc., and Home Depot Inc in 2023?\n\nAllowed subtopics:\n[\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037765.2673037,
+  "status": "OK",
+  "request_tokens": 419,
+  "evidence_tokens": null,
+  "started_at": 1798037767.0560126,
+  "ended_at": 1798037768.8518908,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04baebf15d05f585776d24b3ed19b7fd3f4c2ec4dbd082e3ed",
+    "object": "chat.completion",
+    "created": 1798037768,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Financial Guidance\",\"Segment Reporting\",\"Regional Segments\",\"Fourth Quarter\",\"Accounting Treatment\",\"Free Cash Flow Presentation\",\"Accounting Standard\",\"Performance Metric\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 288,
+      "completion_tokens": 50,
+      "total_tokens": 338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

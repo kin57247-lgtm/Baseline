@@ -1,0 +1,61 @@
+{
+  "request_id": "71b316efcd168942473b46d612b2d0c36304edf5e8f16ad33eefca0896483843",
+  "item": "ectqa:local:base:54",
+  "branch": "topic_properties",
+  "stage": "subtopic",
+  "fingerprint": "71b4f0cbed40f654f568fb62ede8cb82d00365b41c4383a8b8e001bb6b8fe813",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 5 and 5 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Shopping Center\", \"Malls and Outlets\", \"Premium Outlet\", \"Outlet Development\", \"Phipps Plaza\"].\n2. Read the question in What were Iron Mountain Incorporated’s adjusted EBITDA, property acquisition details, and net lease adjusted leverage in 2022-q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 5 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nProperties\n\nQuestion:\nWhat were Iron Mountain Incorporated’s adjusted EBITDA, property acquisition details, and net lease adjusted leverage in 2022-q3?\n\nAllowed subtopics:\n[\"Shopping Center\", \"Malls and Outlets\", \"Premium Outlet\", \"Outlet Development\", \"Phipps Plaza\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037924.8241348,
+  "status": "OK",
+  "request_tokens": 394,
+  "evidence_tokens": null,
+  "started_at": 1798037927.4160192,
+  "ended_at": 1798037931.0917783,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_07e2ec56ce1f74efad62a856c98124ace48fad893b871fcbc7",
+    "object": "chat.completion",
+    "created": 1798037931,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Shopping Center\",\"Malls and Outlets\",\"Premium Outlet\",\"Outlet Development\",\"Phipps Plaza\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 263,
+      "completion_tokens": 89,
+      "total_tokens": 352,
+      "completion_tokens_details": {
+        "reasoning_tokens": 64
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

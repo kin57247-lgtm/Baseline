@@ -1,0 +1,61 @@
+{
+  "request_id": "4a144201ac84cde32e0c71864e2ce7741345516cc2193b86938940556d65f2de",
+  "item": "ectqa:local:base:284",
+  "branch": "topic_reporting_period",
+  "stage": "subtopic",
+  "fingerprint": "847a3ae98a60d955e2128096cfc5fae2ae6219b8edd2f9f35a8e5bea23d217e8",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in What was Autodesk Inc.'s net revenue retention rate in each quarter before 2021 Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nWhat was Autodesk Inc.'s net revenue retention rate in each quarter before 2021 Q3?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043878.7636292,
+  "status": "OK",
+  "request_tokens": 349,
+  "evidence_tokens": null,
+  "started_at": 1798043880.7155993,
+  "ended_at": 1798043882.5592144,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0195c87ccb907e506b32fcae6a7d616eaa00956644e5e2bb14",
+    "object": "chat.completion",
+    "created": 1798043882,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"First Quarter 2022\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 218,
+      "completion_tokens": 31,
+      "total_tokens": 249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

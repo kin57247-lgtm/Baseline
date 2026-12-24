@@ -1,0 +1,63 @@
+{
+  "request_id": "69813fb1ce27a022c663a75f04040a690db78e983ae7402b7b70bb319c192de5",
+  "item": "ectqa-EOG-2023-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "377e55db44cab2c0e9a00e20590cb8722169095542070f3eda7600915ab74f25",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n3 well ahead of our 2025 target and significantly ahead of the World Bank initiative, which strives to attain zero routine flaring by 2030. We have also confirmed that our wellhead gas capture rate for 2022 was 99.9% of the gas produced. We continue to expand our in-house continuous methane monitoring technology named iSense, and finished 2022 with 95% of our production in the Delaware Basin covered by iSense monitoring.\nAs a reminder, the power of iSense is incorporating continuous methane monitoring data with our production and facilities data, and monitoring this data on a 24-hour basis in one of our four control centers. This enhances our ability to identify potential leaks and prioritize repairs that are needed in the field to minimize fugitive emissions. As with a number of EOG operations, it is anticipated that collection and integration of iSense data will lead to continuous improvement in facilities and production design and operations. We're excited about the progress we've made in the last several years on our emissions performance and are very proud that we have such dedicated employees who are continually making our operations more efficient.\nTheir innovative solutions and push to beat expectations have driven us to exceed our goals early. We are currently assessing new goals with our operations groups and anticipate publicizing those goals in the first half of 2024. Now, here's Ezra to wrap up.\nEzra Yacob\n--\nPresident\nThanks, Ken. Our second-quarter results demonstrate once again that EOG's value proposition works. We invest in high-return, low-cost assets across a diverse multi-basin portfolio. We leverage technology and innovation to sustainably lower well costs and reduce emissions.\nThese high-return, low-cost investments generate significant free cash flow to fund our transparent cash return strategy, backstopped by a pristine balance sheet to deliver consistent shareholder value through the cycle. Most importantly, our culture is at the core of our value proposition and is our ultimate competitive advantage. Thanks for listening. We'll now go to Q&A.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798015049.4661672,
+  "status": "OK",
+  "request_tokens": 1003,
+  "evidence_tokens": null,
+  "started_at": 1798015049.4661672,
+  "ended_at": 1798015059.5896475,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"EOG\", \"attained zero routine flaring target\", \"well ahead of 2025 target\"],\n    \"sentence\": \"3 well ahead of our 2025 target and significantly ahead of the World Bank initiative, which strives to attain zero routine flaring by 2030.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Target\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"World Bank initiative\", \"strives to attain zero routine flaring by\", \"2030\"],\n    \"sentence\": \"3 well ahead of our 2025 target and significantly ahead of the World Bank initiative, which strives to attain zero routine flaring by 2030.\",\n    \"subject\": {\n      \"subtopic\": \"World Bank\",\n      \"main_topic\": \"Organizations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Target\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"had wellhead gas capture rate for 2022 of\", \"99.9% of the gas produced\"],\n    \"sentence\": \"We have also confirmed that our wellhead gas capture rate for 2022 was 99.9% of the gas produced.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Gas Capture Rate\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"continues to expand\", \"iSense continuous methane monitoring technology\"],\n    \"sentence\": \"We continue to expand our in-house continuous methane monitoring technology named iSense, and finished 2022 with 95% of our production in the Delaware Basin covered by iSense monitoring.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Monitoring Technology\",\n      \"main_topic\": \"Technology\"\n    }\n  },\n  {\n    \"triple\": [\"iSense\", \"covered\", \"95% of EOG production in the Delaware Basin in 2022\"],\n    \"sentence\": \"We continue to expand our in-house continuous methane monitoring technology named iSense, and finished 2022 with 95% of our production in the Delaware Basin covered by iSense monitoring.\",\n    \"subject\": {\n      \"subtopic\": \"Monitoring Technology\",\n      \"main_topic\": \"Technology\"\n    },\n    \"object\": {\n      \"subtopic\": \"Production Coverage\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"iSense\", \"incorporates continuous methane monitoring data with\", \"EOG production and facilities data\"],\n    \"sentence\": \"As a reminder, the power of iSense is incorporating continuous methane monitoring data with our production and facilities data, and monitoring this data on a 24-hour basis in one of our four control centers.\",\n    \"subject\": {\n      \"subtopic\": \"Monitoring Technology\",\n      \"main_topic\": \"Technology\"\n    },\n    \"object\": {\n      \"subtopic\": \"Operational Data\",\n      \"main_topic\": \"Technology\"\n    }\n  },\n  {\n    \"triple\": [\"iSense data\", \"monitored on a 24-hour basis in\", \"one of EOG's four control centers\"],\n    \"sentence\": \"As a reminder, the power of iSense is incorporating continuous methane monitoring data with our production and facilities data, and monitoring this data on a 24-hour basis in one of our four control centers.\",\n    \"subject\": {\n      \"subtopic\": \"Monitoring Technology\",\n      \"main_topic\": \"Technology\"\n    },\n    \"object\": {\n      \"subtopic\": \"Control Centers\",\n      \"main_topic\": \"Operations\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"anticipates publicizing new emissions goals in\", \"the first half of 2024\"],\n    \"sentence\": \"We are currently assessing new goals with our operations groups and anticipate publicizing those goals in the first half of 2024.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Goals Announcement\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"invests in\", \"high-return, low-cost assets across a diverse multi-basin portfolio\"],\n    \"sentence\": \"We invest in high-return, low-cost assets across a diverse multi-basin portfolio.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Asset Portfolio\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"leverages\", \"technology and innovation to lower well costs and reduce emissions\"],\n    \"sentence\": \"We leverage technology and innovation to sustainably lower well costs and reduce emissions.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Companies\"\n    },\n    \"object\": {\n      \"subtopic\": \"Technology Strategy\",\n      \"main_topic\": \"Technology\"\n    }\n  },\n  {\n    \"triple\": [\"EOG investments\", \"generate\", \"significant free cash flow to fund transparent cash return strategy\"],\n    \"sentence\": \"These high-return, low-cost investments generate significant free cash flow to fund our transparent cash return strategy, backstopped by a pristine balance sheet to deliver consistent shareholder value through the cycle.\",\n    \"subject\": {\n      \"subtopic\": \"High-Return Investments\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cash Return Strategy\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"EOG culture\", \"is\", \"the ultimate competitive advantage at the core of its value proposition\"],\n    \"sentence\": \"Most importantly, our culture is at the core of our value proposition and is our ultimate competitive advantage.\",\n    \"subject\": {\n      \"subtopic\": \"Corporate Culture\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Competitive Advantage\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"Ezra Yacob\", \"is\", \"President\"],\n    \"sentence\": \"Ezra Yacob -- President\",\n    \"subject\": {\n      \"subtopic\": \"Ezra Yacob\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"President\",\n      \"main_topic\": \"Corporate Roles\"\n    }\n  }\n]\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798015059,
+    "id": "20261223163729a6fae589c176409e",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223163729a6fae589c176409e",
+    "usage": {
+      "completion_tokens": 1477,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1476
+      },
+      "prompt_tokens": 828,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2305
+    }
+  },
+  "finish_reason": "stop"
+}

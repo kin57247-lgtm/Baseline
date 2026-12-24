@@ -1,0 +1,61 @@
+{
+  "request_id": "f2ef64058d2d73b837a78739e8bbb2f8cf859187bafa84564747349599100277",
+  "item": "ectqa:local:base:322",
+  "branch": "topic_footwear_companies",
+  "stage": "subtopic",
+  "fingerprint": "ccb100edf18acf1cba924d8eb192e4a348a8d297224c51f6b66e6ec0bde90322",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Crocs Brand\", \"HEYDUDE Brand\", \"Crocs, Inc.\"].\n2. Read the question in What were Crocs, Inc.'s adjusted operating margin, average selling price change, and EMEA revenue growth in Q2 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFootwear Companies\n\nQuestion:\nWhat were Crocs, Inc.'s adjusted operating margin, average selling price change, and EMEA revenue growth in Q2 2021?\n\nAllowed subtopics:\n[\"Crocs Brand\", \"HEYDUDE Brand\", \"Crocs, Inc.\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044531.9868512,
+  "status": "OK",
+  "request_tokens": 389,
+  "evidence_tokens": null,
+  "started_at": 1798044534.3999453,
+  "ended_at": 1798044537.3193963,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0bfce0c02a8168b67b24b4bc05d62cd5a905c7ed48c920142f",
+    "object": "chat.completion",
+    "created": 1798044537,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Crocs Brand\",\"HEYDUDE Brand\",\"Crocs, Inc.\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 69,
+      "total_tokens": 327,
+      "completion_tokens_details": {
+        "reasoning_tokens": 49
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

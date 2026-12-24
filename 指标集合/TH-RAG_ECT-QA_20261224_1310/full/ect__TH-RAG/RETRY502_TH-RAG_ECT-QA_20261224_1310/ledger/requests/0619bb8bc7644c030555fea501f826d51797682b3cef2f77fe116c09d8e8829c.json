@@ -1,0 +1,61 @@
+{
+  "request_id": "0619bb8bc7644c030555fea501f826d51797682b3cef2f77fe116c09d8e8829c",
+  "item": "ectqa:local:base:366",
+  "branch": "topic_equity_financing",
+  "stage": "subtopic",
+  "fingerprint": "4bf625317d442fb4df6505b838a70bfefa963bc70ebf204b43c56a1cbf6a698f",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Equity Program\", \"Forward Sale Agreements\"].\n2. Read the question in As of September 2021, what were Vici Properties Inc.’s net debt to LTM adjusted EBITDA ratio, liquidity, and the largest REIT common-only equity offering?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEquity Financing\n\nQuestion:\nAs of September 2021, what were Vici Properties Inc.’s net debt to LTM adjusted EBITDA ratio, liquidity, and the largest REIT common-only equity offering?\n\nAllowed subtopics:\n[\"Equity Program\", \"Forward Sale Agreements\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045491.5078316,
+  "status": "OK",
+  "request_tokens": 388,
+  "evidence_tokens": null,
+  "started_at": 1798045493.0500786,
+  "ended_at": 1798045495.7033532,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0e49221237f4f49145561c8480e0025e1baf4eb275ae392681",
+    "object": "chat.completion",
+    "created": 1798045495,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Equity Program\",\"Forward Sale Agreements\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 257,
+      "completion_tokens": 38,
+      "total_tokens": 295,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

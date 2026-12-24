@@ -1,0 +1,63 @@
+{
+  "request_id": "b36a25a4bc4085c4a5331a934e3d38cdc6be4c8513285bda1b962f7bdbea9ebd",
+  "item": "ectqa-EPD-2020-q1-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "423c275ecfeeb65e90e577003653b39860b25b66c3a0b61172e0b28567e186ad",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n published debt ratings through April 23, 2020. So it takes into consideration three of our formally investment-grade customers that have become high-yield fallen angels in the past few weeks. Only 11% of the revenues from our top 200 customers represented independent E&P companies.\nOur earnings are typically 80% to 90% fee-based depending on the commodity price and spread environment. When we break down the fee-based areas, we compartmentalize those into three broad categories. The first, take-or-pay or minimum volume commitments, which comprised 45% to 55% of our fee-based earnings. Second, durable fee earnings, which we think of as storage throughput and wholesale deliveries -- wholesale residential deliveries make up another 20% to 30%. Fee earnings with more volumetric exposure such as wellhead dedication and certain demand-based volumes make up the balance. Even within our volumetric-based earnings, we have a high degree of confidence in a lot of the earnings capture given the many ways our commercial and operational teams have hussled to keep our assets full such as repurposing storage and pipeline assets.\nFinally, I'd like to iterate our financial objectives as to defend and maintain our distribution, our strong balance sheet and our debt rate, maintain ample liquidity and continue to high grade and invest in projects underwritten by high credit quality customers, long-term fee-based contracts and underpinned by solid long-term fundamentals.\nBefore I turn the call over to Randy, we would like to thank our long-term investors for their feedback, confidence and support through these volatile times. To all of you and your families, stay safe.\nRandy Burkhalter\n--\nVice President, Investor Relations\nOkay. Tina, this is Randy. We're ready to take questions from our listeners. But before we do, I'd like to remind them that please just limit your questions to one question and one follow-up. Okay, Tina. Thank you.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798015100.0127325,
+  "status": "OK",
+  "request_tokens": 985,
+  "evidence_tokens": null,
+  "started_at": 1798015100.0127325,
+  "ended_at": 1798015108.6029947,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"the company\", \"published debt ratings through\", \"April 23, 2020\"],\n    \"sentence\": \"published debt ratings through April 23, 2020.\",\n    \"subject\": {\n      \"subtopic\": \"Energy Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Date\",\n      \"main_topic\": \"Time\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has\", \"three formally investment-grade customers that became high-yield fallen angels\"],\n    \"sentence\": \"So it takes into consideration three of our formally investment-grade customers that have become high-yield fallen angels in the past few weeks.\",\n    \"subject\": {\n      \"subtopic\": \"Energy Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Customer Credit Status\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"revenues from the company's top 200 customers represented by independent E&P companies\", \"amounted to\", \"11%\"],\n    \"sentence\": \"Only 11% of the revenues from our top 200 customers represented independent E&P companies.\",\n    \"subject\": {\n      \"subtopic\": \"Customer Revenue Composition\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Percentage\",\n      \"main_topic\": \"Metric\"\n    }\n  },\n  {\n    \"triple\": [\"the company's earnings\", \"are typically\", \"80% to 90% fee-based\"],\n    \"sentence\": \"Our earnings are typically 80% to 90% fee-based depending on the commodity price and spread environment.\",\n    \"subject\": {\n      \"subtopic\": \"Earnings Structure\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Percentage\",\n      \"main_topic\": \"Metric\"\n    }\n  },\n  {\n    \"triple\": [\"take-or-pay or minimum volume commitments\", \"comprised\", \"45% to 55% of the company's fee-based earnings\"],\n    \"sentence\": \"The first, take-or-pay or minimum volume commitments, which comprised 45% to 55% of our fee-based earnings.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Earnings Category\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Percentage\",\n      \"main_topic\": \"Metric\"\n    }\n  },\n  {\n    \"triple\": [\"durable fee earnings including storage throughput and wholesale residential deliveries\", \"make up\", \"20% to 30% of fee-based earnings\"],\n    \"sentence\": \"Second, durable fee earnings, which we think of as storage throughput and wholesale deliveries -- wholesale residential deliveries make up another 20% to 30%.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Earnings Category\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Percentage\",\n      \"main_topic\": \"Metric\"\n    }\n  },\n  {\n    \"triple\": [\"volumetric fee earnings such as wellhead dedication and certain demand-based volumes\", \"make up\", \"the balance of fee-based earnings\"],\n    \"sentence\": \"Fee earnings with more volumetric exposure such as wellhead dedication and certain demand-based volumes make up the balance.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Earnings Category\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Earnings Share\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has repurposed\", \"storage and pipeline assets\"],\n    \"sentence\": \"Even within our volumetric-based earnings, we have a high degree of confidence in a lot of the earnings capture given the many ways our commercial and operational teams have hussled to keep our assets full such as repurposing storage and pipeline assets.\",\n    \"subject\": {\n      \"subtopic\": \"Energy Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Infrastructure Assets\",\n      \"main_topic\": \"Energy\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has financial objectives including\", \"defend and maintain distribution, strong balance sheet, debt rate, and ample liquidity\"],\n    \"sentence\": \"Finally, I'd like to iterate our financial objectives as to defend and maintain our distribution, our strong balance sheet and our debt rate, maintain ample liquidity and continue to high grade and invest in projects underwritten by high credit quality customers, long-term fee-based contracts and underpinned by solid long-term fundamentals.\",\n    \"subject\": {\n      \"subtopic\": \"Energy Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Financial Objectives\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Randy Burkhalter\", \"is\", \"Vice President, Investor Relations\"],\n    \"sentence\": \"Randy Burkhalter -- Vice President, Investor Relations\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"Person\"\n    },\n    \"object\": {\n      \"subtopic\": \"Job Title\",\n      \"main_topic\": \"Business\"\n    }\n  }\n]",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798015108,
+    "id": "20261223163820c0438c9f1ef34a4c",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223163820c0438c9f1ef34a4c",
+    "usage": {
+      "completion_tokens": 1147,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1146
+      },
+      "prompt_tokens": 810,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1957
+    }
+  },
+  "finish_reason": "stop"
+}

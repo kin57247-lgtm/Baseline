@@ -1,0 +1,43 @@
+{
+  "request_id": "d5820c93468cf0151d9609f5b279c0089ed2434795ce930874c971457116dcbd",
+  "item": "ectqa:local:base:131",
+  "branch": {
+    "original_branch": "topic_time_period",
+    "retry_502": 2
+  },
+  "stage": "subtopic",
+  "fingerprint": "40b36c7d7c802799a006e027e5c7787788c89649aa9db432f0f0147e52600a6b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What was Crocs, Inc.'s adjusted diluted earnings per share in each year from 2020 to 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat was Crocs, Inc.'s adjusted diluted earnings per share in each year from 2020 to 2022?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798090636.7230904,
+  "status": "HTTP_ERROR",
+  "request_tokens": 407,
+  "evidence_tokens": null,
+  "started_at": 1798090636.7250996,
+  "ended_at": 1798090642.8456283,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

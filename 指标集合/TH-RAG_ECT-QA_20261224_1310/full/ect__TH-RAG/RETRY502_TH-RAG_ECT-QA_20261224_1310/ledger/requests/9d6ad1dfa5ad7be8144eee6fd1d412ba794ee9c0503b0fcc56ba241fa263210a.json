@@ -1,0 +1,61 @@
+{
+  "request_id": "9d6ad1dfa5ad7be8144eee6fd1d412ba794ee9c0503b0fcc56ba241fa263210a",
+  "item": "ectqa:local:base:44",
+  "branch": "topic_balance_sheet",
+  "stage": "subtopic",
+  "fingerprint": "1ffea051b7f5b9579917232b8e5903f13ce7db37c3237e681ba7436ec456ca48",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Liquidity\", \"Inventory\", \"Inventory Value\", \"Capital Expenditures\", \"Cash Position\", \"Debt Reduction\", \"Cash and Cash Equivalents\", \"Revolving Credit Facility\", \"Amount\", \"Decrease Amount\", \"Accounts Receivable\", \"In-Transit Inventory\", \"Debt\", \"Receivables\", \"Receivables Value\", \"Cash and Investments\", \"Inventory Levels\", \"Share Repurchase Program\", \"Available Funds\", \"Asset Value\", \"Cash and Short-term Investments\", \"Dollar Amount\", \"Debt Repayment\", \"Debt Reduction Target\", \"Debt Maturities\", \"Cash Balance\", \"Tax Payments\", \"Leverage Ratio\", \"Debt Level\", \"DSO\", \"Leverage\", \"Leverage Target\", \"Leverage Target Range\", \"Historical Milestone\", \"Leverage Range\", \"Year-End Leverage\", \"Target Leverage Range\", \"Net Lease Adjusted Leverage\", \"Leverage Level\", \"Net Lease-Adjusted Leverage\", \"Mortgage Loans\", \"Mortgage Loan\", \"Financing Transaction\", \"Total Debt\", \"Net Leverage\"].\n2. Read the question in How did net investment gains and losses for the equity portfolio impact the book value of Manulife Financial Corporation in each quarter from 2020-Q3 to 2021-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBalance Sheet\n\nQuestion:\nHow did net investment gains and losses for the equity portfolio impact the book value of Manulife Financial Corporation in each quarter from 2020-Q3 to 2021-Q1?\n\nAllowed subtopics:\n[\"Liquidity\", \"Inventory\", \"Inventory Value\", \"Capital Expenditures\", \"Cash Position\", \"Debt Reduction\", \"Cash and Cash Equivalents\", \"Revolving Credit Facility\", \"Amount\", \"Decrease Amount\", \"Accounts Receivable\", \"In-Transit Inventory\", \"Debt\", \"Receivables\", \"Receivables Value\", \"Cash and Investments\", \"Inventory Levels\", \"Share Repurchase Program\", \"Available Funds\", \"Asset Value\", \"Cash and Short-term Investments\", \"Dollar Amount\", \"Debt Repayment\", \"Debt Reduction Target\", \"Debt Maturities\", \"Cash Balance\", \"Tax Payments\", \"Leverage Ratio\", \"Debt Level\", \"DSO\", \"Leverage\", \"Leverage Target\", \"Leverage Target Range\", \"Historical Milestone\", \"Leverage Range\", \"Year-End Leverage\", \"Target Leverage Range\", \"Net Lease Adjusted Leverage\", \"Leverage Level\", \"Net Lease-Adjusted Leverage\", \"Mortgage Loans\", \"Mortgage Loan\", \"Financing Transaction\", \"Total Debt\", \"Net Leverage\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037727.320421,
+  "status": "OK",
+  "request_tokens": 811,
+  "evidence_tokens": null,
+  "started_at": 1798037729.6024203,
+  "ended_at": 1798037732.166161,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0f8376d8276f1176bcdfdc105fc3423dce8439bd242043266c",
+    "object": "chat.completion",
+    "created": 1798037731,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Cash and Investments\",\"Asset Value\",\"Amount\",\"Dollar Amount\",\"Cash and Cash Equivalents\",\"Cash and Short-term Investments\",\"Cash Balance\",\"Liquidity\",\"Capital Expenditures\",\"Debt\",\"Total Debt\",\"Leverage\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 680,
+      "completion_tokens": 65,
+      "total_tokens": 745,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

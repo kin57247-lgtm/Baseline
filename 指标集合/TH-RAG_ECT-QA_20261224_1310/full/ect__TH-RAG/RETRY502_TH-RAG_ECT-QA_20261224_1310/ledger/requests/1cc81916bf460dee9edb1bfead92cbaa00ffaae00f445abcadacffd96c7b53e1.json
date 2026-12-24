@@ -1,0 +1,61 @@
+{
+  "request_id": "1cc81916bf460dee9edb1bfead92cbaa00ffaae00f445abcadacffd96c7b53e1",
+  "item": "ectqa:local:base:467",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "b285cc2a5167b88a77b5cd54ac0bc8b00ab7040c3421dd8e3fbeec84bf0ad110",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in Which company had the highest year-over-year percentage increase in diluted earnings per share in 2021-q3 among Home Depot Inc, Crocs, Inc., and Skechers U.S.A., Inc.?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhich company had the highest year-over-year percentage increase in diluted earnings per share in 2021-q3 among Home Depot Inc, Crocs, Inc., and Skechers U.S.A., Inc.?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047483.0058386,
+  "status": "OK",
+  "request_tokens": 399,
+  "evidence_tokens": null,
+  "started_at": 1798047484.7510855,
+  "ended_at": 1798047486.995265,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_06a59fdd2a901061638f802c3d974dbc6e39c484218f1c1430",
+    "object": "chat.completion",
+    "created": 1798047487,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 40,
+      "total_tokens": 308,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

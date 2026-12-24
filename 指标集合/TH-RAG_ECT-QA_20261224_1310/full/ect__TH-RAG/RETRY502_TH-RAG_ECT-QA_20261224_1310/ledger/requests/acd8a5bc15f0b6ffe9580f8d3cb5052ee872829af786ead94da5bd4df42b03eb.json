@@ -1,0 +1,61 @@
+{
+  "request_id": "acd8a5bc15f0b6ffe9580f8d3cb5052ee872829af786ead94da5bd4df42b03eb",
+  "item": "ectqa:local:base:531",
+  "branch": "topic_financial_reporting",
+  "stage": "subtopic",
+  "fingerprint": "bb1e23b958640b5d5b2d98a6bc8de3a76d62e4d0ae47a2ed0b86452a993bd9a6",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"].\n2. Read the question in What was Realty Income Corporation's AFFO per share in each quarter before 2021 Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Reporting\n\nQuestion:\nWhat was Realty Income Corporation's AFFO per share in each quarter before 2021 Q1?\n\nAllowed subtopics:\n[\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048478.545863,
+  "status": "OK",
+  "request_tokens": 405,
+  "evidence_tokens": null,
+  "started_at": 1798048481.9980562,
+  "ended_at": 1798048484.0317013,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04011a5670ed73434c68b1282f1f3551ab3a584625962c250f",
+    "object": "chat.completion",
+    "created": 1798048484,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Performance Metric\",\"Fourth Quarter\",\"Financial Guidance\",\"Accounting Treatment\",\"Free Cash Flow Presentation\",\"Accounting Standard\",\"Segment Reporting\",\"Regional Segments\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 274,
+      "completion_tokens": 52,
+      "total_tokens": 326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

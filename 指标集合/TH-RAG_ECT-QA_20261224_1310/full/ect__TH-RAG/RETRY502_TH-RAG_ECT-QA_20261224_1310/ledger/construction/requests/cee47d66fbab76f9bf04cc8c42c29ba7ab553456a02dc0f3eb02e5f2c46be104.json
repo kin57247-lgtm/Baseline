@@ -1,0 +1,64 @@
+{
+  "request_id": "cee47d66fbab76f9bf04cc8c42c29ba7ab553456a02dc0f3eb02e5f2c46be104",
+  "item": "ectqa-YUMC US-2021-q3-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "5eee4f97cdd20942cf4e26936df0599eb52861a5143a83142b02eb3ed78e9fa9",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n same period last year, and down 30% versus 2019. Related travel spending was down 40% compared to 2019.\nWhile we are seeing a slight sequential recovery, our same-store sales will still remain below prior year and pre-COVID 2019 level. As overall dining volume and traffic and transportation hubs are still significantly impacted. We expect the recovery of same-store sales to decline, with a non-linear and uneven gap.\nRecently, we have seen a resurgence of cases across 12 provinces and municipalities including Inner Mongolia, Gansu and Beijing. We will continue to monitor the development and stay agile. In addition, the fourth quarter is seasonally the smallest quarter for sales and profit margin. Based on what we are seeing so far, we expect the margin and operating profit in the fourth quarter to be significantly impacted by; one, sales deleveraging, as same-store sales remain below prior year and pre-COVID level. Rising commodity prices; since the fourth quarter of 2020, we have benefited from a deflationary environment, which will very likely end in the fourth quarter. Cost of sales will also be pressured, by aggressive campaign, as we continue to drive traffic through attractive promotion. Three, wage inflation which is expected to be in the mid-single digit rate. [Indecipherable] costs are likely to continue to increase, as delivery trends further upward.\nPlease note that the fourth quarter last year includes several one-time, items including one COVID and other one-time relief from government level, almost $30 million. Two, lower staffing levels due to shortage of part time workers. These are unlikely to repeat this year. Now, despite the near-term challenges, we remain committed to driving long-term growth. In the short term, we will focus on keeping our operation agile and resilient, in the face of considerable disruption and uncertainty caused by the pandemic. For the long run, we will focus on fortifying our competitive mode [Phonetic] and growing our business, and making continuous improvement in our business model and store operations.\nWe have a strong track record of managing our cost structure and growing our business profitably over the years. We'll continue to focus on product innovation and leveraging the strength in our supply chain to mitigate the impact of commodity price swing.\nOn the [Indecipherable] front, we will continue to invest in technology automation and digital infrastructure with improved labor productivity. On the other hand, the near-term challenges, while tough for the restaurant industry as a whole, also create favorable condition for us to expand our store network and capture growth opportunity. As Joey mentioned, we now expect to open 1,700 new units in 2021, almost five stores per day.\nWe are maintaining our previous capital expenditure target of $700 million to $800 million. We should benefit from our ongoing efforts to reduce capex spending for our new stores. Looking ahead, we will continue to invest in accelerating growth and fortifying our resiliency as outlined at the Investor Day in September. We will provide you details on 2021 [Phonetic] target during our fourth quarter earnings release in early 2022.\nWith that, I will pass you back to Michelle to start the Q&A. Michelle.\nMichelle Shen\n--\nDirector of Investor Relations\nThanks, Andy. We will now open the call for questions. In order to give as many people as possible the chance to ask questions, please limit your questions to one at a time. Lindon, please start the Q&A.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798014599.5173364,
+  "status": "OK",
+  "request_tokens": 1309,
+  "evidence_tokens": null,
+  "started_at": 1798014599.5181882,
+  "ended_at": 1798014607.7331197,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"same-store sales\", \"remain below\", \"prior year and pre-COVID 2019 level\"],\n    \"sentence\": \"our same-store sales will still remain below prior year and pre-COVID 2019 level.\",\n    \"subject\": {\n      \"subtopic\": \"Same-Store Sales\",\n      \"main_topic\": \"Financial Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Historical Sales Level\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"COVID-19 resurgence cases\", \"occurred across\", \"12 provinces and municipalities including Inner Mongolia, Gansu and Beijing\"],\n    \"sentence\": \"Recently, we have seen a resurgence of cases across 12 provinces and municipalities including Inner Mongolia, Gansu and Beijing.\",\n    \"subject\": {\n      \"subtopic\": \"COVID-19 Cases\",\n      \"main_topic\": \"Pandemic\"\n    },\n    \"object\": {\n      \"subtopic\": \"Region\",\n      \"main_topic\": \"Geography\"\n    }\n  },\n  {\n    \"triple\": [\"fourth quarter\", \"is seasonally the smallest quarter for\", \"sales and profit margin\"],\n    \"sentence\": \"In addition, the fourth quarter is seasonally the smallest quarter for sales and profit margin.\",\n    \"subject\": {\n      \"subtopic\": \"Fourth Quarter\",\n      \"main_topic\": \"Time Period\"\n    },\n    \"object\": {\n      \"subtopic\": \"Sales and Profit Margin\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"benefited from\", \"a deflationary environment since the fourth quarter of 2020\"],\n    \"sentence\": \"since the fourth quarter of 2020, we have benefited from a deflationary environment, which will very likely end in the fourth quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Deflationary Environment\",\n      \"main_topic\": \"Economy\"\n    }\n  },\n  {\n    \"triple\": [\"wage inflation\", \"expected to be\", \"mid-single digit rate\"],\n    \"sentence\": \"Three, wage inflation which is expected to be in the mid-single digit rate.\",\n    \"subject\": {\n      \"subtopic\": \"Wage Inflation\",\n      \"main_topic\": \"Economy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Growth Rate\",\n      \"main_topic\": \"Economy\"\n    }\n  },\n  {\n    \"triple\": [\"fourth quarter last year\", \"includes\", \"COVID and other one-time relief from government of almost $30 million\"],\n    \"sentence\": \"the fourth quarter last year includes several one-time, items including one COVID and other one-time relief from government level, almost $30 million.\",\n    \"subject\": {\n      \"subtopic\": \"Prior Year Fourth Quarter\",\n      \"main_topic\": \"Time Period\"\n    },\n    \"object\": {\n      \"subtopic\": \"Government Relief\",\n      \"main_topic\": \"Financial Performance\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"expect to open\", \"1,700 new units in 2021\"],\n    \"sentence\": \"we now expect to open 1,700 new units in 2021, almost five stores per day.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"New Store Openings\",\n      \"main_topic\": \"Business Expansion\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"maintaining\", \"capital expenditure target of $700 million to $800 million\"],\n    \"sentence\": \"We are maintaining our previous capital expenditure target of $700 million to $800 million.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Expenditure Target\",\n      \"main_topic\": \"Financial Planning\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"invest in\", \"technology automation and digital infrastructure\"],\n    \"sentence\": \"we will continue to invest in technology automation and digital infrastructure with improved labor productivity.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Technology Investment\",\n      \"main_topic\": \"Technology\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"focus on\", \"product innovation and leveraging supply chain strength\"],\n    \"sentence\": \"We'll continue to focus on product innovation and leveraging the strength in our supply chain to mitigate the impact of commodity price swing.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Product Innovation\",\n      \"main_topic\": \"Business Strategy\"\n    }\n  },\n  {\n    \"triple\": [\"2021 target details\", \"will be provided during\", \"fourth quarter earnings release in early 2022\"],\n    \"sentence\": \"We will provide you details on 2021 [Phonetic] target during our fourth quarter earnings release in early 2022.\",\n    \"subject\": {\n      \"subtopic\": \"2021 Target Details\",\n      \"main_topic\": \"Financial Planning\"\n    },\n    \"object\": {\n      \"subtopic\": \"Earnings Release\",\n      \"main_topic\": \"Corporate Events\"\n    }\n  }\n]",
+          "reasoning_content": "Extract triples from restaurant earnings call (Yum China likely).",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798014607,
+    "id": "20261223162959302a803d79144336",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223162959302a803d79144336",
+    "usage": {
+      "completion_tokens": 1201,
+      "completion_tokens_details": {
+        "reasoning_tokens": 12
+      },
+      "prompt_tokens": 1131,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2332
+    }
+  },
+  "finish_reason": "stop"
+}

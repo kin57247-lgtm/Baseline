@@ -1,0 +1,43 @@
+{
+  "request_id": "9deb1bb92ce1664b87f99fe1d778ff5de3efde9acf6cdf1f517734173b02994b",
+  "item": "ectqa:local:base:59",
+  "branch": {
+    "original_branch": "topic_e-commerce",
+    "retry_502": 2
+  },
+  "stage": "subtopic",
+  "fingerprint": "bd2211349382a77d57e8c04b700fa23a6fe7d1f8cead7bc4f8c8e6197bf65ef6",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\", \"B2B Online Experience\", \"Online Orders\", \"Digital Platforms\", \"Retail Business\", \"New Businesses Segment\", \"Jingxi Business Group\", \"Jingxi Pinpin Service\", \"Membership Program\", \"Promotional Event\", \"Omnichannel Business\", \"JD Marketplace\", \"E-commerce GMV\"].\n2. Read the question in During which quarter did Skechers U.S.A., Inc. experience the highest year-over-year percentage increase in direct-to-consumer sales from 2021 Q3 to 2022 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nE-commerce\n\nQuestion:\nDuring which quarter did Skechers U.S.A., Inc. experience the highest year-over-year percentage increase in direct-to-consumer sales from 2021 Q3 to 2022 Q2?\n\nAllowed subtopics:\n[\"Company\", \"B2B Online Experience\", \"Online Orders\", \"Digital Platforms\", \"Retail Business\", \"New Businesses Segment\", \"Jingxi Business Group\", \"Jingxi Pinpin Service\", \"Membership Program\", \"Promotional Event\", \"Omnichannel Business\", \"JD Marketplace\", \"E-commerce GMV\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798089343.9456234,
+  "status": "HTTP_ERROR",
+  "request_tokens": 507,
+  "evidence_tokens": null,
+  "started_at": 1798089343.9456234,
+  "ended_at": 1798089374.9611266,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "cc04ba805ac4d8221cc18bbf8223d5dd3e83e75c5d4145efc8530c16e3ba5906",
+  "item": "ectqa:local:base:167",
+  "branch": "topic_financial_forecast",
+  "stage": "subtopic",
+  "fingerprint": "a6a283ae8dbab496a77683894cafcab9e369c513f00f1b82ca98348763386d2a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Guidance\", \"AFFO Per Share Guidance\"].\n2. Read the question in What were EPAM Systems Inc.’s stock-based compensation expense forecast, non-GAAP income from operations, and utilization rate in 2022-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Forecast\n\nQuestion:\nWhat were EPAM Systems Inc.’s stock-based compensation expense forecast, non-GAAP income from operations, and utilization rate in 2022-Q4?\n\nAllowed subtopics:\n[\"Guidance\", \"AFFO Per Share Guidance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798041437.788272,
+  "status": "OK",
+  "request_tokens": 379,
+  "evidence_tokens": null,
+  "started_at": 1798041440.0606966,
+  "ended_at": 1798041444.460468,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0bc1d53781016c0ed8dd49e4ca1d65322b1811a4b85c5b7513",
+    "object": "chat.completion",
+    "created": 1798041442,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Guidance\",\"AFFO Per Share Guidance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 43,
+      "total_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

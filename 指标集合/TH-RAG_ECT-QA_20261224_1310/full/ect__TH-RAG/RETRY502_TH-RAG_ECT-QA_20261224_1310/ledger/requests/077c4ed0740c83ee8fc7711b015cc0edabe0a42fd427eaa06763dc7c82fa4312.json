@@ -1,0 +1,61 @@
+{
+  "request_id": "077c4ed0740c83ee8fc7711b015cc0edabe0a42fd427eaa06763dc7c82fa4312",
+  "item": "ectqa:local:base:592",
+  "branch": "topic_projections",
+  "stage": "subtopic",
+  "fingerprint": "5a95056a941d4ceb81c4bb97701440f9998acc9d377f264963728ae8f2239641",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 5 and 5 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Projection\", \"AFFO Projection\", \"Fourth Quarter Guidance\", \"Adjusted EBITDA Projection\", \"AFFO Per Share Projection\"].\n2. Read the question in Which year did Novonesis A/S have the highest expected growth capital expenditures?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 5 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nProjections\n\nQuestion:\nWhich year did Novonesis A/S have the highest expected growth capital expenditures?\n\nAllowed subtopics:\n[\"Revenue Projection\", \"AFFO Projection\", \"Fourth Quarter Guidance\", \"Adjusted EBITDA Projection\", \"AFFO Per Share Projection\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050101.8684158,
+  "status": "OK",
+  "request_tokens": 379,
+  "evidence_tokens": null,
+  "started_at": 1798050105.1462326,
+  "ended_at": 1798050107.1940951,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_03491199bc6826f955c8211a110c1c188de8da3fb881667ea5",
+    "object": "chat.completion",
+    "created": 1798050107,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Projection\",\"AFFO Projection\",\"Fourth Quarter Guidance\",\"Adjusted EBITDA Projection\",\"AFFO Per Share Projection\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 50,
+      "total_tokens": 298,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

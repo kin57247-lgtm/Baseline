@@ -1,0 +1,61 @@
+{
+  "request_id": "957b9d1fcae93bd41c3cda5950f7a9b61c601a7f3638cdf36fe354efe9f6a28c",
+  "item": "ectqa:local:base:528",
+  "branch": "topic_insurance_sales",
+  "stage": "subtopic",
+  "fingerprint": "21ba2a828fca05ba881382c79958ed59fc164dc4625265e18d4e19d94f5ea97b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Individual Life Sales Share\"].\n2. Read the question in What were Prudential Financial, Inc.’s shareholder returns, change in asset management fees, change in assets under management, EPS guidance considerations, and individual life sales growth during 2022-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nInsurance Sales\n\nQuestion:\nWhat were Prudential Financial, Inc.’s shareholder returns, change in asset management fees, change in assets under management, EPS guidance considerations, and individual life sales growth during 2022-Q2?\n\nAllowed subtopics:\n[\"Individual Life Sales Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048431.215925,
+  "status": "OK",
+  "request_tokens": 387,
+  "evidence_tokens": null,
+  "started_at": 1798048433.6497183,
+  "ended_at": 1798048435.4642868,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08ec4489669df1db25a092bf5512d755d7e18422c2f368abf7",
+    "object": "chat.completion",
+    "created": 1798048435,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Individual Life Sales Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 256,
+      "completion_tokens": 30,
+      "total_tokens": 286,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

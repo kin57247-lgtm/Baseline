@@ -1,0 +1,61 @@
+{
+  "request_id": "ff0e70f233b8eed759d5ca8920c9e9d59feb9248555c4b0e1099f1e0b1719d8a",
+  "item": "ectqa:local:base:368",
+  "branch": "topic_baidu_financials",
+  "stage": "subtopic",
+  "fingerprint": "8b89d9fd7c7ca979c47baee99009b0d4017195115068875e2dd69b6c018c0473",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"].\n2. Read the question in What was Baidu Inc.'s net income attributable to Baidu in each quarter from Q2 2022 to Q1 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu Financials\n\nQuestion:\nWhat was Baidu Inc.'s net income attributable to Baidu in each quarter from Q2 2022 to Q1 2023?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045508.7253091,
+  "status": "OK",
+  "request_tokens": 669,
+  "evidence_tokens": null,
+  "started_at": 1798045511.0141335,
+  "ended_at": 1798045513.6492918,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_086c6418d153f97a8422490ebb5623a85e337032b9d9721958",
+    "object": "chat.completion",
+    "created": 1798045513,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Net Income\",\"Quarterly Income\",\"Baidu Core Net Income\",\"Non-GAAP Net Income\",\"Baidu Core Non-GAAP Net Income\",\"Annual Income\",\"Operating Profitability\",\"Total Other Income\",\"Total Other Loss\",\"Quarterly Revenue\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 538,
+      "completion_tokens": 78,
+      "total_tokens": 616,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

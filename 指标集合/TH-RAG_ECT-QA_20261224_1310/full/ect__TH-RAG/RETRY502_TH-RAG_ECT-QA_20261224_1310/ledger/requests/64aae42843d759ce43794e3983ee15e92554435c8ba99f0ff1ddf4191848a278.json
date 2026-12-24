@@ -1,0 +1,61 @@
+{
+  "request_id": "64aae42843d759ce43794e3983ee15e92554435c8ba99f0ff1ddf4191848a278",
+  "item": "ectqa:local:base:179",
+  "branch": "topic_operational_performance",
+  "stage": "subtopic",
+  "fingerprint": "3d81a2779adc9e7a4eba8f1f461665a5e169a5eec0768179f48a7741d23d80ad",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Product Count\", \"Inventory Efficiency\"].\n2. Read the question in What were Iron Mountain Incorporated's revenue, EBITDA, organic revenue growth, AFO per Share, year-over-year revenue growth, liquidity, operational performance, and adjusted EBITDA guidance and outlook in 2018-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nOperational Performance\n\nQuestion:\nWhat were Iron Mountain Incorporated's revenue, EBITDA, organic revenue growth, AFO per Share, year-over-year revenue growth, liquidity, operational performance, and adjusted EBITDA guidance and outlook in 2018-Q2?\n\nAllowed subtopics:\n[\"Product Count\", \"Inventory Efficiency\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798041715.6315389,
+  "status": "OK",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798041749.6559246,
+  "ended_at": 1798041751.785035,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0968ac236a598da9ede6953c2a6c707deb12b7c1a0bbd99a4d",
+    "object": "chat.completion",
+    "created": 1798041751,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Inventory Efficiency\",\"Product Count\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 289,
+      "completion_tokens": 32,
+      "total_tokens": 321,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

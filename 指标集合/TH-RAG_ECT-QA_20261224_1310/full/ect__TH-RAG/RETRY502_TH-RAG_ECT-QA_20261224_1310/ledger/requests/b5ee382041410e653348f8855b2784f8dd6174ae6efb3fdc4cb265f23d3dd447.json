@@ -1,0 +1,61 @@
+{
+  "request_id": "b5ee382041410e653348f8855b2784f8dd6174ae6efb3fdc4cb265f23d3dd447",
+  "item": "ectqa:local:base:199",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "79eb2cc9513bd2ae0c7daa163fcb57652d06362bd09a71b052378aed1e9050c5",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What was Realty Income Corporation's AFFO per share guidance range in each year before 2025?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat was Realty Income Corporation's AFFO per share guidance range in each year before 2025?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798091883.0087638,
+  "status": "OK",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798091893.8592582,
+  "ended_at": 1798091896.4171538,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_020e352fea3f38040537661000cfe99132c80bf4948c765324",
+    "object": "chat.completion",
+    "created": 1798091895,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarter\",\"Fourth Quarter\",\"Prior Year Fourth Quarter\",\"First Quarter\",\"Year 2020\",\"Fiscal Year\",\"Payment Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 46,
+      "total_tokens": 312,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

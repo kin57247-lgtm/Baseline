@@ -1,0 +1,63 @@
+{
+  "request_id": "2f637841391eae3da764ae46957d89b8db4abce6e57f9fd801a9b102cc72ec3c",
+  "item": "ectqa-EOG-2022-q1-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "93b00507e2942bf88e8c68d5e5618bc92e82d3e7fce190acbb50e42d33dfd7e0",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n significantly beating our initial forecast. Refined completion techniques and a focus on targeting have increased our performance projections on a per foot basis. This year, we have also moved to longer lateral switch, combined with the improvements to per foot productivity have resulted in an 80% higher two year cumulative production volume than our 2018 wells, compounding our capital efficiency.\nOur preliminary plan for the play was to focus initial development on the Austin Chalk formation and then follow that with development of the Eagle Ford so it would benefit from well cost reductions as well as water and gas gathering infrastructure installed for the Austin Chalk. With the dramatic improvements to our Eagle Ford formation well results, we now expect to codevelop it with the Austin Chalk, which will provide additional opportunities to lower costs through scale and simultaneous operations. As a dry gas play in close proximity to multiple markets, we expect Dorado's gas will have a lower emissions footprint compared to other onshore gas supplies in the U.S. In addition, we continue to leverage companywide expertise to build out an operationally efficient and low emissions field.\nAs we expand development of Dorado into a core asset, it will contribute to lowering EOG's companywide emissions intensity rate. Combined with EOG's low operating costs and advantaged market position located close to several major sales hubs in South Texas, including access to pipelines to Mexico and several LNG export terminals, Dorado is in an ideal position to supply low-cost, low emissions, natural gas into markets with long-term growth potential. Now, next up is Ezra for concluding remarks.\nEzra Yacob\n--\nPresident\nThanks, Ken. I'd like to note the following important takeaways from the call today. First, formalizing our cash return strategy demonstrates our commitment to our free cash flow priorities that, along with high return, disciplined reinvestment, offers significant long-term shareholder value. Second, EOG is realizing another tremendous year of improvement.\nWe are set to deliver outstanding returns while demonstrating capital discipline within an inflationary environment, delivering on both volumes and capital as announced at the beginning of 2022. Third, our most recent organic exploration announcement, Dorado, has positioned us with over 20 Tcf of low-cost natural gas with access to multiple markets. Our progress in Dorado is on pace to make this North America's lowest cost of supply. Thanks for listening.\nNow we'll go to Q&A.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798014948.7353938,
+  "status": "OK",
+  "request_tokens": 1079,
+  "evidence_tokens": null,
+  "started_at": 1798014948.738378,
+  "ended_at": 1798014958.5314128,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"EOG\", \"achieved\", \"80% higher two year cumulative production volume than 2018 wells\"],\n    \"sentence\": \"This year, we have also moved to longer lateral switch, combined with the improvements to per foot productivity have resulted in an 80% higher two year cumulative production volume than our 2018 wells, compounding our capital efficiency.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Production Volume\",\n      \"main_topic\": \"Operations\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"planned initial development on\", \"Austin Chalk formation\"],\n    \"sentence\": \"Our preliminary plan for the play was to focus initial development on the Austin Chalk formation and then follow that with development of the Eagle Ford so it would benefit from well cost reductions as well as water and gas gathering infrastructure installed for the Austin Chalk.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Austin Chalk Formation\",\n      \"main_topic\": \"Geology\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"expects to codevelop\", \"Eagle Ford formation with Austin Chalk\"],\n    \"sentence\": \"With the dramatic improvements to our Eagle Ford formation well results, we now expect to codevelop it with the Austin Chalk, which will provide additional opportunities to lower costs through scale and simultaneous operations.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Eagle Ford Formation\",\n      \"main_topic\": \"Geology\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado's gas\", \"has lower emissions footprint than\", \"other onshore gas supplies in the U.S.\"],\n    \"sentence\": \"As a dry gas play in close proximity to multiple markets, we expect Dorado's gas will have a lower emissions footprint compared to other onshore gas supplies in the U.S.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"U.S. Onshore Gas Supplies\",\n      \"main_topic\": \"Natural Gas Assets\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado development\", \"will contribute to lowering\", \"EOG's companywide emissions intensity rate\"],\n    \"sentence\": \"As we expand development of Dorado into a core asset, it will contribute to lowering EOG's companywide emissions intensity rate.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Intensity Rate\",\n      \"main_topic\": \"Sustainability\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado\", \"is located close to\", \"several major sales hubs in South Texas\"],\n    \"sentence\": \"Combined with EOG's low operating costs and advantaged market position located close to several major sales hubs in South Texas, including access to pipelines to Mexico and several LNG export terminals, Dorado is in an ideal position to supply low-cost, low emissions, natural gas into markets with long-term growth potential.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"South Texas Sales Hubs\",\n      \"main_topic\": \"Geography\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado\", \"has access to\", \"pipelines to Mexico and LNG export terminals\"],\n    \"sentence\": \"Combined with EOG's low operating costs and advantaged market position located close to several major sales hubs in South Texas, including access to pipelines to Mexico and several LNG export terminals, Dorado is in an ideal position to supply low-cost, low emissions, natural gas into markets with long-term growth potential.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"Pipeline Infrastructure\",\n      \"main_topic\": \"Infrastructure\"\n    }\n  },\n  {\n    \"triple\": [\"EOG\", \"formalized\", \"cash return strategy\"],\n    \"sentence\": \"First, formalizing our cash return strategy demonstrates our commitment to our free cash flow priorities that, along with high return, disciplined reinvestment, offers significant long-term shareholder value.\",\n    \"subject\": {\n      \"subtopic\": \"EOG Resources\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cash Return Strategy\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado\", \"positions EOG with\", \"over 20 Tcf of low-cost natural gas\"],\n    \"sentence\": \"Third, our most recent organic exploration announcement, Dorado, has positioned us with over 20 Tcf of low-cost natural gas with access to multiple markets.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"Natural Gas Reserves\",\n      \"main_topic\": \"Natural Gas Assets\"\n    }\n  },\n  {\n    \"triple\": [\"Dorado\", \"is on pace to be\", \"North America's lowest cost of supply\"],\n    \"sentence\": \"Our progress in Dorado is on pace to make this North America's lowest cost of supply.\",\n    \"subject\": {\n      \"subtopic\": \"Dorado Play\",\n      \"main_topic\": \"Natural Gas Assets\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cost of Supply\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Ezra Yacob\", \"holds position of\", \"President\"],\n    \"sentence\": \"Ezra Yacob -- President\",\n    \"subject\": {\n      \"subtopic\": \"Ezra Yacob\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"President\",\n      \"main_topic\": \"Corporate Roles\"\n    }\n  }\n]\n```",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798014958,
+    "id": "20261223163548de6abe56ab5545d3",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223163548de6abe56ab5545d3",
+    "usage": {
+      "completion_tokens": 1371,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1370
+      },
+      "prompt_tokens": 904,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2275
+    }
+  },
+  "finish_reason": "stop"
+}

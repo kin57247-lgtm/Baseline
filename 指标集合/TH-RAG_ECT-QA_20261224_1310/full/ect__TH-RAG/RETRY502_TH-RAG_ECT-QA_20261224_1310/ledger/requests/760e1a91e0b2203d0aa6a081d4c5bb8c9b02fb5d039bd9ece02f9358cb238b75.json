@@ -1,0 +1,61 @@
+{
+  "request_id": "760e1a91e0b2203d0aa6a081d4c5bb8c9b02fb5d039bd9ece02f9358cb238b75",
+  "item": "ectqa:local:base:340",
+  "branch": "topic_healthcare",
+  "stage": "subtopic",
+  "fingerprint": "3323c33362e8b19bf1ad532985a1d8dc2f2df9ccf96eb27af80bf6b9966ccefb",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 11 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Healthcare Company\", \"Health Platform\", \"Online Consultations\", \"Hospitals\", \"Elderly Care\", \"Telehealth\", \"Consultation Volume\", \"Tenant\", \"Medical Institution\", \"Hospital\", \"Health Initiative\"].\n2. Read the question in What were Evergy, Inc.'s life sciences and healthcare growth, non-GAAP SG&A percentage, utilization rate, and non-GAAP gross margin in 2022 Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nHealthcare\n\nQuestion:\nWhat were Evergy, Inc.'s life sciences and healthcare growth, non-GAAP SG&A percentage, utilization rate, and non-GAAP gross margin in 2022 Q4?\n\nAllowed subtopics:\n[\"Healthcare Company\", \"Health Platform\", \"Online Consultations\", \"Hospitals\", \"Elderly Care\", \"Telehealth\", \"Consultation Volume\", \"Tenant\", \"Medical Institution\", \"Hospital\", \"Health Initiative\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044953.8135808,
+  "status": "OK",
+  "request_tokens": 460,
+  "evidence_tokens": null,
+  "started_at": 1798044956.2928128,
+  "ended_at": 1798044958.5993469,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0966b0cefb89b7fc0e0d1a49bbc7505dfa5d13845b43ec450d",
+    "object": "chat.completion",
+    "created": 1798044958,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Healthcare Company\",\"Health Platform\",\"Hospitals\",\"Medical Institution\",\"Hospital\",\"Health Initiative\",\"Telehealth\",\"Online Consultations\",\"Consultation Volume\",\"Tenant\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 329,
+      "completion_tokens": 57,
+      "total_tokens": 386,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

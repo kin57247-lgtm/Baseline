@@ -1,0 +1,61 @@
+{
+  "request_id": "ffbdb9de8331bc8447e6e2f340e7fe8022afa739d22b3ab551a08b8d82bbba74",
+  "item": "ectqa:local:base:538",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "416c8cb392c6ea98530dcc7b46ff78d6e627a01464951cf35a7ff3d35dcc52c9",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What were Prudential Financial, Inc.'s divestiture impact, share repurchases, international business earnings growth, underlying earnings power, and capital position in 2021-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat were Prudential Financial, Inc.'s divestiture impact, share repurchases, international business earnings growth, underlying earnings power, and capital position in 2021-q1?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048587.2537372,
+  "status": "OK",
+  "request_tokens": 391,
+  "evidence_tokens": null,
+  "started_at": 1798048589.1646204,
+  "ended_at": 1798048590.7549896,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_01034283427636cf51e9d20f7d0189428c2724244f9686e884",
+    "object": "chat.completion",
+    "created": 1798048590,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 260,
+      "completion_tokens": 29,
+      "total_tokens": 289,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

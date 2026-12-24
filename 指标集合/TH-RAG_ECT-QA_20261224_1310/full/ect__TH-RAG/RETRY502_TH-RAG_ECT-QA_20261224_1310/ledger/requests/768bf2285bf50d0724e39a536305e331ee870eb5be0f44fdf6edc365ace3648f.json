@@ -1,0 +1,61 @@
+{
+  "request_id": "768bf2285bf50d0724e39a536305e331ee870eb5be0f44fdf6edc365ace3648f",
+  "item": "ectqa:local:base:199",
+  "branch": "topic_financial_forecast",
+  "stage": "subtopic",
+  "fingerprint": "6fa6d52869fa501a9d5a8ce4c074f61634e14489300424754e13b341d9a657f8",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Guidance\", \"AFFO Per Share Guidance\"].\n2. Read the question in What was Realty Income Corporation's AFFO per share guidance range in each year before 2025?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Forecast\n\nQuestion:\nWhat was Realty Income Corporation's AFFO per share guidance range in each year before 2025?\n\nAllowed subtopics:\n[\"Guidance\", \"AFFO Per Share Guidance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798091914.624001,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798091919.1277099,
+  "ended_at": 1798091921.7248955,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0930edc2a66f36a27993e640001bc9a1ea39f526a56a0c8430",
+    "object": "chat.completion",
+    "created": 1798091922,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Guidance\",\"AFFO Per Share Guidance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 29,
+      "total_tokens": 278,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

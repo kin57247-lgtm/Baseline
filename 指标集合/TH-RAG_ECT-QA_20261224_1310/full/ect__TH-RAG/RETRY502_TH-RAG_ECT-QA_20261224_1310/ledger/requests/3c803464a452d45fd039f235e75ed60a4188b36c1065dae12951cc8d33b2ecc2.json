@@ -1,0 +1,40 @@
+{
+  "request_id": "3c803464a452d45fd039f235e75ed60a4188b36c1065dae12951cc8d33b2ecc2",
+  "item": "ectqa:local:base:172",
+  "branch": "topic_reporting_period",
+  "stage": "subtopic",
+  "fingerprint": "9a7c1c5d4baf4461f473ac588a98c6719ae1990b845d7236f8a5bf28b58be972",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in What were jd.com's general merchandise revenue growth, non-GAAP operating margin, and non-GAAP net income in 2020-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nWhat were jd.com's general merchandise revenue growth, non-GAAP operating margin, and non-GAAP net income in 2020-q4?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798091292.1202104,
+  "status": "HTTP_ERROR",
+  "request_tokens": 365,
+  "evidence_tokens": null,
+  "started_at": 1798091301.8516207,
+  "ended_at": 1798091331.812031,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

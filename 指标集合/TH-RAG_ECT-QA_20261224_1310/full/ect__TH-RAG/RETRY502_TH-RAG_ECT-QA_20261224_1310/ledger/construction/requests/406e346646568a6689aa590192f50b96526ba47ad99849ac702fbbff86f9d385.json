@@ -1,0 +1,64 @@
+{
+  "request_id": "406e346646568a6689aa590192f50b96526ba47ad99849ac702fbbff86f9d385",
+  "item": "ectqa-O-2021-q1-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "38c83c046f290dc96ad90641630b6e7b0dcb6e6cbddf8ddce00514f0b61d3ba8",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n recently, Godzilla vs. Kong brought in approximately $49 million during the opening weekend, five days specifically Wednesday to Sunday, and generated more than $390 million of revenue within the first two weeks of its global release, turning a profit of more than $200 million.\nHowever, until we are confident these particular theaters can continue to pay us contractual rent, we will continue to recognize revenue for these 37 theaters on a cash basis. As a monthly dividend company, we would be remiss not to discuss the dividend when providing business results. In April, we declared our 610th consecutive monthly dividend, and we now increased the dividend 110 times since our listing in the New York Stock Exchange in 1994. Since 1994, we have increased the dividend every year, growing dividends per share at a compound average annual growth rate of approximately 4.4%.\nAnd as a result of increasing the dividend every year for the past 25 consecutive years, we are proud to be a member of the exclusive S&P 500 Dividend Aristocrats Index, which consists of only three REITs and 65 companies overall. I would now like to hand our call back to Sumit.\nSumit Roy\n--\nPresident and Chief Executive Officer\nThank you, Christie. Our first-quarter results continue to highlight the incredible opportunities afforded to us by our size and scale, which uniquely position us to be the global consolidator in a highly fragmented net lease space. And we believe the VEREIT merger will enhance our positioning to reach us that. Our positive results, as well as our powerful business momentum and a strong outlook, energize our talented team to continue expanding our existing verticals while finding new swim lanes through which the business can grow.\nAt this time, I'd like to open it up for questions. Operator?\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798019774.4086323,
+  "status": "OK",
+  "request_tokens": 961,
+  "evidence_tokens": null,
+  "started_at": 1798019774.4086323,
+  "ended_at": 1798019782.7388268,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"Godzilla vs. Kong\", \"brought in approximately\", \"$49 million during the opening weekend\"],\n    \"sentence\": \"recently, Godzilla vs. Kong brought in approximately $49 million during the opening weekend, five days specifically Wednesday to Sunday.\",\n    \"subject\": {\n      \"subtopic\": \"Movie\",\n      \"main_topic\": \"Entertainment\"\n    },\n    \"object\": {\n      \"subtopic\": \"Box Office Revenue\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Godzilla vs. Kong\", \"generated more than\", \"$390 million of revenue within the first two weeks of its global release\"],\n    \"sentence\": \"Godzilla vs. Kong ... generated more than $390 million of revenue within the first two weeks of its global release.\",\n    \"subject\": {\n      \"subtopic\": \"Movie\",\n      \"main_topic\": \"Entertainment\"\n    },\n    \"object\": {\n      \"subtopic\": \"Global Revenue\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Godzilla vs. Kong\", \"turned a profit of more than\", \"$200 million\"],\n    \"sentence\": \"Godzilla vs. Kong ... turning a profit of more than $200 million.\",\n    \"subject\": {\n      \"subtopic\": \"Movie\",\n      \"main_topic\": \"Entertainment\"\n    },\n    \"object\": {\n      \"subtopic\": \"Profit\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"recognizes revenue for\", \"37 theaters on a cash basis\"],\n    \"sentence\": \"However, until we are confident these particular theaters can continue to pay us contractual rent, we will continue to recognize revenue for these 37 theaters on a cash basis.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Theaters\",\n      \"main_topic\": \"Real Estate\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"declared in April\", \"its 610th consecutive monthly dividend\"],\n    \"sentence\": \"In April, we declared our 610th consecutive monthly dividend.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"increased the dividend\", \"110 times since its listing on the New York Stock Exchange in 1994\"],\n    \"sentence\": \"we now increased the dividend 110 times since our listing in the New York Stock Exchange in 1994.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend Increases\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"listed on the New York Stock Exchange in\", \"1994\"],\n    \"sentence\": \"we now increased the dividend 110 times since our listing in the New York Stock Exchange in 1994.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Stock Exchange Listing\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"grew dividends per share at a compound average annual growth rate of approximately\", \"4.4%\"],\n    \"sentence\": \"Since 1994, we have increased the dividend every year, growing dividends per share at a compound average annual growth rate of approximately 4.4%.\",\n    \"subject\": {\n      \"subtopic\": \"Dividends Per Share\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Growth Rate\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"is a member of\", \"the S&P 500 Dividend Aristocrats Index\"],\n    \"sentence\": \"And as a result of increasing the dividend every year for the past 25 consecutive years, we are proud to be a member of the exclusive S&P 500 Dividend Aristocrats Index.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Stock Index\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Sumit Roy\", \"is\", \"President and Chief Executive Officer\"],\n    \"sentence\": \"Sumit Roy -- President and Chief Executive Officer.\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Job Title\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"believes the VEREIT merger will enhance\", \"its positioning as global consolidator in the net lease space\"],\n    \"sentence\": \"And we believe the VEREIT merger will enhance our positioning to reach us that.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Merger\",\n      \"main_topic\": \"Business\"\n    }\n  }\n]\n```",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798019782,
+    "id": "20261223175614f733de37817942fe",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223175614f733de37817942fe",
+    "usage": {
+      "completion_tokens": 1201,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 785,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1986
+    }
+  },
+  "finish_reason": "stop"
+}

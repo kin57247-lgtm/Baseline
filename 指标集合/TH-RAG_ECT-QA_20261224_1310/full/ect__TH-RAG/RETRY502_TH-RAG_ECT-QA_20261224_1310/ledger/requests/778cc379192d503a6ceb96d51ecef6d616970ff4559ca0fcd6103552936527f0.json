@@ -1,0 +1,61 @@
+{
+  "request_id": "778cc379192d503a6ceb96d51ecef6d616970ff4559ca0fcd6103552936527f0",
+  "item": "ectqa:local:base:71",
+  "branch": "topic_refineries",
+  "stage": "subtopic",
+  "fingerprint": "5e9e5560edd5ce320cba887dfa7418d505ffd361ba60e94d8a7bd5a613e6f4c3",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Martinez Refinery\"].\n2. Read the question in What were Marathon Petroleum Corporation’s adjusted EBITDA, share repurchase authorization, share repurchases, utilization rate, refining and marketing margin capture, operating cash flow, and cash and short-term investments in 2022-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRefineries\n\nQuestion:\nWhat were Marathon Petroleum Corporation’s adjusted EBITDA, share repurchase authorization, share repurchases, utilization rate, refining and marketing margin capture, operating cash flow, and cash and short-term investments in 2022-Q2?\n\nAllowed subtopics:\n[\"Martinez Refinery\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798038287.5950167,
+  "status": "OK",
+  "request_tokens": 395,
+  "evidence_tokens": null,
+  "started_at": 1798038291.0723674,
+  "ended_at": 1798038293.3737535,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_02301a0b995bbafdfdb12ebf52cd9c2009460a9e0db2eb4ebe",
+    "object": "chat.completion",
+    "created": 1798038292,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Martinez Refinery\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 287,
+      "completion_tokens": 31,
+      "total_tokens": 318,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "0d5be9bdc2c169a7d18d8bddca8c88f31c0322711803ad28f27be7558ee67c83",
+  "item": "ectqa:local:base:303",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "4cbdb1369ffd23d30c99e5b0b4ab53d6aa8f25ce066c0e04ef0dbd4db9abdc1d",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in What were jd.com's electronics and home appliances revenue performance, general merchandise revenue growth, non-GAAP net income, and free cash flow in 2021-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhat were jd.com's electronics and home appliances revenue performance, general merchandise revenue growth, non-GAAP net income, and free cash flow in 2021-q4?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044207.727582,
+  "status": "OK",
+  "request_tokens": 383,
+  "evidence_tokens": null,
+  "started_at": 1798044209.7356436,
+  "ended_at": 1798044211.5471637,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0f6214127253c6bee0db23d06fda3ed3a8f7bd25f70abb53fc",
+    "object": "chat.completion",
+    "created": 1798044211,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 252,
+      "completion_tokens": 35,
+      "total_tokens": 287,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

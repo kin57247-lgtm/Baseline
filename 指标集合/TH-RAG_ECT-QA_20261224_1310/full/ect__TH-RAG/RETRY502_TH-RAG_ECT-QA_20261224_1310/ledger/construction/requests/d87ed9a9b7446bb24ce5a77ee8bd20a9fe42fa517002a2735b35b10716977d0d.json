@@ -1,0 +1,64 @@
+{
+  "request_id": "d87ed9a9b7446bb24ce5a77ee8bd20a9fe42fa517002a2735b35b10716977d0d",
+  "item": "ectqa-OXY US-2020-q4-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "9bffc9435cb69e54ce4d019182224d0ce1304ee7f56b5ab91653f133d6ed7295",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n to higher completion rates as reserve decreased during the year. When we issue our 10-K, we would disclose the lower reserve position, reflecting a significantly lower commodity price environment during 2020 and activity level lower than we had forecasted at the end of 2019. Our 2021 capital plan slide provides details by asset and investment.\nThe production and capital guidance we provided for the first quarter and full year take into account the regulatory environment as we understand it today. Our high-quality asset base provides the flexibility to adjust activity and capital allocation as the environment may change. If a significant change to the regulatory environment occurs, we will provide an update to our guidance as warranted. For the full year, our capital plan includes running six rigs in Texas, Delaware, one in New Mexico, four in the Midland Basin, and two in the Rockies.\nThe drillship and return to the Gulf of Mexico late last year is expected to remain active throughout 2021. The flexibility embedded in our capital plan, combined with the financial improvements made last year, has placed Occidental in a much stronger position for the years ahead. While we still have work to do to strengthen our balance sheet, we now have the necessary runway to continue optimizing the performance of our assets while improving our financial position. I will now turn the call back over to Vicki.\nVicki Hollub\n--\nPresident and Chief Executive Officer\nPrior to the recent regulatory actions that the social cost of carbon and methane have become increasingly important for our industry, we have been active and engaged in being part of the solution. Our low carbon strategy enables Occidental to play a leading role in limiting methane emissions and removing CO2 from the atmosphere while amplifying our existing businesses and benefiting our shareholders. We expect to improve the profitability of enhanced oil recovery in the Permian and in other regions as we reduce the carbon intensity of our own emissions and products. As we implement our low carbon strategy, we expect to continue working cohesively with regulators under the new administration while demonstrating our commitment to safety and the environment.\nWe expect our operations on federal land to continue and have more than 350 approved permits in New Mexico and approximately 175 in the Powder River Basin with many more pending. In the Gulf of Mexico, we have not experienced any impact on our operations. Following our last earnings call, we released our 2020 climate report detailing our target of reaching zero emissions from our own operations by 2040, with an ambition to accomplish this by 2035 and an ambition to be net zero, including the use of our products by 2050. As part of our low carbon strategy, we can provide a solution for partners and other industries as well, which is airlines and utilities.\nThose industries may not have an alternative means to significantly lower their carbon footprint. As I've said before, the opportunity before us is immense, and we are ready for the challenge. Thanks to our incredible employees, we can plan through the lens of being a best-in-class, low-cost operator with an exceptional portfolio of assets in tandem with a goal of reducing our greenhouse gas emissions and executing our strategy to lead in a low-carbon world. We'll now open the call for your questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798015899.119657,
+  "status": "OK",
+  "request_tokens": 1238,
+  "evidence_tokens": null,
+  "started_at": 1798015899.119657,
+  "ended_at": 1798015908.998889,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"Occidental\", \"plans to run\", \"six rigs in Texas Delaware\"],\n    \"sentence\": \"For the full year, our capital plan includes running six rigs in Texas, Delaware, one in New Mexico, four in the Midland Basin, and two in the Rockies.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Drilling Operations\",\n      \"main_topic\": \"Energy\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"plans to run\", \"one rig in New Mexico\"],\n    \"sentence\": \"For the full year, our capital plan includes running six rigs in Texas, Delaware, one in New Mexico, four in the Midland Basin, and two in the Rockies.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Drilling Operations\",\n      \"main_topic\": \"Energy\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"plans to run\", \"four rigs in the Midland Basin\"],\n    \"sentence\": \"For the full year, our capital plan includes running six rigs in Texas, Delaware, one in New Mexico, four in the Midland Basin, and two in the Rockies.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Drilling Operations\",\n      \"main_topic\": \"Energy\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"plans to run\", \"two rigs in the Rockies\"],\n    \"sentence\": \"For the full year, our capital plan includes running six rigs in Texas, Delaware, one in New Mexico, four in the Midland Basin, and two in the Rockies.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Drilling Operations\",\n      \"main_topic\": \"Energy\"\n    }\n  },\n  {\n    \"triple\": [\"Vicki Hollub\", \"is\", \"President and Chief Executive Officer\"],\n    \"sentence\": \"Vicki Hollub -- President and Chief Executive Officer\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Corporate Title\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"has\", \"more than 350 approved permits in New Mexico\"],\n    \"sentence\": \"We expect our operations on federal land to continue and have more than 350 approved permits in New Mexico and approximately 175 in the Powder River Basin with many more pending.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Regulatory Permits\",\n      \"main_topic\": \"Regulation\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"has\", \"approximately 175 approved permits in the Powder River Basin\"],\n    \"sentence\": \"We expect our operations on federal land to continue and have more than 350 approved permits in New Mexico and approximately 175 in the Powder River Basin with many more pending.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Regulatory Permits\",\n      \"main_topic\": \"Regulation\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"has not experienced any impact on operations in\", \"Gulf of Mexico\"],\n    \"sentence\": \"In the Gulf of Mexico, we have not experienced any impact on our operations.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Region\",\n      \"main_topic\": \"Geography\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"released\", \"2020 climate report\"],\n    \"sentence\": \"Following our last earnings call, we released our 2020 climate report detailing our target of reaching zero emissions from our own operations by 2040, with an ambition to accomplish this by 2035 and an ambition to be net zero, including the use of our products by 2050.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Climate Report\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"targets\", \"zero emissions from own operations by 2040\"],\n    \"sentence\": \"Following our last earnings call, we released our 2020 climate report detailing our target of reaching zero emissions from our own operations by 2040, with an ambition to accomplish this by 2035 and an ambition to be net zero, including the use of our products by 2050.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Target\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"has ambition of\", \"net zero including use of products by 2050\"],\n    \"sentence\": \"Following our last earnings call, we released our 2020 climate report detailing our target of reaching zero emissions from our own operations by 2040, with an ambition to accomplish this by 2035 and an ambition to be net zero, including the use of our products by 2050.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Emissions Target\",\n      \"main_topic\": \"Environment\"\n    }\n  },\n  {\n    \"triple\": [\"Occidental\", \"expects to improve profitability of\", \"enhanced oil recovery in the Permian\"],\n    \"sentence\": \"We expect to improve the profitability of enhanced oil recovery in the Permian and in other regions as we reduce the carbon intensity of our own emissions and products.\",\n    \"subject\": {\n      \"subtopic\": \"Oil and Gas Company\",\n      \"main_topic\": \"Energy\"\n    },\n    \"object\": {\n      \"subtopic\": \"Enhanced Oil Recovery\",\n      \"main_topic\": \"Energy\"\n    }\n  }\n]",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798015909,
+    "id": "20261223165139486582a8da3d400d",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223165139486582a8da3d400d",
+    "usage": {
+      "completion_tokens": 1443,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 1066,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2509
+    }
+  },
+  "finish_reason": "stop"
+}

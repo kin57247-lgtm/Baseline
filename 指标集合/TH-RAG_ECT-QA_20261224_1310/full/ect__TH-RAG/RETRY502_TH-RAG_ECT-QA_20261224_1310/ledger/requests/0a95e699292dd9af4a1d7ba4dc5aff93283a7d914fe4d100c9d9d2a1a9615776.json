@@ -1,0 +1,61 @@
+{
+  "request_id": "0a95e699292dd9af4a1d7ba4dc5aff93283a7d914fe4d100c9d9d2a1a9615776",
+  "item": "ectqa:local:base:197",
+  "branch": "topic_debt",
+  "stage": "subtopic",
+  "fingerprint": "e447807b73cefb9a48815bc3cb2d28c6bb1475d9c3fc679b8888c10c8a2115d4",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 11 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revolving Credit Facility\", \"Senior Notes\", \"Leverage Ratio\", \"Amount\", \"Total Debt\", \"Corporate Bonds\", \"Debt Maturity\", \"Second Lien Notes\", \"Interest Rate\", \"Outstanding Debt\", \"Senior Unsecured Notes\"].\n2. Read the question in What were Iron Mountain Incorporated's EBITDA, organic revenue growth, and net lease adjusted leverage range in 2021-Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nDebt\n\nQuestion:\nWhat were Iron Mountain Incorporated's EBITDA, organic revenue growth, and net lease adjusted leverage range in 2021-Q3?\n\nAllowed subtopics:\n[\"Revolving Credit Facility\", \"Senior Notes\", \"Leverage Ratio\", \"Amount\", \"Total Debt\", \"Corporate Bonds\", \"Debt Maturity\", \"Second Lien Notes\", \"Interest Rate\", \"Outstanding Debt\", \"Senior Unsecured Notes\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042247.414143,
+  "status": "OK",
+  "request_tokens": 446,
+  "evidence_tokens": null,
+  "started_at": 1798042249.6624982,
+  "ended_at": 1798042252.6419945,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0593ab1c9e069c38dc72340da8d2346c29c98c82aadcb4921b",
+    "object": "chat.completion",
+    "created": 1798042252,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Leverage Ratio\",\"Total Debt\",\"Outstanding Debt\",\"Amount\",\"Interest Rate\",\"Debt Maturity\",\"Revolving Credit Facility\",\"Senior Notes\",\"Senior Unsecured Notes\",\"Corporate Bonds\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 315,
+      "completion_tokens": 64,
+      "total_tokens": 379,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

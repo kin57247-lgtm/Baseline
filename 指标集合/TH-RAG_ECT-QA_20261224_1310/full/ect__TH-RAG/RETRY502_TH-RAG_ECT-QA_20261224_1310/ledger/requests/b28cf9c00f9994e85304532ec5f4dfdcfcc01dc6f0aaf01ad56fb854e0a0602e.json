@@ -1,0 +1,61 @@
+{
+  "request_id": "b28cf9c00f9994e85304532ec5f4dfdcfcc01dc6f0aaf01ad56fb854e0a0602e",
+  "item": "ectqa:local:base:185",
+  "branch": "topic_baidu",
+  "stage": "subtopic",
+  "fingerprint": "26bab86e86a5d28e9d8f8b5669909a6ce48161f16047bc124ff328b2c2088dc5",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 6 and 6 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\", \"Business Segment\", \"Baidu\", \"Baidu Core\", \"Cloud Business\", \"Mobile Ecosystem\"].\n2. Read the question in In which quarter did Baidu Inc. have the highest net income between 2022 and 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 6 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu\n\nQuestion:\nIn which quarter did Baidu Inc. have the highest net income between 2022 and 2023?\n\nAllowed subtopics:\n[\"Company\", \"Business Segment\", \"Baidu\", \"Baidu Core\", \"Cloud Business\", \"Mobile Ecosystem\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798091768.73276,
+  "status": "OK",
+  "request_tokens": 389,
+  "evidence_tokens": null,
+  "started_at": 1798091770.414128,
+  "ended_at": 1798091772.1261404,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_09a6230bab0e56fccfd29ec8528d9365b00d8fdea3cb7eb594",
+    "object": "chat.completion",
+    "created": 1798091772,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\",\"Business Segment\",\"Baidu\",\"Baidu Core\",\"Cloud Business\",\"Mobile Ecosystem\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 281,
+      "completion_tokens": 42,
+      "total_tokens": 323,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

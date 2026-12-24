@@ -1,0 +1,40 @@
+{
+  "request_id": "dded1ee399fd8035d72f14ec202f9cdfcde330be4e05afb8eaf656a26f68fd92",
+  "item": "ectqa:local:base:606",
+  "branch": "topic_sales_performance",
+  "stage": "subtopic",
+  "fingerprint": "e9678115759446b6f1182b9350bc3aa6546f07eaf47eb50bf59c14373a5937e9",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"].\n2. Read the question in What were Prudential Financial, Inc.'s retirement sales, benefits ratio target range, and Gibraltar sales growth in 2023-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales Performance\n\nQuestion:\nWhat were Prudential Financial, Inc.'s retirement sales, benefits ratio target range, and Gibraltar sales growth in 2023-Q4?\n\nAllowed subtopics:\n[\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050549.7684748,
+  "status": "HTTP_ERROR",
+  "request_tokens": 383,
+  "evidence_tokens": null,
+  "started_at": 1798050549.7684748,
+  "ended_at": 1798050569.6250527,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

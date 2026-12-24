@@ -1,0 +1,61 @@
+{
+  "request_id": "6b740ffef0388dc2f611c1fb0210a3db3946a6fc16553229891fbb7f0072733e",
+  "item": "ectqa:local:base:46",
+  "branch": "topic_home_depot",
+  "stage": "subtopic",
+  "fingerprint": "10b88c9f840a9cb6736c23b6f834c2c93d5d898b5a675c5d669a2d74b6c41709",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Retailer\"].\n2. Read the question in What are the effective tax rates for Yum China, Skechers U.S.A., Inc., and Home Depot Inc in 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nHome Depot\n\nQuestion:\nWhat are the effective tax rates for Yum China, Skechers U.S.A., Inc., and Home Depot Inc in 2023?\n\nAllowed subtopics:\n[\"Retailer\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037768.8518908,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798037770.8922734,
+  "ended_at": 1798037772.3543842,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_01e22c6703b1b907bacbb03d6d5a4b5d090ae9ae22fac0e32c",
+    "object": "chat.completion",
+    "created": 1798037772,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Retailer\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 23,
+      "total_tokens": 249,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

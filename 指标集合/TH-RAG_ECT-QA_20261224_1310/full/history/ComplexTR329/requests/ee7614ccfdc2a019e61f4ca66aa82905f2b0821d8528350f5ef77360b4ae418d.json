@@ -1,0 +1,57 @@
+{
+  "request_id": "ee7614ccfdc2a019e61f4ca66aa82905f2b0821d8528350f5ef77360b4ae418d",
+  "item": "complextr_dygrag_release329:query:234",
+  "branch": "topic_people",
+  "stage": "subtopic",
+  "fingerprint": "7a3fdfa0c3c57d1ca8f952a7b8e70a41f0999ec9f8c8c2898f72a4e7d45f8971",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Physicist\", \"Nationality and Profession\", \"Physician\", \"Parent\", \"Academic\", \"Spouse\", \"Children\", \"Profession\", \"Writer and Literary Scholar\", \"Experimental Physicist\", \"Scientist\", \"Mathematician\", \"Birth Date\", \"Intellectual\", \"Scholar\", \"Medical Doctor\", \"Politician\", \"Governor\", \"Private Individual\", \"Writer\", \"Historian\", \"Socialite\", \"Psychologist\", \"Singer\", \"Maths teacher\", \"Academics\", \"Person\", \"Duke of Marlborough\", \"Actor\", \"Family Member\", \"Actress\", \"Leigh\", \"Vivien Leigh\", \"Peter Finch\", \"Olivier and Leigh\", \"Laurence Olivier\", \"Korda\", \"Marilyn Monroe\", \"Olivier, Monroe and Arthur Miller\", \"Joan Plowright\", \"Richard Olivier\", \"Dexter, Gaskill and Tynan\", \"Mathematicians\", \"Physicists\", \"Computer Inventors\", \"Scientists\", \"Catholic Priest\", \"Friends of von Neumann\", \"Astronaut\", \"Family\", \"Casualties\", \"Writer and Politician\", \"Professor\", \"Business Executive\", \"Company CEO\", \"Parents\", \"Hans Bethe\", \"Edward Teller\", \"Bengt Strömgren\", \"Gamow and Carl Friedrich von Weizsäcker\", \"Bethe's mother\", \"Robert Marshak\", \"John N. Bahcall\", \"Raymond Davis Jr.\", \"Rose Ewald\", \"Paul Ewald\", \"Robert Oppenheimer\", \"Willis Lamb and Robert Retherford\", \"George Gamow\", \"Gerald E. Brown\", \"Kip Thorne\", \"Criminologist\", \"Student\", \"Government Official\", \"City Councilman\", \"Political Opponent\", \"Businessman\", \"East German Politician\", \"German President\", \"GDR Leader\", \"Widow\", \"Economic Theorist\", \"Jacques Attali\", \"Simon Attali\", \"Landowner\", \"Professor of Anatomy\", \"Attorney\", \"Protégé\", \"Adopted Daughter\", \"Financier\", \"Manager\", \"Owner\", \"Head Coach\", \"Coach\", \"Player\", \"President\", \"People\", \"Club President\", \"Founders\", \"Football Player\", \"Club Chairman\", \"Football Players\", \"Former Minister\", \"Biophysics Researcher\", \"Occupation and Nationality\", \"Gene-Edited Children\", \"Academic advisor\", \"Biophysics Researcher and Research Team\", \"Entrepreneurs\", \"Shareholders\", \"Corporate Directors\", \"Recreational Caver\", \"Canadian author\", \"Child of Elon Musk\", \"English actress\", \"Canadian musician\", \"Business Founder\", \"Former prime minister of Denmark\", \"Date of Birth\", \"Prime Minister\", \"Family Members\", \"Cause of Death\", \"Date of Death\", \"Computer Scientist\", \"Researcher\", \"Zbigniew Brzezinski\", \"Author\", \"Barack Obama\", \"Sculptor\", \"Emilie Benes\", \"Czechoslovak President\", \"Mark Brzezinski\", \"Mika Brzezinski\", \"Ian Brzezinski\", \"Former President\", \"Former Secretary of State\", \"Team President\", \"Anthropologist\", \"Entrepreneur\", \"Ancestor\", \"Slave Trader\", \"Princess\", \"Donors\", \"US President\", \"Former Prince of Romania\", \"Royal Family Member\", \"King of Romania\", \"Child\", \"Authors\", \"Noted figures\", \"Urban Planner\", \"Students\", \"Landlady\", \"Romantic Partner\", \"Spouse of Soviet Leader\", \"Child of Soviet Leader\", \"Wife of Lenin\", \"Death\", \"Workers\", \"Party member\", \"Official\", \"Party officials\", \"Political exile\", \"NKVD chief\", \"Foreign ministers\", \"Victims\", \"General\", \"Prisoner of War\", \"Family Member of Stalin\", \"Actor and Politician\", \"Industrialist\", \"Doctor\", \"Aircraft Designer\", \"Engineer\", \"Head of State\", \"Reviewer\", \"British Aristocrat\", \"Noble\", \"Linguist\", \"Pseudonym\", \"Historical figure\", \"Name\", \"Monarch\", \"Astronomer\", \"Beauty Queen\", \"Model\", \"Writer and Historian\", \"Family Background\", \"Intellectuals\", \"Stepfather\", \"Director\", \"Producer\", \"Filmmaker\", \"Broadcaster\", \"Musician\", \"University President\", \"Rabbi\", \"Astronomer and Astrophysicist\"].\n2. Read the question in Where was Abraham Fraenkel educated before he/she studied at University of Wrocław?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPeople\n\nQuestion:\nWhere was Abraham Fraenkel educated before he/she studied at University of Wrocław?\n\nAllowed subtopics:\n[\"Physicist\", \"Nationality and Profession\", \"Physician\", \"Parent\", \"Academic\", \"Spouse\", \"Children\", \"Profession\", \"Writer and Literary Scholar\", \"Experimental Physicist\", \"Scientist\", \"Mathematician\", \"Birth Date\", \"Intellectual\", \"Scholar\", \"Medical Doctor\", \"Politician\", \"Governor\", \"Private Individual\", \"Writer\", \"Historian\", \"Socialite\", \"Psychologist\", \"Singer\", \"Maths teacher\", \"Academics\", \"Person\", \"Duke of Marlborough\", \"Actor\", \"Family Member\", \"Actress\", \"Leigh\", \"Vivien Leigh\", \"Peter Finch\", \"Olivier and Leigh\", \"Laurence Olivier\", \"Korda\", \"Marilyn Monroe\", \"Olivier, Monroe and Arthur Miller\", \"Joan Plowright\", \"Richard Olivier\", \"Dexter, Gaskill and Tynan\", \"Mathematicians\", \"Physicists\", \"Computer Inventors\", \"Scientists\", \"Catholic Priest\", \"Friends of von Neumann\", \"Astronaut\", \"Family\", \"Casualties\", \"Writer and Politician\", \"Professor\", \"Business Executive\", \"Company CEO\", \"Parents\", \"Hans Bethe\", \"Edward Teller\", \"Bengt Strömgren\", \"Gamow and Carl Friedrich von Weizsäcker\", \"Bethe's mother\", \"Robert Marshak\", \"John N. Bahcall\", \"Raymond Davis Jr.\", \"Rose Ewald\", \"Paul Ewald\", \"Robert Oppenheimer\", \"Willis Lamb and Robert Retherford\", \"George Gamow\", \"Gerald E. Brown\", \"Kip Thorne\", \"Criminologist\", \"Student\", \"Government Official\", \"City Councilman\", \"Political Opponent\", \"Businessman\", \"East German Politician\", \"German President\", \"GDR Leader\", \"Widow\", \"Economic Theorist\", \"Jacques Attali\", \"Simon Attali\", \"Landowner\", \"Professor of Anatomy\", \"Attorney\", \"Protégé\", \"Adopted Daughter\", \"Financier\", \"Manager\", \"Owner\", \"Head Coach\", \"Coach\", \"Player\", \"President\", \"People\", \"Club President\", \"Founders\", \"Football Player\", \"Club Chairman\", \"Football Players\", \"Former Minister\", \"Biophysics Researcher\", \"Occupation and Nationality\", \"Gene-Edited Children\", \"Academic advisor\", \"Biophysics Researcher and Research Team\", \"Entrepreneurs\", \"Shareholders\", \"Corporate Directors\", \"Recreational Caver\", \"Canadian author\", \"Child of Elon Musk\", \"English actress\", \"Canadian musician\", \"Business Founder\", \"Former prime minister of Denmark\", \"Date of Birth\", \"Prime Minister\", \"Family Members\", \"Cause of Death\", \"Date of Death\", \"Computer Scientist\", \"Researcher\", \"Zbigniew Brzezinski\", \"Author\", \"Barack Obama\", \"Sculptor\", \"Emilie Benes\", \"Czechoslovak President\", \"Mark Brzezinski\", \"Mika Brzezinski\", \"Ian Brzezinski\", \"Former President\", \"Former Secretary of State\", \"Team President\", \"Anthropologist\", \"Entrepreneur\", \"Ancestor\", \"Slave Trader\", \"Princess\", \"Donors\", \"US President\", \"Former Prince of Romania\", \"Royal Family Member\", \"King of Romania\", \"Child\", \"Authors\", \"Noted figures\", \"Urban Planner\", \"Students\", \"Landlady\", \"Romantic Partner\", \"Spouse of Soviet Leader\", \"Child of Soviet Leader\", \"Wife of Lenin\", \"Death\", \"Workers\", \"Party member\", \"Official\", \"Party officials\", \"Political exile\", \"NKVD chief\", \"Foreign ministers\", \"Victims\", \"General\", \"Prisoner of War\", \"Family Member of Stalin\", \"Actor and Politician\", \"Industrialist\", \"Doctor\", \"Aircraft Designer\", \"Engineer\", \"Head of State\", \"Reviewer\", \"British Aristocrat\", \"Noble\", \"Linguist\", \"Pseudonym\", \"Historical figure\", \"Name\", \"Monarch\", \"Astronomer\", \"Beauty Queen\", \"Model\", \"Writer and Historian\", \"Family Background\", \"Intellectuals\", \"Stepfather\", \"Director\", \"Producer\", \"Filmmaker\", \"Broadcaster\", \"Musician\", \"University President\", \"Rabbi\", \"Astronomer and Astrophysicist\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797518615.8282888,
+  "status": "OK",
+  "request_tokens": 2198,
+  "evidence_tokens": null,
+  "started_at": 1797518620.392729,
+  "ended_at": 1797518624.372115,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0b9d070e7474f7ac016b23f474fe7887d0a1e579e19d522bb5",
+    "object": "chat.completion",
+    "created": 1797518454,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Mathematician\",\"Mathematicians\",\"Academic\",\"Scholar\",\"Professor\",\"Student\",\"Person\",\"Intellectual\",\"Scientist\",\"Nationality and Profession\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 2065,
+      "completion_tokens": 42,
+      "total_tokens": 2107
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,64 @@
+{
+  "request_id": "4d30a4b8fea0db525ed689e57b79cce43b5a55aef7e30868d38cee0ae7762fcd",
+  "item": "ectqa-HD US-2021-q3-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "3a68ebb7463bc5f791e580b97523959b400eb5fa48e15dc30f0d67344db66fd2",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n the form of dividends and share repurchases. As we have mentioned on previous calls, we plan to continue investing in our business with capex of approximately 2% of sales on an annual basis. We also plan to maintain flexibility to move faster or slower depending on the environment.\nA good illustration of this is what you heard from Ted. We built capabilities to drive productivity across some of our higher-volume stores, we tested them, we saw strong results across key performance metrics and we moved quickly to expand the investment. During the third quarter, we invested approximately $700 million back into our business in the form of capital expenditures bringing year-to-date capital expenditures to approximately $1.7 billion. And during the quarter, we paid approximately $1.7 billion in dividends to our shareholders and we returned approximately $3.5 billion to shareholders in the form of share repurchases.\nComputed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 43.9%, up from 41.6% in the third quarter of fiscal 2020. As you have heard from Craig, we're very pleased with the strong performance we saw during the third quarter, particularly as we lap the unprecedented growth we saw this time last year. Customer engagement remains strong and demand for home improvement is healthy. We've been pleased with our team's ability to navigate the challenging environment.\nHowever, we do not believe we can accurately predict how the external environment and cost pressures will evolve and how they will ultimately impact consumer spending. As we've mentioned on previous calls, our teams are managing our business on a relatively short cycle and we will continue to execute with flexibility and focus on what has driven our successful performance to date. Longer term, we remain committed to what we believe is the winning formula for our customers, our associates and our shareholders. We intend to provide the best customer experience in home improvement.\nWe intend to extend our position as the low-cost provider. And we intend to be the most efficient investor of capital in home improvement. If we do these things, we believe we will continue to grow faster than our market and we will deliver exceptional value to our shareholders. Thank you for your participation in today's call.\nAnd Christine, we will now open the call for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798013647.9207592,
+  "status": "OK",
+  "request_tokens": 1055,
+  "evidence_tokens": null,
+  "started_at": 1798013647.9207592,
+  "ended_at": 1798013657.5170903,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"the company\", \"plans to invest\", \"capex of approximately 2% of sales annually\"],\n    \"sentence\": \"As we have mentioned on previous calls, we plan to continue investing in our business with capex of approximately 2% of sales on an annual basis.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Expenditure Plan\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"invested approximately $700 million in\", \"capital expenditures during the third quarter\"],\n    \"sentence\": \"During the third quarter, we invested approximately $700 million back into our business in the form of capital expenditures bringing year-to-date capital expenditures to approximately $1.7 billion.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Expenditures\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"paid approximately $1.7 billion in\", \"dividends to shareholders\"],\n    \"sentence\": \"And during the quarter, we paid approximately $1.7 billion in dividends to our shareholders.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividends\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"returned approximately $3.5 billion to shareholders in the form of\", \"share repurchases\"],\n    \"sentence\": \"And we returned approximately $3.5 billion to shareholders in the form of share repurchases.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Share Repurchases\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"achieved\", \"return on invested capital of approximately 43.9%\"],\n    \"sentence\": \"Computed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 43.9%, up from 41.6% in the third quarter of fiscal 2020.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Return on Invested Capital\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"return on invested capital in the third quarter of fiscal 2020\", \"was\", \"41.6%\"],\n    \"sentence\": \"Computed on the average of beginning and ending long-term debt and equity for the trailing 12 months, return on invested capital was approximately 43.9%, up from 41.6% in the third quarter of fiscal 2020.\",\n    \"subject\": {\n      \"subtopic\": \"Prior Year ROIC\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Percentage Metric\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"customer engagement\", \"remains\", \"strong\"],\n    \"sentence\": \"Customer engagement remains strong and demand for home improvement is healthy.\",\n    \"subject\": {\n      \"subtopic\": \"Customer Engagement\",\n      \"main_topic\": \"Business Performance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Market Condition\",\n      \"main_topic\": \"Business Performance\"\n    }\n  },\n  {\n    \"triple\": [\"demand for home improvement\", \"is\", \"healthy\"],\n    \"sentence\": \"Customer engagement remains strong and demand for home improvement is healthy.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Demand\",\n      \"main_topic\": \"Market\"\n    },\n    \"object\": {\n      \"subtopic\": \"Market Condition\",\n      \"main_topic\": \"Business Performance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"intends to provide\", \"the best customer experience in home improvement\"],\n    \"sentence\": \"We intend to provide the best customer experience in home improvement.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Strategic Goal\",\n      \"main_topic\": \"Strategy\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"intends to extend its position as\", \"the low-cost provider\"],\n    \"sentence\": \"We intend to extend our position as the low-cost provider.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Strategic Goal\",\n      \"main_topic\": \"Strategy\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"intends to be\", \"the most efficient investor of capital in home improvement\"],\n    \"sentence\": \"And we intend to be the most efficient investor of capital in home improvement.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Strategic Goal\",\n      \"main_topic\": \"Strategy\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"built capabilities to drive\", \"productivity across higher-volume stores\"],\n    \"sentence\": \"We built capabilities to drive productivity across some of our higher-volume stores, we tested them, we saw strong results across key performance metrics and we moved quickly to expand the investment.\",\n    \"subject\": {\n      \"subtopic\": \"Home Improvement Retailer\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Productivity Capabilities\",\n      \"main_topic\": \"Operations\"\n    }\n  }\n]",
+          "reasoning_content": "Extract triples from Home Depot earnings call transcript.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798013657,
+    "id": "2026122316140826f00c4828b941ef",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122316140826f00c4828b941ef",
+    "usage": {
+      "completion_tokens": 1326,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9
+      },
+      "prompt_tokens": 882,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2208
+    }
+  },
+  "finish_reason": "stop"
+}

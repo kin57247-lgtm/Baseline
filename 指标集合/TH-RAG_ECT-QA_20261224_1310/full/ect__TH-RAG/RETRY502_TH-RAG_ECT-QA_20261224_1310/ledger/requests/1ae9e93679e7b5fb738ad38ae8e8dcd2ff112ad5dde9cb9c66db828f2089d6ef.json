@@ -1,0 +1,61 @@
+{
+  "request_id": "1ae9e93679e7b5fb738ad38ae8e8dcd2ff112ad5dde9cb9c66db828f2089d6ef",
+  "item": "ectqa:local:base:486",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "1a4446d8f08b19f4337bf7b2673f481a73c4b39041293ca0aefab7c8845e63c8",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What were Iron Mountain Incorporated’s EBITDA, adjusted EBITDA, constant currency revenue growth, adjusted EBITDA margin increase, and AFFO in 2022-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat were Iron Mountain Incorporated’s EBITDA, adjusted EBITDA, constant currency revenue growth, adjusted EBITDA margin increase, and AFFO in 2022-q1?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047791.7909284,
+  "status": "OK",
+  "request_tokens": 419,
+  "evidence_tokens": null,
+  "started_at": 1798047794.7413197,
+  "ended_at": 1798047797.264798,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_07313f52102ebee514e96d194b3b2be6ea4d821535fe160512",
+    "object": "chat.completion",
+    "created": 1798047797,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarter\",\"Fourth Quarter\",\"Prior Year Fourth Quarter\",\"First Quarter\",\"Year 2020\",\"Fiscal Year\",\"Payment Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 288,
+      "completion_tokens": 53,
+      "total_tokens": 341,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,60 @@
+{
+  "request_id": "da8f0e6c2da7f1cc037333e44cc77b3739cbe665dfbb37d2ff76b6aaaabd9447",
+  "item": "ectqa:local:base:128",
+  "branch": "topic_sales_channels",
+  "stage": "subtopic",
+  "fingerprint": "be025f27f1621f74cfc4fe28c21927c79a235b42492eda0c17dd6f87d31cbedb",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 20 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Retail Sales\", \"E-commerce\", \"Digital Revenue\", \"Wholesale Channel\", \"Digital Sales\", \"E-commerce Revenue\", \"Retail Partner\", \"Retail Comps\", \"Digital Commerce\", \"Digital Channels\", \"Channel Transition\", \"North America DTC Channel\", \"HEYDUDE DTC Channel\", \"International Wholesale\", \"Distributor Business\", \"Subsidiary Sales\", \"Joint Venture Business\", \"Direct-to-Consumer Business\", \"Domestic E-commerce\", \"Domestic Wholesale\"].\n2. Read the question in In which quarter before 2021 did Crocs, Inc. achieve the highest e-commerce growth?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales Channels\n\nQuestion:\nIn which quarter before 2021 did Crocs, Inc. achieve the highest e-commerce growth?\n\nAllowed subtopics:\n[\"Retail Sales\", \"E-commerce\", \"Digital Revenue\", \"Wholesale Channel\", \"Digital Sales\", \"E-commerce Revenue\", \"Retail Partner\", \"Retail Comps\", \"Digital Commerce\", \"Digital Channels\", \"Channel Transition\", \"North America DTC Channel\", \"HEYDUDE DTC Channel\", \"International Wholesale\", \"Distributor Business\", \"Subsidiary Sales\", \"Joint Venture Business\", \"Direct-to-Consumer Business\", \"Domestic E-commerce\", \"Domestic Wholesale\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798090425.2697682,
+  "status": "OK",
+  "request_tokens": 527,
+  "evidence_tokens": null,
+  "started_at": 1798090427.4843786,
+  "ended_at": 1798090478.625553,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_047bc2d57aa01b31016b2caeec805087d29bf74e24831c4534",
+    "object": "chat.completion",
+    "created": 1798090478,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"E-commerce\",\"E-commerce Revenue\",\"Domestic E-commerce\",\"Digital Sales\",\"Digital Revenue\",\"Digital Commerce\",\"Digital Channels\",\"Direct-to-Consumer Business\",\"North America DTC Channel\",\"Retail Sales\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3965,
+      "completion_tokens": 50,
+      "total_tokens": 4015,
+      "prompt_tokens_details": {
+        "cached_tokens": 2816
+      }
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,40 @@
+{
+  "request_id": "ed7fb5b6919213d1722f2bac1b6a86d73a0f051d7c54060335071530505ec260",
+  "item": "ectqa:local:base:147",
+  "branch": "topic_eog",
+  "stage": "subtopic",
+  "fingerprint": "78a75a04598541655dfa1c3dc7f0c0b5dba36018ab542022c59fa2dc4a31ee65",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\", \"Company Culture\", \"Company Vision\", \"Company Goal\"].\n2. Read the question in What were EOG Resources, Inc.'s adjusted earnings per share, free cash flow, and production guidance achievement in 2022-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEOG\n\nQuestion:\nWhat were EOG Resources, Inc.'s adjusted earnings per share, free cash flow, and production guidance achievement in 2022-Q2?\n\nAllowed subtopics:\n[\"Company\", \"Company Culture\", \"Company Vision\", \"Company Goal\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798040795.9201274,
+  "status": "HTTP_ERROR",
+  "request_tokens": 383,
+  "evidence_tokens": null,
+  "started_at": 1798040798.2570317,
+  "ended_at": 1798040801.4834955,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

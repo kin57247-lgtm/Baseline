@@ -1,0 +1,61 @@
+{
+  "request_id": "c43be6ae6a130376de7bf21462ee76ee102019f54f393e3152d535f18786a3c5",
+  "item": "ectqa:local:base:386",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "b4af68656b5ebb3cbbbea035e08ad6b6334a0c04d785a1e95c3eac8bd0147cd0",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat were oneok, inc.'s return on invested capital, net debt to EBITDA, NGL volume growth, and long-term contract coverage of gas storage capacity in 2022?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045908.519161,
+  "status": "OK",
+  "request_tokens": 431,
+  "evidence_tokens": null,
+  "started_at": 1798045910.8024564,
+  "ended_at": 1798045912.7002015,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0cd13f40163ac54b8fab676cd271be9b55b10e7750bcf66ad2",
+    "object": "chat.completion",
+    "created": 1798045912,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarter\",\"Fourth Quarter\",\"Prior Year Fourth Quarter\",\"First Quarter\",\"Year 2020\",\"Fiscal Year\",\"Payment Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 300,
+      "completion_tokens": 56,
+      "total_tokens": 356,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

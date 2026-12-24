@@ -1,0 +1,61 @@
+{
+  "request_id": "917cf1d3191a2d3c3f42e1add0e1b0ea621bf7bf8502f3c548f8fb8f19d22dfc",
+  "item": "ectqa:local:base:501",
+  "branch": "topic_baidu_business_segments",
+  "stage": "subtopic",
+  "fingerprint": "5eb2b6b0587c9ac8e7926585873b5102a70a7a9ecb3d02a4faaa7e36d2285d1c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"iQIYI\", \"AI Cloud\", \"Xiaodu\", \"Online Marketing\"].\n2. Read the question in What was Baidu Inc.'s non-GAAP operating margin for Baidu Core in each quarter before 2021 Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu Business Segments\n\nQuestion:\nWhat was Baidu Inc.'s non-GAAP operating margin for Baidu Core in each quarter before 2021 Q3?\n\nAllowed subtopics:\n[\"iQIYI\", \"AI Cloud\", \"Xiaodu\", \"Online Marketing\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047989.2646582,
+  "status": "OK",
+  "request_tokens": 388,
+  "evidence_tokens": null,
+  "started_at": 1798047990.9806738,
+  "ended_at": 1798047993.124059,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_049e3baa40993725fb890a158ad2c449d298b2af29702e6cd4",
+    "object": "chat.completion",
+    "created": 1798047993,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"iQIYI\",\"AI Cloud\",\"Xiaodu\",\"Online Marketing\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 257,
+      "completion_tokens": 43,
+      "total_tokens": 300,
+      "completion_tokens_details": {
+        "reasoning_tokens": 23
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,63 @@
+{
+  "request_id": "702d9e653fcdf77336c1b28da0d0f05af7d55a26d8f5dc59eaf92a083a2fc4bf",
+  "item": "ectqa-CROX-2021-q1-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "83608a8d9a074682b1dcd0e5aa5f13da9b5c37afe9b6ab0747292a952626c254",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n historically low interest rates, we issued $350 million in 4.25% senior unsecured notes due 2029 and used a portion of proceeds to repay the balance on our senior revolving credit facility. During Q1 and excluding the impact of the final ASR share delivery that we entered into in Q4, we repurchased 600,000 shares for $50 million at an average price of $76.95 per share. This month, the board approved an increase to our repurchase authorization, such that $1 billion remains available today for future repurchases. Inventory at March 31, 2021 was $196.5 million, up from $195.8 million in the first quarter last year.\nInventory was lean throughout Q1, and we ended the quarter with higher in-transit inventory due to global logistics challenges. Turning to the future. I would like to share our current outlook for the second quarter and full-year 2021. For Q2, we expect revenue to grow approximately 60% to 70% and adjusted operating margin to improve to between approximately 21% and 23%.\nStrong growth is expected in all regions as brand momentum continues, and we anniversary some COVID-related closures that were most prevalent in the second quarter of 2020. Barring a reversal in the pandemic recovery trend, we expect 2021 revenue to grow between 40% and 50%. As revenue grows, we expect to be able to leverage SG&A, leading to adjusted operating profit margins of approximately 22% to 24% for 2021. We now expect our underlying non-GAAP tax rate to be approximately 20%, which is higher than previous guidance due to greater than expected profit in our US business.\nOur GAAP tax rate will also be approximately 20%, which is lower than previous guidance, due to the release of additional valuation allowances following greater than expected profit in our international businesses. In summary, we delivered outstanding revenues and profitability that exceeded expectations, while strengthening our balance sheet and investing in our future growth. At this time, I'll turn the call back over to Andrew for his final thoughts.\nAndrew Rees\n--\nChief Executive Officer\nThank you, Anne. Consumer demand for the Crocs band remains exceptional. As you can see from our first-quarter results and our increased guidance for 2021, we have a tremendous momentum in our business, and we're excited about the long-term future of our brand. Operator, please open the call for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798013244.477923,
+  "status": "OK",
+  "request_tokens": 1097,
+  "evidence_tokens": null,
+  "started_at": 1798013244.477923,
+  "ended_at": 1798013255.3464546,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"the company\", \"issued\", \"$350 million in 4.25% senior unsecured notes due 2029\"],\n    \"sentence\": \"historically low interest rates, we issued $350 million in 4.25% senior unsecured notes due 2029\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Debt Issuance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"used proceeds to repay\", \"the balance on our senior revolving credit facility\"],\n    \"sentence\": \"and used a portion of proceeds to repay the balance on our senior revolving credit facility.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Debt Repayment\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"repurchased in Q1\", \"600,000 shares for $50 million at an average price of $76.95 per share\"],\n    \"sentence\": \"During Q1 and excluding the impact of the final ASR share delivery that we entered into in Q4, we repurchased 600,000 shares for $50 million at an average price of $76.95 per share.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Share Repurchase\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the board\", \"approved\", \"an increase to the repurchase authorization with $1 billion available\"],\n    \"sentence\": \"This month, the board approved an increase to our repurchase authorization, such that $1 billion remains available today for future repurchases.\",\n    \"subject\": {\n      \"subtopic\": \"Board of Directors\",\n      \"main_topic\": \"Corporate Governance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Share Repurchase Authorization\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"inventory at March 31, 2021\", \"was\", \"$196.5 million\"],\n    \"sentence\": \"Inventory at March 31, 2021 was $196.5 million, up from $195.8 million in the first quarter last year.\",\n    \"subject\": {\n      \"subtopic\": \"Inventory\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Financial Value\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"inventory at March 31, 2021\", \"was up from\", \"$195.8 million in the first quarter last year\"],\n    \"sentence\": \"Inventory at March 31, 2021 was $196.5 million, up from $195.8 million in the first quarter last year.\",\n    \"subject\": {\n      \"subtopic\": \"Inventory\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Financial Value\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects Q2 2021 revenue growth of approximately\", \"60% to 70%\"],\n    \"sentence\": \"For Q2, we expect revenue to grow approximately 60% to 70% and adjusted operating margin to improve to between approximately 21% and 23%.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Revenue Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects Q2 2021 adjusted operating margin of\", \"approximately 21% to 23%\"],\n    \"sentence\": \"For Q2, we expect revenue to grow approximately 60% to 70% and adjusted operating margin to improve to between approximately 21% and 23%.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Operating Margin Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects 2021 revenue growth of\", \"between 40% and 50%\"],\n    \"sentence\": \"Barring a reversal in the pandemic recovery trend, we expect 2021 revenue to grow between 40% and 50%.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Revenue Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects 2021 adjusted operating profit margins of approximately\", \"22% to 24%\"],\n    \"sentence\": \"As revenue grows, we expect to be able to leverage SG&A, leading to adjusted operating profit margins of approximately 22% to 24% for 2021.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Operating Margin Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects non-GAAP tax rate of approximately\", \"20%\"],\n    \"sentence\": \"We now expect our underlying non-GAAP tax rate to be approximately 20%, which is higher than previous guidance due to greater than expected profit in our US business.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Tax Rate Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects GAAP tax rate of approximately\", \"20%\"],\n    \"sentence\": \"Our GAAP tax rate will also be approximately 20%, which is lower than previous guidance, due to the release of additional valuation allowances following greater than expected profit in our international businesses.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Tax Rate Guidance\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"Andrew Rees\", \"is\", \"Chief Executive Officer\"],\n    \"sentence\": \"Andrew Rees\\n--\\nChief Executive Officer\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Job Title\",\n      \"main_topic\": \"Corporate Governance\"\n    }\n  },\n  {\n    \"triple\": [\"Andrew Rees\", \"said\", \"consumer demand for the Crocs brand remains exceptional\"],\n    \"sentence\": \"Thank you, Anne. Consumer demand for the Crocs band remains exceptional.\",\n    \"subject\": {\n      \"subtopic\": \"Chief Executive Officer\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Consumer Demand\",\n      \"main_topic\": \"Business\"\n    }\n  }\n]",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798013255,
+    "id": "2026122316072489f8557788464bf7",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122316072489f8557788464bf7",
+    "usage": {
+      "completion_tokens": 1587,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1586
+      },
+      "prompt_tokens": 921,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2508
+    }
+  },
+  "finish_reason": "stop"
+}

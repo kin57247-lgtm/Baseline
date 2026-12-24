@@ -1,0 +1,61 @@
+{
+  "request_id": "9c77d42d30461b9e5d77590010297b4afb139fa728f93a70f5554947dfca3bd6",
+  "item": "ectqa:local:base:414",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "3bed48e69da9dafd8b3bc0f11c76175f364f7023965fe217d5df519de601dffb",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in What were the operating margins of Home Depot Inc, JD.com, Yum China, Skechers U.S.A., Inc., and Crocs, Inc. in 2018-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhat were the operating margins of Home Depot Inc, JD.com, Yum China, Skechers U.S.A., Inc., and Crocs, Inc. in 2018-q1?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798046333.8357775,
+  "status": "OK",
+  "request_tokens": 433,
+  "evidence_tokens": null,
+  "started_at": 1798046336.4904795,
+  "ended_at": 1798046338.888732,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0da06b09d0a7f2db2763f02378504d92c220aa745e988b3fe4",
+    "object": "chat.completion",
+    "created": 1798046339,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Operating Margin\",\"Operating Profit\",\"Revenue\",\"Operating Loss Ratio\",\"Revenue Growth\",\"Sales Target\",\"User Metrics\",\"User Growth\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 302,
+      "completion_tokens": 58,
+      "total_tokens": 360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "bdc7b8ec79bb6f2eb6ce189d760c24e7556a039039f9841b757e2e56dde17421",
+  "item": "ectqa:local:base:236",
+  "branch": "topic_reporting_period",
+  "stage": "subtopic",
+  "fingerprint": "a587195d9320027bde13fd891e17c1a0b7c5d3a63fb153762d49cd6f0829356b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in What was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nWhat was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043024.516495,
+  "status": "OK",
+  "request_tokens": 347,
+  "evidence_tokens": null,
+  "started_at": 1798043026.4873013,
+  "ended_at": 1798043028.123627,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_04b63d378e3776cb286f9f581069345bffe3691d458a5bd9b2",
+    "object": "chat.completion",
+    "created": 1798043028,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"First Quarter 2022\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 216,
+      "completion_tokens": 34,
+      "total_tokens": 250,
+      "completion_tokens_details": {
+        "reasoning_tokens": 23
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

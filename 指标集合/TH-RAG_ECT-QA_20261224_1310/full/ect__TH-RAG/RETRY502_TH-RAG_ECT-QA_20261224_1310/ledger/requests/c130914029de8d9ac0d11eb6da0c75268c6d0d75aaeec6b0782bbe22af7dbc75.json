@@ -1,0 +1,61 @@
+{
+  "request_id": "c130914029de8d9ac0d11eb6da0c75268c6d0d75aaeec6b0782bbe22af7dbc75",
+  "item": "ectqa:local:base:565",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "a7e2d3491864035655c286b7f9a325555e72219dabf09b6ef0812f44c52ee8dc",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What was Realty Income Corporation's net debt-to-adjusted EBITDA ratio at the end of each quarter before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat was Realty Income Corporation's net debt-to-adjusted EBITDA ratio at the end of each quarter before 2021 Q2?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048993.67253,
+  "status": "OK",
+  "request_tokens": 409,
+  "evidence_tokens": null,
+  "started_at": 1798048996.158876,
+  "ended_at": 1798048998.4571366,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0a755336124d654e670934e682f3b74e063f473530924227d9",
+    "object": "chat.completion",
+    "created": 1798048998,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarter\",\"Fourth Quarter\",\"Prior Year Fourth Quarter\",\"First Quarter\",\"Year 2020\",\"Fiscal Year\",\"Payment Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 278,
+      "completion_tokens": 55,
+      "total_tokens": 333,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

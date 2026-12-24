@@ -1,0 +1,61 @@
+{
+  "request_id": "ee624d84cdfe99529b80a827bc0770a7e8d1afe49c608edcc7f3fee2684a4857",
+  "item": "ectqa:local:base:5",
+  "branch": "topic_growth",
+  "stage": "subtopic",
+  "fingerprint": "5cf8c0ff0d8d668df531cdfcac296b5b67fb4814f2c694a22b412a50bf80ad92",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Store Build-out Target\"].\n2. Read the question in What were Applied Materials, Inc.'s operational performance, capital expenditures guidance, well connections and growth, and ethane recovery expectations in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nGrowth\n\nQuestion:\nWhat were Applied Materials, Inc.'s operational performance, capital expenditures guidance, well connections and growth, and ethane recovery expectations in 2022?\n\nAllowed subtopics:\n[\"Store Build-out Target\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798036998.356842,
+  "status": "OK",
+  "request_tokens": 366,
+  "evidence_tokens": null,
+  "started_at": 1798037006.1046708,
+  "ended_at": 1798037012.301627,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0ec75bb6b435b58cb841752e02eb0a69220b3d1283383106aa",
+    "object": "chat.completion",
+    "created": 1798037011,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Store Build-out Target\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 235,
+      "completion_tokens": 15,
+      "total_tokens": 250,
+      "completion_tokens_details": {
+        "reasoning_tokens": 5
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "5ea7f4cd1e153305b0f01d034362a40b3d81c5e521b4a3451f49a93f6fbcb3a3",
+  "item": "ectqa:local:base:598",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "c8e45ac5f5d668e89d2ec5bcd5dddd621580f8e92ac9be6a8cac52e0a96ec2ce",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What was Yum China's system sales growth in each quarter between 2020 Q4 and 2021 Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat was Yum China's system sales growth in each quarter between 2020 Q4 and 2021 Q3?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050355.8037026,
+  "status": "OK",
+  "request_tokens": 403,
+  "evidence_tokens": null,
+  "started_at": 1798050357.7716808,
+  "ended_at": 1798050359.3774629,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_039022a71062abb3cac1e3f19cced8ef756cf28cff92dd6dd0",
+    "object": "chat.completion",
+    "created": 1798050359,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarter\",\"Fourth Quarter\",\"Prior Year Fourth Quarter\",\"First Quarter\",\"Year 2020\",\"Fiscal Year\",\"Payment Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 272,
+      "completion_tokens": 46,
+      "total_tokens": 318,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

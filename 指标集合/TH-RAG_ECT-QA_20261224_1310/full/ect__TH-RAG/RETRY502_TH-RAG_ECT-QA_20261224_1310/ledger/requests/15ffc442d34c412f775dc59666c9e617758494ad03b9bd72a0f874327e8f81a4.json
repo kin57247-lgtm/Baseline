@@ -1,0 +1,61 @@
+{
+  "request_id": "15ffc442d34c412f775dc59666c9e617758494ad03b9bd72a0f874327e8f81a4",
+  "item": "ectqa:local:base:447",
+  "branch": "topic_reporting_period",
+  "stage": "subtopic",
+  "fingerprint": "ebfafcbbe0abd3a8e29b0bf0a534fea77851b57a0e4c43a476dda8c6a2ef53bf",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in What was EPAM Systems Inc.'s non-GAAP income from operations in each quarter before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nWhat was EPAM Systems Inc.'s non-GAAP income from operations in each quarter before 2021 Q2?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047068.1890116,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798047070.159719,
+  "ended_at": 1798047072.2888737,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_098ef1e50d73c4a7bf7a63ff40de9e58793adbbefd69fde340",
+    "object": "chat.completion",
+    "created": 1798047072,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"First Quarter 2022\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 226,
+      "completion_tokens": 37,
+      "total_tokens": 263,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

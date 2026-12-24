@@ -1,0 +1,61 @@
+{
+  "request_id": "932da6e85269fc64caa6ce00fd86ac4e606d80f2f673c661492fd84357b167c5",
+  "item": "ectqa:local:base:19",
+  "branch": "topic_corporate_actions",
+  "stage": "subtopic",
+  "fingerprint": "7be1652d0594429ad7a17700b783909ba8f8c2807bab055a4fbd0f4b7788880d",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 22 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Share Repurchase\", \"Share Repurchases\", \"Shareholder Returns\", \"Share Repurchase Program\", \"Debt Repayment\", \"Acquisition\", \"Acquisitions\", \"Dividend\", \"Closing Date\", \"Primary Listing Conversion\", \"Corporate Separation\", \"Acquired Companies\", \"Divestiture\", \"Management Changes\", \"Debt Repayment Plan\", \"Foundation Investment\", \"Business Sale Transaction\", \"Healthcare Provider Software Business Sale\", \"Timing\", \"Lease Agreement\", \"Capital Recycling Program\", \"Acquisition in Morocco\"].\n2. Read the question in In which quarter from 2022 Q4 to 2023 Q2 did Marathon Petroleum Corporation return the highest amount via share repurchases and dividends?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCorporate Actions\n\nQuestion:\nIn which quarter from 2022 Q4 to 2023 Q2 did Marathon Petroleum Corporation return the highest amount via share repurchases and dividends?\n\nAllowed subtopics:\n[\"Share Repurchase\", \"Share Repurchases\", \"Shareholder Returns\", \"Share Repurchase Program\", \"Debt Repayment\", \"Acquisition\", \"Acquisitions\", \"Dividend\", \"Closing Date\", \"Primary Listing Conversion\", \"Corporate Separation\", \"Acquired Companies\", \"Divestiture\", \"Management Changes\", \"Debt Repayment Plan\", \"Foundation Investment\", \"Business Sale Transaction\", \"Healthcare Provider Software Business Sale\", \"Timing\", \"Lease Agreement\", \"Capital Recycling Program\", \"Acquisition in Morocco\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037269.9798608,
+  "status": "OK",
+  "request_tokens": 565,
+  "evidence_tokens": null,
+  "started_at": 1798037273.5555177,
+  "ended_at": 1798037277.9636686,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_007df8a3c6117330654e599c9d31ee6e55341a8589e116a020",
+    "object": "chat.completion",
+    "created": 1798037276,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Share Repurchase\",\"Share Repurchases\",\"Shareholder Returns\",\"Share Repurchase Program\",\"Dividend\",\"Timing\",\"Capital Recycling Program\",\"Debt Repayment\",\"Debt Repayment Plan\",\"Closing Date\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 434,
+      "completion_tokens": 73,
+      "total_tokens": 507,
+      "completion_tokens_details": {
+        "reasoning_tokens": 31
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

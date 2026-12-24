@@ -1,0 +1,61 @@
+{
+  "request_id": "b52622ab0794f8ab39a118e6d3418badf1c1e3fd78ddb1a507d05fb235f1bb87",
+  "item": "ectqa:local:base:49",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "cff8033002b42895100d4d49edb60e37464431d4dabedc6ea75f9bcda217be46",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in Which year had the largest year-over-year percentage increase in adjusted diluted earnings per share for Crocs, Inc. before 2024?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhich year had the largest year-over-year percentage increase in adjusted diluted earnings per share for Crocs, Inc. before 2024?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037829.7392237,
+  "status": "OK",
+  "request_tokens": 371,
+  "evidence_tokens": null,
+  "started_at": 1798037834.9553206,
+  "ended_at": 1798037837.2518077,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0b86f326d316cc9858ea8ded908556cc605965404d8a345539",
+    "object": "chat.completion",
+    "created": 1798037837,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 240,
+      "completion_tokens": 44,
+      "total_tokens": 284,
+      "completion_tokens_details": {
+        "reasoning_tokens": 30
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

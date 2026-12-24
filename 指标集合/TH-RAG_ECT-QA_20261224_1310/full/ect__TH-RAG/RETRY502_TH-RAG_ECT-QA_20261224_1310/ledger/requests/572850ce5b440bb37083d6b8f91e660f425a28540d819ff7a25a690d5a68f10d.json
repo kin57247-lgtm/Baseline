@@ -1,0 +1,61 @@
+{
+  "request_id": "572850ce5b440bb37083d6b8f91e660f425a28540d819ff7a25a690d5a68f10d",
+  "item": "ectqa:local:base:618",
+  "branch": "topic_accounting",
+  "stage": "subtopic",
+  "fingerprint": "8b275e8a29bb23a2c1fc1a15fb6a93179746c8e7724e11055c0c69c710befa50",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Inventory Write-up\", \"Inventory Reserve\", \"Financial Statements\", \"Non-GAAP Financial Measures\", \"Intangible Asset Amortization\", \"CECL Allowance\", \"Company Accounting Practices\", \"Accounting Standard\", \"Credit Loss Provision\", \"Lease Accounting\", \"Allowance Reversal\", \"CECL Charge\", \"Non-cash Items\"].\n2. Read the question in What was jd.com's non-GAAP net income attributable to ordinary shareholders in each quarter between 2023 Q2 and Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nAccounting\n\nQuestion:\nWhat was jd.com's non-GAAP net income attributable to ordinary shareholders in each quarter between 2023 Q2 and Q4?\n\nAllowed subtopics:\n[\"Inventory Write-up\", \"Inventory Reserve\", \"Financial Statements\", \"Non-GAAP Financial Measures\", \"Intangible Asset Amortization\", \"CECL Allowance\", \"Company Accounting Practices\", \"Accounting Standard\", \"Credit Loss Provision\", \"Lease Accounting\", \"Allowance Reversal\", \"CECL Charge\", \"Non-cash Items\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798093285.9455338,
+  "status": "OK",
+  "request_tokens": 482,
+  "evidence_tokens": null,
+  "started_at": 1798093285.9469364,
+  "ended_at": 1798093289.0546253,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0c1b8ff7e8b6f6e13f8da3847be061e386102667091fa7c7d6",
+    "object": "chat.completion",
+    "created": 1798093288,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Non-GAAP Financial Measures\",\"Financial Statements\",\"Company Accounting Practices\",\"Non-cash Items\",\"Intangible Asset Amortization\",\"Accounting Standard\",\"Inventory Reserve\",\"Inventory Write-up\",\"Credit Loss Provision\",\"CECL Allowance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 374,
+      "completion_tokens": 76,
+      "total_tokens": 450,
+      "completion_tokens_details": {
+        "reasoning_tokens": 27
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "089d1b553274d6e3b2e0bcee882ed2fce340ee3082f84e4d023977cd2ed29d61",
+  "item": "ectqa:local:base:204",
+  "branch": "topic_store_locations",
+  "stage": "subtopic",
+  "fingerprint": "04b60ac52b778fb74c4488a16501a0a3d9dae06e2cead5036f5315762095fd80",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Transportation and Tourist Locations\"].\n2. Read the question in How many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nStore Locations\n\nQuestion:\nHow many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?\n\nAllowed subtopics:\n[\"Transportation and Tourist Locations\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042383.0453813,
+  "status": "OK",
+  "request_tokens": 349,
+  "evidence_tokens": null,
+  "started_at": 1798042423.2192688,
+  "ended_at": 1798042425.0527952,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_09df4d013a09ba97d0a82808bf791f5d43eb20414ba6b26e60",
+    "object": "chat.completion",
+    "created": 1798042425,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Transportation and Tourist Locations\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 218,
+      "completion_tokens": 32,
+      "total_tokens": 250,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

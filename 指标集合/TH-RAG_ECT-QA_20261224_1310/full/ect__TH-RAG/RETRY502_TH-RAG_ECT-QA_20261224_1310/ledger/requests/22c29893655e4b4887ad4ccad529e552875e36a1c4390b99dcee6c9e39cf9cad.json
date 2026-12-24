@@ -1,0 +1,61 @@
+{
+  "request_id": "22c29893655e4b4887ad4ccad529e552875e36a1c4390b99dcee6c9e39cf9cad",
+  "item": "ectqa:local:base:194",
+  "branch": "topic_company_performance",
+  "stage": "subtopic",
+  "fingerprint": "ded742753005c4302fd9ccb115ded741d88183fa5a4c417a2a75cd7fac00a1c1",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Results\", \"Performance\", \"Business Segment\", \"Service Offering\"].\n2. Read the question in What was ONEOK, Inc.'s net income per share for each quarter from Q1 2022 to Q2 2023?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCompany Performance\n\nQuestion:\nWhat was ONEOK, Inc.'s net income per share for each quarter from Q1 2022 to Q2 2023?\n\nAllowed subtopics:\n[\"Financial Results\", \"Performance\", \"Business Segment\", \"Service Offering\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042186.437525,
+  "status": "OK",
+  "request_tokens": 381,
+  "evidence_tokens": null,
+  "started_at": 1798042189.1005347,
+  "ended_at": 1798042190.6115818,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0a7937c842a8761b0c331c7584a4de44ad9070e85fd8dc2bac",
+    "object": "chat.completion",
+    "created": 1798042190,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Financial Results\",\"Performance\",\"Business Segment\",\"Service Offering\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 250,
+      "completion_tokens": 32,
+      "total_tokens": 282,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

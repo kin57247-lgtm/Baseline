@@ -1,0 +1,61 @@
+{
+  "request_id": "a3a1e98e990e07a57ca3c7fe3d6a7d44e4577929914cf7a839eb0a25b456e53e",
+  "item": "ectqa:local:base:352",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "b3e59f26b3591f4aace4a430ba34aa1415d6057b13731eae0689e085720f1502",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in What were Iron Mountain Incorporated’s revenue, AFFO per share, and adjusted EBITDA margin in 2021-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nWhat were Iron Mountain Incorporated’s revenue, AFFO per share, and adjusted EBITDA margin in 2021-Q2?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045187.731341,
+  "status": "OK",
+  "request_tokens": 468,
+  "evidence_tokens": null,
+  "started_at": 1798045190.695608,
+  "ended_at": 1798045192.895849,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0ff999c014e886e142db9cf352c4213b90439045d2e860b727",
+    "object": "chat.completion",
+    "created": 1798045193,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Sales\",\"Revenue Share\",\"Product Revenue\",\"Direct Revenue\",\"Subscription Revenue\",\"AEC Revenue\",\"Manufacturing Revenue\",\"Non-Advertising Revenue\",\"Wholesale Sales\",\"Direct-to-Consumer Business\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 337,
+      "completion_tokens": 61,
+      "total_tokens": 398,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

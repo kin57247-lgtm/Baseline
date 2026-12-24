@@ -1,0 +1,40 @@
+{
+  "request_id": "e17aae3a1752584393c28d425fdd3868c6cbd932a01a8f6c980655fca1f5b48c",
+  "item": "ectqa:local:base:129",
+  "branch": "topic_jd.com",
+  "stage": "subtopic",
+  "fingerprint": "fbc91dd4a14854a08c49a01c02e11ed628d260eb65665927104ab62c168a93e3",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\"].\n2. Read the question in Which company had the highest operating margin among Home Depot Inc, Skechers U.S.A., Inc., and JD.com in 2023-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nJD.com\n\nQuestion:\nWhich company had the highest operating margin among Home Depot Inc, Skechers U.S.A., Inc., and JD.com in 2023-q1?\n\nAllowed subtopics:\n[\"Company\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798090466.3974204,
+  "status": "HTTP_ERROR",
+  "request_tokens": 361,
+  "evidence_tokens": null,
+  "started_at": 1798090469.3472924,
+  "ended_at": 1798090474.3902876,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

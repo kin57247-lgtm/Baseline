@@ -1,0 +1,333 @@
+{
+  "task_id": "ect__TH-RAG",
+  "run_id": "QA_TH-RAG_ECT-QA_20261223_2239",
+  "started_at": 1798036777.2575867,
+  "phase": "verified",
+  "settings": {
+    "protocol": "baseline-supplement-20261221-v1",
+    "task_id": "ect__TH-RAG",
+    "tokenizer_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+    "method": {
+      "repository": "https://github.com/Tiabet/TH-RAG",
+      "commit": "6543fc2a8f5aadecd3032352d7d31dcd5791ec73",
+      "K1": 30,
+      "K2": 5,
+      "topic_selection": "5-10",
+      "subtopic_selection_per_topic": "10-25",
+      "answer_entry": "author_short_answer",
+      "gleaning": 0
+    },
+    "common": {
+      "model_roles": {
+        "build": {
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "thinking": {
+            "type": "enabled"
+          },
+          "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+          "output_limit_wire_field": "max_tokens",
+          "keep_native_description_length_targets": true,
+          "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK",
+          "n": 1,
+          "stream": false,
+          "physical_output_limit": 65536
+        },
+        "online": {
+          "model": "gpt-5.6-terra",
+          "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+          "reasoning_effort": "low",
+          "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+          "official_OpenAI_endpoint": false,
+          "temperature": "OMIT_FIELD",
+          "top_p": "OMIT_FIELD",
+          "do_not_send_fields": [
+            "thinking",
+            "max_tokens"
+          ],
+          "stream": false,
+          "n": 1,
+          "max_completion_tokens_by_role": {
+            "topic_navigation": 4096,
+            "subtopic_navigation": 8192,
+            "query_keywords": 8192,
+            "global_map": 8192,
+            "final_answer_or_global_reduce": 65536
+          }
+        },
+        "embedding": {
+          "repo_id": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "dimension": 1024,
+          "output_mode": "dense_only",
+          "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+          "dtype": "float32",
+          "l2_normalization": true,
+          "similarity": "cosine",
+          "max_seq_length_bge_tokens": 8192,
+          "query_instruction": null,
+          "same_query_document_weights": true,
+          "trust_remote_code": false,
+          "silent_truncation": false,
+          "external_reranker": null,
+          "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+          "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+          "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+          "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+          "reference_encoding_environment": {
+            "sentence-transformers": "3.4.1",
+            "transformers": "4.57.6",
+            "numpy": "1.26.4",
+            "torch": "2.12.1+cu130",
+            "batch_size": 16
+          }
+        },
+        "credentials": {
+          "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+          "read_research_workspace_or_historical_credentials": false,
+          "include_secrets_in_returned_artifacts": false,
+          "automatic_endpoint_or_model_fallback": false,
+          "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS"
+        }
+      },
+      "evidence_proxy_limit": 65536,
+      "answer_request_proxy_limit": 81920,
+      "answer_output_limit": 65536,
+      "planning_output_limit": 32768,
+      "navigation_output_limits": {
+        "topic": 4096,
+        "subtopic": 8192,
+        "keywords": 8192
+      },
+      "tokenizer": "o200k_base",
+      "tiktoken_version": "0.14.0",
+      "source_windows": "USE_BUNDLED_EXACT_WINDOWS_NO_SECOND_CHUNKING",
+      "actual_max_window_tokens": 3000,
+      "actual_overlap_tokens": 300,
+      "build_gleaning": 0,
+      "keep_native_prompt_templates_and_fewshot": true,
+      "preserve_native_response_type": true,
+      "force_json_answer": false,
+      "force_shared_short_answer_prompt": false,
+      "max_concurrent_api_calls_per_account": 8,
+      "automatic_retries": 0,
+      "judge": false,
+      "web_search": false,
+      "additional_external_reranker": false,
+      "native_method_reranker_exception": "DyG native cross-encoder retained",
+      "construction_fallback": "TERRA_ONLY_FOR_SAVED_PROVIDER_REFUSAL; KEEP_NATIVE_PROMPT; RECORD_MIXED_BUILD_AND_EACH_CALL",
+      "do_not_add_parametric_facts_to_corpus": true
+    },
+    "inputs": {
+      "config.json": "b2f40c5005a347d73f4dce929634ae2311e166f91fff2be4df1938f047bcca9f",
+      "data/ect384/documents.jsonl": "a4f57bcfd431638e7289cb564b9a573bf19b7aae3f155ccf002adb252727cf73",
+      "data/ect384/windows.jsonl": "2c2f74838e5e6943780be95a3413208dd9fc24f6e8ce2de523a377d49437113f",
+      "data/ect384/queries.jsonl": "d27066e4ac83d8ad887537289726d35c355cb5cc845b80854a06ca1cbc0979ca"
+    },
+    "manifest_sha256": "3057212701c83e5f68fb9d37d9942fe5decc2a2816eda56b1491d16a1314b78e",
+    "graph": {
+      "dependency": "87367d47a2041a4915c72c48abcdba3681ff9765bda497853a94d683d97a3111",
+      "task_id": "ect__TH-RAG",
+      "run_id": "TH-RAG_ECT-QA_20261223_1605",
+      "documents": 384,
+      "windows": 697,
+      "successful": 697,
+      "failed_windows": [],
+      "complete": true,
+      "batch_size": 16,
+      "successful_by_model": {
+        "glm-5.3-flash": 688,
+        "gpt-5.6-terra": 9
+      },
+      "triples": 19479,
+      "nodes": 30282,
+      "edges": 55459,
+      "vectors": 16253,
+      "dimension": 1024,
+      "files": {
+        "TH-RAG_ECT-QA_graph.json": "d8f6f37fc87c851e450fccf3441bb39f7b0b23bcaee1076720f469a51a5c4a93",
+        "TH-RAG_ECT-QA_graph.gexf": "cd32897f15da3252dd93c95b21eabe18263312bd22efcbe10a4f94d8206c3931",
+        "TH-RAG_ECT-QA_kv_store.json": "84742d7cfa2886c1874bf6b2cbacb5c9f524769401abab67ff38292735d36dc9",
+        "TH-RAG_ECT-QA_edge_index.faiss": "7205f327e30aba47aca3d1ad13aea3ddbfa221a1a4f7918033d04f2d59ca4126",
+        "TH-RAG_ECT-QA_edge_payloads.npy": "df466bc03f503331fda945e0264d64dcca79ed7c85389c2f4a9312f63a37b2b6",
+        "TH-RAG_ECT-QA_documents.json": "6c887fc7962db153e5d87c351d256587738276e28244360ee3e496742138c37c",
+        "TH-RAG_ECT-QA_vector_sources.jsonl": "4389ff9bdd369d1cf84e8d5526b3767cc28a4a5148b629e76b3545975308d223"
+      }
+    },
+    "build_run_sha256": "8e7e643f8228b7e1e23bd33951bcac88bc725e03e951966d4d370a705fb0b4fa",
+    "source_sha256": {
+      "run_ectqa_qa.cmd": "b889acad1c90d3c5be4f73eac7f659be7d5cf87dda32421a306810d87da1ee4d",
+      "run_ectqa_qa.py": "0af1e83b5d4ff32c2e1d6890c2fa9326c79f7d103b1b29a59470f68041c2fbfd",
+      "ectqa_answer.py": "5b835c40149250fa5339ec9837e8fae33d4f00e9b9d5b3021db27c623c4d0186",
+      "generate/graph_rag.py": "27ccad8f5cfcff24c889be5fac30939159f97d2856011da421f948b7702ec479",
+      "generate/graph_based_rag_short.py": "eac6353006f6b35f35350c1597f836acd68e9062b60c0544c0a198f877663dea",
+      "generate/Retriever.py": "8795febf0b1deb9ace4cf77b4a06021be3422b393a7c3b070d77c3d7aa73623b",
+      "index/topic_choice.py": "902c4bb668e0a3e248f8e03b381521866df6abc7a6ee5fb38feb567c9641070d",
+      "index/subtopic_choice.py": "6d5c0b78c3e4f5adfb3f4e17ca35072acc7e73849bc30c4ae2d65d7422494ccb",
+      "prompt/topic_choice.py": "6fc90d3472d8574dea43994c20cdf512f0143e67942dab6245e155fc99a1c0c5",
+      "prompt/subtopic_choice.py": "ca9c23d980497ed0f883299e1d3ab486faf038d6adf305b2d58c71230fc91d3d",
+      "prompt/answer_short.py": "73e82587dabae2e14368a66c3d61cd4e7eb38d1e8116f1edc638f8f9009e4658",
+      "build_ectqa.py": "6ac19cca3f720a9314f6c1f6ab44d305bc7dfd6b0d7e5ef558893cad9e585494",
+      "run_ectqa_build.cmd": "be108fae6223a35e6dba63bff552a54a19599865ef2d516bcf8caa4a8c3e6abc",
+      "ectqa.py": "f545af1f42a6c4793f044f4dec33bdb2b201f1e1d55dc0ecfe0097757e70c1f6",
+      "ectqa_index.py": "f40e622e344f14542f6a427879158514f823a0637e0956a6df43292fa661171b",
+      "complextr.py": "e58158980e49c3140838cb131a19124d2ad3711f2084490b3445c134a35f5eb1",
+      "complextr_api.py": "b896a9ad472604a8e724ef693a03f3aa02a6ffa633f76605d220759ce0416682",
+      "complextr_log.py": "ff10858975277930f401e9d381ed59839e152d43d62ea431d7bfed49155565b6",
+      "config.py": "182bc42fba7228b3f0a2fe8a0cc0e237a116f66603439e7f5c3d98a245c3466c",
+      "index/graph_construction.py": "df62b6433d3d58ac5fd546fed448b7bef755795eb04b5f12d6d103ff97518a05",
+      "index/json_to_gexf.py": "932bd6c9d845b1c38f02bfe70f737105c9cfde2a62f754c49a902e1c40601ea6",
+      "index/edge_embedding.py": "f3b721b1bd6f53cf877aee004a15f2a99c2ddeb3274a5e1ada6cb654c1f33889",
+      "index/bge_m3.py": "dc0bf64282fed66e1db50a30a85c5ff683d49095aeed96c4536c9669426ff86d",
+      "prompt/extract_graph.py": "8d3d4076a263d97ce514463a3fa29f6a52855c3401b9b048c7e79b2f669b8848",
+      "requirements-complextr329.lock": "b81ecf236e8246c508cbb4fb1b924df083481b3b93efd956649cc4c724e51bba"
+    },
+    "prompt_sha256": {
+      "prompt/topic_choice.py": "6fc90d3472d8574dea43994c20cdf512f0143e67942dab6245e155fc99a1c0c5",
+      "prompt/subtopic_choice.py": "ca9c23d980497ed0f883299e1d3ab486faf038d6adf305b2d58c71230fc91d3d",
+      "prompt/answer_short.py": "73e82587dabae2e14368a66c3d61cd4e7eb38d1e8116f1edc638f8f9009e4658"
+    },
+    "parameters": {
+      "topic": {
+        "model": "gpt-5.6-terra",
+        "reasoning_effort": "low",
+        "n": 1,
+        "stream": false,
+        "messages": [],
+        "max_completion_tokens": 4096,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "subtopic": {
+        "model": "gpt-5.6-terra",
+        "reasoning_effort": "low",
+        "n": 1,
+        "stream": false,
+        "messages": [],
+        "max_completion_tokens": 8192,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "answer": {
+        "model": "gpt-5.6-terra",
+        "reasoning_effort": "low",
+        "n": 1,
+        "stream": false,
+        "messages": [],
+        "max_completion_tokens": 65536
+      }
+    },
+    "model_config_sha256": "26d8c46db6faad3c3f3e01ad1395aca64eb5cfcad5ca55015f09c4ae7368376a",
+    "python": "3.11.14",
+    "environment": {
+      "annotated-types": "0.8.0",
+      "anyio": "4.16.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "cloudpickle": "3.1.3",
+      "colorama": "0.4.6",
+      "contourpy": "1.3.3",
+      "cycler": "0.12.1",
+      "faiss-cpu": "1.16.1",
+      "filelock": "4.6.1",
+      "fonttools": "4.69.1",
+      "fsspec": "2026.9.0",
+      "h11": "0.16.0",
+      "httpcore2": "2.18.1",
+      "httpx2": "2.18.1",
+      "huggingface_hub": "0.36.2",
+      "idna": "3.22",
+      "iniconfig": "2.3.1",
+      "Jinja2": "3.1.6",
+      "jiter": "0.20.1",
+      "joblib": "1.6.0",
+      "kiwisolver": "1.5.1",
+      "MarkupSafe": "3.0.4",
+      "matplotlib": "3.11.2",
+      "mpmath": "1.3.0",
+      "narwhals": "2.31.0",
+      "networkx": "3.6.1",
+      "numpy": "1.26.4",
+      "openai": "3.72.0",
+      "packaging": "26.4",
+      "pandas": "2.3.3",
+      "pillow": "13.0.0",
+      "pluggy": "1.7.0",
+      "pydantic": "2.14.4",
+      "pydantic_core": "2.50.5",
+      "Pygments": "2.21.0",
+      "pyparsing": "3.3.4",
+      "pytest": "8.4.2",
+      "python-dateutil": "4.0.0",
+      "python-dotenv": "1.2.4",
+      "pytz": "2026.6",
+      "PyYAML": "6.0.5",
+      "regex": "2026.12.10",
+      "requests": "2.34.2",
+      "safetensors": "0.8.0",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1",
+      "sentence-transformers": "3.4.1",
+      "sniffio": "1.3.1",
+      "sympy": "1.14.0",
+      "threadpoolctl": "3.8.0",
+      "tiktoken": "0.14.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.12.1+cu130",
+      "tqdm": "4.70.2",
+      "transformers": "4.57.6",
+      "truststore": "0.10.5",
+      "typing-inspection": "0.4.5",
+      "typing_extensions": "4.16.0",
+      "tzdata": "2026.6",
+      "urllib3": "2.8.1"
+    }
+  },
+  "dependency": "02cb3b8e92cf302b5a7caf1645e0f3ca9654fabece6be0251a3c3c3370b42c91",
+  "sessions": [
+    {
+      "started_at": 1798036777.289512,
+      "workers": 2,
+      "limit": null,
+      "resumed": 0,
+      "command": "run_ectqa_qa.cmd --run --workers 2",
+      "ended_at": 1798051835.3230615
+    }
+  ],
+  "seed": null,
+  "platform": "Windows-10-10.0.26300-SP0",
+  "method": "TH-RAG",
+  "dataset": "ECT-QA Local base",
+  "build_run": "TH-RAG_ECT-QA_20261223_1605",
+  "shared_graph": "provenance/index_87367d47a2041a49/shared_graph.json",
+  "construction_cost_ref": "ledger/construction/construction_cost.json",
+  "online_cost_ref": "ledger/online_cost.json",
+  "build_reused": true,
+  "qa_reads_labels": false,
+  "notes": [
+    "Author short answer, fixed full corpus, native topic/subtopic and edge order.",
+    "Shared mixed GLM/Terra graph. No construction charged to QA.",
+    "Usage refers to final answer. Ledger includes all navigation calls.",
+    "Latency covers the question worker. Explicit abstentions use a deterministic pattern.",
+    "Delivered units describe the submitted request. Delivery confirmation is separate.",
+    "No judge, external retrieval or blind answer extraction."
+  ],
+  "updated_at": 1798051857.3607786,
+  "processed": 656,
+  "remaining": 0,
+  "statuses": {
+    "FAILED": 178,
+    "ABSTAIN": 118,
+    "OK": 360
+  },
+  "result_file": "results.jsonl",
+  "online_requests": 6205,
+  "returned_models": {
+    "unknown": 221,
+    "gpt-5.6-terra": 5984
+  },
+  "result_sha256": "22be310536038ecaf3c5e0713f9de020a40e97318920d5bba7d7581c2b0cf13d",
+  "ended_at": 1798051857.408671
+}

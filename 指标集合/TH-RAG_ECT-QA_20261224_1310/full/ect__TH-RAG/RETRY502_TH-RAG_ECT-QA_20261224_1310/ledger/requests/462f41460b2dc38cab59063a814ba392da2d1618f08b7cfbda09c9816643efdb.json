@@ -1,0 +1,40 @@
+{
+  "request_id": "462f41460b2dc38cab59063a814ba392da2d1618f08b7cfbda09c9816643efdb",
+  "item": "ectqa:local:base:585",
+  "branch": "topic_china",
+  "stage": "subtopic",
+  "fingerprint": "45180937b52e1751cf3747a82a08561a04770feb42f4f55d4f9707dd3a6e7b80",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in What were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nWhat were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798049783.7673228,
+  "status": "HTTP_ERROR",
+  "request_tokens": 376,
+  "evidence_tokens": null,
+  "started_at": 1798049786.457011,
+  "ended_at": 1798049805.8254924,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

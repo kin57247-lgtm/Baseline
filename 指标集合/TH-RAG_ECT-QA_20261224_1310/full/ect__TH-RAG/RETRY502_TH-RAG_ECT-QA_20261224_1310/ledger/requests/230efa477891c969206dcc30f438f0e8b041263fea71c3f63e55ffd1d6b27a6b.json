@@ -1,0 +1,61 @@
+{
+  "request_id": "230efa477891c969206dcc30f438f0e8b041263fea71c3f63e55ffd1d6b27a6b",
+  "item": "ectqa:local:base:452",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "7e37c4a1e3771449ee7f38e0c64e2d23049039a45196f211088a8ec4ea82f93b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in Which quarter did Warner Bros. Discovery, Inc. have the highest Non-GAAP income from operations as a percentage of revenue before 2021-Q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhich quarter did Warner Bros. Discovery, Inc. have the highest Non-GAAP income from operations as a percentage of revenue before 2021-Q3?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047151.7785397,
+  "status": "OK",
+  "request_tokens": 421,
+  "evidence_tokens": null,
+  "started_at": 1798047153.5438335,
+  "ended_at": 1798047155.4137268,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0d4eb9cb1c9fe472bb210c7fa56c32cb7e87b656da23240d31",
+    "object": "chat.completion",
+    "created": 1798047155,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth\",\"Operating Margin\",\"Revenue\",\"Operating Profit\",\"Sales Target\",\"User Growth\",\"User Metrics\",\"Operating Loss Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 290,
+      "completion_tokens": 45,
+      "total_tokens": 335,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

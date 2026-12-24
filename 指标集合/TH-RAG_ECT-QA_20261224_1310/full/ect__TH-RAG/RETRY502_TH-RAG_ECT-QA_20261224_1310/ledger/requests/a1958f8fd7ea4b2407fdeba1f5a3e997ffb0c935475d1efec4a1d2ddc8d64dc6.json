@@ -1,0 +1,61 @@
+{
+  "request_id": "a1958f8fd7ea4b2407fdeba1f5a3e997ffb0c935475d1efec4a1d2ddc8d64dc6",
+  "item": "ectqa:local:base:204",
+  "branch": "topic_corporate_ownership",
+  "stage": "subtopic",
+  "fingerprint": "9bf13021a2658794b5bf24b4208f460e4991cee66d93c509b92f6dbba7d15f5d",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Minority Interest in Velocity\"].\n2. Read the question in How many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCorporate Ownership\n\nQuestion:\nHow many company-owned National Bank of Canada stores were opened in each quarter before 2022 Q1?\n\nAllowed subtopics:\n[\"Minority Interest in Velocity\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798042423.2192688,
+  "status": "OK",
+  "request_tokens": 351,
+  "evidence_tokens": null,
+  "started_at": 1798042427.6287563,
+  "ended_at": 1798042430.2417836,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_07c1bf8a230ace604821720c9831fb83de9ca045135e510f00",
+    "object": "chat.completion",
+    "created": 1798042429,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Minority Interest in Velocity\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 220,
+      "completion_tokens": 26,
+      "total_tokens": 246,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

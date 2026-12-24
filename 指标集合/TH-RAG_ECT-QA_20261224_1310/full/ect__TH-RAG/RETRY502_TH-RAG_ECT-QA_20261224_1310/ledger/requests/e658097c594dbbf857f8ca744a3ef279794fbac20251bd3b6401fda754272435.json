@@ -1,0 +1,61 @@
+{
+  "request_id": "e658097c594dbbf857f8ca744a3ef279794fbac20251bd3b6401fda754272435",
+  "item": "ectqa:local:base:406",
+  "branch": "topic_epam_systems",
+  "stage": "subtopic",
+  "fingerprint": "0ed5f31472a9108c8af85173b19a3edfd8663723eae42cc1d424047c5f03bf5b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\"].\n2. Read the question in In which quarter did EPAM Systems Inc. achieve the highest GAAP income from operations before 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEPAM Systems\n\nQuestion:\nIn which quarter did EPAM Systems Inc. achieve the highest GAAP income from operations before 2021?\n\nAllowed subtopics:\n[\"Company\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798046220.9843326,
+  "status": "OK",
+  "request_tokens": 346,
+  "evidence_tokens": null,
+  "started_at": 1798046223.8927157,
+  "ended_at": 1798046225.9599566,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0c256a96f61bb78ef9b4730e290787095194b97f00f4dfdac7",
+    "object": "chat.completion",
+    "created": 1798046226,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 215,
+      "completion_tokens": 32,
+      "total_tokens": 247,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

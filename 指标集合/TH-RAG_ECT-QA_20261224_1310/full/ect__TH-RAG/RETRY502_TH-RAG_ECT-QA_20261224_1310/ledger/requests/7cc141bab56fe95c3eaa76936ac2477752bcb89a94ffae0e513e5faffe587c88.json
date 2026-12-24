@@ -1,0 +1,61 @@
+{
+  "request_id": "7cc141bab56fe95c3eaa76936ac2477752bcb89a94ffae0e513e5faffe587c88",
+  "item": "ectqa:local:base:322",
+  "branch": "topic_sales_performance",
+  "stage": "subtopic",
+  "fingerprint": "2a2500ad4b4502c0dfa96ef2d919ccce6c843e1f8202228f46565d89be2dd5e8",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"].\n2. Read the question in What were Crocs, Inc.'s adjusted operating margin, average selling price change, and EMEA revenue growth in Q2 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales Performance\n\nQuestion:\nWhat were Crocs, Inc.'s adjusted operating margin, average selling price change, and EMEA revenue growth in Q2 2021?\n\nAllowed subtopics:\n[\"Product Categories\", \"Customer Segment\", \"US Regions\", \"Store Performance\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044534.3999453,
+  "status": "OK",
+  "request_tokens": 385,
+  "evidence_tokens": null,
+  "started_at": 1798044535.4654574,
+  "ended_at": 1798044537.2568386,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_067b452b41436b3191a316e139b88fe6a94cf15a8b9075b4e4",
+    "object": "chat.completion",
+    "created": 1798044537,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Product Categories\",\"Customer Segment\",\"US Regions\",\"Store Performance\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 254,
+      "completion_tokens": 34,
+      "total_tokens": 288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "ca2075870f326d02a7379ea6fb554ed933288e5ea34d61bc8adf1710e4e66f42",
+  "item": "ectqa:local:base:82",
+  "branch": "topic_food_and_beverage",
+  "stage": "subtopic",
+  "fingerprint": "7a61f29683096f37f3c1c98146a3ce95c0cf2342b84cf9ff9a731fd80f33143c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 5 and 5 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Restaurant\", \"Signature Dish\", \"Cuisine Type\", \"Brewery\", \"Cuisine\"].\n2. Read the question in What were Yum China's operating profit, occupancy costs percentage, and inflation impact mention in 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 5 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFood and Beverage\n\nQuestion:\nWhat were Yum China's operating profit, occupancy costs percentage, and inflation impact mention in 2021?\n\nAllowed subtopics:\n[\"Restaurant\", \"Signature Dish\", \"Cuisine Type\", \"Brewery\", \"Cuisine\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798038492.3175917,
+  "status": "OK",
+  "request_tokens": 374,
+  "evidence_tokens": null,
+  "started_at": 1798038496.336981,
+  "ended_at": 1798038498.7638538,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08840dc78a2da9bed5399102a2e5c09728321bbf0a74694fb8",
+    "object": "chat.completion",
+    "created": 1798038498,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Restaurant\",\"Signature Dish\",\"Cuisine Type\",\"Brewery\",\"Cuisine\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 43,
+      "total_tokens": 309,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

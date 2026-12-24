@@ -1,0 +1,64 @@
+{
+  "request_id": "e90f84bb6427a2ff69254730c6b4fa823dacefbca806972c97ce6f0e70c95dda",
+  "item": "ectqa-YUMC US-2021-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "cc2a6f3eb13b56ae3995d6cb6c188f293a886333b615e9c23a2884995e891c71",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n wage increase, and labor productivity improvement. We expect certain tailwinds to turn into perhaps headwinds in the second half. First, cost of sales, which will be pressured by our focus on value campaigns and increasing commodity prices. We have already seen an uptick in poultry prices and we lapped the low prices in the prior year. Therefore, the commodity prices will potentially turn into inflationary pressure later this year.\nSecond, cost of labor. Cost of labor will increase in the second half of 2021 for two reasons. First, most of our stores have increased restaurant staff wages in June and July. Therefore, wage increase will be higher in the second half, compared to 3% in the first half. Second, we are also increasing staffing levels to ensure customer services. As a reminder, the speedy recovery last year created a tougher comparison in the second half of this year.\nNow despite these challenges, we remain confident in the long term potential of China. We're accelerating store network expansion with increased store density to capture market opportunity and to better serve the shifting demand to on-premise. We now expect to open around 1,300 new stores in 2021. We also will incubate our emerging brands for future growth. To support this growth, we will continue to invest ahead in technology and infrastructure, to further solidify our competitive position. We now expect full year capital expenditure of approximately $700 million to $800 million. As we step up investments, restaurant margins as well as G&A will reflect high depreciation cost.\nFinally, following an assessment of the COVID situation, our financial position, the Board has approved the resumption of share repurchases. There's over $690 million remaining under the current authorization. We're committed to drive long-term returns for our shareholders.\nWith that, I will pass you back to Michelle to start the Q&A. Michelle?\nMichelle Shen\n--\nDirector of Finance\nThank you, Andy. We will now open the call for questions. In order to give as many people as possible the chance to ask questions, please limit your questions to one at a time. Sabina, please start Q&A.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798014583.8553417,
+  "status": "OK",
+  "request_tokens": 1026,
+  "evidence_tokens": null,
+  "started_at": 1798014583.8553417,
+  "ended_at": 1798014592.8103542,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"cost of sales\", \"will be pressured by\", \"value campaigns and increasing commodity prices\"],\n    \"sentence\": \"First, cost of sales, which will be pressured by our focus on value campaigns and increasing commodity prices.\",\n    \"subject\": {\n      \"subtopic\": \"Cost of Sales\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cost Pressure\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"poultry prices\", \"have shown\", \"an uptick\"],\n    \"sentence\": \"We have already seen an uptick in poultry prices and we lapped the low prices in the prior year.\",\n    \"subject\": {\n      \"subtopic\": \"Poultry Prices\",\n      \"main_topic\": \"Commodities\"\n    },\n    \"object\": {\n      \"subtopic\": \"Price Increase\",\n      \"main_topic\": \"Commodities\"\n    }\n  },\n  {\n    \"triple\": [\"commodity prices\", \"may turn into\", \"inflationary pressure later this year\"],\n    \"sentence\": \"Therefore, the commodity prices will potentially turn into inflationary pressure later this year.\",\n    \"subject\": {\n      \"subtopic\": \"Commodity Prices\",\n      \"main_topic\": \"Commodities\"\n    },\n    \"object\": {\n      \"subtopic\": \"Inflationary Pressure\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"cost of labor\", \"will increase in\", \"the second half of 2021\"],\n    \"sentence\": \"Cost of labor will increase in the second half of 2021 for two reasons.\",\n    \"subject\": {\n      \"subtopic\": \"Cost of Labor\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Wage Growth\",\n      \"main_topic\": \"Labor\"\n    }\n  },\n  {\n    \"triple\": [\"most stores\", \"increased\", \"restaurant staff wages in June and July\"],\n    \"sentence\": \"First, most of our stores have increased restaurant staff wages in June and July.\",\n    \"subject\": {\n      \"subtopic\": \"Company Stores\",\n      \"main_topic\": \"Business Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Staff Wages\",\n      \"main_topic\": \"Labor\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"is increasing\", \"staffing levels to ensure customer services\"],\n    \"sentence\": \"Second, we are also increasing staffing levels to ensure customer services.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Staffing Levels\",\n      \"main_topic\": \"Labor\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"expects to open\", \"around 1,300 new stores in 2021\"],\n    \"sentence\": \"We now expect to open around 1,300 new stores in 2021.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Store Expansion\",\n      \"main_topic\": \"Business Operations\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"expects full year capital expenditure of\", \"approximately $700 million to $800 million\"],\n    \"sentence\": \"We now expect full year capital expenditure of approximately $700 million to $800 million.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Expenditure\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"company\", \"will invest in\", \"technology and infrastructure\"],\n    \"sentence\": \"To support this growth, we will continue to invest ahead in technology and infrastructure, to further solidify our competitive position.\",\n    \"subject\": {\n      \"subtopic\": \"Company\",\n      \"main_topic\": \"Business Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Technology and Infrastructure\",\n      \"main_topic\": \"Investment\"\n    }\n  },\n  {\n    \"triple\": [\"Board\", \"has approved\", \"the resumption of share repurchases\"],\n    \"sentence\": \"Finally, following an assessment of the COVID situation, our financial position, the Board has approved the resumption of share repurchases.\",\n    \"subject\": {\n      \"subtopic\": \"Board\",\n      \"main_topic\": \"Corporate Governance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Share Repurchases\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"current share repurchase authorization\", \"has remaining\", \"over $690 million\"],\n    \"sentence\": \"There's over $690 million remaining under the current authorization.\",\n    \"subject\": {\n      \"subtopic\": \"Share Repurchase Authorization\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Remaining Funds\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"Michelle Shen\", \"is\", \"Director of Finance\"],\n    \"sentence\": \"Michelle Shen Director of Finance\",\n    \"subject\": {\n      \"subtopic\": \"Michelle Shen\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Director of Finance\",\n      \"main_topic\": \"People\"\n    }\n  }\n]",
+          "reasoning_content": "Yum China earnings call; extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798014592,
+    "id": "20261223162944515de82ce7d047ae",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223162944515de82ce7d047ae",
+    "usage": {
+      "completion_tokens": 1203,
+      "completion_tokens_details": {
+        "reasoning_tokens": 9
+      },
+      "prompt_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2055
+    }
+  },
+  "finish_reason": "stop"
+}

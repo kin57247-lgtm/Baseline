@@ -1,0 +1,40 @@
+{
+  "request_id": "029325f6f41aad3d3622640f23aeabf163e5e9d120f42f86641be0d050763e22",
+  "item": "ectqa:local:base:578",
+  "branch": "topic_financial_reporting",
+  "stage": "subtopic",
+  "fingerprint": "4b67080fa671b66d2f68c4617dd3a1a102aa5615fdf75d3af7f38503896b78fc",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"].\n2. Read the question in What was Iron Mountain Incorporated's AFFO per share in each quarter from Q3 2020 to Q1 2021?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Reporting\n\nQuestion:\nWhat was Iron Mountain Incorporated's AFFO per share in each quarter from Q3 2020 to Q1 2021?\n\nAllowed subtopics:\n[\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798049207.5068495,
+  "status": "HTTP_ERROR",
+  "request_tokens": 417,
+  "evidence_tokens": null,
+  "started_at": 1798049212.4421568,
+  "ended_at": 1798049218.1634097,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "request_id": "c23122838dc83923fbc5d3abf2cf2c510ccac18d8c05b053a9e2594f5d24ed4b",
+  "item": "complextr_dygrag_release329:query:234",
+  "branch": null,
+  "stage": "topic",
+  "fingerprint": "cec14adc4706cb8b1f09e64bd8edfd8e61f87a269857c8e2dfcd605052923506",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant topic labels from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nSelect all topics from the provided list that are directly relevant to the user's question.\nChoose between 5 and 10 topics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the topics provided in [\"Science\", \"People\", \"Geography\", \"Education\", \"Music\", \"Organizations\", \"Recognition\", \"Politics\", \"Career\", \"History\", \"Media\", \"Law\", \"Family\", \"War\", \"Business\", \"Culture\", \"Mathematics\", \"Time\", \"Life Events\", \"Skills\", \"Literature\", \"Military\", \"Philosophy\", \"Religion\", \"Government\", \"Academia\", \"Technology\", \"Healthcare\", \"Health\", \"Crime\", \"Aviation\", \"Law Enforcement\", \"Society\", \"Economics\", \"Justice\", \"International relations\", \"Economy\", \"Personal Life\", \"Biography\", \"Biology\", \"Medicine\", \"Art\", \"Internet\", \"Food\", \"Defense\", \"Security\", \"Indigenous Australia\", \"Royalty\", \"Philanthropy\", \"Environment\", \"Event\", \"British Royal Family\", \"Royal Events\", \"Nobility\", \"Royal Residences\", \"Animals\", \"Greek Royal Family\", \"Finance\", \"Film\", \"Charity\", \"Charity Events\", \"Social issues\", \"Mental Health\", \"Sports\", \"Television\", \"Community Support\", \"Awards\", \"Vehicles\", \"Heraldry\", \"Genealogy\", \"Occupation\", \"Honors\", \"Titles\", \"Identity\", \"Places\", \"Property\", \"Theatre\", \"Cinema\", \"Diplomacy\", \"Mental illness\", \"Theatre role\", \"Theatre history\", \"Theatre venue\", \"Film role\", \"Relationships\", \"Honours\", \"Advertising\", \"Commercial\", \"Acting Technique\", \"Journalism\", \"Cognition\", \"Logic\", \"Set Theory\", \"Physics\", \"Quantum Mechanics\", \"Information Theory\", \"Game Theory\", \"Computer Science\", \"Statistics\", \"Explosives Research\", \"Computing\", \"Weapons Design\", \"Weapons Development\", \"Space\", \"Futurism\", \"Sports Achievement\", \"Sports Venue\", \"Sports History\", \"Fan Culture\", \"Space Exploration\", \"Affiliations\", \"Military Personnel\", \"Warfare\", \"Events\", \"Astronomy\", \"Nuclear Physics\", \"Publications\", \"Weapons\", \"Astrophysics\", \"Science Institutions\", \"Energy\", \"Disasters\", \"Activism\", \"Careers\", \"Infrastructure\", \"Entertainment\", \"Chemistry\", \"Employment\", \"Language\", \"Themes\", \"Futurology\", \"Theater\", \"Literary Genre\", \"Biochemistry\", \"Person\", \"Genetics\", \"Automobiles\", \"Companies\", \"Public Discourse\", \"Social media\", \"Transportation\", \"Civil rights\", \"Organization\", \"Profession\", \"Personal History\", \"Nationality\", \"Affiliation\", \"Award\", \"Military Affairs\", \"Basketball\", \"Sports Venues\", \"Research\", \"Personal Information\", \"Football\", \"Work\", \"Human Rights\", \"Crisis\", \"Landmarks\", \"Demographics\", \"Ideology\", \"Lifestyle\", \"Travel\", \"Social Sciences\", \"Institutions\", \"Architecture\", \"Academic Events\", \"Humanitarianism\", \"Labor Unions\", \"Fashion\", \"Judiciary\", \"Personal Identity\", \"Social Movements\", \"Civil Society\", \"International Law\", \"Public Policy\", \"Housing\", \"Organisations\", \"Publishing\"].\n2. Read the question in Where was Abraham Fraenkel educated before he/she studied at University of Wrocław?.\n3. Preserve the original topic strings exactly as provided.\n4. If too many topics are relevant, keep the most useful ones.\n5. If very few topics are relevant, still return at least 5 topics by picking the closest matches.\n\nOutput format:\n{\n  \"topics\": [\"TopicLabel1\", \"TopicLabel2\"]\n}\n\nQuestion:\nWhere was Abraham Fraenkel educated before he/she studied at University of Wrocław?\n\nAllowed topics:\n[\"Science\", \"People\", \"Geography\", \"Education\", \"Music\", \"Organizations\", \"Recognition\", \"Politics\", \"Career\", \"History\", \"Media\", \"Law\", \"Family\", \"War\", \"Business\", \"Culture\", \"Mathematics\", \"Time\", \"Life Events\", \"Skills\", \"Literature\", \"Military\", \"Philosophy\", \"Religion\", \"Government\", \"Academia\", \"Technology\", \"Healthcare\", \"Health\", \"Crime\", \"Aviation\", \"Law Enforcement\", \"Society\", \"Economics\", \"Justice\", \"International relations\", \"Economy\", \"Personal Life\", \"Biography\", \"Biology\", \"Medicine\", \"Art\", \"Internet\", \"Food\", \"Defense\", \"Security\", \"Indigenous Australia\", \"Royalty\", \"Philanthropy\", \"Environment\", \"Event\", \"British Royal Family\", \"Royal Events\", \"Nobility\", \"Royal Residences\", \"Animals\", \"Greek Royal Family\", \"Finance\", \"Film\", \"Charity\", \"Charity Events\", \"Social issues\", \"Mental Health\", \"Sports\", \"Television\", \"Community Support\", \"Awards\", \"Vehicles\", \"Heraldry\", \"Genealogy\", \"Occupation\", \"Honors\", \"Titles\", \"Identity\", \"Places\", \"Property\", \"Theatre\", \"Cinema\", \"Diplomacy\", \"Mental illness\", \"Theatre role\", \"Theatre history\", \"Theatre venue\", \"Film role\", \"Relationships\", \"Honours\", \"Advertising\", \"Commercial\", \"Acting Technique\", \"Journalism\", \"Cognition\", \"Logic\", \"Set Theory\", \"Physics\", \"Quantum Mechanics\", \"Information Theory\", \"Game Theory\", \"Computer Science\", \"Statistics\", \"Explosives Research\", \"Computing\", \"Weapons Design\", \"Weapons Development\", \"Space\", \"Futurism\", \"Sports Achievement\", \"Sports Venue\", \"Sports History\", \"Fan Culture\", \"Space Exploration\", \"Affiliations\", \"Military Personnel\", \"Warfare\", \"Events\", \"Astronomy\", \"Nuclear Physics\", \"Publications\", \"Weapons\", \"Astrophysics\", \"Science Institutions\", \"Energy\", \"Disasters\", \"Activism\", \"Careers\", \"Infrastructure\", \"Entertainment\", \"Chemistry\", \"Employment\", \"Language\", \"Themes\", \"Futurology\", \"Theater\", \"Literary Genre\", \"Biochemistry\", \"Person\", \"Genetics\", \"Automobiles\", \"Companies\", \"Public Discourse\", \"Social media\", \"Transportation\", \"Civil rights\", \"Organization\", \"Profession\", \"Personal History\", \"Nationality\", \"Affiliation\", \"Award\", \"Military Affairs\", \"Basketball\", \"Sports Venues\", \"Research\", \"Personal Information\", \"Football\", \"Work\", \"Human Rights\", \"Crisis\", \"Landmarks\", \"Demographics\", \"Ideology\", \"Lifestyle\", \"Travel\", \"Social Sciences\", \"Institutions\", \"Architecture\", \"Academic Events\", \"Humanitarianism\", \"Labor Unions\", \"Fashion\", \"Judiciary\", \"Personal Identity\", \"Social Movements\", \"Civil Society\", \"International Law\", \"Public Policy\", \"Housing\", \"Organisations\", \"Publishing\"]\n"
+      }
+    ],
+    "max_completion_tokens": 4096,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1797518607.2626152,
+  "status": "OK",
+  "request_tokens": 1635,
+  "evidence_tokens": null,
+  "started_at": 1797518607.26462,
+  "ended_at": 1797518615.8187072,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0a4c80122b18a53c016b23f467c8c887d1b493cf52053ec2b6",
+    "object": "chat.completion",
+    "created": 1797518446,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"topics\":[\"Education\",\"People\",\"Biography\",\"Academia\",\"Mathematics\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 1506,
+      "completion_tokens": 24,
+      "total_tokens": 1530
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

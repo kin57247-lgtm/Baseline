@@ -1,0 +1,61 @@
+{
+  "request_id": "56e51f2dad2de2107e7270d1ad6f0a72a5ab0fb488c26c7253915e72fda83ca9",
+  "item": "ectqa:local:base:608",
+  "branch": "topic_baidu_financials",
+  "stage": "subtopic",
+  "fingerprint": "d8bce69ac8b549592a5d3442bf27b6c7ee9fb5544b74ccd03d65f503ed5bfc9e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"].\n2. Read the question in What were Baidu Inc.’s total revenue, operating margin, net income, net margin, and free cash flow in 2023-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu Financials\n\nQuestion:\nWhat were Baidu Inc.’s total revenue, operating margin, net income, net margin, and free cash flow in 2023-Q2?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050628.6888742,
+  "status": "OK",
+  "request_tokens": 671,
+  "evidence_tokens": null,
+  "started_at": 1798050633.9148319,
+  "ended_at": 1798050635.9356098,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0d4b219d5492439c6f7686d696a620ca977808e1bc2ba3c83b",
+    "object": "chat.completion",
+    "created": 1798050636,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Revenue\",\"Operating Profitability\",\"Net Income\",\"Free Cash Flow\",\"Quarterly Income\",\"Operating Expenses\",\"Quarterly Expenses\",\"Quarterly Costs\",\"Cost of Revenue\",\"Non-GAAP Operating Income\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 62,
+      "total_tokens": 602,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

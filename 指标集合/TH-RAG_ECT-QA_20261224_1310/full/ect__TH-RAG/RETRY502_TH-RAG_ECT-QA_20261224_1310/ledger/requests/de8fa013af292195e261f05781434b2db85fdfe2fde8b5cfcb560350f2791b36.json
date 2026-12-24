@@ -1,0 +1,61 @@
+{
+  "request_id": "de8fa013af292195e261f05781434b2db85fdfe2fde8b5cfcb560350f2791b36",
+  "item": "ectqa:local:base:519",
+  "branch": "topic_user_metrics",
+  "stage": "subtopic",
+  "fingerprint": "f2325b1538bc9460667000b4eccd330a399a0795ebd03c83ac0c022fd27b7e75",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 11 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Growth Rate\", \"Active Users\", \"Membership\", \"Daily Active Users\", \"Monthly Active Users\", \"Search Query Growth\", \"Video Consumption\", \"Doctor Growth\", \"Consultation Growth\", \"Feed Distribution\", \"Search Clicks Share\"].\n2. Read the question in What were jd.com's DAU growth, electronics and home appliances revenue performance, revenue, net margin, and cash and cash equivalents in 2022-q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nUser Metrics\n\nQuestion:\nWhat were jd.com's DAU growth, electronics and home appliances revenue performance, revenue, net margin, and cash and cash equivalents in 2022-q3?\n\nAllowed subtopics:\n[\"Growth Rate\", \"Active Users\", \"Membership\", \"Daily Active Users\", \"Monthly Active Users\", \"Search Query Growth\", \"Video Consumption\", \"Doctor Growth\", \"Consultation Growth\", \"Feed Distribution\", \"Search Clicks Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048302.4566996,
+  "status": "OK",
+  "request_tokens": 457,
+  "evidence_tokens": null,
+  "started_at": 1798048304.4109538,
+  "ended_at": 1798048307.3021104,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_06510ad88b4ea67a2ef4196928190599d968ee606bdafa3715",
+    "object": "chat.completion",
+    "created": 1798048306,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Growth Rate\",\"Active Users\",\"Membership\",\"Daily Active Users\",\"Monthly Active Users\",\"Search Query Growth\",\"Video Consumption\",\"Feed Distribution\",\"Search Clicks Share\",\"Consultation Growth\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 326,
+      "completion_tokens": 69,
+      "total_tokens": 395,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

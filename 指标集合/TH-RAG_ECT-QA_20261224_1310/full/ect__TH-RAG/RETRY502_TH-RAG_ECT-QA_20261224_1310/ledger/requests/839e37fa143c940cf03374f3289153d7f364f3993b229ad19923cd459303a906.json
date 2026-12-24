@@ -1,0 +1,61 @@
+{
+  "request_id": "839e37fa143c940cf03374f3289153d7f364f3993b229ad19923cd459303a906",
+  "item": "ectqa:local:base:503",
+  "branch": "topic_china",
+  "stage": "subtopic",
+  "fingerprint": "67e05748f6474c163c19f835b7e38f05007bcc7ccd65d7a3c9983069a7fa171c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in Which quarter did Yum China achieve the highest operating profit before 2021-Q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nWhich quarter did Yum China achieve the highest operating profit before 2021-Q1?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048042.2706635,
+  "status": "OK",
+  "request_tokens": 336,
+  "evidence_tokens": null,
+  "started_at": 1798048043.7191634,
+  "ended_at": 1798048045.340443,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0868730dc719955efed0cd90c3e3bac83a534f6fc99542d436",
+    "object": "chat.completion",
+    "created": 1798048045,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Lockdowns\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 205,
+      "completion_tokens": 24,
+      "total_tokens": 229,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

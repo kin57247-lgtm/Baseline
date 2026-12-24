@@ -1,0 +1,61 @@
+{
+  "request_id": "96725af6309a2c7dddc32f64d776c6f9f91db9930c00e46c5d52a7ac76533566",
+  "item": "ectqa:local:base:565",
+  "branch": "topic_real_estate_metrics",
+  "stage": "subtopic",
+  "fingerprint": "4dbe92ba60b4f81de28a90aef784116230c0ac44be90db5e46ef0aaa1eac4d01",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 22 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Percentage\", \"Square Footage\", \"New Store Openings\", \"Dollar Amount\", \"Percentage Increase\", \"Leasing Activity\", \"Leasing Volume\", \"Sales per Square Foot\", \"Occupancy Rate\", \"Leasing Spreads\", \"Average Rent\", \"Gross Leasable Area\", \"Store Footage\", \"Historical Rent\", \"Store Description\", \"Occupancy\", \"Leasing Metric\", \"Portfolio Diversification\", \"Rent Recapture\", \"Portfolio Size\", \"Rent\", \"Rate per Square Foot\"].\n2. Read the question in What was Realty Income Corporation's net debt-to-adjusted EBITDA ratio at the end of each quarter before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReal Estate Metrics\n\nQuestion:\nWhat was Realty Income Corporation's net debt-to-adjusted EBITDA ratio at the end of each quarter before 2021 Q2?\n\nAllowed subtopics:\n[\"Percentage\", \"Square Footage\", \"New Store Openings\", \"Dollar Amount\", \"Percentage Increase\", \"Leasing Activity\", \"Leasing Volume\", \"Sales per Square Foot\", \"Occupancy Rate\", \"Leasing Spreads\", \"Average Rent\", \"Gross Leasable Area\", \"Store Footage\", \"Historical Rent\", \"Store Description\", \"Occupancy\", \"Leasing Metric\", \"Portfolio Diversification\", \"Rent Recapture\", \"Portfolio Size\", \"Rent\", \"Rate per Square Foot\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798049004.1837435,
+  "status": "OK",
+  "request_tokens": 558,
+  "evidence_tokens": null,
+  "started_at": 1798049006.115214,
+  "ended_at": 1798049008.7470946,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_08d6bacbe23e520dd71ff4a0e9ec4b3e9d0c0646ee58d099e4",
+    "object": "chat.completion",
+    "created": 1798049008,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Percentage\",\"Dollar Amount\",\"Percentage Increase\",\"Leasing Metric\",\"Portfolio Size\",\"Occupancy Rate\",\"Occupancy\",\"Portfolio Diversification\",\"Rent\",\"Average Rent\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 450,
+      "completion_tokens": 68,
+      "total_tokens": 518,
+      "completion_tokens_details": {
+        "reasoning_tokens": 32
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

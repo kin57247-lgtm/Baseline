@@ -1,0 +1,61 @@
+{
+  "request_id": "e08070ce68e3150c7c472a76ee99279876409a34fe26af49a24ee4424bc5a6cc",
+  "item": "ectqa:local:base:622",
+  "branch": "topic_restaurant_brands",
+  "stage": "subtopic",
+  "fingerprint": "f61bf00ce09daa4465fea908d2cee57ce22d25ceea773ad659f6e75e32aef637",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"KFC\", \"Pizza Hut\", \"Taco Bell\"].\n2. Read the question in How many new stores were opened by Home Depot Inc, Skechers U.S.A., Inc., and Yum China in 2023-q3?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRestaurant Brands\n\nQuestion:\nHow many new stores were opened by Home Depot Inc, Skechers U.S.A., Inc., and Yum China in 2023-q3?\n\nAllowed subtopics:\n[\"KFC\", \"Pizza Hut\", \"Taco Bell\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798051044.2938776,
+  "status": "OK",
+  "request_tokens": 379,
+  "evidence_tokens": null,
+  "started_at": 1798051046.8698611,
+  "ended_at": 1798051048.6965592,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_029e03bb7fe0640ec07e85287ccf16ab3cac86ebe7e265bf34",
+    "object": "chat.completion",
+    "created": 1798051048,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"KFC\",\"Pizza Hut\",\"Taco Bell\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 36,
+      "total_tokens": 284,
+      "completion_tokens_details": {
+        "reasoning_tokens": 21
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

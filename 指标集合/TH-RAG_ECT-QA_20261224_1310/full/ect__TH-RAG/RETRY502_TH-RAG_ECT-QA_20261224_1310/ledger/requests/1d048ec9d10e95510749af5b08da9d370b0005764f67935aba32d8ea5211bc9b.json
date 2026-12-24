@@ -1,0 +1,61 @@
+{
+  "request_id": "1d048ec9d10e95510749af5b08da9d370b0005764f67935aba32d8ea5211bc9b",
+  "item": "ectqa:local:base:236",
+  "branch": "topic_workforce",
+  "stage": "subtopic",
+  "fingerprint": "77310f1842219d16100f200ee29fd773863d9c7cf18a23ff1dd5ec70bcdd373a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 20 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\", \"Compensation Investment\", \"Attrition Improvement\", \"Employees\", \"Blue-collar Workers\", \"Yum China Employees\", \"Employee Count\", \"ONEOK Employees\", \"Headcount\", \"Employee Growth\", \"Talent Distribution\", \"Production Workforce\", \"Production Headcount\", \"Headcount Decline\", \"Production Headcount Decline\", \"Hiring and Attrition\", \"Total Headcount\", \"Headcount Outlook\", \"Hiring Policy\", \"Q4 Headcount Decline\"].\n2. Read the question in What was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nWorkforce\n\nQuestion:\nWhat was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?\n\nAllowed subtopics:\n[\"Company\", \"Compensation Investment\", \"Attrition Improvement\", \"Employees\", \"Blue-collar Workers\", \"Yum China Employees\", \"Employee Count\", \"ONEOK Employees\", \"Headcount\", \"Employee Growth\", \"Talent Distribution\", \"Production Workforce\", \"Production Headcount\", \"Headcount Decline\", \"Production Headcount Decline\", \"Hiring and Attrition\", \"Total Headcount\", \"Headcount Outlook\", \"Hiring Policy\", \"Q4 Headcount Decline\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043014.7162225,
+  "status": "OK",
+  "request_tokens": 531,
+  "evidence_tokens": null,
+  "started_at": 1798043017.1803315,
+  "ended_at": 1798043019.9500415,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_087375ebfe61ee78f1477e538f0b8826954c0c1415db840d96",
+    "object": "chat.completion",
+    "created": 1798043019,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\",\"Employees\",\"Headcount\",\"Employee Count\",\"Total Headcount\",\"Employee Growth\",\"Talent Distribution\",\"Production Workforce\",\"Production Headcount\",\"Hiring and Attrition\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 400,
+      "completion_tokens": 59,
+      "total_tokens": 459,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

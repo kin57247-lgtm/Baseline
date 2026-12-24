@@ -1,0 +1,64 @@
+{
+  "request_id": "d9acde89c9add920dd325282fc521bd248c4769ce536a53ad3bf0defa9c78e6e",
+  "item": "ectqa-O-2020-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "3897a3072a06a18ebb163bb4a50ae333596e72d38021c1379afa5aee3a7386a0",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n-to-adjusted EBITDA ratio of 5.1 times and a fixed charge coverage ratio of 5.4 times.\nWe continue to have very strong liquidity with approximately $400 million of cash on hand and $2.5 billion available under our revolving credit facility as of July 31 which provides us significant financial flexibility. Looking forward, our overall debt maturity schedule remains in excellent shape as the weighted average maturity of our bonds is 8.3 years. Additionally, we have less than $140 million of debt coming due through 2021. In summary, our balance sheet is in great shape, and we continue to have low leverage, strong coverage metrics and ample liquidity.\nIn June, we increased the dividend for the 107th time in our company's history. We have increased our dividend every year since the company's listing in 1994, growing the dividend at a compound average annual rate of approximately 4.5%. And we are proud to be one of only three REITs in the S&P 500 Dividend Aristocrats Index for having increased our dividend every year for the last 25 consecutive years. Moving on.\nWe have always managed the business with a focus on economic resiliency and generating stable and increasing cash flow through a variety of economic environment, and we continue to do so through the current climate of uncertainty driven by COVID-19. We deliberately designed a high-quality real estate portfolio leased primarily to tenants providing nondiscretionary or low price point goods or services as well as with a focus on partnering with large, well-capitalized operators who are leaders in their respective industries. Our judicious balance sheet management and the strength of our financial position are evidenced by our AA credit ratings, and our current financial flexibility and liquidity positions us favorably to capitalize on growing opportunities going forward. And we have reinstated 2020 acquisition guidance with a range of $1.25 billion to $1.75 billion.\nAt this time, I'd like to open it up for questions. Operator?\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798019725.7215583,
+  "status": "OK",
+  "request_tokens": 995,
+  "evidence_tokens": null,
+  "started_at": 1798019725.7297513,
+  "ended_at": 1798019735.9793692,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"the company\", \"has approximately\", \"$400 million of cash on hand\"],\n    \"sentence\": \"We continue to have very strong liquidity with approximately $400 million of cash on hand and $2.5 billion available under our revolving credit facility as of July 31 which provides us significant financial flexibility.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Cash Position\",\n      \"main_topic\": \"Liquidity\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has available under revolving credit facility\", \"$2.5 billion\"],\n    \"sentence\": \"We continue to have very strong liquidity with approximately $400 million of cash on hand and $2.5 billion available under our revolving credit facility as of July 31 which provides us significant financial flexibility.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Credit Facility\",\n      \"main_topic\": \"Liquidity\"\n    }\n  },\n  {\n    \"triple\": [\"the company's bonds\", \"have weighted average maturity of\", \"8.3 years\"],\n    \"sentence\": \"Looking forward, our overall debt maturity schedule remains in excellent shape as the weighted average maturity of our bonds is 8.3 years.\",\n    \"subject\": {\n      \"subtopic\": \"Corporate Bonds\",\n      \"main_topic\": \"Debt\"\n    },\n    \"object\": {\n      \"subtopic\": \"Debt Maturity\",\n      \"main_topic\": \"Debt\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has debt coming due through 2021 of\", \"less than $140 million\"],\n    \"sentence\": \"Additionally, we have less than $140 million of debt coming due through 2021.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Debt Maturity\",\n      \"main_topic\": \"Debt\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"increased dividend for the\", \"107th time in its history\"],\n    \"sentence\": \"In June, we increased the dividend for the 107th time in our company's history.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend History\",\n      \"main_topic\": \"Dividends\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has increased dividend every year since\", \"its listing in 1994\"],\n    \"sentence\": \"We have increased our dividend every year since the company's listing in 1994, growing the dividend at a compound average annual rate of approximately 4.5%.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend Growth\",\n      \"main_topic\": \"Dividends\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"grew dividend at compound average annual rate of\", \"approximately 4.5%\"],\n    \"sentence\": \"We have increased our dividend every year since the company's listing in 1994, growing the dividend at a compound average annual rate of approximately 4.5%.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend Growth Rate\",\n      \"main_topic\": \"Dividends\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"is one of\", \"only three REITs in the S&P 500 Dividend Aristocrats Index\"],\n    \"sentence\": \"And we are proud to be one of only three REITs in the S&P 500 Dividend Aristocrats Index for having increased our dividend every year for the last 25 consecutive years.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend Aristocrats Index\",\n      \"main_topic\": \"Stock Indexes\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has increased dividend for\", \"25 consecutive years\"],\n    \"sentence\": \"And we are proud to be one of only three REITs in the S&P 500 Dividend Aristocrats Index for having increased our dividend every year for the last 25 consecutive years.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Dividend History\",\n      \"main_topic\": \"Dividends\"\n    }\n  },\n  {\n    \"triple\": [\"the company's real estate portfolio\", \"is leased primarily to\", \"tenants providing nondiscretionary or low price point goods or services\"],\n    \"sentence\": \"We deliberately designed a high-quality real estate portfolio leased primarily to tenants providing nondiscretionary or low price point goods or services as well as with a focus on partnering with large, well-capitalized operators who are leaders in their respective industries.\",\n    \"subject\": {\n      \"subtopic\": \"Real Estate Portfolio\",\n      \"main_topic\": \"Real Estate\"\n    },\n    \"object\": {\n      \"subtopic\": \"Tenant Type\",\n      \"main_topic\": \"Leasing\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has credit ratings of\", \"AA\"],\n    \"sentence\": \"Our judicious balance sheet management and the strength of our financial position are evidenced by our AA credit ratings, and our current financial flexibility and liquidity positions us favorably to capitalize on growing opportunities going forward.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Credit Rating\",\n      \"main_topic\": \"Credit\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"reinstated 2020 acquisition guidance of\", \"$1.25 billion to $1.75 billion\"],\n    \"sentence\": \"And we have reinstated 2020 acquisition guidance with a range of $1.25 billion to $1.75 billion.\",\n    \"subject\": {\n      \"subtopic\": \"REIT Company\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Acquisition Guidance\",\n      \"main_topic\": \"Acquisitions\"\n    }\n  }\n]\n```",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798019736,
+    "id": "20261223175525f91191da4049435f",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223175525f91191da4049435f",
+    "usage": {
+      "completion_tokens": 1452,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 824,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2276
+    }
+  },
+  "finish_reason": "stop"
+}

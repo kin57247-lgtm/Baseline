@@ -1,0 +1,40 @@
+{
+  "request_id": "04e71bcaa9ca516454c387af29669623446c087a2cee638591e5edf519b98c62",
+  "item": "ectqa:local:base:127",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "2ad6c9daa74732a7c0669c5694b79302b0fe5f62c65f7e454100eb212d64d96c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in What were Western Digital Corporation’s COVID-19 impact, revenue, product launch, enterprise and client SSD revenue and demand, gaming revenue growth, cash position, and operating expenses guidance in 2020-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nWhat were Western Digital Corporation’s COVID-19 impact, revenue, product launch, enterprise and client SSD revenue and demand, gaming revenue growth, cash position, and operating expenses guidance in 2020-Q4?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798090285.4868147,
+  "status": "HTTP_ERROR",
+  "request_tokens": 504,
+  "evidence_tokens": null,
+  "started_at": 1798090288.6095676,
+  "ended_at": 1798090334.8183668,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "The stream ended before the result could be confirmed. Automatic replay is not allowed.",
+      "type": "upstream_error"
+    }
+  }
+}

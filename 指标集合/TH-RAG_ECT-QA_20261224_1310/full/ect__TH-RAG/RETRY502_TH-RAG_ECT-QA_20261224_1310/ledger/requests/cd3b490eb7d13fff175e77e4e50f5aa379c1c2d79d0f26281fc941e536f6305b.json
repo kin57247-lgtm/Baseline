@@ -1,0 +1,61 @@
+{
+  "request_id": "cd3b490eb7d13fff175e77e4e50f5aa379c1c2d79d0f26281fc941e536f6305b",
+  "item": "ectqa:local:base:98",
+  "branch": "topic_digital_performance",
+  "stage": "subtopic",
+  "fingerprint": "57f0197083dd5b4ec9331be4c77ead7460a4c4f77cd070bb100cb9698cc462ab",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Website Traffic\"].\n2. Read the question in What were Crocs, Inc.'s e-commerce growth, earnings per share, and non-GAAP EPS in 2018-q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nDigital Performance\n\nQuestion:\nWhat were Crocs, Inc.'s e-commerce growth, earnings per share, and non-GAAP EPS in 2018-q2?\n\nAllowed subtopics:\n[\"Website Traffic\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798039046.8766935,
+  "status": "OK",
+  "request_tokens": 359,
+  "evidence_tokens": null,
+  "started_at": 1798039048.9856598,
+  "ended_at": 1798039050.9335773,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_07da48429a21139effa2ebb011d5935929620ab05dd7345721",
+    "object": "chat.completion",
+    "created": 1798039051,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Website Traffic\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 228,
+      "completion_tokens": 30,
+      "total_tokens": 258,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

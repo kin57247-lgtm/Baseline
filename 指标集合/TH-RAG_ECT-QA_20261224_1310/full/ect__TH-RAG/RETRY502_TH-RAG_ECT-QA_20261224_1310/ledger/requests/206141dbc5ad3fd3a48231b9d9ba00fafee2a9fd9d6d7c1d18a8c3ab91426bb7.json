@@ -1,0 +1,57 @@
+{
+  "request_id": "206141dbc5ad3fd3a48231b9d9ba00fafee2a9fd9d6d7c1d18a8c3ab91426bb7",
+  "item": "ectqa:local:base:289",
+  "branch": "topic_financial_forecasting",
+  "stage": "subtopic",
+  "fingerprint": "6783d265aba558adaa72977141e1b2a975605065603006ae0fdb61dc1c898b9b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Corporate earnings guidance\", \"Full-year business outlook\", \"Q3 2022 revenue forecast\"].\n2. Read the question in What were Iron Mountain Incorporated's amortization of intangibles guidance, revenue guidance, AFFO per share guidance, and adjusted EBITDA guidance in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Forecasting\n\nQuestion:\nWhat were Iron Mountain Incorporated's amortization of intangibles guidance, revenue guidance, AFFO per share guidance, and adjusted EBITDA guidance in 2022?\n\nAllowed subtopics:\n[\"Corporate earnings guidance\", \"Full-year business outlook\", \"Q3 2022 revenue forecast\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043945.4724681,
+  "status": "OK",
+  "request_tokens": 400,
+  "evidence_tokens": null,
+  "started_at": 1798043946.9835174,
+  "ended_at": 1798044000.32355,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0afc44d3d9134b76016b2bf95f8b5087d0a0a6518357918e13",
+    "object": "chat.completion",
+    "created": 1798044000,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Corporate earnings guidance\",\"Full-year business outlook\",\"Q3 2022 revenue forecast\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 269,
+      "completion_tokens": 29,
+      "total_tokens": 298
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

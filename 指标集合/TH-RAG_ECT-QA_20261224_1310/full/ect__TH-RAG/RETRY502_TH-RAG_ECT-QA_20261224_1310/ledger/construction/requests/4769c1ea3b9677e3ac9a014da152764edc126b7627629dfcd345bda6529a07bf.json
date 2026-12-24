@@ -1,0 +1,64 @@
+{
+  "request_id": "4769c1ea3b9677e3ac9a014da152764edc126b7627629dfcd345bda6529a07bf",
+  "item": "ectqa-PRU-2023-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "858e21666c4112b9120c557d3c7b8270415d2fe340dfc4e7f0a5d5df9ef59df9",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n billion and resulted in earnings per share of $2.94 on an after-tax basis. To get a sense of how our third-quarter results might develop, we suggest adjustments for the following items. First, our annual assumption update and other refinements resulted in a net benefit of $16 million in the second quarter.\nNext, variable investment income was below expectations in the second quarter by 50 million. While we have not included an adjustment for the third quarter, the potential exists for continued revaluation of real estate investments and lower prepayment activity due to the current market and economic conditions. Variable investment income will vary from period to period, however, over time, it has exceeded our expectations. Third, underwriting experience was below expectations by 5 million in the second quarter, and we expect 20 million of favorable seasonality in the third quarter.\nAnd last, we included an adjustment of 90 million for other items primarily due to elevated expenses in the second quarter. These adjustments combined get us to a baseline of $3.26 per share for the third quarter. I'll note, if you exclude items specific to the third quarter, earnings per share would be $3.35. The key takeaway is that our underlying earnings power continued to improve due to business growth, including the benefit of higher interest rates, partially offset by higher investments in our capabilities and growth initiatives. I would also note that due to continued opportunities to build capabilities, pursue growth initiatives, and gain efficiency, we expect an increased level of investments in these areas that will be reflected in corporate and other.\nWhile we have provided these items to consider, please note that there may be other factors that affect earnings per share in the third quarter. Turning to Slide 11. Our capital position continues to support our AA financial strength rating. Our cash and liquid assets were 4.5 billion, at the high end of our liquidity target range. Our regulatory capital ratios were well above our targets, and we have substantial off-balance-sheet resources, including 9 billion of contingent capital and liquidity facilities. We remain thoughtful in our capital deployment, balancing preservation of financial strength and flexibility, investment in our businesses, and shareholder distributions.\nTurning to Slide 12 and in summary. We are transforming our business for sustainable growth. We continue to navigate the current macro environment with the financial strength of our rock-solid balance sheet, and we maintain a balanced and disciplined approach to capital deployment. Now, I'll turn it to the operator for your questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798017193.5047905,
+  "status": "OK",
+  "request_tokens": 1096,
+  "evidence_tokens": null,
+  "started_at": 1798017193.5047905,
+  "ended_at": 1798017202.920661,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "```json\n[\n  {\n    \"triple\": [\"annual assumption update and other refinements\", \"resulted in\", \"a net benefit of $16 million in the second quarter\"],\n    \"sentence\": \"First, our annual assumption update and other refinements resulted in a net benefit of $16 million in the second quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Assumption Update\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Net Benefit\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"variable investment income\", \"was below expectations in the second quarter by\", \"50 million\"],\n    \"sentence\": \"Next, variable investment income was below expectations in the second quarter by 50 million.\",\n    \"subject\": {\n      \"subtopic\": \"Investment Income\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Expectations Shortfall\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"underwriting experience\", \"was below expectations by\", \"5 million in the second quarter\"],\n    \"sentence\": \"Third, underwriting experience was below expectations by 5 million in the second quarter, and we expect 20 million of favorable seasonality in the third quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Underwriting Experience\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Expectations Shortfall\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"expects\", \"20 million of favorable seasonality in the third quarter\"],\n    \"sentence\": \"Third, underwriting experience was below expectations by 5 million in the second quarter, and we expect 20 million of favorable seasonality in the third quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Insurance Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Seasonality Benefit\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"included an adjustment of\", \"90 million for other items primarily due to elevated expenses in the second quarter\"],\n    \"sentence\": \"And last, we included an adjustment of 90 million for other items primarily due to elevated expenses in the second quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Insurance Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Expense Adjustment\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"the adjustments combined\", \"result in\", \"a baseline of $3.26 per share for the third quarter\"],\n    \"sentence\": \"These adjustments combined get us to a baseline of $3.26 per share for the third quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Financial Adjustments\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Baseline Earnings Per Share\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"earnings per share excluding third-quarter-specific items\", \"would be\", \"$3.35\"],\n    \"sentence\": \"I'll note, if you exclude items specific to the third quarter, earnings per share would be $3.35.\",\n    \"subject\": {\n      \"subtopic\": \"Adjusted Earnings Per Share\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Earnings Per Share Value\",\n      \"main_topic\": \"Financial Results\"\n    }\n  },\n  {\n    \"triple\": [\"underlying earnings power\", \"continued to improve due to\", \"business growth, including the benefit of higher interest rates\"],\n    \"sentence\": \"The key takeaway is that our underlying earnings power continued to improve due to business growth, including the benefit of higher interest rates, partially offset by higher investments in our capabilities and growth initiatives.\",\n    \"subject\": {\n      \"subtopic\": \"Earnings Power\",\n      \"main_topic\": \"Financial Results\"\n    },\n    \"object\": {\n      \"subtopic\": \"Business Growth\",\n      \"main_topic\": \"Business\"\n    }\n  },\n  {\n    \"triple\": [\"the company's capital position\", \"supports\", \"AA financial strength rating\"],\n    \"sentence\": \"Our capital position continues to support our AA financial strength rating.\",\n    \"subject\": {\n      \"subtopic\": \"Capital Position\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Financial Strength Rating\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company's cash and liquid assets\", \"were\", \"4.5 billion, at the high end of the liquidity target range\"],\n    \"sentence\": \"Our cash and liquid assets were 4.5 billion, at the high end of our liquidity target range.\",\n    \"subject\": {\n      \"subtopic\": \"Cash and Liquid Assets\",\n      \"main_topic\": \"Finance\"\n    },\n    \"object\": {\n      \"subtopic\": \"Liquidity Target Range\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"has substantial off-balance-sheet resources including\", \"9 billion of contingent capital and liquidity facilities\"],\n    \"sentence\": \"We have substantial off-balance-sheet resources, including 9 billion of contingent capital and liquidity facilities.\",\n    \"subject\": {\n      \"subtopic\": \"Insurance Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Contingent Capital and Liquidity Facilities\",\n      \"main_topic\": \"Finance\"\n    }\n  },\n  {\n    \"triple\": [\"the company\", \"maintains\", \"a balanced and disciplined approach to capital deployment\"],\n    \"sentence\": \"We continue to navigate the current macro environment with the financial strength of our rock-solid balance sheet, and we maintain a balanced and disciplined approach to capital deployment.\",\n    \"subject\": {\n      \"subtopic\": \"Insurance Company\",\n      \"main_topic\": \"Business\"\n    },\n    \"object\": {\n      \"subtopic\": \"Capital Deployment Strategy\",\n      \"main_topic\": \"Finance\"\n    }\n  }\n]\n```",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798017203,
+    "id": "202612231713138cbd3854f6ef418a",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612231713138cbd3854f6ef418a",
+    "usage": {
+      "completion_tokens": 1360,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 922,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "total_tokens": 2282
+    }
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "d5de0ddbea0b6c07fd0a869ce2339e3900b919f777a6ef7d78521cdd5d291a77",
+  "item": "ectqa:local:base:652",
+  "branch": "topic_china",
+  "stage": "subtopic",
+  "fingerprint": "fcde1a56f75e12fd1e1f81df820725fcffc23cb4d123c398a5f42ac5faae1ced",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in What was Yum China's net income in each quarter before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nWhat was Yum China's net income in each quarter before 2021 Q2?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798051786.4375749,
+  "status": "OK",
+  "request_tokens": 334,
+  "evidence_tokens": null,
+  "started_at": 1798051787.5975282,
+  "ended_at": 1798051789.709355,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0f82c9ead24dda8d9d02be42fb4b56bfea43f00460cbe671a8",
+    "object": "chat.completion",
+    "created": 1798051789,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Lockdowns\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 203,
+      "completion_tokens": 37,
+      "total_tokens": 240,
+      "completion_tokens_details": {
+        "reasoning_tokens": 29
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,64 @@
+{
+  "request_id": "66c4582618c597248bae6d2d78ae2dd6c2283e79710298b58b380b023db22878",
+  "item": "ectqa:local:base:585",
+  "branch": {
+    "original_branch": "topic_china",
+    "retry_502": 1
+  },
+  "stage": "subtopic",
+  "fingerprint": "45180937b52e1751cf3747a82a08561a04770feb42f4f55d4f9707dd3a6e7b80",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Lockdowns\"].\n2. Read the question in What were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nChina\n\nQuestion:\nWhat were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?\n\nAllowed subtopics:\n[\"Lockdowns\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092938.8193011,
+  "status": "OK",
+  "request_tokens": 376,
+  "evidence_tokens": null,
+  "started_at": 1798092940.692084,
+  "ended_at": 1798092942.8039443,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0718e4488417043620dd09985e703ec0f767a3a59eef3b1f66",
+    "object": "chat.completion",
+    "created": 1798092942,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Lockdowns\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 268,
+      "completion_tokens": 23,
+      "total_tokens": 291,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

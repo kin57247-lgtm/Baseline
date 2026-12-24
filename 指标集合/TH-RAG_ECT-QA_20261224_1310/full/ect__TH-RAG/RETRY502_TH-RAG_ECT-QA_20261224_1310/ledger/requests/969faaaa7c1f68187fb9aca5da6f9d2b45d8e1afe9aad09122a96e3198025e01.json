@@ -1,0 +1,61 @@
+{
+  "request_id": "969faaaa7c1f68187fb9aca5da6f9d2b45d8e1afe9aad09122a96e3198025e01",
+  "item": "ectqa:local:base:523",
+  "branch": "topic_shareholder_returns",
+  "stage": "subtopic",
+  "fingerprint": "3b2e2329a823c7d426c4175412c507c94d7a81d1579e5aa43ee2239f208d3e36",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Share Repurchases\", \"Share Repurchase Program\", \"Dividend\", \"Preferred Equity Redemptions\", \"Payout Ratio\", \"Quarterly Dividend\", \"AFFO Payout Ratio\"].\n2. Read the question in How much did Home Depot Inc. return to shareholders in the form of dividends and share repurchases in each quarter from 2021-Q2 to 2022-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nShareholder Returns\n\nQuestion:\nHow much did Home Depot Inc. return to shareholders in the form of dividends and share repurchases in each quarter from 2021-Q2 to 2022-Q2?\n\nAllowed subtopics:\n[\"Share Repurchases\", \"Share Repurchase Program\", \"Dividend\", \"Preferred Equity Redemptions\", \"Payout Ratio\", \"Quarterly Dividend\", \"AFFO Payout Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798048353.0421925,
+  "status": "OK",
+  "request_tokens": 442,
+  "evidence_tokens": null,
+  "started_at": 1798048355.5703044,
+  "ended_at": 1798048357.7006352,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0734ccf4a34f404e067d5c6fe0a67332cbb942c4a34367de9a",
+    "object": "chat.completion",
+    "created": 1798048357,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Share Repurchases\",\"Share Repurchase Program\",\"Dividend\",\"Preferred Equity Redemptions\",\"Payout Ratio\",\"Quarterly Dividend\",\"AFFO Payout Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 311,
+      "completion_tokens": 61,
+      "total_tokens": 372,
+      "completion_tokens_details": {
+        "reasoning_tokens": 25
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

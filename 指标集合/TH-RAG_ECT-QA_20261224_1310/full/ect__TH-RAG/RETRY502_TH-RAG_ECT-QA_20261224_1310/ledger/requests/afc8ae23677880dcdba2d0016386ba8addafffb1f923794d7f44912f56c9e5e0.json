@@ -1,0 +1,61 @@
+{
+  "request_id": "afc8ae23677880dcdba2d0016386ba8addafffb1f923794d7f44912f56c9e5e0",
+  "item": "ectqa:local:base:347",
+  "branch": "topic_working_capital",
+  "stage": "subtopic",
+  "fingerprint": "80a5300c26596c6397cba439074a7779006b840d1a41e869a28a4d26fb06cd34",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Days Sales Outstanding\", \"Days Sales Outstanding Value\", \"Collection period\", \"Collection Period Comparison\"].\n2. Read the question in In which quarter before 2021 did Marathon Petroleum Corporation have the largest source of cash from changes in working capital?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nWorking Capital\n\nQuestion:\nIn which quarter before 2021 did Marathon Petroleum Corporation have the largest source of cash from changes in working capital?\n\nAllowed subtopics:\n[\"Days Sales Outstanding\", \"Days Sales Outstanding Value\", \"Collection period\", \"Collection Period Comparison\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045093.929726,
+  "status": "OK",
+  "request_tokens": 381,
+  "evidence_tokens": null,
+  "started_at": 1798045095.767594,
+  "ended_at": 1798045097.51723,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0261d697c2cfae2f44d37dd523d6f20a1e539a67071e2bfd66",
+    "object": "chat.completion",
+    "created": 1798045097,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Days Sales Outstanding\",\"Days Sales Outstanding Value\",\"Collection period\",\"Collection Period Comparison\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 250,
+      "completion_tokens": 38,
+      "total_tokens": 288,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

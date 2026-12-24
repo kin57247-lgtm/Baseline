@@ -1,0 +1,61 @@
+{
+  "request_id": "2318072bf7da89bbae40453cefe4baded2c5a7304705a29cae02185478013cd2",
+  "item": "ectqa:local:base:51",
+  "branch": "topic_financial_planning",
+  "stage": "subtopic",
+  "fingerprint": "6669377613e0c3b9d4c239bf58e1040c987736f9b5a125f9422ab7454d9fcd09",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 4 and 4 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Target\", \"Brand Revenue Target\", \"Capital Expenditure Target\", \"2021 Target Details\"].\n2. Read the question in What were Yum China's store openings target, capital expenditures, and investment plans in 2018?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 4 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Planning\n\nQuestion:\nWhat were Yum China's store openings target, capital expenditures, and investment plans in 2018?\n\nAllowed subtopics:\n[\"Revenue Target\", \"Brand Revenue Target\", \"Capital Expenditure Target\", \"2021 Target Details\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798037847.0016139,
+  "status": "OK",
+  "request_tokens": 375,
+  "evidence_tokens": null,
+  "started_at": 1798037849.4989781,
+  "ended_at": 1798037852.2913685,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_028beb20dcf011a13875bb5ff745fa5925dde884dc19f84fed",
+    "object": "chat.completion",
+    "created": 1798037851,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Target\",\"Brand Revenue Target\",\"Capital Expenditure Target\",\"2021 Target Details\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 267,
+      "completion_tokens": 50,
+      "total_tokens": 317,
+      "completion_tokens_details": {
+        "reasoning_tokens": 28
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

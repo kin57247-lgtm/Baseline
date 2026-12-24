@@ -1,0 +1,64 @@
+{
+  "request_id": "c17e93cb37025aa7803633619810f413d978f82a227261367acd83e615145cba",
+  "item": "ectqa:local:base:352",
+  "branch": {
+    "original_branch": "topic_reporting_period",
+    "retry_502": 1
+  },
+  "stage": "subtopic",
+  "fingerprint": "944146ccebc955c506781fabfd0ef18d5c85ae921415b4fffe541d1991688304",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"First Quarter 2022\"].\n2. Read the question in What were Iron Mountain Incorporated’s revenue, AFFO per share, and adjusted EBITDA margin in 2021-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nReporting Period\n\nQuestion:\nWhat were Iron Mountain Incorporated’s revenue, AFFO per share, and adjusted EBITDA margin in 2021-Q2?\n\nAllowed subtopics:\n[\"First Quarter 2022\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092448.8477225,
+  "status": "OK",
+  "request_tokens": 357,
+  "evidence_tokens": null,
+  "started_at": 1798092448.8488228,
+  "ended_at": 1798092450.9449618,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_066ef0f6e6c482d0eebd78cae8ab89c79ff762c66afa4c9d17",
+    "object": "chat.completion",
+    "created": 1798092451,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"First Quarter 2022\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 249,
+      "completion_tokens": 28,
+      "total_tokens": 277,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

@@ -1,0 +1,61 @@
+{
+  "request_id": "7277497dfd914747d0339c634cf623555042ae5bbb9f6b9c766048c3d4d36d35",
+  "item": "ectqa:local:base:236",
+  "branch": "topic_performance_metrics",
+  "stage": "subtopic",
+  "fingerprint": "469e94cb56a7376ce53dc1946290e2f30b2df5a474004982b34074cc7b44709a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"].\n2. Read the question in What was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nPerformance Metrics\n\nQuestion:\nWhat was EPAM Systems Inc.'s utilization in each quarter before Q1 2020?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Operating Margin\", \"Revenue\", \"Operating Profit\", \"Sales Target\", \"User Growth\", \"User Metrics\", \"Operating Loss Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798043017.4700847,
+  "status": "OK",
+  "request_tokens": 397,
+  "evidence_tokens": null,
+  "started_at": 1798043020.559731,
+  "ended_at": 1798043022.5019834,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0debacc45703c0876629e4b0a40eb2c8cbb3a29c10eb0a366b",
+    "object": "chat.completion",
+    "created": 1798043022,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Revenue Growth\",\"Operating Margin\",\"Revenue\",\"Operating Profit\",\"Sales Target\",\"User Growth\",\"User Metrics\",\"Operating Loss Ratio\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 266,
+      "completion_tokens": 55,
+      "total_tokens": 321,
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

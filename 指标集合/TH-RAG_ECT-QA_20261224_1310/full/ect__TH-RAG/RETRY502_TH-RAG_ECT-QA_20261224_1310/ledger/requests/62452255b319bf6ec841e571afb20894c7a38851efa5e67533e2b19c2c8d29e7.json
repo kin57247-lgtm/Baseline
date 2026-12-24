@@ -1,0 +1,40 @@
+{
+  "request_id": "62452255b319bf6ec841e571afb20894c7a38851efa5e67533e2b19c2c8d29e7",
+  "item": "ectqa:local:base:456",
+  "branch": "topic_sales_channels",
+  "stage": "subtopic",
+  "fingerprint": "591a6701e8f4f94f8f99c0b89142b225fb3e5afdcd92ad572eda41855dd6a85f",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 20 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Retail Sales\", \"E-commerce\", \"Digital Revenue\", \"Wholesale Channel\", \"Digital Sales\", \"E-commerce Revenue\", \"Retail Partner\", \"Retail Comps\", \"Digital Commerce\", \"Digital Channels\", \"Channel Transition\", \"North America DTC Channel\", \"HEYDUDE DTC Channel\", \"International Wholesale\", \"Distributor Business\", \"Subsidiary Sales\", \"Joint Venture Business\", \"Direct-to-Consumer Business\", \"Domestic E-commerce\", \"Domestic Wholesale\"].\n2. Read the question in In which quarter did Skechers U.S.A., Inc. achieve the highest year-over-year percentage increase in direct-to-consumer sales between 2021-Q3 and 2023-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales Channels\n\nQuestion:\nIn which quarter did Skechers U.S.A., Inc. achieve the highest year-over-year percentage increase in direct-to-consumer sales between 2021-Q3 and 2023-Q2?\n\nAllowed subtopics:\n[\"Retail Sales\", \"E-commerce\", \"Digital Revenue\", \"Wholesale Channel\", \"Digital Sales\", \"E-commerce Revenue\", \"Retail Partner\", \"Retail Comps\", \"Digital Commerce\", \"Digital Channels\", \"Channel Transition\", \"North America DTC Channel\", \"HEYDUDE DTC Channel\", \"International Wholesale\", \"Distributor Business\", \"Subsidiary Sales\", \"Joint Venture Business\", \"Direct-to-Consumer Business\", \"Domestic E-commerce\", \"Domestic Wholesale\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047204.461771,
+  "status": "HTTP_ERROR",
+  "request_tokens": 565,
+  "evidence_tokens": null,
+  "started_at": 1798047204.461771,
+  "ended_at": 1798047230.7305758,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

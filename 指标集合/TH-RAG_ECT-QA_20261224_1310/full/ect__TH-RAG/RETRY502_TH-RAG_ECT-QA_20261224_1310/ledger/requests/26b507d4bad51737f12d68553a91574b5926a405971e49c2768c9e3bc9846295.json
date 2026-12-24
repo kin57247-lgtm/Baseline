@@ -1,0 +1,61 @@
+{
+  "request_id": "26b507d4bad51737f12d68553a91574b5926a405971e49c2768c9e3bc9846295",
+  "item": "ectqa:local:base:389",
+  "branch": "topic_statistics",
+  "stage": "subtopic",
+  "fingerprint": "f021b2ac09bd6dd7aa04c40e385c9beeb3c8d23a79ed5ebf5d6884ae6d33944e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 3 and 3 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Decline\", \"Decline Statistic\", \"Historical Low\"].\n2. Read the question in What was Catalent, Inc.'s occupancy rate based on the number of properties in each quarter before 2020 Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 3 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nStatistics\n\nQuestion:\nWhat was Catalent, Inc.'s occupancy rate based on the number of properties in each quarter before 2020 Q4?\n\nAllowed subtopics:\n[\"Decline\", \"Decline Statistic\", \"Historical Low\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798045976.9925387,
+  "status": "OK",
+  "request_tokens": 372,
+  "evidence_tokens": null,
+  "started_at": 1798045979.1055472,
+  "ended_at": 1798045980.8697531,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_032ce74d6604cf33db35c2c5928bcae030a08a10efde056305",
+    "object": "chat.completion",
+    "created": 1798045980,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Decline\",\"Decline Statistic\",\"Historical Low\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 241,
+      "completion_tokens": 35,
+      "total_tokens": 276,
+      "completion_tokens_details": {
+        "reasoning_tokens": 20
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

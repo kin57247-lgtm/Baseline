@@ -1,0 +1,40 @@
+{
+  "request_id": "8e077c633b59476fba7194c48e39e8563015ae94978e998935c08a17a7c80be3",
+  "item": "ectqa:local:base:348",
+  "branch": "topic_retail_performance",
+  "stage": "subtopic",
+  "fingerprint": "d9c7f2d7179d8cae8b3e4a02ed1a478c1594640f576f6827fc688564604b1888",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 9 and 9 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Sales Growth\", \"Quarterly Sales\", \"Regional Sales\", \"Leasing Volume\", \"Leasing Spreads\", \"Average Rent\", \"Occupancy\", \"Monthly Sales\", \"Small Shop Sales\"].\n2. Read the question in In which quarter did Home Depot Inc. record the lowest operating margin before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 9 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRetail Performance\n\nQuestion:\nIn which quarter did Home Depot Inc. record the lowest operating margin before 2021 Q2?\n\nAllowed subtopics:\n[\"Sales Growth\", \"Quarterly Sales\", \"Regional Sales\", \"Leasing Volume\", \"Leasing Spreads\", \"Average Rent\", \"Occupancy\", \"Monthly Sales\", \"Small Shop Sales\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092331.3088489,
+  "status": "HTTP_ERROR",
+  "request_tokens": 417,
+  "evidence_tokens": null,
+  "started_at": 1798092335.1810734,
+  "ended_at": 1798092380.8960583,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "The stream ended before the result could be confirmed. Automatic replay is not allowed.",
+      "type": "upstream_error"
+    }
+  }
+}

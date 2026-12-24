@@ -1,0 +1,61 @@
+{
+  "request_id": "993f742eee25632c9b2f4e4c15978d6dbd76c1668e7e3e323fed308785f10d6b",
+  "item": "ectqa:local:base:467",
+  "branch": "topic_home_depot",
+  "stage": "subtopic",
+  "fingerprint": "638783d59af699d0313c4e1a772f8f7c6ed40d2816a6f6e986d8433cd641d79a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Retailer\"].\n2. Read the question in Which company had the highest year-over-year percentage increase in diluted earnings per share in 2021-q3 among Home Depot Inc, Crocs, Inc., and Skechers U.S.A., Inc.?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nHome Depot\n\nQuestion:\nWhich company had the highest year-over-year percentage increase in diluted earnings per share in 2021-q3 among Home Depot Inc, Crocs, Inc., and Skechers U.S.A., Inc.?\n\nAllowed subtopics:\n[\"Retailer\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047474.742586,
+  "status": "OK",
+  "request_tokens": 385,
+  "evidence_tokens": null,
+  "started_at": 1798047476.8329527,
+  "ended_at": 1798047478.5067291,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0d27ceca2a4a5a5fa8105b323ef036d55de9dd5c89b0073ab0",
+    "object": "chat.completion",
+    "created": 1798047478,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Retailer\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 254,
+      "completion_tokens": 23,
+      "total_tokens": 277,
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

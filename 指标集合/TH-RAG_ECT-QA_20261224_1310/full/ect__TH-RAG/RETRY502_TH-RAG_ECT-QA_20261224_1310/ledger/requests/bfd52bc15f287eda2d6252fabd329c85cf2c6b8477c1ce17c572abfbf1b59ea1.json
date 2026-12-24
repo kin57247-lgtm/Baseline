@@ -1,0 +1,61 @@
+{
+  "request_id": "bfd52bc15f287eda2d6252fabd329c85cf2c6b8477c1ce17c572abfbf1b59ea1",
+  "item": "ectqa:local:base:314",
+  "branch": "topic_production",
+  "stage": "subtopic",
+  "fingerprint": "c063aab91af8946f3b6da79d5eced78724b9c1c67db7e15691c6f4b4f784b536",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 12 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Decline Rate\", \"Shut-in Production\", \"New Wells\", \"Well Count Target\", \"Q4 2020 Production\", \"Production Forecast\", \"Base Decline\", \"Base Decline Rate\", \"Wells Online\", \"Production Trend\", \"Reported Production\", \"Oil Mix\"].\n2. Read the question in What were Marathon Petroleum Corporation's initial production rate opportunity, share repurchase program objective, and total share repurchases in 2022?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nProduction\n\nQuestion:\nWhat were Marathon Petroleum Corporation's initial production rate opportunity, share repurchase program objective, and total share repurchases in 2022?\n\nAllowed subtopics:\n[\"Decline Rate\", \"Shut-in Production\", \"New Wells\", \"Well Count Target\", \"Q4 2020 Production\", \"Production Forecast\", \"Base Decline\", \"Base Decline Rate\", \"Wells Online\", \"Production Trend\", \"Reported Production\", \"Oil Mix\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798044416.9433174,
+  "status": "OK",
+  "request_tokens": 468,
+  "evidence_tokens": null,
+  "started_at": 1798044420.1346624,
+  "ended_at": 1798044422.0746727,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0732fb2df1c3d4205e4d9f69ef8658e96a9086037f5bd3a5dc",
+    "object": "chat.completion",
+    "created": 1798044422,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Reported Production\",\"Production Forecast\",\"Production Trend\",\"New Wells\",\"Wells Online\",\"Well Count Target\",\"Oil Mix\",\"Decline Rate\",\"Base Decline Rate\",\"Shut-in Production\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 337,
+      "completion_tokens": 59,
+      "total_tokens": 396,
+      "completion_tokens_details": {
+        "reasoning_tokens": 17
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

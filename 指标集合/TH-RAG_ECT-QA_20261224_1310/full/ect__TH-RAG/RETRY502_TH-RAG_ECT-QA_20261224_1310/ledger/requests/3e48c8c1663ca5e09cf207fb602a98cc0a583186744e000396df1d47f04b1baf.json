@@ -1,0 +1,61 @@
+{
+  "request_id": "3e48c8c1663ca5e09cf207fb602a98cc0a583186744e000396df1d47f04b1baf",
+  "item": "ectqa:local:base:585",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "a58175226b24d82e08cc9eea5dd274a7af4579cdef70cca1599b3f480a680c2c",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in What were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nWhat were Yum China's store openings, operating profit, same-store sales growth, total revenue growth, system sales growth, average ticket growth, and occupancy costs in 2021-Q2?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798049782.4534745,
+  "status": "OK",
+  "request_tokens": 494,
+  "evidence_tokens": null,
+  "started_at": 1798049783.7673228,
+  "ended_at": 1798049786.4509814,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0c505545b2727628331fd8739a48f385b42a38cb891f199329",
+    "object": "chat.completion",
+    "created": 1798049786,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Sales\",\"Product Revenue\",\"Wholesale Business\",\"Direct-to-Consumer Business\",\"Wholesale Sales\",\"Direct Revenue\",\"Manufacturing Revenue\",\"Revenue Share\",\"Annualized Rent\",\"Subscription Revenue\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 363,
+      "completion_tokens": 60,
+      "total_tokens": 423,
+      "completion_tokens_details": {
+        "reasoning_tokens": 19
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

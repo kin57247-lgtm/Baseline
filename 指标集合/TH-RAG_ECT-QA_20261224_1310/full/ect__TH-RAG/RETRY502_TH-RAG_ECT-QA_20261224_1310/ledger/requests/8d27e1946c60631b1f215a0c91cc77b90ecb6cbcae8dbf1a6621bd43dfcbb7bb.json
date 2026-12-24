@@ -1,0 +1,61 @@
+{
+  "request_id": "8d27e1946c60631b1f215a0c91cc77b90ecb6cbcae8dbf1a6621bd43dfcbb7bb",
+  "item": "ectqa:local:base:551",
+  "branch": "topic_sales",
+  "stage": "subtopic",
+  "fingerprint": "7c6cc20e61a17ed9d51a0ff3cb5ec999375e057937ad7c9a90d5556f49d6d170",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Americas Region\", \"EMEA Region\", \"Unit Sales\", \"Digital Business\", \"Consumer Demand\", \"Pricing\", \"China Market\", \"Sales Volume\", \"Digital Sales Share\", \"Sell-out\", \"Seasonal Programs\", \"Asia Demand\", \"Selling Prices\", \"Demand Creation Spending\", \"International Sales\", \"Domestic Sales\", \"Direct-to-Consumer Segment\", \"Wholesale Segment\", \"Sales Share\", \"APAC Region\", \"International Wholesale\", \"EMEA Wholesale\", \"APAC Wholesale\", \"Americas Wholesale\", \"Americas ex-US Sales\", \"Domestic Direct-to-Consumer\", \"International Direct-to-Consumer\", \"Delivery Sales\", \"License Compliance Deals\", \"E-commerce Channel\", \"Best-Selling Speaker Category\", \"Customer Acquisition and Demand Generation\", \"Customer\", \"Percentage of Sales\"].\n2. Read the question in What was Yum China's system sales growth in each quarter from 2020 Q4 to 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nSales\n\nQuestion:\nWhat was Yum China's system sales growth in each quarter from 2020 Q4 to 2021 Q2?\n\nAllowed subtopics:\n[\"Americas Region\", \"EMEA Region\", \"Unit Sales\", \"Digital Business\", \"Consumer Demand\", \"Pricing\", \"China Market\", \"Sales Volume\", \"Digital Sales Share\", \"Sell-out\", \"Seasonal Programs\", \"Asia Demand\", \"Selling Prices\", \"Demand Creation Spending\", \"International Sales\", \"Domestic Sales\", \"Direct-to-Consumer Segment\", \"Wholesale Segment\", \"Sales Share\", \"APAC Region\", \"International Wholesale\", \"EMEA Wholesale\", \"APAC Wholesale\", \"Americas Wholesale\", \"Americas ex-US Sales\", \"Domestic Direct-to-Consumer\", \"International Direct-to-Consumer\", \"Delivery Sales\", \"License Compliance Deals\", \"E-commerce Channel\", \"Best-Selling Speaker Category\", \"Customer Acquisition and Demand Generation\", \"Customer\", \"Percentage of Sales\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092832.9758976,
+  "status": "OK",
+  "request_tokens": 668,
+  "evidence_tokens": null,
+  "started_at": 1798092833.4387128,
+  "ended_at": 1798092837.2259889,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0a4b2e73a1533b8800ca296e3fba5c61a5429b80fefbaaabe2",
+    "object": "chat.completion",
+    "created": 1798092837,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"China Market\",\"Sales Volume\",\"Sales Share\",\"Percentage of Sales\",\"Asia Demand\",\"APAC Region\",\"Consumer Demand\",\"Unit Sales\",\"Digital Business\",\"Digital Sales Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 537,
+      "completion_tokens": 45,
+      "total_tokens": 582,
+      "completion_tokens_details": {
+        "reasoning_tokens": 7
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

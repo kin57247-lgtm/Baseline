@@ -1,0 +1,61 @@
+{
+  "request_id": "1ad5b0cd7b879b922881678f7afd285fbce0e0f19e4801df26037cb0a292a7f2",
+  "item": "ectqa:local:base:148",
+  "branch": "topic_baidu_financials",
+  "stage": "subtopic",
+  "fingerprint": "84304ee033a2f88f5ee84e4b13bff55cc60769d83b16d8580b7033b2e1f28509",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 25 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"].\n2. Read the question in What were Baidu Inc.'s total revenue, AI Cloud revenue growth, operating margin, and net margin in 2018-Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nBaidu Financials\n\nQuestion:\nWhat were Baidu Inc.'s total revenue, AI Cloud revenue growth, operating margin, and net margin in 2018-Q2?\n\nAllowed subtopics:\n[\"Revenue Growth\", \"Quarterly Revenue\", \"Balance Sheet\", \"Annual Revenue\", \"Operating Expenses\", \"Net Income\", \"Free Cash Flow\", \"Non-GAAP Net Income\", \"Cash and Investments\", \"Quarterly Costs\", \"Non-GAAP Operating Income\", \"Baidu Core Revenue\", \"Cost of Revenue\", \"Non Online Marketing Business\", \"Quarterly Revenue Decline\", \"Annual Revenue Decline\", \"Annual Costs\", \"Quarterly Expenses\", \"Annual Expenses\", \"Quarterly Income\", \"Annual Income\", \"Baidu Core Non-GAAP Operating Income\", \"Total Other Income\", \"Total Other Loss\", \"Annual Loss\", \"Baidu Core Net Income\", \"Baidu Core Non-GAAP Net Income\", \"Annual Cash Flow\", \"Operating Profitability\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798040809.0957515,
+  "status": "OK",
+  "request_tokens": 667,
+  "evidence_tokens": null,
+  "started_at": 1798040811.44704,
+  "ended_at": 1798040814.678039,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_03cdd52196ee4f064282613a993b937ceab110b7dcb8e2597e",
+    "object": "chat.completion",
+    "created": 1798040814,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Revenue\",\"Revenue Growth\",\"Operating Profitability\",\"Net Income\",\"Quarterly Income\",\"Baidu Core Revenue\",\"Non Online Marketing Business\",\"Operating Expenses\",\"Cost of Revenue\",\"Quarterly Expenses\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 536,
+      "completion_tokens": 90,
+      "total_tokens": 626,
+      "completion_tokens_details": {
+        "reasoning_tokens": 46
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

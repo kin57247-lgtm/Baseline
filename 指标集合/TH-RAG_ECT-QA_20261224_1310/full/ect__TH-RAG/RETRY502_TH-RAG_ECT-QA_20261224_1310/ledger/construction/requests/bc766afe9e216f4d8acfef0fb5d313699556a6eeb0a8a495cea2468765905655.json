@@ -1,0 +1,63 @@
+{
+  "request_id": "bc766afe9e216f4d8acfef0fb5d313699556a6eeb0a8a495cea2468765905655",
+  "item": "ectqa-OKE-2021-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "c7b7e5b79c242aa38b007904dbd8cc413065c936b66be3c3a0880620b980639a",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n's average fee rate increased to $1.06 per MMBtu, driven by higher Rocky Mountain region volumes. We now expect the fee rate for 2021 to average between $1 and $1.05 per MMBtu. The mid-continent region average process volumes increased 4% compared with the first-quarter 2021 as volumes returned following freeze offs in the first quarter.\nWhile the region has received some attention as commodity prices strengthened, producer activity has been more moderate than other areas. In the natural gas pipelines segment, the segment reported a solid quarter of stable fee-based earnings, the decrease in earnings year over year was driven by a onetime contract settlement that provided a $13.5 million benefit to earnings in the second quarter of 2020. We continue to see increased interest from our customers for additional long-term transportation and storage capacity on our system following the extreme winter weather events earlier this year. Since the first quarter, we have renewed or recontracted additional long-term storage capacity in both Texas and Oklahoma, including a successful open season for more than 1 billion cubic feet of incremental firm storage capacity at our West Texas storage assets.\nWe'll continue to work with customers to contract additional long-term capacity as we head into the winter heating season. Pierce, that concludes my remarks.\nPierce Norton\n--\nPresident and Chief Executive Officer\nThank you, Kevin. The results achieved so far this year, only 12 months removed from the unprecedented conditions in the second quarter of 2020 are nothing short of amazing. The resiliency of our assets and our employees and the caliber of our customers, we're able to work with and provide a long-term runway of many opportunities. But key to our success will continue to be operating safely, sustainably and responsibly with the health and safety of our communities and employees at the forefront of all that we do.\nTo learn more about our commitment to responsible operations, I encourage you to review our most recent corporate sustainability report, which was just published to our website last week. The report details our most recent environmental, social and governance related to performance and programs and highlights key initiatives underway across the company. It's ONEOK employees who carry out these initiatives every day and who prioritize the safety and well-being of their fellow employees, customers and the public. Thank you for your continued hard work and your dedication to safety to this company.\nAgain, I'm excited to be back at ONEOK and looking forward to the opportunities and the challenges ahead. Operator, we're now ready for questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798015685.9095514,
+  "status": "OK",
+  "request_tokens": 1100,
+  "evidence_tokens": null,
+  "started_at": 1798015685.9095514,
+  "ended_at": 1798015695.6136608,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"average fee rate\", \"increased to\", \"$1.06 per MMBtu\"],\n    \"sentence\": \"'s average fee rate increased to $1.06 per MMBtu, driven by higher Rocky Mountain region volumes.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Rate\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Pricing\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"average fee rate increase\", \"driven by\", \"higher Rocky Mountain region volumes\"],\n    \"sentence\": \"'s average fee rate increased to $1.06 per MMBtu, driven by higher Rocky Mountain region volumes.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Rate\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Volumes\",\n      \"main_topic\": \"Operations\"\n    }\n  },\n  {\n    \"triple\": [\"2021 fee rate\", \"expected to average between\", \"$1 and $1.05 per MMBtu\"],\n    \"sentence\": \"We now expect the fee rate for 2021 to average between $1 and $1.05 per MMBtu.\",\n    \"subject\": {\n      \"subtopic\": \"Fee Rate\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Guidance\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"mid-continent region average process volumes\", \"increased 4% compared with\", \"first-quarter 2021\"],\n    \"sentence\": \"The mid-continent region average process volumes increased 4% compared with the first-quarter 2021 as volumes returned following freeze offs in the first quarter.\",\n    \"subject\": {\n      \"subtopic\": \"Volumes\",\n      \"main_topic\": \"Operations\"\n    },\n    \"object\": {\n      \"subtopic\": \"Quarterly Comparison\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"natural gas pipelines segment\", \"reported\", \"a solid quarter of stable fee-based earnings\"],\n    \"sentence\": \"In the natural gas pipelines segment, the segment reported a solid quarter of stable fee-based earnings.\",\n    \"subject\": {\n      \"subtopic\": \"Natural Gas Pipelines Segment\",\n      \"main_topic\": \"Business Segments\"\n    },\n    \"object\": {\n      \"subtopic\": \"Earnings\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"year-over-year earnings decrease\", \"driven by\", \"onetime contract settlement providing a $13.5 million benefit in second quarter of 2020\"],\n    \"sentence\": \"the decrease in earnings year over year was driven by a onetime contract settlement that provided a $13.5 million benefit to earnings in the second quarter of 2020.\",\n    \"subject\": {\n      \"subtopic\": \"Earnings\",\n      \"main_topic\": \"Financials\"\n    },\n    \"object\": {\n      \"subtopic\": \"Contract Settlement\",\n      \"main_topic\": \"Financials\"\n    }\n  },\n  {\n    \"triple\": [\"ONEOK\", \"sees increased customer interest in\", \"long-term transportation and storage capacity\"],\n    \"sentence\": \"We continue to see increased interest from our customers for additional long-term transportation and storage capacity on our system following the extreme winter weather events earlier this year.\",\n    \"subject\": {\n      \"subtopic\": \"ONEOK\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Customer Demand\",\n      \"main_topic\": \"Operations\"\n    }\n  },\n  {\n    \"triple\": [\"ONEOK\", \"renewed or recontracted long-term storage capacity in\", \"Texas and Oklahoma\"],\n    \"sentence\": \"Since the first quarter, we have renewed or recontracted additional long-term storage capacity in both Texas and Oklahoma, including a successful open season for more than 1 billion cubic feet of incremental firm storage capacity at our West Texas storage assets.\",\n    \"subject\": {\n      \"subtopic\": \"ONEOK\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"States\",\n      \"main_topic\": \"Geography\"\n    }\n  },\n  {\n    \"triple\": [\"ONEOK\", \"completed open season for\", \"more than 1 billion cubic feet of incremental firm storage capacity at West Texas storage assets\"],\n    \"sentence\": \"Since the first quarter, we have renewed or recontracted additional long-term storage capacity in both Texas and Oklahoma, including a successful open season for more than 1 billion cubic feet of incremental firm storage capacity at our West Texas storage assets.\",\n    \"subject\": {\n      \"subtopic\": \"ONEOK\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Storage Capacity\",\n      \"main_topic\": \"Operations\"\n    }\n  },\n  {\n    \"triple\": [\"Pierce Norton\", \"holds position of\", \"President and Chief Executive Officer\"],\n    \"sentence\": \"Pierce Norton -- President and Chief Executive Officer.\",\n    \"subject\": {\n      \"subtopic\": \"Executive\",\n      \"main_topic\": \"People\"\n    },\n    \"object\": {\n      \"subtopic\": \"Job Title\",\n      \"main_topic\": \"Corporate Leadership\"\n    }\n  },\n  {\n    \"triple\": [\"ONEOK\", \"published\", \"most recent corporate sustainability report on website\"],\n    \"sentence\": \"To learn more about our commitment to responsible operations, I encourage you to review our most recent corporate sustainability report, which was just published to our website last week.\",\n    \"subject\": {\n      \"subtopic\": \"ONEOK\",\n      \"main_topic\": \"Company\"\n    },\n    \"object\": {\n      \"subtopic\": \"Sustainability Report\",\n      \"main_topic\": \"Corporate Governance\"\n    }\n  },\n  {\n    \"triple\": [\"corporate sustainability report\", \"details\", \"environmental, social and governance performance and programs\"],\n    \"sentence\": \"The report details our most recent environmental, social and governance related to performance and programs and highlights key initiatives underway across the company.\",\n    \"subject\": {\n      \"subtopic\": \"Sustainability Report\",\n      \"main_topic\": \"Corporate Governance\"\n    },\n    \"object\": {\n      \"subtopic\": \"ESG Performance\",\n      \"main_topic\": \"Corporate Governance\"\n    }\n  }\n]",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798015695,
+    "id": "2026122316480618dbba26199a44e9",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122316480618dbba26199a44e9",
+    "usage": {
+      "completion_tokens": 1376,
+      "completion_tokens_details": {
+        "reasoning_tokens": 1375
+      },
+      "prompt_tokens": 927,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 2303
+    }
+  },
+  "finish_reason": "stop"
+}

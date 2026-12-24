@@ -1,0 +1,61 @@
+{
+  "request_id": "c35091b6c4af21176b74b621135da5d0fae6f6372a2668c171b2fe2737be2dda",
+  "item": "ectqa:local:base:415",
+  "branch": "topic_earnings",
+  "stage": "subtopic",
+  "fingerprint": "a6b5b3bdf49b536157ec6c8b5bd7d24f5e02cd95a48b970957901329c2c65afd",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 2 and 2 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Earnings Guidance\", \"AFFO per Share\"].\n2. Read the question in Which quarter did Yum China have the highest net income before 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 2 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nEarnings\n\nQuestion:\nWhich quarter did Yum China have the highest net income before 2021 Q2?\n\nAllowed subtopics:\n[\"Earnings Guidance\", \"AFFO per Share\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798046338.9225187,
+  "status": "OK",
+  "request_tokens": 351,
+  "evidence_tokens": null,
+  "started_at": 1798046341.063591,
+  "ended_at": 1798046343.1429973,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0b00e136be1bcd0389b57881e926a21177debf9cd4538f715c",
+    "object": "chat.completion",
+    "created": 1798046343,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Earnings Guidance\",\"AFFO per Share\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 220,
+      "completion_tokens": 45,
+      "total_tokens": 265,
+      "completion_tokens_details": {
+        "reasoning_tokens": 31
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

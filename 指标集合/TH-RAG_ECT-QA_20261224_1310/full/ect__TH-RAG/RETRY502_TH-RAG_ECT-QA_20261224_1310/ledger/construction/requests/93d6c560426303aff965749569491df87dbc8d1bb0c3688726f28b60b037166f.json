@@ -1,0 +1,64 @@
+{
+  "request_id": "93d6c560426303aff965749569491df87dbc8d1bb0c3688726f28b60b037166f",
+  "item": "ectqa-PRU-2021-q2-chunk-1",
+  "branch": null,
+  "stage": "build",
+  "fingerprint": "2ae8ec9f879eb971a3077dff3b5abad2032991193831f4f57e230a5462d49f1a",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract factual triples from text and return valid JSON."
+      },
+      {
+        "role": "user",
+        "content": "\nYou are an information extraction system.\n\nGoal:\nExtract factual (subject, relation, object) triples from the document and assign a subject and object subtopic plus main topic.\n\nInstructions:\n1. Read the full document.\n2. Extract factual triples grounded in specific sentences.\n3. Resolve pronouns so the triples use explicit referents.\n4. For the subject and object of each triple, assign:\n   - subtopic: a specific category\n   - main_topic: a broader category\n5. Return only valid JSON.\n\nExpected format:\n[\n  {\n    \"triple\": [\"subject\", \"relation\", \"object\"],\n    \"sentence\": \"Supporting sentence from the document.\",\n    \"subject\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    },\n    \"object\": {\n      \"subtopic\": \"Specific category\",\n      \"main_topic\": \"Broader category\"\n    }\n  }\n]\n\nExample document:\n\"Inez is an Estonian new media artist. She lives in Finland. She has composed electronic music.\"\n\nExample output:\n[\n  {\n    \"triple\": [\"Inez\", \"is\", \"an Estonian new media artist\"],\n    \"sentence\": \"Inez is an Estonian new media artist.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Nationality\",\n      \"main_topic\": \"Culture\"\n    }\n  },\n  {\n    \"triple\": [\"Inez\", \"lives in\", \"Finland\"],\n    \"sentence\": \"She lives in Finland.\",\n    \"subject\": {\n      \"subtopic\": \"New Media Artist\",\n      \"main_topic\": \"Art\"\n    },\n    \"object\": {\n      \"subtopic\": \"Country\",\n      \"main_topic\": \"Geography\"\n    }\n  }\n]\n\nInput document:\n for the third quarter, the actual impact will depend on a variety of factors, such as infection and fatality rates, geographic concentration, and the continued acceptance and effectiveness of the vaccine. Fourth, we expect earnings will be lower in the third quarter by $290 million, primarily due to the timing of expenses between the second and third quarters, and a make-whole fee of approximately $90 million associated with the previously announced redemption of $900 million of debt in the third quarter.\nThis also includes the reduction in adjusted operating income from the sale of our full-service business, which will be reclassified to a divested business, as well as retained costs that will be reported in corporate and other. Last, we anticipate net investment income will be reduced by about $10 million, reflecting the difference between new money rates and disposition yields of our investment portfolio. These items combined get us to a baseline of $2.59 per share for the third quarter. I'll note that if we exclude items specific to the third quarter, earnings per share would be $3.\nThe key takeaway is that our underlying earnings power has increased from last quarter as the benefits from business growth, our cost-savings program, and higher-equity markets more than offset the reduction in earnings from the sale of the full-service business. While we have provided these items to consider, please note that there may be other factors that affect earnings per share in the third quarter. I would also note that with the debt make-whole fee and retained cost of Full Service, we now expect the full-year 2021 corporate and other loss to be about $1.65 billion. Turning to Slide 11.\nWe continue to maintain a robust capital position and adequate sources of funding. Our capital position continues to support a AA financial strength rating, and we have substantial sources of funding. Our cash and liquid assets were $4.9 billion, which is greater than three times annual fixed charges. And other sources of funds include free cash flow from our businesses and other contingent capital facilities.\nThe redemption of debt, as previously mentioned, will complete our plan to reduce financial leverage in 2021 and generate annual interest savings of approximately $30 million while also enhancing our financial flexibility for the future as we execute on our strategic transformation. Turning to Slide 12 and in summary. We are executing on divestitures. We are ahead of schedule on cost-savings initiatives.\nAnd with the support of our rock-solid balance sheet, we are thoughtfully redeploying capital. Now I'll turn it to the operator for your questions.\n"
+      }
+    ],
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "queued_at": 1798017047.840044,
+  "status": "OK",
+  "request_tokens": 1108,
+  "evidence_tokens": null,
+  "started_at": 1798017047.8470604,
+  "ended_at": 1798017055.0706484,
+  "http_status": 200,
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "[\n  {\n    \"triple\": [\"earnings\", \"expected to be lower in the third quarter by\", \"$290 million\"],\n    \"sentence\": \"we expect earnings will be lower in the third quarter by $290 million, primarily due to the timing of expenses between the second and third quarters\",\n    \"subject\": {\"subtopic\": \"Earnings\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Financial Estimate\", \"main_topic\": \"Financial Performance\"}\n  },\n  {\n    \"triple\": [\"make-whole fee\", \"associated with\", \"redemption of $900 million of debt in the third quarter\"],\n    \"sentence\": \"a make-whole fee of approximately $90 million associated with the previously announced redemption of $900 million of debt in the third quarter.\",\n    \"subject\": {\"subtopic\": \"Make-Whole Fee\", \"main_topic\": \"Finance\"},\n    \"object\": {\"subtopic\": \"Debt Redemption\", \"main_topic\": \"Finance\"}\n  },\n  {\n    \"triple\": [\"net investment income\", \"anticipated to be reduced by\", \"$10 million\"],\n    \"sentence\": \"we anticipate net investment income will be reduced by about $10 million, reflecting the difference between new money rates and disposition yields of our investment portfolio.\",\n    \"subject\": {\"subtopic\": \"Net Investment Income\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Financial Estimate\", \"main_topic\": \"Financial Performance\"}\n  },\n  {\n    \"triple\": [\"third quarter baseline\", \"is\", \"$2.59 per share\"],\n    \"sentence\": \"These items combined get us to a baseline of $2.59 per share for the third quarter.\",\n    \"subject\": {\"subtopic\": \"Earnings Baseline\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Earnings Per Share\", \"main_topic\": \"Financial Performance\"}\n  },\n  {\n    \"triple\": [\"earnings per share excluding third-quarter items\", \"would be\", \"$3\"],\n    \"sentence\": \"if we exclude items specific to the third quarter, earnings per share would be $3.\",\n    \"subject\": {\"subtopic\": \"Earnings Per Share\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Financial Estimate\", \"main_topic\": \"Financial Performance\"}\n  },\n  {\n    \"triple\": [\"underlying earnings power\", \"has increased from\", \"last quarter\"],\n    \"sentence\": \"our underlying earnings power has increased from last quarter as the benefits from business growth, our cost-savings program, and higher-equity markets more than offset the reduction in earnings from the sale of the full-service business.\",\n    \"subject\": {\"subtopic\": \"Underlying Earnings Power\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Time Period\", \"main_topic\": \"Time\"}\n  },\n  {\n    \"triple\": [\"full-year 2021 corporate and other loss\", \"expected to be about\", \"$1.65 billion\"],\n    \"sentence\": \"we now expect the full-year 2021 corporate and other loss to be about $1.65 billion.\",\n    \"subject\": {\"subtopic\": \"Corporate and Other Loss\", \"main_topic\": \"Financial Performance\"},\n    \"object\": {\"subtopic\": \"Financial Estimate\", \"main_topic\": \"Financial Performance\"}\n  },\n  {\n    \"triple\": [\"cash and liquid assets\", \"were\", \"$4.9 billion\"],\n    \"sentence\": \"Our cash and liquid assets were $4.9 billion, which is greater than three times annual fixed charges.\",\n    \"subject\": {\"subtopic\": \"Cash and Liquid Assets\", \"main_topic\": \"Finance\"},\n    \"object\": {\"subtopic\": \"Financial Estimate\", \"main_topic\": \"Finance\"}\n  },\n  {\n    \"triple\": [\"capital position\", \"supports\", \"AA financial strength rating\"],\n    \"sentence\": \"Our capital position continues to support a AA financial strength rating.\",\n    \"subject\": {\"subtopic\": \"Capital Position\", \"main_topic\": \"Finance\"},\n    \"object\": {\"subtopic\": \"Credit Rating\", \"main_topic\": \"Finance\"}\n  },\n  {\n    \"triple\": [\"redemption of debt\", \"will generate\", \"annual interest savings of approximately $30 million\"],\n    \"sentence\": \"The redemption of debt, as previously mentioned, will complete our plan to reduce financial leverage in 2021 and generate annual interest savings of approximately $30 million.\",\n    \"subject\": {\"subtopic\": \"Debt Redemption\", \"main_topic\": \"Finance\"},\n    \"object\": {\"subtopic\": \"Interest Savings\", \"main_topic\": \"Finance\"}\n  }\n]",
+          "reasoning_content": "Extract triples.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798017055,
+    "id": "20261223171047a948e1bef04d465e",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261223171047a948e1bef04d465e",
+    "usage": {
+      "completion_tokens": 987,
+      "completion_tokens_details": {
+        "reasoning_tokens": 3
+      },
+      "prompt_tokens": 933,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1920
+    }
+  },
+  "finish_reason": "stop"
+}

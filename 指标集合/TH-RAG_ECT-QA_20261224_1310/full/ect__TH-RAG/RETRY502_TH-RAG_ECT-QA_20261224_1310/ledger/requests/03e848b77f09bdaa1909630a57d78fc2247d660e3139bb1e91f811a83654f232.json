@@ -1,0 +1,61 @@
+{
+  "request_id": "03e848b77f09bdaa1909630a57d78fc2247d660e3139bb1e91f811a83654f232",
+  "item": "ectqa:local:base:451",
+  "branch": "topic_revenue",
+  "stage": "subtopic",
+  "fingerprint": "c9866c2ec32195e1831e000800fb9e724b69c32508ae950af859558d47e47d94",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 13 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"].\n2. Read the question in What were Corteva, Inc.’s total revenue growth, AFFO, and AFFO growth in 2022-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nRevenue\n\nQuestion:\nWhat were Corteva, Inc.’s total revenue growth, AFFO, and AFFO growth in 2022-q4?\n\nAllowed subtopics:\n[\"Revenue Share\", \"Quarterly Sales\", \"Product Revenue\", \"Wholesale Business\", \"Direct-to-Consumer Business\", \"Wholesale Sales\", \"Subscription Revenue\", \"AEC Revenue\", \"Manufacturing Revenue\", \"Direct Revenue\", \"Non-Advertising Revenue\", \"Baidu Core Revenue Share\", \"Annualized Rent\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047142.2982922,
+  "status": "OK",
+  "request_tokens": 472,
+  "evidence_tokens": null,
+  "started_at": 1798047146.0155284,
+  "ended_at": 1798047148.2082846,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_05f54976958ba42e04392a22803529815af434657d567b249b",
+    "object": "chat.completion",
+    "created": 1798047148,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Quarterly Sales\",\"Product Revenue\",\"Revenue Share\",\"Wholesale Business\",\"Direct-to-Consumer Business\",\"Wholesale Sales\",\"Subscription Revenue\",\"AEC Revenue\",\"Manufacturing Revenue\",\"Direct Revenue\",\"Non-Advertising Revenue\",\"Baidu Core Revenue Share\",\"Annualized Rent\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 341,
+      "completion_tokens": 73,
+      "total_tokens": 414,
+      "completion_tokens_details": {
+        "reasoning_tokens": 18
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}

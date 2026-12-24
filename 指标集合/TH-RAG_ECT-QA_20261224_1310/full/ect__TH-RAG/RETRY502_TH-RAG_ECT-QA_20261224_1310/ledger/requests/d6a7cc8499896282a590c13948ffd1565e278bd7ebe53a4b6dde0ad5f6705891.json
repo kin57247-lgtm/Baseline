@@ -1,0 +1,57 @@
+{
+  "request_id": "d6a7cc8499896282a590c13948ffd1565e278bd7ebe53a4b6dde0ad5f6705891",
+  "item": "ectqa:local:base:595",
+  "branch": "topic_operational_metrics",
+  "stage": "subtopic",
+  "fingerprint": "7c2cc4f8571564a2d1769a23f002696b1095cddb658fab777f8cd9aa5e079c3a",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 15 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\", \"Percentage Metric\", \"Headcount\", \"Employee Count\", \"Utilization Rate\", \"Throughput Volumes\", \"Utilization\", \"Days Sales Outstanding\", \"Duration Metric\", \"Total Headcount\", \"Mall Traffic\", \"Percentage of Pre-COVID Levels\", \"Occupancy\", \"Sequential Gain\", \"Low Point\"].\n2. Read the question in What were EPAM Systems Inc.'s financial services growth, Americas revenue growth, utilization rate, and gross margin in 2022-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nOperational Metrics\n\nQuestion:\nWhat were EPAM Systems Inc.'s financial services growth, Americas revenue growth, utilization rate, and gross margin in 2022-Q4?\n\nAllowed subtopics:\n[\"Company\", \"Percentage Metric\", \"Headcount\", \"Employee Count\", \"Utilization Rate\", \"Throughput Volumes\", \"Utilization\", \"Days Sales Outstanding\", \"Duration Metric\", \"Total Headcount\", \"Mall Traffic\", \"Percentage of Pre-COVID Levels\", \"Occupancy\", \"Sequential Gain\", \"Low Point\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050233.9298718,
+  "status": "OK",
+  "request_tokens": 489,
+  "evidence_tokens": null,
+  "started_at": 1798050235.5192916,
+  "ended_at": 1798050289.0023441,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_0653d02d595c8c8c016b2c11eff1a087d08895d795cff3c642",
+    "object": "chat.completion",
+    "created": 1798050289,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Company\",\"Percentage Metric\",\"Utilization Rate\",\"Utilization\",\"Sequential Gain\",\"Low Point\",\"Throughput Volumes\",\"Occupancy\",\"Duration Metric\",\"Days Sales Outstanding\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 358,
+      "completion_tokens": 45,
+      "total_tokens": 403
+    },
+    "service_tier": "default"
+  },
+  "finish_reason": "stop"
+}

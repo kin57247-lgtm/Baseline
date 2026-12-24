@@ -1,0 +1,40 @@
+{
+  "request_id": "6ed3c60cfc1584f5123328484cff734fc948b0427f72e8b829e09515e6c51a0a",
+  "item": "ectqa:local:base:460",
+  "branch": "topic_cash_flow",
+  "stage": "subtopic",
+  "fingerprint": "3f4cbfff0b135096f7596ea29c79e7888a1429faf490c94575bf8313aa406a5b",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 15 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Free Cash Flow\", \"Cash Flow\", \"Operating Cash Flow\", \"Cash Flow from Operations\", \"Cash Flow Impact\", \"Debt Payment\", \"Cash Outflow\", \"Tax Payments\", \"Free Cash Flow Guidance\", \"Cash flow amount\", \"Payment\", \"Quarterly Lease Payment\", \"Payment Reduction\", \"Quarterly Cash Outflow\", \"Quarterly Free Cash Flow\"].\n2. Read the question in What were Marathon Petroleum Corporation’s adjusted EBITDA, share repurchases, utilization rate, and operating cash flow in 2021-Q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nCash Flow\n\nQuestion:\nWhat were Marathon Petroleum Corporation’s adjusted EBITDA, share repurchases, utilization rate, and operating cash flow in 2021-Q4?\n\nAllowed subtopics:\n[\"Free Cash Flow\", \"Cash Flow\", \"Operating Cash Flow\", \"Cash Flow from Operations\", \"Cash Flow Impact\", \"Debt Payment\", \"Cash Outflow\", \"Tax Payments\", \"Free Cash Flow Guidance\", \"Cash flow amount\", \"Payment\", \"Quarterly Lease Payment\", \"Payment Reduction\", \"Quarterly Cash Outflow\", \"Quarterly Free Cash Flow\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798047307.6855953,
+  "status": "HTTP_ERROR",
+  "request_tokens": 501,
+  "evidence_tokens": null,
+  "started_at": 1798047310.6860638,
+  "ended_at": 1798047331.4597182,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

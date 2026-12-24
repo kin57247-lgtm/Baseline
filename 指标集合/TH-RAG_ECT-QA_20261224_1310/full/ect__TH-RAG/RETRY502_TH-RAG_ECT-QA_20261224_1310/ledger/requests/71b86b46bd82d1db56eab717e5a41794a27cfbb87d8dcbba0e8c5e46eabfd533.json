@@ -1,0 +1,40 @@
+{
+  "request_id": "71b86b46bd82d1db56eab717e5a41794a27cfbb87d8dcbba0e8c5e46eabfd533",
+  "item": "ectqa:local:base:633",
+  "branch": "topic_financial_reporting",
+  "stage": "subtopic",
+  "fingerprint": "44e341e8ce1e6e6471d147242223d853f4631bd59eb725ade15340fc090d5a14",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 8 and 8 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"].\n2. Read the question in Which company reported the highest free cash flow in 2022-q1 among DXC Technology Company, Autodesk Inc, EPAM Systems Inc, Western Digital Corporation, and Baidu Inc?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 8 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Reporting\n\nQuestion:\nWhich company reported the highest free cash flow in 2022-q1 among DXC Technology Company, Autodesk Inc, EPAM Systems Inc, Western Digital Corporation, and Baidu Inc?\n\nAllowed subtopics:\n[\"Financial Guidance\", \"Segment Reporting\", \"Regional Segments\", \"Fourth Quarter\", \"Accounting Treatment\", \"Free Cash Flow Presentation\", \"Accounting Standard\", \"Performance Metric\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798051442.0601528,
+  "status": "HTTP_ERROR",
+  "request_tokens": 439,
+  "evidence_tokens": null,
+  "started_at": 1798051444.5493977,
+  "ended_at": 1798051450.0800495,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "request_id": "7d211743818935184bf74b0a4b6efb9e9356cbd58f659d785d3791ba823b0632",
+  "item": "ectqa:local:base:345",
+  "branch": "topic_time_period",
+  "stage": "subtopic",
+  "fingerprint": "12abc34cfca634dea82490d6c54a47a844b99f6e1e687a0336162acf90f7960e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 7 and 7 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"].\n2. Read the question in What were Crocs, Inc.’s revenue, adjusted operating income, and underlying non-GAAP effective tax rate in 2021 Q2?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 7 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nTime Period\n\nQuestion:\nWhat were Crocs, Inc.’s revenue, adjusted operating income, and underlying non-GAAP effective tax rate in 2021 Q2?\n\nAllowed subtopics:\n[\"Quarter\", \"Fourth Quarter\", \"Prior Year Fourth Quarter\", \"First Quarter\", \"Year 2020\", \"Fiscal Year\", \"Payment Date\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092250.9734972,
+  "status": "HTTP_ERROR",
+  "request_tokens": 415,
+  "evidence_tokens": null,
+  "started_at": 1798092250.9734972,
+  "ended_at": 1798092255.2809167,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

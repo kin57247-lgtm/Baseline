@@ -1,0 +1,40 @@
+{
+  "request_id": "662ced7cc93e4fdd031b8c8850c35e4d97989e32267e754370f2b0063569460d",
+  "item": "ectqa:local:base:605",
+  "branch": "topic_jd.com",
+  "stage": "subtopic",
+  "fingerprint": "568fb0126fb1955bb67ffdba9ca886c6eb6d8f3a715fcabe5dd7fc837709e398",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 1 and 1 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Company\"].\n2. Read the question in What were jd.com's operating margin, operating loss, and non-GAAP net margin in 2018-q4?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 1 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nJD.com\n\nQuestion:\nWhat were jd.com's operating margin, operating loss, and non-GAAP net margin in 2018-q4?\n\nAllowed subtopics:\n[\"Company\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798050527.7592406,
+  "status": "HTTP_ERROR",
+  "request_tokens": 347,
+  "evidence_tokens": null,
+  "started_at": 1798050529.7527237,
+  "ended_at": 1798050547.859127,
+  "http_status": 502,
+  "receipt": {
+    "error": {
+      "message": "upstream_error",
+      "type": "upstream_error"
+    }
+  }
+}

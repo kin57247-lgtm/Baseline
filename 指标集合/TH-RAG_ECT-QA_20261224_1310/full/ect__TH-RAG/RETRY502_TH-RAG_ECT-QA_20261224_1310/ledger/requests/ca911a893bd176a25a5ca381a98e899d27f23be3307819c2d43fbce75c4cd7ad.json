@@ -1,0 +1,61 @@
+{
+  "request_id": "ca911a893bd176a25a5ca381a98e899d27f23be3307819c2d43fbce75c4cd7ad",
+  "item": "ectqa:local:base:373",
+  "branch": "topic_financial_position",
+  "stage": "subtopic",
+  "fingerprint": "d4ad553df0ce1e53de11678e93492dbde2931105890e851ee50b4d25df57c129",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "You select relevant subtopics from a fixed list."
+      },
+      {
+        "role": "user",
+        "content": "\nGoal:\nFor the given topic, select the subtopics from the provided list that are most useful for answering the user's question.\nChoose between 10 and 16 subtopics.\nReturn only valid JSON.\n\nInstructions:\n1. Use only the subtopics provided in [\"Credit Facility\", \"Liquidity\", \"Inventory\", \"Cash Position\", \"Debt\", \"Borrowings\", \"Inventory Figure\", \"Debt Financing\", \"Debt Management\", \"Leverage Target\", \"Cash and Borrowing Capacity\", \"Term Loan\", \"Revolver Borrowing\", \"Leverage\", \"Debt Level\", \"Leverage Ratio\"].\n2. Read the question in What were Iron Mountain Incorporated's AFFO, AFFO per share, liquidity, and net lease adjusted leverage in 2021-q1?.\n3. Preserve the original subtopic strings exactly as provided.\n4. If too many subtopics are relevant, keep the most useful ones.\n5. If very few subtopics are relevant, still return at least 10 subtopics by picking the closest matches.\n\nOutput format:\n{\n  \"subtopics\": [\"SubtopicLabel1\", \"SubtopicLabel2\"]\n}\n\nTopic:\nFinancial Position\n\nQuestion:\nWhat were Iron Mountain Incorporated's AFFO, AFFO per share, liquidity, and net lease adjusted leverage in 2021-q1?\n\nAllowed subtopics:\n[\"Credit Facility\", \"Liquidity\", \"Inventory\", \"Cash Position\", \"Debt\", \"Borrowings\", \"Inventory Figure\", \"Debt Financing\", \"Debt Management\", \"Leverage Target\", \"Cash and Borrowing Capacity\", \"Term Loan\", \"Revolver Borrowing\", \"Leverage\", \"Debt Level\", \"Leverage Ratio\"]\n"
+      }
+    ],
+    "max_completion_tokens": 8192,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "queued_at": 1798092640.2443333,
+  "status": "OK",
+  "request_tokens": 487,
+  "evidence_tokens": null,
+  "started_at": 1798092643.2102444,
+  "ended_at": 1798092645.5832767,
+  "http_status": 200,
+  "receipt": {
+    "id": "resp_05177c9d77c3260bf4b53ae8a4496d033f6a1a85455dd43099",
+    "object": "chat.completion",
+    "created": 1798092645,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"subtopics\":[\"Liquidity\",\"Leverage\",\"Leverage Ratio\",\"Cash and Borrowing Capacity\",\"Cash Position\",\"Debt\",\"Borrowings\",\"Credit Facility\",\"Revolver Borrowing\",\"Debt Level\",\"Debt Management\",\"Debt Financing\",\"Term Loan\",\"Leverage Target\"]}",
+          "reasoning_content": "Thinking..."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 356,
+      "completion_tokens": 76,
+      "total_tokens": 432,
+      "completion_tokens_details": {
+        "reasoning_tokens": 24
+      }
+    },
+    "service_tier": "priority"
+  },
+  "finish_reason": "stop"
+}
