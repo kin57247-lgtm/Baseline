@@ -1,0 +1,65 @@
+{
+  "request_id": "85c8404fcd78ed9e144ebbe8a682dcd999691461743cfc47ae1cd3acb63506cd",
+  "item": "ectqa:YUMC US:2022:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Lavazza\n\nDescription List:\n\n```\n{\"Description\": \"An Italian coffee company with a 125-year history that formed a joint venture with Yum China; the first Lavazza Asia flagship store opened in Shanghai.\"}\n{\"Description\": \"Coffee brand partnered with Yum China in a joint venture; the first flagship coffee shop in Asia opened, and three Lavazza stores in Shanghai received strong customer feedback.\"}\n{\"Description\": \"A premium coffee brand with five stores in Shanghai, with plans to accelerate openings in 2021.\"}\n{\"Description\": \"A 126-year-old Italian coffee brand partnering with Yum China, which tripled its store count in Q2 2021 to 14 stores in Shanghai.\"}\n{\"Description\": \"A 126-year-old Italian coffee brand partnered with Yum China; Yum China had 26 Lavazza stores in four top-tier cities at the end of September, with plans to more than double the store base in Q4.\"}\n{\"Description\": \"Yum China's coffee brand whose portfolio expanded from four to 58 stores in 2021, covering all Tier 1 cities and leading Tier 2 cities such as Hangzhou, Wuhan, and Tangshan.\"}\n{\"Description\": \"An emerging Yum China brand that offered packaged cheese and ham in addition to its famous coffee during the Shanghai lockdown.\"}\n{\"Description\": \"An emerging Yum China brand that participated in community purchasing programs in Shanghai during lockdown.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "7761b6bbb2ba6c14c94d736afa5a59119bac641ea1d9870dd85ed489e6feefce",
+  "request_tokens": 824,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798095337.9234717,
+  "status": "OK",
+  "started_at": 1798095337.926155,
+  "http_status": 200,
+  "ended_at": 1798095341.1488671,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Lavazza is an Italian coffee company with a history spanning more than 125 years, recognized as a premium coffee brand. The company entered a joint venture with Yum China to expand its presence in Asia, and the first Lavazza flagship store in Asia opened in Shanghai. The initial Lavazza stores in Shanghai received strong customer feedback.\n\nThe brand expanded rapidly in China under the partnership. Starting from a small footprint of stores in Shanghai (around four to five locations, with plans to accelerate openings announced in 2021), the store count tripled to 14 stores in Shanghai in Q2 2021. By the end of September 2021, Yum China operated 26 Lavazza stores across four top-tier cities, with plans to more than double the store base in the fourth quarter. By the end of 2021, the portfolio had grown from four to 58 stores, covering all Tier 1 cities and expanding into leading Tier 2 cities such as Hangzhou, Wuhan, and Tangshan.\n\nDuring the Shanghai lockdown, Lavazza, described as an emerging brand within Yum China's portfolio, adapted its operations by offering packaged cheese and ham in addition to its well-known coffee products, and participated in community purchasing programs in Shanghai to continue serving customers.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798095341,
+    "id": "20261224145538d6096c05dacc4031",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224145538d6096c05dacc4031",
+    "usage": {
+      "completion_tokens": 263,
+      "completion_tokens_details": {
+        "reasoning_tokens": 262
+      },
+      "prompt_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 977
+    }
+  }
+}

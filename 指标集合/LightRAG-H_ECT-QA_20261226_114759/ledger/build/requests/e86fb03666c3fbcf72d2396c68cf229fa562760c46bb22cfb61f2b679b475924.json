@@ -1,0 +1,65 @@
+{
+  "request_id": "e86fb03666c3fbcf72d2396c68cf229fa562760c46bb22cfb61f2b679b475924",
+  "item": "ectqa:YUMC US:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Little Sheep\n\nDescription List:\n\n```\n{\"Description\": \"A Chinese dine-in brand of Yum China included in its new Chinese dine-in business unit.\"}\n{\"Description\": \"A Chinese dining unit brand of Yum China whose store sales are recovering.\"}\n{\"Description\": \"Yum China brand collaborating with Huang Ji Huang on franchisee environment, seasoning distribution, and supply chain.\"}\n{\"Description\": \"A Yum China hotpot/Chinese cuisine brand that faced adverse conditions during COVID-19 due to stores concentrated in Northern and Western China.\"}\n{\"Description\": \"An emerging Yum China brand that offered takeaway hot pot with meats and fresh vegetables, highly sought-after items during the lockdown.\"}\n{\"Description\": \"An emerging Yum China brand that participated in community purchasing programs in Shanghai during lockdown.\"}\n{\"Description\": \"A dine-in focused hot pot brand under Yum China whose business model was refined during 2022 due to direct COVID impact.\"}\n{\"Description\": \"A Yum China brand that returned to profitability in 2023 with an innovative store model catering to smaller party sizes.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "538718310b5095d9f3c4973a9d82c01bfc0c019e1849c5e77737a8ee3d45cb7e",
+  "request_tokens": 753,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798095593.2654924,
+  "status": "OK",
+  "started_at": 1798095593.2654924,
+  "http_status": 200,
+  "ended_at": 1798095597.2762098,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Little Sheep is a Chinese hot pot and dine-in restaurant brand operating under Yum China, where it is included in the company's dedicated Chinese dine-in business unit. The brand is primarily focused on dine-in service, offering hot pot featuring meats and fresh vegetables, with its takeaway hot pot offerings becoming highly sought-after items during lockdown periods.\n\nAs an emerging brand within Yum China's portfolio, Little Sheep faced significant challenges during the COVID-19 pandemic. Its stores are concentrated primarily in Northern and Western China, regions that experienced adverse conditions during the pandemic, which directly impacted the brand's business. As a result, Little Sheep's business model was refined during 2022 in response to this direct COVID impact.\n\nDespite these difficulties, the brand demonstrated resilience during lockdown periods. In Shanghai, Little Sheep participated in community purchasing programs, and its takeaway hot pot products were in high demand among consumers during those restrictions. Additionally, the brand's store sales have been recovering over time.\n\nLittle Sheep has also pursued collaborative initiatives within Yum China's ecosystem, working with Huang Ji Huang on matters related to the franchisee environment, seasoning distribution, and supply chain operations.\n\nThe brand's recovery culminated in a return to profitability in 2023. This turnaround was supported by an innovative store model designed to cater to smaller party sizes, reflecting an adaptation to changing consumer behavior following the pandemic.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798095597,
+    "id": "20261224145953b70f207058b24850",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224145953b70f207058b24850",
+    "usage": {
+      "completion_tokens": 275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 912
+    }
+  }
+}

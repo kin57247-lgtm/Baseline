@@ -1,0 +1,65 @@
+{
+  "request_id": "ea57219bd24c75f1687f551af5e1752b456342796a8b88d2f51e80ac9ab76c5c",
+  "item": "ectqa:OKE:2020:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Mont Belvieu\n\nDescription List:\n\n```\n{\"Description\": \"Gulf Coast market in Texas where EOG has fractionation capacity access and premium propane export pricing.\"}\n{\"Description\": \"Site where three NGL wells were converted to refined products service as part of Enterprise's operational adjustments.\"}\n{\"Description\": \"Enterprise facility where an 11th fractionator and a DIB are being added, and which was affected by Hurricane Ike in 2008.\"}\n{\"Description\": \"Site of two fractionators placed into service in 2020 and a C5 Hydrotreater coming into service in 2021.\"}\n{\"Description\": \"Site of the C5 hydrotreater and origin of new ethane pipeline capacity to Beaumont.\"}\n{\"Description\": \"Location of ONEOK's MB-4 and MB-5 fractionators.\"}\n{\"Description\": \"A hub where ONEOK has fractionation, added 3.5 million barrels of brine storage, and sees strong propane demand from exporters and petrochemical facilities driving ethane demand.\"}\n{\"Description\": \"A market center whose ethane price differential with Conway is expected near the historical average of $0.02 to $0.03 per gallon.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "9c7f922c1f2f8e7557be5d4865e2563ca082f2961a4e3bf6d0c30ba5955eb024",
+  "request_tokens": 783,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097344.019502,
+  "status": "OK",
+  "started_at": 1798097344.0334713,
+  "http_status": 200,
+  "ended_at": 1798097348.0127456,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Mont Belvieu is a major natural gas liquids (NGL) market hub located on the Gulf Coast of Texas. It serves as one of the key pricing and fractionation centers in the United States, hosting infrastructure owned by several major midstream companies.\n\nEnterprise has a significant presence in Mont Belvieu, where it operates fractionation facilities. The company has been expanding its capacity at the site with the addition of an 11th fractionator and a de-isobutanizer (DIB). The Mont Belvieu facilities were affected by Hurricane Ike in 2008. In addition, three NGL wells at the site were converted to refined products service as part of Enterprise's operational adjustments. Two fractionators were placed into service there in 2020, and a C5 hydrotreater came into service in 2021. Mont Belvieu is also the origin of new ethane pipeline capacity running to Beaumont.\n\nONEOK also operates at Mont Belvieu, where it owns the MB-4 and MB-5 fractionators. The company has added 3.5 million barrels of brine storage capacity at the hub. Demand fundamentals at Mont Belvieu are strong, driven by propane demand from exporters and petrochemical facilities, which in turn drives demand for ethane.\n\nEOG benefits from access to fractionation capacity in the Mont Belvieu market, which also offers premium propane export pricing due to its Gulf Coast location.\n\nAs a market center, Mont Belvieu's ethane price differential relative to Conway, another major NGL hub, is expected to remain near the historical average of $0.02 to $0.03 per gallon, reflecting the typical pricing relationship between the two hubs.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097348,
+    "id": "202612241529049d10369b553a47a3",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241529049d10369b553a47a3",
+    "usage": {
+      "completion_tokens": 350,
+      "completion_tokens_details": {
+        "reasoning_tokens": 349
+      },
+      "prompt_tokens": 664,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1014
+    }
+  }
+}

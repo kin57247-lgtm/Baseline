@@ -1,0 +1,65 @@
+{
+  "request_id": "7928e067c48042467d4b0009ae3e798fc8af4e10131826d8de261741fa7a83e6",
+  "item": "ectqa:YUMC US:2022:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: KFC\n\nDescription List:\n\n```\n{\"Description\": \"KFC is a core restaurant brand of Yum China and one of the company's flagship businesses. It first entered China in 1987, opening in Beijing, and has since grown into an extensive network of over 7,600 stores across the country. Its store footprint features a higher concentration in transportation and tourist hubs as well as a higher percentage of stores in lower-tier cities, which made it disproportionately impacted by reduced travel during the Chinese New Year period, though it also piloted a small town store model targeting tier-6 cities as part of its accelerated store expansion strategy.\\n\\nDuring the COVID-19 outbreak, KFC demonstrated notable resilience. Same-store sales declined 11% during the outbreak period, but the brand responded by rolling out contactless delivery—of which it was a pioneer—and plant-based chicken nugget tests. Digital orders exceeded 84% of sales, highlighting its strong digital and delivery capabilities. Recovery was swift: by Q3 2020, same-store sales had recovered to 94% of the prior year's level. The brand extended its Crazy Thursdays value campaign, launched buy-one-get-one weekend promotions, introduced the Durian Chicken Burger, and sold over eight million chicken lover memberships. In 2020, it sold 140 million cups of K Coffee.\\n\\nKFC's financial performance remained strong through 2021. In Q1 2021, it delivered $327 million in operating profit, grew system sales 24%, and opened 253 new stores. In Q2 2021, it posted 14% system sales growth and operating profit of $240 million. However, the brand also experienced margin declines in certain quarters amid these results. KFC continued to pursue plant-based protein pilots as part of its menu innovation efforts.\"}\n{\"Description\": \"A Yum China brand that added nearly 1,000 stores and entered 150 new cities over the past 12 months, with same-store sales at approximately 92% of prior year level; introduced localized menu items like Hot Dry Noodles and Hulatang.\"}\n{\"Description\": \"A Yum China brand whose system sales grew 8% in 2021; it opened more than 1,200 stores, entered 160 new cities, and launched products such as Beef Burgers and Juicy Whole Chicken.\"}\n{\"Description\": \"A Yum China brand whose products, particularly fried chicken, surged in demand during the Shanghai lockdown; it optimized its community purchasing menu to one fried chicken combo item.\"}\n{\"Description\": \"A Yum China brand that diversified into adjacent categories with premium and entry-price burgers, whole chicken offerings, chicken feet products, and 35th anniversary value campaigns.\"}\n{\"Description\": \"Restaurant brand with new store payback of two years; its Hangzhou KFC unit was consolidated into financial results during the quarter.\"}\n{\"Description\": \"Yum China brand that sold over 100 million beef burgers since May 2021 and 18 million whole chickens year to date; same-store sales flat with ticket average up 8% in Q3.\"}\n{\"Description\": \"A Yum China brand whose new categories such as juicy whole chicken and beef burger doubled sales in 2022; introduced Crazy Thursday value campaign and the Golden Bucket holiday product.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "f7df0b6ff3142a6a596a031a9eb1cfa178d64aa4748c7acddca3a0fafb9ca109",
+  "request_tokens": 1209,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798095421.7982771,
+  "status": "OK",
+  "started_at": 1798095421.8143086,
+  "http_status": 200,
+  "ended_at": 1798095428.2858343,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "KFC is a core restaurant brand of Yum China and one of the company's flagship businesses. The brand first entered China in 1987, opening its first restaurant in Beijing, and has since grown into an extensive network of over 7,600 stores across the country. Its store footprint features a higher concentration in transportation and tourist hubs as well as a higher percentage of stores in lower-tier cities, which made it disproportionately impacted by reduced travel during the Chinese New Year period. As part of its accelerated store expansion strategy, KFC piloted a small-town store model targeting tier-6 cities, added nearly 1,000 stores and entered 150 new cities over a 12-month period, and in 2021 opened more than 1,200 stores and entered 160 new cities. New stores achieve payback in approximately two years.\n\nDuring the COVID-19 outbreak, KFC demonstrated notable resilience. Same-store sales declined 11% during the outbreak period, but the brand responded by rolling out contactless delivery—of which it was a pioneer—and conducting plant-based chicken nugget tests. Digital orders exceeded 84% of sales, highlighting its strong digital and delivery capabilities. Recovery was swift: by Q3 2020, same-store sales had recovered to 94% of the prior year's level. The brand extended its Crazy Thursdays value campaign, launched buy-one-get-one weekend promotions, introduced the Durian Chicken Burger, and sold over eight million chicken lover memberships. In 2020, it sold 140 million cups of K Coffee.\n\nKFC's financial performance remained strong through 2021. In Q1 2021, it delivered $327 million in operating profit, grew system sales 24%, and opened 253 new stores. In Q2 2021, it posted 14% system sales growth and operating profit of $240 million, though it experienced margin declines in certain quarters amid these results. For full-year 2021, system sales grew 8%. Later performance showed same-store sales at approximately 92% of prior year levels, and in Q3 of one period, same-store sales were flat with ticket average up 8%.\n\nMenu innovation has been a consistent focus. KFC introduced localized products such as Hot Dry Noodles and Hulatang, as well as Beef Burgers and Juicy Whole Chicken. It diversified into adjacent categories with premium and entry-price burgers, whole chicken offerings, and chicken feet products, and ran 35th anniversary value campaigns. Since May 2021, the brand sold over 100 million beef burgers and 18 million whole chickens year to date; new categories such as juicy whole chicken and beef burgers doubled sales in 2022. KFC also introduced the Golden Bucket holiday product and continued plant-based protein pilots as part of its menu innovation efforts.\n\nDuring the Shanghai lockdown, demand for KFC's products, particularly fried chicken, surged, and the brand optimized its community purchasing menu to a single fried chicken combo item. Additionally, its Hangzhou unit was consolidated into financial results during one quarter.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798095428,
+    "id": "202612241457027c29bd69d414489b",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241457027c29bd69d414489b",
+    "usage": {
+      "completion_tokens": 623,
+      "completion_tokens_details": {
+        "reasoning_tokens": 622
+      },
+      "prompt_tokens": 1093,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1716
+    }
+  }
+}

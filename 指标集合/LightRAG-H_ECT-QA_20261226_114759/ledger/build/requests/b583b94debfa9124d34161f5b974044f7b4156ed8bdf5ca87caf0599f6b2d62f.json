@@ -1,0 +1,65 @@
+{
+  "request_id": "b583b94debfa9124d34161f5b974044f7b4156ed8bdf5ca87caf0599f6b2d62f",
+  "item": "ectqa:OXY US:2023:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Shareholder Return Framework\n\nDescription List:\n\n```\n{\"Description\": \"Occidental's new framework combining a sustainable common dividend increased to $0.13 per share, an expanded share repurchase program of approximately $3 billion, and continued debt reduction.\"}\n{\"Description\": \"A framework combining sustainable common dividend, an active share repurchase program, and a continuously strengthening financial position to reward shareholders.\"}\n{\"Description\": \"Occidental's framework that prioritizes repaying $5 billion of debt, then a $3 billion share repurchase program, followed by continued debt reduction to the high teens.\"}\n{\"Description\": \"Framework established by the company in the first quarter of 2022 as part of its focus on delivering value for shareholders.\"}\n{\"Description\": \"Occidental's framework for returning capital via dividends sustainable at $40 WTI and active share repurchases, with potential returns exceeding $4 per share over a trailing 12-month period.\"}\n{\"Description\": \"Occidental's enhanced framework prioritizing share repurchases, dividend growth, and a capital program, with a board-authorized 38%+ dividend increase and a new $3 billion share repurchase authorization.\"}\n{\"Description\": \"Occidental's framework for allocating excess cash to share repurchases, preferred equity redemption, and dividends to transfer enterprise value to common shareholders.\"}\n{\"Description\": \"A framework the company aims to advance in 2023, shifting the capital structure in favor of common shareholders.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "49718fea4d99bca788fc9ef9539a82809e031cde6992e8b08c9d2bdc62581e07",
+  "request_tokens": 833,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798098296.3798106,
+  "status": "OK",
+  "started_at": 1798098296.387584,
+  "http_status": 200,
+  "ended_at": 1798098299.6544607,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The Shareholder Return Framework is a capital allocation framework established by Occidental Petroleum in the first quarter of 2022 as part of its focus on delivering value for shareholders. The framework combines a sustainable common dividend, an active share repurchase program, and continued debt reduction, all designed to reward shareholders and continuously strengthen the company's financial position.\n\nUnder the framework, the common dividend is intended to be sustainable at $40 WTI (West Texas Intermediate crude oil prices), and it was increased to $0.13 per share. The board of directors also authorized a dividend increase of 38% or more. The framework includes an expanded share repurchase program of approximately $3 billion, for which the board provided a new authorization.\n\nThe framework follows a prioritized sequence for deploying capital: first, repaying $5 billion of debt; second, executing the $3 billion share repurchase program; and third, continuing debt reduction with a target of bringing leverage down to the high teens. Following debt repayment, excess cash is allocated to share repurchases, preferred equity redemption, and dividends, with the overall aim of transferring enterprise value to common shareholders.\n\nOccidental projected that returns under this framework could exceed $4 per share over a trailing 12-month period. The company also aimed to advance the framework in 2023, with the goal of shifting its capital structure in favor of common shareholders.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798098300,
+    "id": "202612241544565c6596f3fe8b4b25",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241544565c6596f3fe8b4b25",
+    "usage": {
+      "completion_tokens": 279,
+      "completion_tokens_details": {
+        "reasoning_tokens": 278
+      },
+      "prompt_tokens": 710,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 989
+    }
+  }
+}

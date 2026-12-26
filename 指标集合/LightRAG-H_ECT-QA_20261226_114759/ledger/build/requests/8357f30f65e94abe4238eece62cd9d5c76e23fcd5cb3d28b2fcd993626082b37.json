@@ -1,0 +1,65 @@
+{
+  "request_id": "8357f30f65e94abe4238eece62cd9d5c76e23fcd5cb3d28b2fcd993626082b37",
+  "item": "ectqa:SKX:2021:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: North American Distribution Center\n\nDescription List:\n\n```\n{\"Description\": \"A SKECHERS distribution center that experienced record shipping months in the first two months of the quarter.\"}\n{\"Description\": \"A Skechers facility undergoing expansion expected to be completed in the second half of 2021, bringing it to 2.6 million square feet; $24.6 million of Q3 capital expenditures related to it.\"}\n{\"Description\": \"Skechers facility undergoing expansion that will reach 2.6 million square feet in 2022.\"}\n{\"Description\": \"LEED Gold certified facility in Southern California being expanded to 2.6 million square feet by 2022.\"}\n{\"Description\": \"LEED Gold-certified Skechers facility in Southern California being expanded to 2.6 million square feet by 2022.\"}\n{\"Description\": \"Skechers' Southern California facility undergoing expansion to reach 2.6 million square feet in 2022, to be LEED certified gold.\"}\n{\"Description\": \"A LEED certified Gold facility in Southern California being expanded to 2.6 million square feet later in 2022.\"}\n{\"Description\": \"Skechers' distribution facility that saw improvements in goods movement toward the close of 2021.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "19253b0373e50d4ee7c73764cced132cf2dab450409baaec212a0ec86052a450",
+  "request_tokens": 796,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798094470.9686296,
+  "status": "OK",
+  "started_at": 1798094470.9843988,
+  "http_status": 200,
+  "ended_at": 1798094473.2565618,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The North American Distribution Center is a major distribution facility of SKECHERS, located in Southern California. The facility is LEED Gold certified, reflecting its environmentally sustainable design and operations.\n\nThe North American Distribution Center has experienced strong operational performance, recording record shipping months during the first two months of a quarter, and it saw improvements in the movement of goods toward the close of 2021.\n\nThe facility has been undergoing a significant expansion project intended to increase its size to 2.6 million square feet, with completion expected in the second half of 2022, though some earlier projections anticipated completion by 2021 or in 2022. In connection with this expansion, $24.6 million of capital expenditures were incurred in the third quarter related to the project.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798094473,
+    "id": "2026122414411170758ce6ed684681",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122414411170758ce6ed684681",
+    "usage": {
+      "completion_tokens": 156,
+      "completion_tokens_details": {
+        "reasoning_tokens": 155
+      },
+      "prompt_tokens": 674,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 830
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "item": "ectqa:local:base:149",
+  "stage": "keyword",
+  "request_id": "4b551743427ff851247bc73e952f53e2ad7ef959e2e2d68ed58c55ab173671fa",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "max_completion_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: In which quarter before 2021-q1 did Autodesk Inc. have the highest billings growth percentage?\n\n---Output---\nOutput:"
+      }
+    ]
+  },
+  "fingerprint": "44e908a41d8bd2b01a013aba07577c757aa7e874ed4dcb67916240dcc77bfa42",
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "request_sha256": "a43d752bcb0acb228ade37b5b549d7aaa37947130fd4815eec2cda54e7c18469",
+  "request_tokens": 777,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "queued_at": 1798218510.1911228,
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "OK",
+  "started_at": 1798218510.1911228,
+  "finish_reason": "stop",
+  "receipt": {
+    "id": "resp_04c37edb4d2681cf0c5fa6d56bacb306f74b625eecb360c632",
+    "object": "chat.completion",
+    "created": 1798218511,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"high_level_keywords\":[\"billings growth percentage\",\"quarterly financial performance\"],\"low_level_keywords\":[\"Autodesk Inc.\",\"2021-Q1\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 648,
+      "completion_tokens": 52,
+      "total_tokens": 700,
+      "completion_tokens_details": {
+        "reasoning_tokens": 22
+      }
+    },
+    "service_tier": "standard"
+  },
+  "http_status": 200,
+  "ended_at": 1798218513.079201
+}

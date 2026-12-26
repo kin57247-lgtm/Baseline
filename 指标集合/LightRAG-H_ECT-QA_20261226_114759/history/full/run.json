@@ -1,0 +1,102 @@
+{
+  "task_id": "ect__LightRAG-H",
+  "graph_id": "22dba08d2d085b97eeb9ab2df119b00226ef85dec379cc7103507b97eb8ed74f",
+  "build_dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "inputs": {
+    "windows.jsonl": "2c2f74838e5e6943780be95a3413208dd9fc24f6e8ce2de523a377d49437113f",
+    "documents.jsonl": "a4f57bcfd431638e7289cb564b9a573bf19b7aae3f155ccf002adb252727cf73",
+    "queries.jsonl": "d27066e4ac83d8ad887537289726d35c355cb5cc845b80854a06ca1cbc0979ca"
+  },
+  "input_manifest": "3057212701c83e5f68fb9d37d9942fe5decc2a2816eda56b1491d16a1314b78e",
+  "commit": "453dce83d6d0354a06e46c8d4029a0895c4e054b",
+  "adapter": {
+    "experiments/ectqa/qa/evidence.py": "cbbd0f2dddc74c914379473cc2b4488623ea149453b971483d7e49794a25ddf8",
+    "experiments/ectqa/qa/online.py": "cdc95d4369d2d506f6893225287fc3b2badfaed4f484ff5f76bb503c77f382fa",
+    "experiments/ectqa/qa/test_offline.py": "14f674df3e80ed021832bf8a0614ce3fab27eb8762649de5473cf279dd2cf493",
+    "experiments/ectqa/qa/__init__.py": "e24cde84d297b8d846c63b968cbd004b0b9a9a4a33e6cc00c59e872bb9851ba0",
+    "experiments/ectqa/qa/__main__.py": "ca72064be0133d5f88792ddb45b0e6c57abbefa3bf192b29f477e95c78030f8e",
+    "experiments/complextr329/observe.py": "2364c8c449628798e63e80dac536c48f028694c621bb31940aca62c65d53eba7",
+    "experiments/complextr329/__init__.py": "fbde7f1151d2e3828f49d350406facc4f5815d9845b558efa8cab0d7e129d28c"
+  },
+  "query": {
+    "top_k": 40,
+    "chunk_top_k": 20,
+    "max_entity_tokens": 6000,
+    "max_relation_tokens": 8000,
+    "max_total_tokens": 60000,
+    "mode": "hybrid",
+    "response_type": "Multiple Paragraphs",
+    "enable_rerank": false
+  },
+  "cosine": 0.2,
+  "embedding": {
+    "repo_id": "BAAI/bge-m3",
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "dimension": 1024,
+    "output_mode": "dense_only",
+    "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+    "dtype": "float32",
+    "l2_normalization": true,
+    "similarity": "cosine",
+    "max_seq_length_bge_tokens": 8192,
+    "query_instruction": null,
+    "same_query_document_weights": true,
+    "trust_remote_code": false,
+    "silent_truncation": false,
+    "external_reranker": null,
+    "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+    "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+    "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+    "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+    "reference_encoding_environment": {
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "numpy": "1.26.4",
+      "torch": "2.12.1+cu130",
+      "batch_size": 16
+    }
+  },
+  "embedding_batch_size": 4,
+  "random_seed": null,
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "requests": {
+    "keyword": {
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "low",
+      "stream": false,
+      "n": 1,
+      "max_completion_tokens": 8192
+    },
+    "answer": {
+      "model": "gpt-5.6-terra",
+      "reasoning_effort": "low",
+      "stream": false,
+      "n": 1,
+      "max_completion_tokens": 65536
+    }
+  },
+  "automatic_retries": 10,
+  "transport_retries": 0,
+  "concurrency": 1,
+  "evidence_limit": 65536,
+  "request_limit": 81920,
+  "differences": [
+    "User requested 10 extra transient retries instead of 0",
+    "Shared graph includes Terra recovery, see provenance/recovery_report.json"
+  ],
+  "environment_and_prompts": "code/resolved_config.json",
+  "command": "python -B -X utf8 -m experiments.ectqa.qa --live",
+  "dependency": "1228608af9cb87b8c0a0af2a674f4712fd4e08fe936297c2ba28956e2e6caa39",
+  "started": "2026-12-26T00:17:52+08:00",
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "complete_with_failures",
+  "resumed_from": null,
+  "checkpoint_ready": true,
+  "counts": {
+    "OK": 655,
+    "NO_RECEIPT": 1
+  },
+  "reused": 0,
+  "ended": "2026-12-26T03:47:54+08:00",
+  "validated": true
+}

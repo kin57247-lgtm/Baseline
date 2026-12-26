@@ -1,0 +1,65 @@
+{
+  "request_id": "8b08035a7bd4564c47881ccee012cec61f121aaea8f89c008cc86f26b3d0b4dc",
+  "item": "ectqa:OKE:2020:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: ONEOK\n\nDescription List:\n\n```\n{\"Description\": \"A company operating natural gas and NGL infrastructure, holding its First Quarter 2020 Earnings Call; reported a Q1 2020 net loss of $142 million including a $642 million impairment charge, with adjusted EBITDA of $701 million.\"}\n{\"Description\": \"A midstream energy company operating NGL and natural gas processing pipelines and facilities, with dedicated acreage in the Williston Basin and Permian Basin. It paused several capital growth projects due to uncertain commodity prices and serves well-capitalized customers.\"}\n{\"Description\": \"A midstream energy company holding its second-quarter 2020 earnings call, operating natural gas liquids and natural gas assets in prolific U.S. basins including the Williston Basin, Mid-Continent, Permian Basin, and Rockies region.\"}\n{\"Description\": \"The company whose management team aims to be proactive and innovative in improving efficiency and creating value for stakeholders.\"}\n{\"Description\": \"A midstream energy company holding its third-quarter 2020 earnings call, reporting net income of $312 million, adjusted EBITDA of $747 million, and distributable cash flow of more than $540 million in the quarter.\"}\n{\"Description\": \"A midstream energy company that processes natural gas and pipelines NGLs and natural gas; reported strong quarterly results and pursues ESG initiatives including renewable energy, carbon capture, and hydrogen evaluation.\"}\n{\"Description\": \"A midstream energy company that held its fourth-quarter 2020 earnings call, reporting 6% adjusted EBITDA growth in 2020, ESG recognitions, and 2021 guidance of $2.90-$3.2 billion adjusted EBITDA.\"}\n{\"Description\": \"A midstream company with NGL and natural gas pipeline systems, storage assets exceeding 52 billion cubic feet primarily in the Mid-Continent, and dedicated acreage in the Williston Basin; provides transportation, optimization, and marketing services.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "55f892fe2b58f6197efeb09468366f2f2beaf281d01a2bb6fed38da691c32127",
+  "request_tokens": 931,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097332.7329862,
+  "status": "OK",
+  "started_at": 1798097332.7329862,
+  "http_status": 200,
+  "ended_at": 1798097336.3775592,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "ONEOK is a midstream energy company that operates natural gas and natural gas liquids (NGL) infrastructure, including processing pipelines and facilities, and provides transportation, optimization, and marketing services. Its assets span prolific U.S. basins, with dedicated acreage in the Williston Basin and Permian Basin, as well as operations in the Mid-Continent and Rockies regions. The company also holds natural gas storage assets exceeding 52 billion cubic feet, primarily located in the Mid-Continent, and serves well-capitalized customers.\n\nIn its First Quarter 2020 Earnings Call, ONEOK reported a net loss of $142 million, which included a $642 million impairment charge, along with adjusted EBITDA of $701 million. Due to uncertain commodity prices, the company paused several capital growth projects during this period. Its Second Quarter 2020 Earnings Call highlighted its NGL and natural gas assets across its operating regions.\n\nONEOK's Third Quarter 2020 Earnings Call reported stronger results, with net income of $312 million, adjusted EBITDA of $747 million, and distributable cash flow of more than $540 million for the quarter. In its Fourth Quarter 2020 Earnings Call, the company reported 6% adjusted EBITDA growth for 2020, received ESG recognitions, and issued 2021 guidance of $2.90–$3.2 billion in adjusted EBITDA.\n\nONEOK's management team aims to be proactive and innovative in improving efficiency and creating value for stakeholders. The company also pursues ESG initiatives, including renewable energy, carbon capture, and hydrogen evaluation.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097336,
+    "id": "2026122415285315d250cda4b44749",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122415285315d250cda4b44749",
+    "usage": {
+      "completion_tokens": 338,
+      "completion_tokens_details": {
+        "reasoning_tokens": 337
+      },
+      "prompt_tokens": 825,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1163
+    }
+  }
+}

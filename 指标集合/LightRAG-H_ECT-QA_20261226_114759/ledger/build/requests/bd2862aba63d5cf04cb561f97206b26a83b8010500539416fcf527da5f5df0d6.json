@@ -1,0 +1,65 @@
+{
+  "request_id": "bd2862aba63d5cf04cb561f97206b26a83b8010500539416fcf527da5f5df0d6",
+  "item": "ectqa:BIDU US:2022:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (Baidu, iQIYI)\n\nDescription List:\n\n```\n{\"Description\": \"The relationship between Baidu and iQIYI is that of parent company and majority-owned online video subsidiary. iQIYI is Baidu's online entertainment and video streaming platform, and its leading position in China's video marketplace makes it a valuable component of Baidu's broader content ecosystem. Baidu consolidates iQIYI's financial results into its own reporting, while iQIYI's figures are excluded from Baidu Core free cash flow calculations.\\n\\nFinancially, iQIYI demonstrated resilience during the COVID-19 pandemic, achieving positive year-over-year growth despite the challenging environment, benefiting from the stay-at-home climate through revenue diversification into membership services and online games. The company reported RMB7.4 billion in revenue, up 4% year-over-year, and continued to grow thereafter: Q1 2021 revenue reached RMB8 billion with narrowed net losses of RMB1.3 billion, and Q2 revenue was RMB7.6 billion, up 3% year-over-year.\\n\\niQIYI has maintained a substantial subscriber base over time, with figures reported at approximately 101.7 million subscribers as of December 2020, 104.9 million subscribers, and 105.3 million subscribers supporting more than 50 in-house studios, reaching 106 million subscribers by the second quarter of 2021. Through its ownership affiliation, Baidu benefits from iQIYI's scale and content production capabilities as a cornerstone of its streaming and entertainment business.\"}\n{\"Description\": \"iQIYI is Baidu's video streaming platform contributing RMB7.6 billion in Q3 2021 revenue.\"}\n{\"Description\": \"iQIYI is a video platform whose revenue was reported as part of Baidu's financial results, reaching RMB 30.6 billion in 2021.\"}\n{\"Description\": \"iQIYI's revenue was reported separately from Baidu's, with Baidu's free cash flow excluding iQIYI at RMB 15.4 billion in 2021.\"}\n{\"Description\": \"iQIYI results are reported within Baidu's financials, and Baidu's free cash flow was disclosed excluding iQIYI.\"}\n{\"Description\": \"iQIYI contributed RMB 7.5 billion in revenue to Baidu's quarterly results.\"}\n{\"Description\": \"iQIYI is a video streaming business whose revenue was reported within Baidu's earnings, reaching RMB 29 billion in 2022.\"}\n{\"Description\": \"Baidu holds controlling voting power in iQIYI and consolidates its financial results, even after iQIYI raised around $1.3 billion in the past 12 months.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "c0680254471c0d05c207481f4aefb22132bfa9a732b33c58cece783676b74368",
+  "request_tokens": 1109,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798102291.8380039,
+  "status": "OK",
+  "started_at": 1798102291.8536525,
+  "http_status": 200,
+  "ended_at": 1798102295.9176438,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The relation between Baidu and iQIYI is that of parent company and majority-owned online video subsidiary. iQIYI serves as Baidu's online entertainment and video streaming platform, and its leading position in China's video marketplace makes it a valuable component of Baidu's broader content ecosystem. Baidu holds controlling voting power in iQIYI and consolidates iQIYI's financial results into its own reporting, even after iQIYI raised approximately $1.3 billion in a 12-month period. While iQIYI's results are included in Baidu's consolidated financials, iQIYI's figures are excluded from Baidu Core free cash flow calculations; for example, Baidu's free cash flow excluding iQIYI was RMB 15.4 billion in 2021.\n\nFinancially, iQIYI demonstrated resilience during the COVID-19 pandemic, achieving positive year-over-year growth despite the challenging environment. It benefited from the stay-at-home climate through revenue diversification into membership services and online games, reporting RMB 7.4 billion in revenue, up 4% year-over-year. Growth continued thereafter: Q1 2021 revenue reached RMB 8 billion with narrowed net losses of RMB 1.3 billion, Q2 revenue was RMB 7.6 billion (up 3% year-over-year), and Q3 2021 revenue contributed RMB 7.6 billion to Baidu's results. Another quarter saw iQIYI contribute RMB 7.5 billion to Baidu's quarterly results. On a full-year basis, iQIYI's revenue, as reported within Baidu's financial results, reached RMB 30.6 billion in 2021 and RMB 29 billion in 2022.\n\niQIYI has maintained a substantial subscriber base over time, with figures reported at approximately 101.7 million subscribers as of December 2020, 104.9 million subscribers, and 105.3 million subscribers supporting more than 50 in-house studios, and reaching 106 million subscribers by the second quarter of 2021. Through its ownership affiliation, Baidu benefits from iQIYI's scale and content production capabilities, making iQIYI a cornerstone of Baidu's streaming and entertainment business.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798102296,
+    "id": "20261224165132676398d1b1114eeb",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224165132676398d1b1114eeb",
+    "usage": {
+      "completion_tokens": 490,
+      "completion_tokens_details": {
+        "reasoning_tokens": 489
+      },
+      "prompt_tokens": 1011,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1501
+    }
+  }
+}

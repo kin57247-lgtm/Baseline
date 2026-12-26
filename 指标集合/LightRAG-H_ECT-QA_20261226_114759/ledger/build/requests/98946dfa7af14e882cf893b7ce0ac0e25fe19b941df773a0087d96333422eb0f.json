@@ -1,0 +1,65 @@
+{
+  "request_id": "98946dfa7af14e882cf893b7ce0ac0e25fe19b941df773a0087d96333422eb0f",
+  "item": "ectqa:BIDU US:2021:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Apollo\n\nDescription List:\n\n```\n{\"Description\": \"Baidu's autonomous vehicle platform; over 100 Apollo-powered autonomous vehicles were deployed across 17 Chinese cities for deliveries, fever screening, and sterilization services.\"}\n{\"Description\": \"Baidu's autonomous driving platform and smart transportation solution; recognized by Navigant Research as one of four global autonomous driving leaders and received top ranking in the 2019 Beijing Autonomous Driving Vehicles Road Test Report.\"}\n{\"Description\": \"Baidu's autonomous driving platform making advances in autonomous driving, smart transportation, connected vehicles, and robotaxi operations in Beijing, Changsha, and Cangzhou.\"}\n{\"Description\": \"Baidu's autonomous driving platform spanning smart transportation, connected vehicles, and robotaxi operations, providing V2X infrastructure to local governments.\"}\n{\"Description\": \"Baidu's autonomous driving and smart transportation platform; won an RMB460 million project in Guangzhou and operates robotaxi services in Beijing, Changsha and Hangzhou.\"}\n{\"Description\": \"Baidu's autonomous driving initiative encompassing three monetization models: smart transportation, IOB (connected vehicles), and autonomous driving; accumulated test miles reached 3.5 million miles in September, up 150% year-over-year.\"}\n{\"Description\": \"Baidu's autonomous driving and intelligent driving platform, ranked number one in China for autonomous driving, with 4.3 million accumulated test miles and over 210,000 robotaxi and robobus rides provided.\"}\n{\"Description\": \"Baidu's AI platform powering intelligent driving and in-vehicle infotainment, with over 6 million miles of Level 4 autonomous driving testing and a leader position in autonomous driving in China.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "82081b78285cc401f7358d8aa4d69466ac143e203763269ae6fdf7df1a4ce560",
+  "request_tokens": 875,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798101905.0434844,
+  "status": "OK",
+  "started_at": 1798101905.0434844,
+  "http_status": 200,
+  "ended_at": 1798101908.798997,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Apollo is Baidu's autonomous driving and smart transportation platform, recognized as one of the leading initiatives in autonomous driving in China and globally. It was recognized by Navigant Research as one of four global autonomous driving leaders and received the top ranking in the 2019 Beijing Autonomous Driving Vehicles Road Test Report, holding the number one position in China for autonomous driving.\n\nThe platform's scope spans multiple domains, including autonomous driving, smart transportation, connected vehicles, and robotaxi operations. It provides V2X infrastructure to local governments and has advanced robotaxi services in several cities, including Beijing, Changsha, Cangzhou, and Hangzhou. Notably, Apollo won an RMB460 million project in Guangzhou, demonstrating its commercial traction in smart transportation projects.\n\nApollo's technology has been deployed at scale in practical applications. Over 100 Apollo-powered autonomous vehicles were deployed across 17 Chinese cities, supporting services such as deliveries, fever screening, and sterilization. The platform also powers intelligent driving and in-vehicle infotainment systems.\n\nIn terms of testing and operational milestones, Apollo's accumulated test miles grew rapidly over time: it reached 3.5 million miles in September (up 150% year-over-year), later accumulating 4.3 million test miles, and eventually surpassing 6 million miles of Level 4 autonomous driving testing. In addition, the platform provided over 210,000 robotaxi and robobus rides to the public.\n\nApollo's business is structured around three monetization models: smart transportation, IOB (connected vehicles), and autonomous driving itself, positioning it as a comprehensive solution covering both infrastructure and vehicle-level intelligence.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798101909,
+    "id": "20261224164505a213bdf342964e55",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224164505a213bdf342964e55",
+    "usage": {
+      "completion_tokens": 337,
+      "completion_tokens_details": {
+        "reasoning_tokens": 336
+      },
+      "prompt_tokens": 763,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1100
+    }
+  }
+}

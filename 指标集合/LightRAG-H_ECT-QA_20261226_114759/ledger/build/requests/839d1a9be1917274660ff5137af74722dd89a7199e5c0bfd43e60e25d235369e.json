@@ -1,0 +1,65 @@
+{
+  "request_id": "839d1a9be1917274660ff5137af74722dd89a7199e5c0bfd43e60e25d235369e",
+  "item": "ectqa:OKE:2021:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (ONEOK, Williston Basin)\n\nDescription List:\n\n```\n{\"Description\": \"ONEOK has dedicated acreage in the Williston Basin with about half of the basin's approximately 30 rigs operating on its acreage.\"}\n{\"Description\": \"ONEOK operates gathering and processing assets in the Williston Basin, with about 1.5 billion cubic feet per day of natural gas connected to its system in March 2020.\"}\n{\"Description\": \"ONEOK captured flared gas in the Williston Basin above the statewide average and has eight rigs on its dedicated acreage there.\"}\n{\"Description\": \"ONEOK operates dedicated acreage and processing systems in the Williston Basin and benefited from curtailed volumes returning to its system there.\"}\n{\"Description\": \"ONEOK operates NGL and natural gas assets in the Williston Basin and expects flared gas capture and strong gas-to-oil ratios there to support earnings.\"}\n{\"Description\": \"ONEOK has dedicated acreage in the Williston Basin with eight of 16 operating rigs, and expects to connect 275-325 wells there in 2021.\"}\n{\"Description\": \"ONEOK reported rising gas-to-oil ratios, accelerating producer activity, and the Bear Creek plant construction in the Williston Basin.\"}\n{\"Description\": \"Rising gas-to-oil ratios in the Williston Basin strengthen ONEOK's 2022 growth outlook.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "61cc8e79beac79bb6a08f8e732667ee4d59abdb166bda6c91a4b9152c17f6a5d",
+  "request_tokens": 817,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097450.356834,
+  "status": "OK",
+  "started_at": 1798097450.35793,
+  "http_status": 200,
+  "ended_at": 1798097453.605644,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "ONEOK's relationship with the Williston Basin centers on its extensive gathering, processing, and NGL operations in the region. ONEOK operates dedicated acreage in the Williston Basin along with processing systems and natural gas assets. As of March 2020, approximately 1.5 billion cubic feet per day of natural gas was connected to ONEOK's system in the basin.\n\nONEOK's dedicated acreage has supported substantial drilling activity. At various points, roughly half of the basin's approximately 30 rigs were operating on ONEOK's acreage, and the company also reported having eight of 16 operating rigs on its dedicated acreage. Looking ahead, ONEOK expected to connect 275-325 wells in the basin in 2021.\n\nFlared gas capture has been a notable strength for ONEOK in the Williston Basin, with the company capturing flared gas above the statewide average. ONEOK also expected flared gas capture and strong gas-to-oil ratios in the basin to support its earnings. Rising gas-to-oil ratios in the basin strengthened ONEOK's growth outlook for 2022.\n\nAdditionally, ONEOK benefited from curtailed volumes returning to its system in the Williston Basin and reported accelerating producer activity in the region. The company also advanced the construction of the Bear Creek plant in the basin as part of its expanding operations there.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097454,
+    "id": "20261224153050032b788f50df4fad",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224153050032b788f50df4fad",
+    "usage": {
+      "completion_tokens": 277,
+      "completion_tokens_details": {
+        "reasoning_tokens": 276
+      },
+      "prompt_tokens": 701,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 978
+    }
+  }
+}

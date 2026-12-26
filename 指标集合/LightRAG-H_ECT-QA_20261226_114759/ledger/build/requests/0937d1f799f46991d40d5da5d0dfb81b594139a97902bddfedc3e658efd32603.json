@@ -1,0 +1,65 @@
+{
+  "request_id": "0937d1f799f46991d40d5da5d0dfb81b594139a97902bddfedc3e658efd32603",
+  "item": "ectqa:CROX:2022:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: HEYDUDE\n\nDescription List:\n\n```\n{\"Description\": \"High-growth, highly profitable footwear brand acquired by Crocs, with a plan to build it into a $1 billion brand by 2024.\"}\n{\"Description\": \"Brand being acquired by Crocs, with expected 2022 revenues of $700-750 million pro forma and $620-670 million reported; acquisition funded via shares and debt.\"}\n{\"Description\": \"Footwear brand acquired by Crocs on February 17, 2022, contributing $115 million in Q1 revenue ($205 million pro forma, up 81%), and targeted to reach $1 billion in revenue by 2024.\"}\n{\"Description\": \"A footwear brand acquired by Crocs that carries a lower gross margin and contributed $16 million to Q1 2022 adjusted operating income; expected 2022 revenues of $750-800 million reported ($840-890 million pro forma) after an outstanding first quarter.\"}\n{\"Description\": \"Footwear brand acquired by Crocs Inc, generating Q2 2022 revenues of $232 million, up 96%, considered one of the hottest brands in the U.S. footwear market with a short-term sales goal of a billion dollars.\"}\n{\"Description\": \"A footwear brand acquired by Crocs, contributing $232 million in revenue in its first full quarter, growing 96% from pro forma 2021 revenues, with adjusted gross margin of 47.1%.\"}\n{\"Description\": \"Casual footwear brand acquired by Crocs, Inc.; generated $269 million in Q3 2022 revenue, growing 87%, and is expected to exceed $1 billion in revenue in 2023.\"}\n{\"Description\": \"The HEYDUDE brand, with adjusted gross margins of 48.8%, contributed $79 million to adjusted operating income and $190 million of inventory. Its full year 2022 revenue guidance is $850–890 million on a reported basis and $940–980 million on a pro forma basis. Incurred approximately $7 million in integration costs in Q3 2022.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "d5ce20b4c8cc5ce47181b4402008eed21a6d30aa1f73054e82fddd37592bd6f8",
+  "request_tokens": 967,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798092620.8634782,
+  "status": "OK",
+  "started_at": 1798092620.8654802,
+  "http_status": 200,
+  "ended_at": 1798092625.4360578,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "HEYDUDE is a high-growth, casual footwear brand that was acquired by Crocs, Inc. on February 17, 2022, in a transaction funded through a combination of shares and debt. At the time of acquisition, Crocs outlined a plan to build HEYDUDE into a $1 billion brand by 2024, citing it as one of the hottest brands in the U.S. footwear market.\n\nFollowing the acquisition, HEYDUDE delivered strong financial performance throughout 2022. In its first partial quarter, it contributed $115 million in Q1 2022 revenue ($205 million on a pro forma basis, up 81%), along with $16 million to adjusted operating income, though it carried a lower gross margin than Crocs' core business. After this outstanding first quarter, full-year 2022 revenue guidance was raised to $750–800 million reported ($840–890 million pro forma).\n\nHEYDUDE's momentum continued in its first full quarter under Crocs ownership, generating $232 million in Q2 2022 revenue, up 96% from pro forma 2021 figures, with an adjusted gross margin of 47.1%. In Q3 2022, the brand generated $269 million in revenue, growing 87%, with adjusted gross margins improving to 48.8%. It contributed $79 million to adjusted operating income and held $190 million in inventory, while incurring approximately $7 million in integration costs during the quarter. Following this strong performance, full-year 2022 revenue guidance was raised again to $850–890 million on a reported basis and $940–980 million on a pro forma basis. Given its rapid growth trajectory, the brand was expected to exceed $1 billion in annual revenue as early as 2023, ahead of the original 2024 target.\n\nOverall, HEYDUDE has been characterized as a highly profitable, fast-growing asset within the Crocs portfolio, consistently outperforming initial revenue expectations and playing a significant role in Crocs' expansion strategy in the casual footwear market.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798092625,
+    "id": "20261224141021f7395d7671634dcf",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224141021f7395d7671634dcf",
+    "usage": {
+      "completion_tokens": 427,
+      "completion_tokens_details": {
+        "reasoning_tokens": 426
+      },
+      "prompt_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1279
+    }
+  }
+}

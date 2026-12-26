@@ -1,0 +1,65 @@
+{
+  "request_id": "a3f4b72165f00d369c8dd564dd33e2266db6c965f1de621779887c550dab307d",
+  "item": "ectqa:VICI:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: VICI\n\nDescription List:\n\n```\n{\"Description\": \"A triple-net gaming REIT that accounts for investments as finance leases, closed on its portion of the Eldorado/Caesars transaction, and reported quarterly financial results including G&A, AFFO, dividends, and balance sheet activities.\"}\n{\"Description\": \"A company reporting its capital raising, debt levels, liquidity, and financial results for the quarter.\"}\n{\"Description\": \"A real estate company focused on gaming and hospitality properties that reported quarterly financial results, pursued an investment-grade rating, and executed transactions including the MGP transaction and Venetian acquisition.\"}\n{\"Description\": \"A REIT that executed major equity offerings, repaid secured debt, and pursued an unsecured capital structure and investment-grade rating during 2021 and early 2022.\"}\n{\"Description\": \"VICI is a triple-net lease real estate company that doubled its GAAP revenue year over year, acquired MGP and the Venetian Resort, and reports strong margins around 90% excluding noncash items.\"}\n{\"Description\": \"A triple net lease REIT reporting strong margins in the high 90% range excluding non-cash items, and expecting 10% year over year FFO per share growth based on the midpoint of updated guidance.\"}\n{\"Description\": \"A REIT company reporting quarterly G&A of 14.4 million (1.6% of total revenues), increasing its quarterly cash dividend to $0.415 per share, and updating 2023 AFFO guidance to 2.17-2.18 billion or $2.14-$2.15 per diluted share.\"}\n{\"Description\": \"REIT that raised capital via forward equity and ATM sales, holds $17.1 billion of total debt, and delivered strong AFFO growth, positioning it as a leader across S&P 500 REITs.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "0d8210c8f79a2d61a85552b409d504fcfbefb3417e1af5dc01e997abbcac2b3a",
+  "request_tokens": 912,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798107654.1154976,
+  "status": "OK",
+  "started_at": 1798107654.1154976,
+  "http_status": 200,
+  "ended_at": 1798107659.0396266,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "VICI Properties Inc. (VICI) is a triple-net lease real estate investment trust (REIT) focused on gaming and hospitality properties. The company accounts for its investments as finance leases and has established itself as a significant player in the gaming real estate sector, positioning itself as a leader across S&P 500 REITs in terms of growth performance.\n\nVICI's growth has been driven by major acquisition transactions. The company closed its portion of the Eldorado/Caesars transaction, acquired the MGM Growth Properties (MGP) portfolio, and completed the acquisition of the Venetian Resort. These deals contributed to VICI doubling its GAAP revenue year over year. Alongside these acquisitions, the company executed major equity offerings, including forward equity sales and at-the-market (ATM) offerings, repaid secured debt, and transitioned toward an unsecured capital structure. During 2021 and early 2022, VICI actively pursued an investment-grade credit rating, which it achieved as part of its financial strategy.\n\nFinancially, VICI reports strong margins, generally cited in the high 90% range excluding non-cash items, with some reporting citing margins around 90% on the same basis. The company holds approximately $17.1 billion of total debt and regularly reports its liquidity position, capital raising activities, and balance sheet activities in its quarterly results. VICI has delivered strong AFFO growth, and based on the midpoint of updated guidance, expected approximately 10% year-over-year growth in FFO per share. The company updated its 2023 AFFO guidance to a range of $2.17-$2.18 billion, or $2.14-$2.15 per diluted share.\n\nRegarding shareholder returns and operations, VICI increased its quarterly cash dividend to $0.415 per share. The company also reported quarterly general and administrative (G&A) expenses of $14.4 million, representing approximately 1.6% of total revenues. Through its combination of transformative acquisitions, disciplined capital management, and consistent dividend growth, VICI has established itself as a prominent triple-net gaming REIT in the publicly traded real estate market.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798107659,
+    "id": "2026122418205474b4b37dec80430a",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122418205474b4b37dec80430a",
+    "usage": {
+      "completion_tokens": 438,
+      "completion_tokens_details": {
+        "reasoning_tokens": 437
+      },
+      "prompt_tokens": 795,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1233
+    }
+  }
+}

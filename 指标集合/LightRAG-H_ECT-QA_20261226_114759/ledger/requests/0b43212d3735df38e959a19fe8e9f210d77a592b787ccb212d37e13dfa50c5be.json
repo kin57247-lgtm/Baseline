@@ -1,0 +1,54 @@
+{
+  "item": "ectqa:local:base:59",
+  "stage": "keyword",
+  "request_id": "0b43212d3735df38e959a19fe8e9f210d77a592b787ccb212d37e13dfa50c5be",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "max_completion_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: During which quarter did Skechers U.S.A., Inc. experience the highest year-over-year percentage increase in direct-to-consumer sales from 2021 Q3 to 2022 Q2?\n\n---Output---\nOutput:"
+      }
+    ]
+  },
+  "fingerprint": "aae385c74c27b52addf97445d9a6c6e47e5f85321c788154313aaf289f8cdc66",
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "request_sha256": "cfbfffab7b9c092eaa26ff4137ad8b83922b85cf38b517aefa9fc436420f2c56",
+  "request_tokens": 795,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "queued_at": 1798216652.8791783,
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "OK",
+  "started_at": 1798216652.8791783,
+  "finish_reason": "stop",
+  "receipt": {
+    "id": "resp_ft_b98f0803a4c7415faea88fee5c8e1401",
+    "object": "chat.completion",
+    "created": 1798216661,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " {\"high_level_keywords\":[\"quarterly sales growth\",\"year-over-year percentage increase\",\"direct-to-consumer sales\"],\"low_level_keywords\":[\"Skechers U.S.A., Inc.\",\"2021 Q3\",\"2022 Q2\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 669,
+      "completion_tokens": 51,
+      "total_tokens": 720
+    },
+    "service_tier": "default"
+  },
+  "http_status": 200,
+  "ended_at": 1798216663.7705603
+}

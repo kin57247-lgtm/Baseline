@@ -1,0 +1,65 @@
+{
+  "request_id": "a33a0ae0c85177b54e6c9d6d6db41d3fbcac9d341c56e553140d60f11e7c5e22",
+  "item": "ectqa:BIDU US:2022:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Apollo Go\n\nDescription List:\n\n```\n{\"Description\": \"China's first fully autonomous ride-hailing service with no one in the driver seat, open to the public at Shougang Park with rides priced at RMB30 each and charging started in Cangzhou in March.\"}\n{\"Description\": \"Baidu's robotaxi ride-hailing service, available to the public in three cities, with permission to charge fees in Cangzhou and Beijing, and fully autonomous ride-hailing open to the public in Beijing.\"}\n{\"Description\": \"Baidu's robotaxi ride hailing service that expanded to Guangzhou as its fourth city of operation, provided 47,000 rides in Q2 (up 200% sequentially), with a user rating of 4.9 out of 5.0, and plans to expand to 30 cities within two to three years.\"}\n{\"Description\": \"Baidu's robotaxi service, the largest robotaxi service provider in the world by its own estimate, with 115,000 rides in Q3 2021.\"}\n{\"Description\": \"Baidu's robotaxi service whose rides doubled, helping accelerate the switch to electric vehicles in China.\"}\n{\"Description\": \"Baidu's autonomous ride-hailing service that provided 213,000 rides in Q4 2021 and is available in eight cities across China.\"}\n{\"Description\": \"Baidu's robotaxi service; first company to receive permits for driverless ride-hailing on open roads in China, providing 196K rides in Q1 2022 across ten cities.\"}\n{\"Description\": \"Baidu's autonomous ride-hailing service; provided 287,000 rides in Q2 2022, up nearly 500% year over year, reaching 1 million cumulative rides on July 20, operating in more than 10 cities.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "db4102697c52a618681c2f54151d90de03fdd5e079eef7d3b56ed42519f97f7b",
+  "request_tokens": 911,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798102196.6983867,
+  "status": "OK",
+  "started_at": 1798102196.6983867,
+  "http_status": 200,
+  "ended_at": 1798102201.0752041,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Apollo Go is Baidu's autonomous ride-hailing (robotaxi) service and, by the company's own estimate, the largest robotaxi service provider in the world. It is notable as China's first fully autonomous ride-hailing service open to the public with no one in the driver's seat, launching at Shougang Park in Beijing with rides priced at RMB 30 each. The service also began charging fares in Cangzhou in March, and it became the first company to receive permits for driverless ride-hailing on open roads in China.\n\nThe service expanded rapidly across China, starting with three cities before adding permission to charge fees in both Cangzhou and Beijing, and later expanding to Guangzhou as its fourth city of operation. It eventually grew to operate in eight cities across China, then ten cities, and ultimately more than ten cities nationwide. Apollo Go has stated plans to expand to 30 cities within two to three years, and the service is also credited with helping accelerate the switch to electric vehicles in China.\n\nRidership grew consistently and dramatically over time. Apollo Go provided 47,000 rides in Q2 2021, representing a 200% sequential increase, with a user rating of 4.9 out of 5.0. This was followed by 115,000 rides in Q3 2021, after which rides doubled, and then 213,000 rides in Q4 2021. Growth continued into 2022, with 196,000 rides in Q1 and 287,000 rides in Q2 2022, up nearly 500% year over year. On July 20, 2022, the service reached a milestone of 1 million cumulative rides.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798102201,
+    "id": "2026122416495716f29c5440b14f8c",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122416495716f29c5440b14f8c",
+    "usage": {
+      "completion_tokens": 355,
+      "completion_tokens_details": {
+        "reasoning_tokens": 354
+      },
+      "prompt_tokens": 796,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1151
+    }
+  }
+}

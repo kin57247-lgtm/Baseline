@@ -1,0 +1,65 @@
+{
+  "request_id": "38d3e2fa3e58761383a50a9c74eb154c6655d72e7c79ff4b0bb3dbbfb0a0fbd7",
+  "item": "ectqa:EOG:2023:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Eagle Ford\n\nDescription List:\n\n```\n{\"Description\": \"A basin where EOG leased exploration acreage in a prior downturn to jump-start its transition to oil, and where the company has well-developed assets.\"}\n{\"Description\": \"Geological formation targeted in Dorado development following the Austin Chalk, with lower drilling and completion costs and lower cost wellbore design.\"}\n{\"Description\": \"An EOG operating play where the super zipper completion technique was piloted and perfected; also exploration acreage acquired at bottom-of-cycle prices.\"}\n{\"Description\": \"An oil play where EOG's drilling times have decreased 28% over the last 5 years, with the average well now drilled in less than 5 days; also one of the formations underlying the Dorado gas play.\"}\n{\"Description\": \"A formation in the Dorado play with dramatically improved well results, now planned for codevelopment with the Austin Chalk.\"}\n{\"Description\": \"An EOG asset with over a decade of high-return drilling that continues to deliver top-tier results, with drilling teams improving footage drilled per day by 11%.\"}\n{\"Description\": \"A core EOG play that increased completed lateral feet per day by 14% and sand pumping per fleet by 27%, described as a highly efficient, high-margin play.\"}\n{\"Description\": \"A core foundational EOG asset under development for more than a decade with over 3,700 producing wells; delivered the highest rate of return in the play's history and set a record well reaching nearly 26,500 feet measured depth.\"}\n{\"Description\": \"A core oil and gas play where EOG operates, with highest rate of return in the play's history last year, over a decade of drilling inventory, and declining finding and development costs due to existing infrastructure.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "513ab58e73a86a3bb0ef516a6e76409b7a015631d3f2f6149571e2346e71910d",
+  "request_tokens": 901,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798096110.3589015,
+  "status": "OK",
+  "started_at": 1798096110.3673346,
+  "http_status": 200,
+  "ended_at": 1798096115.0210218,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Eagle Ford is a core oil and gas play and one of EOG Resources' foundational assets, where the company operates and has been developing wells for more than a decade. The play contains over 3,700 producing wells and more than a decade of drilling inventory, and it has delivered top-tier, high-return results throughout its development, including the highest rate of return in the play's history, achieved in the most recent year. EOG has also set a record in the Eagle Ford with a well reaching nearly 26,500 feet measured depth.\n\nEagle Ford has played an important strategic role in EOG's history. During a prior downturn, EOG leased exploration acreage in the basin at bottom-of-cycle prices to jump-start its transition to oil, and the company now maintains well-developed assets in the region. The Eagle Ford is described as a highly efficient, high-margin play, aided by declining finding and development costs due to existing infrastructure.\n\nOperational efficiency in the Eagle Ford has improved substantially. Over the last five years, EOG's drilling times in the play have decreased by 28%, with the average well now drilled in less than five days. Drilling teams have improved footage drilled per day by 11%, completed lateral feet per day have increased by 14%, and sand pumping per fleet has increased by 27%. The Eagle Ford is also where EOG piloted and perfected its super zipper completion technique.\n\nGeologically, the Eagle Ford formation underlies the Dorado gas play and is one of the key formations in that development. In the Dorado play, the Eagle Ford has shown dramatically improved well results, with lower drilling and completion costs and a lower-cost wellbore design. Following development of the Austin Chalk, the Eagle Ford is now planned for codevelopment with the Austin Chalk in the Dorado play.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798096115,
+    "id": "20261224150830b087dfa623654e48",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224150830b087dfa623654e48",
+    "usage": {
+      "completion_tokens": 374,
+      "completion_tokens_details": {
+        "reasoning_tokens": 373
+      },
+      "prompt_tokens": 782,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1156
+    }
+  }
+}

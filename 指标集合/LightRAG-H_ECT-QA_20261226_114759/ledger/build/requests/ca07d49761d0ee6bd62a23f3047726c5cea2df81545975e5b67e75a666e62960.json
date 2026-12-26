@@ -1,0 +1,65 @@
+{
+  "request_id": "ca07d49761d0ee6bd62a23f3047726c5cea2df81545975e5b67e75a666e62960",
+  "item": "ectqa:CROX:2022:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Crocs\n\nDescription List:\n\n```\n{\"Description\": \"Footwear company reporting first quarter 2020 financial results, with revenues of $281.2 million, strong e-commerce growth, and a strong balance sheet amid COVID-19 disruption.\"}\n{\"Description\": \"A footwear company that held its second-quarter 2020 earnings conference call, reporting strong performance despite the COVID-19 pandemic, with declines in revenue but growth in e-commerce and profitability.\"}\n{\"Description\": \"Footwear company reporting strong Q2 2020 results despite COVID-19 disruption, with iconic products at moderate price points, global distribution, and record e-commerce growth.\"}\n{\"Description\": \"Company whose brand is described as never being stronger, with iconic products, great storytelling, and global distribution, showing great business momentum.\"}\n{\"Description\": \"A footwear company that delivered record fourth-quarter and full-year 2020 revenue growth, profitability, and cash flow, restarted its share repurchase program, and expects acceleration in 2021.\"}\n{\"Description\": \"A company reporting strong liquidity, a $436.6 million cash position, $686 million in borrowings, and $500 million of additional revolver capacity; conducted $1 billion of share repurchases in 2021 and raised its 2021 revenue and margin guidance.\"}\n{\"Description\": \"Footwear company that held its fourth quarter 2021 earnings call, reported $2.3 billion in sales and 30% adjusted operating margins for 2021, and announced the acquisition of HEYDUDE.\"}\n{\"Description\": \"A footwear company whose Crocs brand achieved 54.9% adjusted gross margin in Q1 2022 and expects full year 2022 revenue growth of over 20%, growing in all regions and channels despite pausing Russia operations.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "b750e5924d9cc91eaa64e791c195c68a3fbf1e0f3b4ba5aa8eafbd452635a424",
+  "request_tokens": 904,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798092536.1333435,
+  "status": "OK",
+  "started_at": 1798092536.1333435,
+  "http_status": 200,
+  "ended_at": 1798092539.5740085,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Crocs is an American footwear company known for its iconic products at moderate price points, supported by strong storytelling and global distribution across all regions and channels.\n\nDuring 2020, despite significant disruption from the COVID-19 pandemic, Crocs demonstrated resilient performance. In the first quarter of 2020, the company reported revenues of $281.2 million, alongside strong e-commerce growth and a strong balance sheet. In the second quarter of 2020, while revenues declined, Crocs reported strong overall performance driven by growth in e-commerce and profitability, with record e-commerce expansion. Management emphasized that the brand had never been stronger and highlighted the company's business momentum. The company then delivered record fourth-quarter and full-year 2020 revenue growth, profitability, and cash flow, restarted its share repurchase program, and expected accelerating growth in 2021.\n\nIn 2021, Crocs reported strong liquidity, including a $436.6 million cash position, $686 million in borrowings, and $500 million of additional revolving credit capacity. The company conducted $1 billion of share repurchases during 2021 and raised its revenue and margin guidance for that year. For the full year 2021, Crocs reported $2.3 billion in sales and adjusted operating margins of 30%. The company also announced the acquisition of HEYDUDE, expanding its brand portfolio.\n\nIn the first quarter of 2022, the Crocs brand achieved a 54.9% adjusted gross margin, and the company expected full-year 2022 revenue growth of over 20%, with growth across all regions and channels. However, Crocs paused its operations in Russia during this period.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798092539,
+    "id": "20261224140856305505f7a9234b9f",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224140856305505f7a9234b9f",
+    "usage": {
+      "completion_tokens": 343,
+      "completion_tokens_details": {
+        "reasoning_tokens": 342
+      },
+      "prompt_tokens": 783,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1126
+    }
+  }
+}

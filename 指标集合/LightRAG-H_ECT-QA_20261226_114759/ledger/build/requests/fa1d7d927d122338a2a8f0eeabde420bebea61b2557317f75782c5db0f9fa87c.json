@@ -1,0 +1,65 @@
+{
+  "request_id": "fa1d7d927d122338a2a8f0eeabde420bebea61b2557317f75782c5db0f9fa87c",
+  "item": "ectqa:HD US:2023:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Diluted Earnings Per Share\n\nDescription List:\n\n```\n{\"Description\": \"Crocs Q2 diluted EPS rose 50.9% to $0.83, and non-GAAP adjusted diluted EPS increased 71.2% to $1.01.\"}\n{\"Description\": \"$4.02 for the second quarter, an increase of 26.8% compared to the second quarter of 2019.\"}\n{\"Description\": \"Third-quarter diluted EPS of $3.18.\"}\n{\"Description\": \"Diluted earnings per share for the first quarter were $3.86, an increase of 85.6% compared to the first quarter of 2020.\"}\n{\"Description\": \"$4.53 for the second quarter, an increase of 12.7% compared to the second quarter of 2020.\"}\n{\"Description\": \"First quarter diluted earnings per share of $4.09, a 6% increase compared to the first quarter of 2021.\"}\n{\"Description\": \"First quarter diluted earnings per share of $3.82, a decrease of 6.6% compared to the first quarter of 2022.\"}\n{\"Description\": \"$4.65 in the second quarter, compared to $5.05 in the second quarter of the prior year.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "2b14b30aad93a68216fd2eb9c782eba49dce0d1ec1080bdfa71260a611f69724",
+  "request_tokens": 800,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798093381.8464866,
+  "status": "OK",
+  "started_at": 1798093381.8464866,
+  "http_status": 200,
+  "ended_at": 1798093387.583499,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Diluted Earnings Per Share (Diluted EPS) is a financial metric that measures a company's earnings attributable to each share of common stock outstanding, calculated by dividing net income by the total number of diluted shares outstanding (including convertible securities, options, and warrants). In the available descriptions, Diluted EPS appears primarily as a reported quarterly figure used to assess company performance across different periods.\n\nThe reported figures show notable variation across quarters and companies. For the first quarter, values included $3.86 (an 85.6% increase compared to the first quarter of 2020), $4.09 (a 6% increase compared to the first quarter of 2021), and $3.82 (a 6.6% decrease compared to the first quarter of 2022). Second-quarter figures included $4.02 (a 26.8% increase over the second quarter of 2019), $4.53 (a 12.7% increase over the second quarter of 2020), and $4.65 (down from $5.05 in the prior-year second quarter). Third-quarter diluted EPS was reported at $3.18. These figures appear to belong to multiple distinct reporting companies sharing the metric name, and the year-over-year comparisons suggest a chronological progression: Q1 EPS of $3.86 in 2020, $4.02 in Q2 2019/2020, rising to $4.53 in Q2 2021, $4.09 in Q1 2021, then $4.09→$3.82 for Q1 2022→2023, and $5.05→$4.65 in Q2 2022→2023, reflecting both growth and subsequent declines.\n\nOne specific company example is Crocs, whose second-quarter diluted EPS rose 50.9% to $0.83, while its non-GAAP adjusted diluted EPS increased 71.2% to $1.01, demonstrating how companies also report adjusted (non-GAAP) diluted EPS to reflect performance excluding certain items.\n\nOverall, Diluted EPS serves as a key indicator of profitability on a per-share basis, with year-over-year comparisons commonly used to highlight growth or decline, and with both GAAP and adjusted (non-GAAP) versions frequently reported side by side.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798093388,
+    "id": "20261224142302da418d9a650c4196",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224142302da418d9a650c4196",
+    "usage": {
+      "completion_tokens": 480,
+      "completion_tokens_details": {
+        "reasoning_tokens": 479
+      },
+      "prompt_tokens": 679,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1159
+    }
+  }
+}

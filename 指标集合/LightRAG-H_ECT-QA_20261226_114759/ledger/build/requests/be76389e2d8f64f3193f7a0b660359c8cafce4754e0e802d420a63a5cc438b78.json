@@ -1,0 +1,65 @@
+{
+  "request_id": "be76389e2d8f64f3193f7a0b660359c8cafce4754e0e802d420a63a5cc438b78",
+  "item": "ectqa:BIDU US:2023:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (Baidu, Baidu App)\n\nDescription List:\n\n```\n{\"Description\": \"Baidu App is the flagship mobile application of Baidu, the Chinese technology company, and serves as a central component of Baidu's mobile ecosystem. It is an open in-app search application that supports a large and growing user base. More than two-thirds of its users log in daily, and in-app search queries have grown at a rate exceeding 20% year-over-year.\\n\\nThe application has demonstrated substantial user growth over time. It reached 222 million daily active users (DAUs) in March, representing a 28% year-over-year increase. In terms of monthly active users (MAUs), Baidu App reached 544 million in September 2020, a figure also reported for December 2020. Growth continued into 2021, with the app reaching 558 million MAUs in March 2021 and 580 million MAUs in June, a 9% year-on-year increase.\\n\\nBaidu App has been an important driver of Baidu's business, with its over 30% year-over-year user growth contributing to the company's online marketing revenue. In addition, Baidu has used the app as a distribution channel for live streaming content, delivering content from YY broadcasters to hundreds of millions of Baidu users, further expanding the app's role within the broader Baidu mobile ecosystem.\"}\n{\"Description\": \"Baidu App is Baidu's mobile application reaching over 600 million monthly users with 79% daily logged-in users.\"}\n{\"Description\": \"Baidu App is Baidu's flagship mobile app with 607 million MAU and RMB19.5 billion revenue.\"}\n{\"Description\": \"Baidu App is Baidu's mobile application that reached 622 million MAU in December 2021 with 14% year-over-year growth.\"}\n{\"Description\": \"Baidu App is the core of Baidu's mobile ecosystem, with 632 million MAUs and growing user engagement in search, feed, and services.\"}\n{\"Description\": \"Baidu App attracted users seeking COVID-19 information, positively contributing to Baidu's user and traffic growth.\"}\n{\"Description\": \"Baidu App is Baidu's mobile application with MAU growth of 4.2% year over year in December 2022.\"}\n{\"Description\": \"Baidu App is Baidu's mobile application whose enhanced user experience drove good user metrics and increased online marketing revenue.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "c37d6209806ab082fc478db9f1212ff61256e46279890ee88226995b6f6edfc9",
+  "request_tokens": 1044,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798102350.5999477,
+  "status": "OK",
+  "started_at": 1798102350.601958,
+  "http_status": 200,
+  "ended_at": 1798102354.2815742,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Baidu App is the flagship mobile application of Baidu, the Chinese technology company, and serves as the core and central component of Baidu's mobile ecosystem. It is an open in-app search application supporting a large and growing user base, with engagement spanning search, feed, and services.\n\nThe app has demonstrated substantial user growth over time. It reached 222 million daily active users (DAUs) in March, a 28% year-over-year increase, with more than two-thirds (79% in one report) of users logging in daily and in-app search queries growing over 20% year-over-year. Monthly active users (MAUs) grew steadily: 544 million in September 2020 and December 2020, 558 million in March 2021, 580 million in June 2021 (a 9% year-on-year increase), 607 million (with a reported RMB19.5 billion in revenue), 622 million in December 2021 (14% year-over-year growth), and 632 million thereafter. Later, MAU growth of 4.2% year over year was reported for December 2022, and figures of over 600 million monthly users were cited generally. Growth was partly driven by users seeking COVID-19 information, which positively contributed to Baidu's user and traffic growth.\n\nBaidu App has been an important driver of Baidu's business, with user growth of over 30% year-over-year at one point contributing to the company's online marketing revenue. Its enhanced user experience drove strong user metrics and increased online marketing revenue. Additionally, Baidu used the app as a distribution channel for live streaming content, delivering content from YY broadcasters to hundreds of millions of users, further expanding its role within the broader Baidu mobile ecosystem.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798102354,
+    "id": "202612241652312ac87611691244be",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241652312ac87611691244be",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 369
+      },
+      "prompt_tokens": 924,
+      "prompt_tokens_details": {
+        "cached_tokens": 384
+      },
+      "total_tokens": 1294
+    }
+  }
+}

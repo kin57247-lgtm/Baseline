@@ -1,0 +1,65 @@
+{
+  "request_id": "d1bdf1c17d6e06ef79e1ae62546e728c2650d9979bb508460609585653f1b4e7",
+  "item": "ectqa:SKX:2023:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: India\n\nDescription List:\n\n```\n{\"Description\": \"India is a significant Asian market for footwear brands, particularly for the Crocs Brand and Skechers. As one of Crocs' six Tier 1 markets and a key focus market in Asia, India has played an important role in the company's international performance.\\n\\nIn Q2 2020, Crocs revenue in India declined due to severe disruptions caused by COVID-19 lockdowns, which also led to declines in distributor wholesale revenue. However, the market was expected to return to growth in 2021, and it subsequently recovered strongly. India continued to outperform and grew nicely during the quarter and the year, with strong double-digit growth during both periods. Notably, India led Crocs Brand growth in Asia, with distributor revenues more than doubling year over year. In 2022, India proved to be an important sandal market for the Crocs Brand, growing 91% in constant currency.\\n\\nIndia is also a market with strong Skechers sales growth, where Skechers opened its largest store, underscoring its significance as a growing footwear market in Asia.\"}\n{\"Description\": \"Market showing strong growth for Skechers with 9 net new third-party stores opened, subsidiary sales improvements, and selected as location for a new distribution center.\"}\n{\"Description\": \"One of Skechers' largest markets with strong subsidiary growth, where Skechers purchased a corporate headquarters in January 2022 and planned a new distribution center for 2023.\"}\n{\"Description\": \"A market heavily impacted by the pandemic that showed strong recovery in Skechers' subsidiary sales.\"}\n{\"Description\": \"An APAC market that showed notable sales strength for Skechers during the quarter.\"}\n{\"Description\": \"One of Skechers' fastest-growing markets in APAC with particular strength observed; a key market for incremental distribution capacity investment.\"}\n{\"Description\": \"A leading APAC market driving sales growth and a key market for planned incremental distribution capacity.\"}\n{\"Description\": \"Market where Skechers grew 27% in Q2 2023 and where a new distribution center is expected to begin shipping before year-end.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "de6d72cececaa426aed4e816b1e74a555c49c2ba9769b18fe82e76b269bb84b3",
+  "request_tokens": 976,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798094831.1220064,
+  "status": "OK",
+  "started_at": 1798094831.1220064,
+  "http_status": 200,
+  "ended_at": 1798094834.5665698,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "India is a significant Asian footwear market, playing an important role for both the Crocs Brand and Skechers.\n\nFor Crocs, India is one of the company's six Tier 1 markets and a key focus market in Asia. In Q2 2020, Crocs revenue in India declined due to severe disruptions caused by COVID-19 lockdowns, which also led to declines in distributor wholesale revenue, but the market was expected to return to growth in 2021 and subsequently recovered strongly. India continued to outperform, delivering strong double-digit growth during both the quarter and the year, and led Crocs Brand growth in Asia, with distributor revenues more than doubling year over year. In 2022, India proved to be an important sandal market for the Crocs Brand, growing 91% in constant currency.\n\nFor Skechers, India is one of its largest and fastest-growing markets in the APAC region, demonstrating notable sales strength and strong subsidiary growth. The market was heavily impacted by the pandemic but showed a strong recovery in Skechers' subsidiary sales. Skechers opened its largest store in India, underscoring its significance as a growing footwear market in Asia, and opened 9 net new third-party stores alongside improvements in subsidiary sales. In Q2 2023, Skechers grew 27% in India. Reflecting its importance, Skechers purchased a corporate headquarters in India in January 2022 and selected the country as the location for a new distribution center planned for 2023, expected to begin shipping before year-end, making India a key market for incremental distribution capacity investment.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798094834,
+    "id": "20261224144711cc71eda38cf742e4",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224144711cc71eda38cf742e4",
+    "usage": {
+      "completion_tokens": 324,
+      "completion_tokens_details": {
+        "reasoning_tokens": 323
+      },
+      "prompt_tokens": 852,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1176
+    }
+  }
+}

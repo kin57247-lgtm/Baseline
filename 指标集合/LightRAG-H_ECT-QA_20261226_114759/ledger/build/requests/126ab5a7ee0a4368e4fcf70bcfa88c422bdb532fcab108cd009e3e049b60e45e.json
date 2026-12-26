@@ -1,0 +1,65 @@
+{
+  "request_id": "126ab5a7ee0a4368e4fcf70bcfa88c422bdb532fcab108cd009e3e049b60e45e",
+  "item": "ectqa:OKE:2022:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (ONEOK, Rocky Mountain Region)\n\nDescription List:\n\n```\n{\"Description\": \"Rocky Mountain region NGL raw feed throughput on ONEOK's pipelines reached 240,000 barrels per day in March before the commodity collapse.\"}\n{\"Description\": \"ONEOK's Rocky Mountain region business is its highest margin, with NGL volumes averaging approximately 245,000 barrels per day in October.\"}\n{\"Description\": \"ONEOK's processing volumes in the Rocky Mountain region exceeded 1.2 billion cubic feet per day in October 2020.\"}\n{\"Description\": \"ONEOK's Rocky Mountain region processed volumes increased 16% quarter over quarter in Q4 2020 as curtailed volumes returned.\"}\n{\"Description\": \"ONEOK's Rocky Mountain region NGL raw feed throughput rose to approximately 330,000 barrels per day, with 84 wells connected in the second quarter.\"}\n{\"Description\": \"ONEOK operates NGL and natural gas gathering and processing assets in the Rocky Mountain region.\"}\n{\"Description\": \"ONEOK achieved record natural gas and NGL volumes on its Rocky Mountain region assets in 2021.\"}\n{\"Description\": \"ONEOK operates natural gas gathering and processing and NGL assets in the Rocky Mountain region.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "17be4590ce256e86704e7b5beb11b679abcd45e07fd1fee6d788442b21dcecfd",
+  "request_tokens": 790,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097523.99194,
+  "status": "OK",
+  "started_at": 1798097523.99194,
+  "http_status": 200,
+  "ended_at": 1798097526.787743,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The relation (ONEOK, Rocky Mountain Region) describes ONEOK's operations in the Rocky Mountain region, where the company operates natural gas gathering and processing assets as well as NGL (natural gas liquids) assets.\n\nThis region represents ONEOK's highest-margin business. The company's Rocky Mountain region operations have shown significant growth and volume records across multiple periods. Prior to a commodity collapse, the region's NGL raw feed throughput on ONEOK's pipelines reached 240,000 barrels per day in March, and NGL volumes later averaged approximately 245,000 barrels per day in October. Processing volumes in the region exceeded 1.2 billion cubic feet per day in October 2020, and in the fourth quarter of 2020, processed volumes increased 16% quarter over quarter as curtailed volumes returned to service. Subsequently, NGL raw feed throughput rose to approximately 330,000 barrels per day, with 84 wells connected in the second quarter. In 2021, ONEOK achieved record natural gas and NGL volumes on its Rocky Mountain region assets, reflecting the continued strength and expansion of its operations in this region.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097527,
+    "id": "2026122415320498a2861643fb490c",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122415320498a2861643fb490c",
+    "usage": {
+      "completion_tokens": 233,
+      "completion_tokens_details": {
+        "reasoning_tokens": 232
+      },
+      "prompt_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 900
+    }
+  }
+}

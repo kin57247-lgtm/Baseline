@@ -1,0 +1,65 @@
+{
+  "request_id": "5f82ce0571bb23243dcc2d4d1384b66382f7f33389828c1bd3a3a70d48941501",
+  "item": "ectqa:OKE:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (ONEOK, Permian Basin)\n\nDescription List:\n\n```\n{\"Description\": \"ONEOK connected two new third-party processing plants and completed the West Texas LPG pipeline expansion to support growth in the Permian Basin.\"}\n{\"Description\": \"ONEOK's Federal-land NGL volume is primarily in the Permian Basin, and the region experienced supply reductions from well freeze-offs.\"}\n{\"Description\": \"ONEOK's Permian Basin NGL volumes increased 16% quarter over quarter, with near full ethane recovery expected in the second half of 2021.\"}\n{\"Description\": \"ONEOK connected additional third-party plants in the Permian Basin during the quarter.\"}\n{\"Description\": \"ONEOK operates NGL pipeline assets in the Permian Basin, where volumes increased 10% year over year.\"}\n{\"Description\": \"ONEOK's Permian Basin NGL volumes were unchanged, with a recent third-party plant connection expected to increase volumes into 2023.\"}\n{\"Description\": \"ONEOK's Permian Basin NGL volumes rose 17% year over year, and ONEOK is considering incremental expansions of its West Texas NGL system there.\"}\n{\"Description\": \"ONEOK's Permian Basin NGL volumes increased 19% year over year, with high ethane recovery assumed to continue in 2024.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "5c6a5308619041aeb275ea5c149db39fe7433b1be50aa716edb73cfd99e3e7c5",
+  "request_tokens": 807,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097776.4577968,
+  "status": "OK",
+  "started_at": 1798097776.4598014,
+  "http_status": 200,
+  "ended_at": 1798097780.4269297,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The relation between ONEOK and the Permian Basin encompasses the company's natural gas liquids (NGL) operations and infrastructure in that region. ONEOK operates NGL pipeline assets in the Permian Basin, which constitute a key part of its midstream business and represent the primary source of its Federal-land NGL volumes.\n\nONEOK has pursued several growth initiatives in the basin, including connecting multiple new third-party processing plants to its system across different quarters, as well as completing the West Texas LPG pipeline expansion to support regional growth. The company is also considering incremental expansions of its West Texas NGL system in the Permian Basin.\n\nThe basin's NGL volumes have shown generally strong but varying growth across reporting periods. ONEOK's Permian Basin NGL volumes increased 10% year over year in one period, followed by a 17% year-over-year rise in another, and a 19% year-over-year increase in a subsequent period. On a quarterly basis, volumes increased 16% quarter over quarter during one period, with near-full ethane recovery expected in the second half of 2021. High ethane recovery was assumed to continue into 2024. However, there was also a period in which Permian Basin NGL volumes remained unchanged, though a recent third-party plant connection was expected to increase volumes into 2023.\n\nThe region has also faced operational challenges, including supply reductions caused by well freeze-offs, particularly affecting production on Federal lands in the basin.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097780,
+    "id": "202612241536164db4d473812c4f15",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241536164db4d473812c4f15",
+    "usage": {
+      "completion_tokens": 301,
+      "completion_tokens_details": {
+        "reasoning_tokens": 300
+      },
+      "prompt_tokens": 685,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 986
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "item": "ectqa:local:base:443",
+  "stage": "keyword",
+  "request_id": "730a48b40976d752e64637bc033b17216f404beb345f20787a61ba41f0f5d20e",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "max_completion_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: How much the net investment income will be reduced for Prudential Financial, Inc. in each quarter before 2020-Q4?\n\n---Output---\nOutput:"
+      }
+    ]
+  },
+  "fingerprint": "0f3034ae0ad31a9b04ad2caf391bdc4c002712fd35a314bd0f5eef875fda9c20",
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "request_sha256": "6b537671f0cbdb6d38a728e8c62e3b0688c17c7e85513862cc8295da212b3b60",
+  "request_tokens": 782,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "queued_at": 1798224599.31719,
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "OK",
+  "started_at": 1798224599.3222198,
+  "finish_reason": "stop",
+  "receipt": {
+    "id": "resp_ft_78d774e99d9b4695954cba912c5c435f",
+    "object": "chat.completion",
+    "created": 1798224605,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " {\"high_level_keywords\":[\"net investment income reduction\",\"quarterly financial analysis\",\"historical financial performance\"],\"low_level_keywords\":[\"Prudential Financial, Inc.\",\"net investment income\",\"2020-Q4\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 656,
+      "completion_tokens": 46,
+      "total_tokens": 702
+    },
+    "service_tier": "default"
+  },
+  "http_status": 200,
+  "ended_at": 1798224606.9916515
+}

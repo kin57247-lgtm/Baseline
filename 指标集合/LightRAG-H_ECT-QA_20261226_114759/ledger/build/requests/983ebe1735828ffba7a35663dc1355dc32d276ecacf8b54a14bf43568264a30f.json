@@ -1,0 +1,65 @@
+{
+  "request_id": "983ebe1735828ffba7a35663dc1355dc32d276ecacf8b54a14bf43568264a30f",
+  "item": "ectqa:EPAM US:2022:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: EPAM\n\nDescription List:\n\n```\n{\"Description\": \"EPAM Systems, Inc. (EPAM) is a global digital engineering, IT services, and technology consulting company that provides engineering, design, and consulting services to clients across multiple industry verticals and regions worldwide. The company's workforce consists largely of engineers, designers, and consultants, and it has demonstrated significant growth over recent years. Its headcount grew from more than 37,300 employees in Q1 2020, to over 38,000 by Q3 fiscal 2020, over 41,100 employees (including approximately 36,700 engineers, designers and consultants) by Q4 2020, and over 52,650 employees by Q3 2021, with further headcount growth reported in 2021 and 2022.\\n\\nEPAM has consistently reported strong financial results across successive quarters. In Q3 fiscal 2020, it reported strong results with approximately $1.5 billion in cash and available borrowing capacity, along with guidance for strong Q4 sequential revenue growth. In Q4 and fiscal 2020, it reported its results and resumed full-year guidance for fiscal 2021 after a period of uncertainty. In Q1 2021, the company reported strong results marked by elevated demand across its portfolio, and announced plans to expand its capabilities and geographies throughout 2021, with a stated goal of becoming larger and increasingly global. Its Q3 2021 results were strong enough that the company raised its 2021 business outlook. For Q4 and full-year 2021, EPAM reported strong results including revenue growth of 41.3%, alongside headcount growth, acquisitions, and ESG (environmental, social, and governance) initiatives. The company also continued reporting financial results for Q4 and full-year 2022.\\n\\nThe company's operational metrics, guidance, and employee matters have frequently been discussed in its earnings calls, and management has taken steps to improve responsiveness to its rapidly changing business environment.\\n\\nIn 2022, in response to geopolitical events, EPAM exited the Russian market and supported its Ukrainian employees through humanitarian efforts. Through its expansion initiatives, acquisitions, and financial performance, EPAM has positioned itself as a growing, increasingly global provider of digital engineering and IT services.\"}\n{\"Description\": \"A technology services company reporting Q4 2023 and full-year 2023 financial results, including revenues of $4.69 billion, and providing 2024 guidance.\"}\n{\"Description\": \"EPAM is the company reporting first-quarter results, operational metrics, humanitarian support, and second-quarter guidance.\"}\n{\"Description\": \"A global digital engineering and IT services company serving customers from more than 50 countries, adapting operations through the war in Ukraine, exiting Russia, and diversifying its delivery platform across Central and Eastern Europe, India, Western and Central Asia, and Latin America.\"}\n{\"Description\": \"The company reporting quarterly financial results, workforce metrics, business outlook, and humanitarian expenditures related to Ukrainian employees and their families.\"}\n{\"Description\": \"A global IT services company whose third-quarter 2023 results were the subject of the earnings call. It offers transformation services including platform engineering, data analytics, AI/ML, cloud, and generative AI capabilities.\"}\n{\"Description\": \"The company reporting financial results, operational metrics, and business outlook.\"}\n{\"Description\": \"EPAM is the company reporting quarterly financial performance, operational metrics, and fourth-quarter guidance.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "cb094d6fcc6b37a14ca16f29b56d309681b4a651792353fd25419dcc0ad3a5d3",
+  "request_tokens": 1252,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798213198.9500847,
+  "status": "OK",
+  "started_at": 1798213198.953549,
+  "http_status": 200,
+  "ended_at": 1798213203.8594222,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "EPAM Systems, Inc. (EPAM) is a global digital engineering, IT services, and technology consulting company that provides engineering, design, and consulting services to clients across multiple industry verticals and regions worldwide, serving customers from more than 50 countries. Its workforce consists largely of engineers, designers, and consultants, and the company has demonstrated significant growth in recent years.\n\nEPAM's headcount grew steadily over time: from more than 37,300 employees in Q1 2020, to over 38,000 by Q3 fiscal 2020, over 41,100 employees (including approximately 36,700 engineers, designers, and consultants) by Q4 2020, and over 52,650 employees by Q3 2021, with further headcount growth reported in 2021 and 2022. The company has consistently reported strong financial results across successive quarters. In Q3 fiscal 2020, it reported approximately $1.5 billion in cash and available borrowing capacity, along with guidance for strong Q4 sequential revenue growth. In Q4 and fiscal 2020, it reported results and resumed full-year guidance for fiscal 2021 after a period of uncertainty. In Q1 2021, elevated demand across its portfolio drove strong results, and the company announced plans to expand its capabilities and geographies throughout 2021, with a stated goal of becoming larger and increasingly global. Its strong Q3 2021 results led it to raise its 2021 business outlook. For Q4 and full-year 2021, EPAM reported revenue growth of 41.3%, alongside headcount growth, acquisitions, and ESG (environmental, social, and governance) initiatives. The company continued reporting quarterly financial results, operational metrics, and business outlooks through 2022 and 2023, including Q4 and full-year 2022 results, Q3 2023 results discussed in its earnings call, and Q4 and full-year 2023 results showing revenues of $4.69 billion, along with 2024 guidance. It has also reported first-quarter results with second-quarter guidance and provided fourth-quarter guidance in its earnings communications.\n\nIn 2022, in response to geopolitical events, EPAM exited the Russian market and adapted its operations through the war in Ukraine, supporting its Ukrainian employees and their families through humanitarian efforts and related expenditures. The company has diversified its delivery platform across Central and Eastern Europe, India, Western and Central Asia, and Latin America.\n\nEPAM's service offerings include transformation services such as platform engineering, data analytics, AI/ML, cloud, and generative AI capabilities. Through its expansion initiatives, acquisitions, humanitarian support, and consistent financial performance, EPAM has positioned itself as a growing, increasingly global provider of digital engineering and IT services, with management taking steps to improve responsiveness to its rapidly changing business environment.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798213201,
+    "id": "202612252339572461bc8012544462",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612252339572461bc8012544462",
+    "usage": {
+      "completion_tokens": 586,
+      "completion_tokens_details": {
+        "reasoning_tokens": 585
+      },
+      "prompt_tokens": 1126,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1712
+    }
+  }
+}

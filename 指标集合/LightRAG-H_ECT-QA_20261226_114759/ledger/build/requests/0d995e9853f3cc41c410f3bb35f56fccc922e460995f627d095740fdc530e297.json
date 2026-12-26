@@ -1,0 +1,65 @@
+{
+  "request_id": "0d995e9853f3cc41c410f3bb35f56fccc922e460995f627d095740fdc530e297",
+  "item": "ectqa:IRM:2021:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Project Summit\n\nDescription List:\n\n```\n{\"Description\": \"Project Summit is a restructuring and transformation program at Iron Mountain, first announced in October 2019. The initiative was designed to reconfigure the company's cost structure and realign the organization to be more nimble and customer-centric, with goals including improved customer intelligence, IT standardization and simplification of IT systems, automation, and an improved user experience.\\n\\nThe program got off to a strong start, with project teams up and running as of Q1 2020. In 2020, Project Summit was expected to deliver approximately $150 million of adjusted EBITDA benefits (with reported figures citing $165 million in delivered benefits that year), alongside approximately $240 million of restructuring charges. The program was expanded in response to COVID-19, and it was projected to deliver approximately $150 million in additional benefits in 2021, bringing total annual benefits to $375 million of adjusted EBITDA exiting 2021 as permanent structural cost savings. Total implementation costs for the program were estimated at approximately $450 million.\\n\\nProject Summit contributed to Iron Mountain's broader cost actions, working alongside revenue management and other cost measures to support margins. These efforts helped the company's full year adjusted EBITDA margin stay flat to slightly up compared to the prior year, while delivering ongoing margin expansion and cost reduction benefits.\"}\n{\"Description\": \"Iron Mountain's transformation program; targeted sustained annual cost savings were increased from $200 million to $375 million, with over $200 million achieved on an annual run rate by end of 2020, including a cultural shift toward revenue growth.\"}\n{\"Description\": \"A transformation program that generated $165 million of adjusted EBITDA benefits in 2020 versus initial estimates of $80 million, delivering an exit rate of annual savings of over $200 million, with total expected benefits of $375 million.\"}\n{\"Description\": \"A savings initiative whose benefits are included in the EBITDA expectations.\"}\n{\"Description\": \"Iron Mountain's transformation program on track to deliver $375 million of annual run rate adjusted EBITDA benefits exiting 2021 through margin improvement.\"}\n{\"Description\": \"A company transformation program that delivered $50 million of incremental year-on-year adjusted EBITDA benefit this quarter, expected to contribute $150 million in 2021 and $60 million in 2022.\"}\n{\"Description\": \"An initiative delivering better-than-expected savings that contributed to Iron Mountain exceeding its second-quarter EBITDA projections.\"}\n{\"Description\": \"A cost-savings program delivering $42 million of incremental year-on-year adjusted EBITDA benefit this quarter, now expected to approach $160 million for the year with another $50 million in 2022.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "388ec325e972bdda9de01ac747918658432741a4754a3f76e3b0315c27ba9f03",
+  "request_tokens": 1078,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798104762.3379931,
+  "status": "OK",
+  "started_at": 1798104762.3379931,
+  "http_status": 200,
+  "ended_at": 1798104766.626444,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Project Summit is a restructuring and transformation program at Iron Mountain, first announced in October 2019. The initiative was designed to reconfigure the company's cost structure and realign the organization to be more nimble and customer-centric, with goals including improved customer intelligence, IT standardization and simplification of IT systems, automation, and an improved user experience. The program also encompassed a cultural shift toward revenue growth.\n\nThe program got off to a strong start, with project teams up and running as of Q1 2020. In 2020, Project Summit was expected to deliver approximately $150 million of adjusted EBITDA benefits, but it ultimately delivered $165 million that year—well above the initial estimate of $80 million. Approximately $240 million of restructuring charges were associated with the program in 2020. The program was expanded in response to COVID-19, and its targeted sustained annual cost savings were increased from $200 million to $375 million. Over $200 million of savings were achieved on an annual run rate by the end of 2020, and the program was projected to deliver approximately $150 million in additional benefits in 2021, bringing total annual benefits to $375 million of adjusted EBITDA exiting 2021 as permanent structural cost savings. Total implementation costs for the program were estimated at approximately $450 million.\n\nQuarterly reporting showed consistent momentum: at one point Project Summit delivered $50 million of incremental year-on-year adjusted EBITDA benefit in a single quarter, and at another point it delivered $42 million of incremental year-on-year benefit, with expectations raised to approach $160 million for that year, alongside approximately $50–60 million of incremental benefits expected in 2022. These better-than-expected savings contributed to Iron Mountain exceeding its second-quarter EBITDA projections.\n\nProject Summit contributed to Iron Mountain's broader cost actions, working alongside revenue management and other cost measures to support margins. These efforts helped the company's full-year adjusted EBITDA margin stay flat to slightly up compared to the prior year, while delivering ongoing margin expansion and cost reduction benefits. The program's savings benefits are included in the company's EBITDA expectations.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798104767,
+    "id": "202612241732422c50398a85b84e86",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241732422c50398a85b84e86",
+    "usage": {
+      "completion_tokens": 442,
+      "completion_tokens_details": {
+        "reasoning_tokens": 441
+      },
+      "prompt_tokens": 975,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1417
+    }
+  }
+}

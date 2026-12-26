@@ -1,0 +1,65 @@
+{
+  "request_id": "895958f19c537c4f499a46f4de7eed349ab3672159eccc051224cac16ed2d6ca",
+  "item": "ectqa:CROX:2022:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Crocs, Inc.\n\nDescription List:\n\n```\n{\"Description\": \"A footwear company that held its first-quarter 2020 earnings call, discussing COVID-19 impacts, financial results, donation programs, and strategic playbooks.\"}\n{\"Description\": \"A global footwear company that held its third-quarter 2020 earnings conference call, reporting record revenues of $361.7 million, strong brand momentum, and growth across digital, wholesale, and retail channels.\"}\n{\"Description\": \"Footwear company that held its fourth-quarter 2020 earnings call, achieved record 2020 revenue of nearly $1.4 billion, up 13% from the prior year, and is investing in digital, China, and supply chain for future growth.\"}\n{\"Description\": \"Footwear company that held its first-quarter 2021 earnings call, reporting record revenues of $460 million, growth across all regions and channels, and strong brand momentum.\"}\n{\"Description\": \"Footwear company that held its third-quarter 2021 earnings conference call, reporting strong revenue growth, industry-leading profitability, and a commitment to becoming a net-zero company by 2030.\"}\n{\"Description\": \"Footwear company that held its first quarter 2022 earnings call, reporting 47% constant-currency revenue growth, 27% adjusted operating margin, and $2.05 adjusted diluted EPS, and acquired the HEYDUDE brand.\"}\n{\"Description\": \"Footwear company holding the Crocs and HEYDUDE brands, which reported third quarter 2022 consolidated revenues of $985 million, up 63% on a constant-currency basis.\"}\n{\"Description\": \"An American footwear company that reported record $3.5 billion in 2022 sales, industry-leading adjusted operating margins of 27.7%, and owns both the Crocs Brand and HEYDUDE brand following the acquisition of HEYDUDE.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "141ff0ad8ae6ced504a53315833f100c06723d3c93aa5328c4bcd2c4a8b44ac3",
+  "request_tokens": 923,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798092661.0133204,
+  "status": "OK",
+  "started_at": 1798092661.0133204,
+  "http_status": 200,
+  "ended_at": 1798092665.8566368,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Crocs, Inc. is an American global footwear company headquartered in the United States, best known for its iconic clog-style shoes. The company owns and operates two brands: the Crocs Brand and HEYDUDE, the latter of which was acquired in early 2022.\n\nCrocs, Inc. regularly holds quarterly earnings calls to communicate its financial performance and strategic direction. During the COVID-19 pandemic, the company held its first-quarter 2020 earnings call, where it discussed the impacts of the pandemic, financial results, donation programs, and its strategic playbooks for navigating the crisis. Despite the challenging environment, the company demonstrated remarkable resilience and growth throughout the period.\n\nThe company's financial performance showed consistent strength. In its third-quarter 2020 earnings conference call, Crocs, Inc. reported record revenues of $361.7 million, driven by strong brand momentum and growth across digital, wholesale, and retail channels. For the full year 2020, the company achieved record revenue of nearly $1.4 billion, a 13% increase over the prior year, and announced investments in digital capabilities, China, and its supply chain to fuel future growth.\n\nThis momentum continued into 2021. In the first-quarter 2021 earnings call, Crocs, Inc. reported record revenues of $460 million, with growth across all regions and channels and strong brand momentum. In its third-quarter 2021 earnings call, the company reported strong revenue growth and industry-leading profitability, and also announced its commitment to becoming a net-zero company by 2030, highlighting its focus on sustainability.\n\nIn 2022, the company's growth accelerated further. During the first-quarter 2022 earnings call, Crocs, Inc. reported 47% constant-currency revenue growth, a 27% adjusted operating margin, and $2.05 in adjusted diluted earnings per share. That same quarter, the company completed the acquisition of the HEYDUDE brand, expanding its brand portfolio. In the third quarter of 2022, Crocs, Inc. reported consolidated revenues of $985 million, up 63% on a constant-currency basis. For the full year 2022, the company delivered record sales of $3.5 billion, with industry-leading adjusted operating margins of 27.7%, reflecting the strength of both the Crocs and HEYDUDE brands.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798092666,
+    "id": "20261224141101bb06bd86efab43b7",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224141101bb06bd86efab43b7",
+    "usage": {
+      "completion_tokens": 485,
+      "completion_tokens_details": {
+        "reasoning_tokens": 484
+      },
+      "prompt_tokens": 801,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1286
+    }
+  }
+}

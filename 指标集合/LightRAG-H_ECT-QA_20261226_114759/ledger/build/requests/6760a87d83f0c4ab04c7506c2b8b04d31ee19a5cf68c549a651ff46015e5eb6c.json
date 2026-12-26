@@ -1,0 +1,65 @@
+{
+  "request_id": "6760a87d83f0c4ab04c7506c2b8b04d31ee19a5cf68c549a651ff46015e5eb6c",
+  "item": "ectqa:YUMC US:2021:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (Pizza Hut, Yum China)\n\nDescription List:\n\n```\n{\"Description\": \"Pizza Hut is a Yum China brand that was more impacted by the outbreak with a 31% same-store sales decline but more than doubled takeaway contribution.\"}\n{\"Description\": \"Yum China operates the Pizza Hut brand, which had a 3% margin.\"}\n{\"Description\": \"Pizza Hut is a core brand of Yum China celebrating its 30th anniversary in China.\"}\n{\"Description\": \"Pizza Hut is a core brand operated by Yum China, recovering to 93% of prior year sales in Q3 2020.\"}\n{\"Description\": \"Pizza Hut is a key growth driver brand of Yum China showing sales and margin improvement.\"}\n{\"Description\": \"Pizza Hut is a core brand of Yum China, achieving 38% same-store sales growth and $60 million operating profit in Q1 2021.\"}\n{\"Description\": \"Pizza Hut is a Yum China brand expected to become another growth engine of the company.\"}\n{\"Description\": \"Pizza Hut is a key brand of Yum China that opened 103 stores in Q3 2021, the most since 2016.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "e645bae0876000e85da4139186f3daf0f9cd8d7d44d8345e558508eaeb47e3a6",
+  "request_tokens": 775,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798095217.7536204,
+  "status": "OK",
+  "started_at": 1798095217.7536204,
+  "http_status": 200,
+  "ended_at": 1798095221.0123353,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Pizza Hut, as a relation to Yum China, represents one of the company's core and most strategically important brands. Yum China operates the Pizza Hut brand, which celebrated its 30th anniversary in China, marking three decades of presence in the market. Pizza Hut is consistently described as a core brand and a key growth driver for Yum China, with the company expecting it to become another growth engine.\n\nThe brand's performance has shown a notable recovery trajectory. During the COVID-19 outbreak, Pizza Hut was significantly impacted, experiencing a 31% same-store sales decline, though it more than doubled its takeaway contribution in response. By Q3 2020, Pizza Hut had recovered to 93% of prior-year sales levels. The brand's operating margin stood at 3% during this period.\n\nThe recovery and growth continued strongly into 2021. In Q1 2021, Pizza Hut achieved 38% same-store sales growth and generated $60 million in operating profit, demonstrating clear sales and margin improvement. Expansion also accelerated, with Pizza Hut opening 103 new stores in Q3 2021—the highest quarterly store openings since 2016—underscoring its role as a key growth driver within Yum China's portfolio.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798095221,
+    "id": "2026122414533839cb465673334629",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122414533839cb465673334629",
+    "usage": {
+      "completion_tokens": 253,
+      "completion_tokens_details": {
+        "reasoning_tokens": 252
+      },
+      "prompt_tokens": 659,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 912
+    }
+  }
+}

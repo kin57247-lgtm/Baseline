@@ -1,0 +1,65 @@
+{
+  "request_id": "db01ec61b48a6644fa0d4ed12662865ceedf0a0dcee990d4783ac0351f2b890a",
+  "item": "ectqa:SKX:2022:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Inventory\n\nDescription List:\n\n```\n{\"Description\": \"Crocs inventory at June 30, 2020 of $146.8 million, down from $195.8 million in Q1 but up from $134.6 million a year earlier, aided by sell-through and delivery cancellations.\"}\n{\"Description\": \"Inventory at September 30, 2020, was $174.1 million, up from $139.8 million in the third quarter last year; lean inventory ran during Q3 with significant late receipts and high in-transit inventory.\"}\n{\"Description\": \"Crocs' inventory at December 31, 2020 was $175.1 million, up slightly from $172 million a year earlier, with channel inventory remaining lean given strong sell-through.\"}\n{\"Description\": \"Inventory at June 30, 2021 was $209.1 million, up from $146.8 million in the second quarter last year; inventory was lean throughout Q2 with higher in-transit inventory due to global logistics challenges.\"}\n{\"Description\": \"At December 31, 2021, increased 21.9% to $213.5 million from $175.1 million, mostly driven by in-transit inventory due to extended transit times.\"}\n{\"Description\": \"Inventory at March 31, 2023 was $476 million, up 16.8%; Crocs brand $318 million up 10.3% and HEYDUDE $158 million up 32.6%, reflecting higher revenue growth and costs.\"}\n{\"Description\": \"Was $1.45 billion, an increase of 36% or $382.1 million versus the prior year, including nearly $370 million of in-transit inventory, up over 50% year over year.\"}\n{\"Description\": \"Second quarter inventory of $1.56 billion, up 48% year over year, including nearly $475 million of in-transit inventory reflecting longer lead times.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "8dbc7878bcf2b62cad0ee78ff7d822663e5cf358f349338fd770f0856e4359b2",
+  "request_tokens": 938,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798094565.732473,
+  "status": "OK",
+  "started_at": 1798094565.73583,
+  "http_status": 200,
+  "ended_at": 1798094570.9032528,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Crocs, Inc. reported inventory figures across multiple fiscal periods, showing significant growth from 2020 through the most recent reporting date.\n\nIn 2020, inventory fluctuated with seasonal demand. At June 30, 2020, inventory stood at $146.8 million, down from $195.8 million at the end of Q1 2020 but up from $134.6 million a year earlier, a level aided by sell-through and delivery cancellations. By September 30, 2020, inventory had risen to $174.1 million, compared with $139.8 million in the third quarter of the prior year; the company ran a lean inventory during Q3 2020, with significant late receipts and high in-transit inventory. At December 31, 2020, inventory was $175.1 million, up slightly from $172 million a year earlier, with channel inventory remaining lean given strong sell-through.\n\nIn 2021, inventory continued to grow. At June 30, 2021, inventory reached $209.1 million, up from $146.8 million at June 30, 2020, remaining lean throughout Q2 with higher in-transit inventory due to global logistics challenges. At December 31, 2021, inventory increased 21.9% to $213.5 million from $175.1 million at the end of 2020, with the increase mostly driven by in-transit inventory resulting from extended transit times.\n\nBy 2023, inventory levels had grown substantially. At March 31, 2023, inventory was $476 million, an increase of 16.8%, comprising $318 million for the Crocs brand (up 10.3%) and $158 million for HEYDUDE (up 32.6%), reflecting higher revenue growth and increased costs. In the most recent periods, inventory reached $1.45 billion, an increase of 36%, or $382.1 million, versus the prior year, including nearly $370 million of in-transit inventory, which was up over 50% year over year. In the second quarter, inventory further rose to $1.56 billion, up 48% year over year, including nearly $475 million of in-transit inventory, reflecting longer lead times.\n\nOverall, Crocs' inventory trended upward across all reported periods, driven by business growth, elevated in-transit inventory, and global supply chain challenges such as extended transit times and logistics constraints.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798094571,
+    "id": "202612241442461271c2e39616452d",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241442461271c2e39616452d",
+    "usage": {
+      "completion_tokens": 516,
+      "completion_tokens_details": {
+        "reasoning_tokens": 515
+      },
+      "prompt_tokens": 820,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1336
+    }
+  }
+}

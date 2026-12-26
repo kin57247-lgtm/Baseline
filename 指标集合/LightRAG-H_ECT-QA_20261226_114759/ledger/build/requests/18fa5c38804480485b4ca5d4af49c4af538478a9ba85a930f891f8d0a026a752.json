@@ -1,0 +1,65 @@
+{
+  "request_id": "18fa5c38804480485b4ca5d4af49c4af538478a9ba85a930f891f8d0a026a752",
+  "item": "ectqa:SKX:2022:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Operating Margin\n\nDescription List:\n\n```\n{\"Description\": \"Crocs Q1 2020 operating margin of 7.4%, or 9.4% on an adjusted basis, as marketing investments and SG&A offset gross margin leverage.\"}\n{\"Description\": \"Approximately 15.9% for the second quarter, an increase of approximately 10 basis points from last year.\"}\n{\"Description\": \"Operating margin for the first quarter was 15.4%, up from 11.6% in the first quarter of 2020.\"}\n{\"Description\": \"16.1% in the second quarter, an increase of approximately 20 basis points from the second quarter of 2020.\"}\n{\"Description\": \"First quarter operating margin of 15.2%, compared to 15.4% in the first quarter of 2021.\"}\n{\"Description\": \"Expected to be approximately 15.4% for fiscal 2022.\"}\n{\"Description\": \"First quarter operating margin of 14.9%, compared to 15.2% in the first quarter of 2022.\"}\n{\"Description\": \"Was 9.7% for the quarter, down from 11% in the prior year, due to gross margin pressures; earnings from operations increased 12% compared to 2021.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "72fff49d2c8e86f6827136fa7857f1f3b91629f691b2d33475c0485dc49d8541",
+  "request_tokens": 805,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798094508.2838404,
+  "status": "OK",
+  "started_at": 1798094508.2838404,
+  "http_status": 200,
+  "ended_at": 1798094513.5255487,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Operating Margin is a financial profitability metric that measures the proportion of revenue a company retains after covering operating expenses, such as cost of goods sold and selling, general, and administrative (SG&A) costs. It is calculated as operating income divided by revenue and is widely used to assess a company's operational efficiency over time.\n\nThe description list references operating margin figures across multiple periods and companies, illustrating its role in tracking financial performance trends. For Crocs in the first quarter of 2020, the operating margin was 7.4%, or 9.4% on an adjusted basis, as marketing investments and SG&A expenses offset gross margin leverage. In another instance, a company reported a first quarter operating margin of 15.4%, up from 11.6% in the first quarter of 2020, showing significant year-over-year improvement. That same entity, in the second quarter, achieved approximately 15.9%, an increase of roughly 10 basis points from the prior year, while another reported quarter showed an operating margin of 16.1%, up approximately 20 basis points from the second quarter of 2020.\n\nSubsequent periods show some fluctuation. One first quarter reported an operating margin of 15.2%, compared to 15.4% in the first quarter of the prior year, and the following year's first quarter declined further to 14.9%, down from 15.2%. For fiscal year 2022, an operating margin of approximately 15.4% was expected, reflecting a forward-looking guidance figure. In a separate quarter, the operating margin was 9.7%, down from 11% in the prior year, attributed to gross margin pressures, although earnings from operations still increased 12% compared to 2021.\n\nOverall, these descriptions demonstrate how operating margin serves as a key indicator of operational performance, reflecting the impact of gross margin changes, SG&A spending, marketing investments, and adjusted (non-GAAP) measures. The varying figures across different quarters and fiscal years highlight both year-over-year improvements and declines, and in some cases may refer to distinct companies or reporting periods that share this metric.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798094513,
+    "id": "202612241441486bb693e1f5174d11",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241441486bb693e1f5174d11",
+    "usage": {
+      "completion_tokens": 437,
+      "completion_tokens_details": {
+        "reasoning_tokens": 436
+      },
+      "prompt_tokens": 683,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1120
+    }
+  }
+}

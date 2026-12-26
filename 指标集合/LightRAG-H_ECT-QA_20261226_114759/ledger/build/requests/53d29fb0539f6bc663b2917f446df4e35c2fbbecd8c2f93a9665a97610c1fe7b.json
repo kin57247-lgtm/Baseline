@@ -1,0 +1,65 @@
+{
+  "request_id": "53d29fb0539f6bc663b2917f446df4e35c2fbbecd8c2f93a9665a97610c1fe7b",
+  "item": "ectqa:BIDU US:2020:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (Baidu, Baidu Core)\n\nDescription List:\n\n```\n{\"Description\": \"Baidu Core is Baidu's core business whose revenue declined 13% year-over-year in Q1 2020.\"}\n{\"Description\": \"Baidu Core is Baidu's core business unit with Q1 2020 revenue of RMB15.3 billion and 22% non-GAAP operating margin.\"}\n{\"Description\": \"Baidu Core contributed to the rebound with second quarter revenue growing 24% sequentially and online marketing services improving steadily.\"}\n{\"Description\": \"Baidu Core is Baidu's core business segment, whose revenue reached RMB18.9 billion in Q2 2020 and whose improved results drove Baidu's business improvement.\"}\n{\"Description\": \"Baidu Core is Baidu's core business segment with Q3 2020 revenue of RMB21.4 billion.\"}\n{\"Description\": \"Baidu Core is the core business unit of Baidu, contributing RMB8.5 billion in non-GAAP operating income and RMB138.5 billion in cash and short-term investments.\"}\n{\"Description\": \"Baidu Core is Baidu's main business segment, delivering RMB23.1 billion revenue in Q4 2020.\"}\n{\"Description\": \"Baidu Core is Baidu's core business, up 6% year-over-year in Q4 2020 to RMB23.1 billion.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "50e06f3bbb38bbd43b60549407804fb7be11be224b6babaa2a697648e57c7f36",
+  "request_tokens": 825,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798101844.8155818,
+  "status": "OK",
+  "started_at": 1798101844.8155818,
+  "http_status": 200,
+  "ended_at": 1798101848.367534,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Baidu Core is the core business segment of Baidu, the Chinese technology company. It represents the company's main revenue-generating unit, encompassing its primary services including online marketing services.\n\nIn Q1 2020, Baidu Core's revenue declined 13% year-over-year, amounting to RMB15.3 billion, though it maintained a strong 22% non-GAAP operating margin. The segment began recovering in Q2 2020, with revenue growing 24% sequentially to reach RMB18.9 billion, supported by steadily improving online marketing services. This improved performance was a key driver of Baidu's overall business improvement during the period.\n\nThe upward trajectory continued through the remainder of 2020. In Q3 2020, Baidu Core achieved revenue of RMB21.4 billion, and in Q4 2020 it delivered RMB23.1 billion in revenue, representing 6% year-over-year growth. Over the full period, Baidu Core contributed RMB8.5 billion in non-GAAP operating income, and associated cash and short-term investments totaled RMB138.5 billion.\n\nOverall, Baidu Core demonstrated a clear recovery pattern throughout 2020, rebounding from an early-year decline driven by challenging conditions to achieve consistent sequential revenue growth and a return to year-over-year growth by the end of the year, while sustaining healthy profitability and substantial cash reserves.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798101848,
+    "id": "20261224164405e490051ad0dc4194",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224164405e490051ad0dc4194",
+    "usage": {
+      "completion_tokens": 289,
+      "completion_tokens_details": {
+        "reasoning_tokens": 288
+      },
+      "prompt_tokens": 707,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 996
+    }
+  }
+}

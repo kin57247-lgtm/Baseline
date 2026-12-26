@@ -1,0 +1,65 @@
+{
+  "request_id": "837c7b5d40c4c2bb031f9e44e8e5b6c077b88e50288a3d8b3276b9c02bf2a4c7",
+  "item": "ectqa:ADSK US:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Debbie Clifford\n\nDescription List:\n\n```\n{\"Description\": \"Returning to Autodesk as chief financial officer; previously CFO at SurveyMonkey and spent 13 years in financial leadership roles at Autodesk.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who returned after two years away and presented first-quarter financial results and fiscal 2022 guidance.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who detailed Q2 financial performance, including 16% total revenue growth, billings of $1 billion, share repurchases, and raised full-year guidance.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who presented quarterly financial performance and guidance.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who presented quarterly financial performance and fiscal '23 guidance on the call.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who presented Q2 financial performance details and fiscal 2023 guidance.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who presented third quarter financial performance and Q4 and full fiscal '23 guidance.\"}\n{\"Description\": \"Chief Financial Officer of Autodesk who presented quarterly financial performance and fiscal 2024 guidance.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "c457d3b6b31dc4ecde60e23860c330f3016aaf995f669693b60f165c526dd248",
+  "request_tokens": 760,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798101628.2860577,
+  "status": "OK",
+  "started_at": 1798101628.2860577,
+  "http_status": 200,
+  "ended_at": 1798101631.1607308,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Debbie Clifford is the Chief Financial Officer of Autodesk. She returned to Autodesk as CFO after two years away, having previously served as CFO at SurveyMonkey and spent 13 years in financial leadership roles at Autodesk prior to her return.\n\nIn her role as CFO, Debbie Clifford has regularly presented Autodesk's quarterly financial performance and guidance to investors. Notably, she presented the company's first-quarter financial results along with fiscal 2022 guidance. She also detailed the company's Q2 financial performance, which included 16% total revenue growth, billings of $1 billion, share repurchases, and a raised full-year guidance.\n\nContinuing in this capacity, she presented quarterly financial performance and guidance across subsequent fiscal years, including fiscal 2023 guidance (covering both quarterly updates and full-year outlooks), third-quarter financial performance alongside Q4 and full fiscal 2023 guidance, and later quarterly financial performance accompanied by fiscal 2024 guidance. Through these presentations, Debbie Clifford has been a consistent voice in communicating Autodesk's financial results and forward-looking outlook to stakeholders.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798101631,
+    "id": "2026122416402825ec945cc9a94f55",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122416402825ec945cc9a94f55",
+    "usage": {
+      "completion_tokens": 214,
+      "completion_tokens_details": {
+        "reasoning_tokens": 213
+      },
+      "prompt_tokens": 637,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 851
+    }
+  }
+}

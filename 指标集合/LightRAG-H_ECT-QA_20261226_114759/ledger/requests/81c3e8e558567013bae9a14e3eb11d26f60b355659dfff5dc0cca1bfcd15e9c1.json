@@ -1,0 +1,54 @@
+{
+  "item": "ectqa:local:base:223",
+  "stage": "keyword",
+  "request_id": "81c3e8e558567013bae9a14e3eb11d26f60b355659dfff5dc0cca1bfcd15e9c1",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "max_completion_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: In which quarter from 2021 to 2022 did Home Depot Inc return the largest amount to shareholders in the form of share repurchases?\n\n---Output---\nOutput:"
+      }
+    ]
+  },
+  "fingerprint": "0f9c91a6a7f94a08e88a122c05f8c17a5aaec7eeadbf6796ab088b102053de1c",
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "request_sha256": "8b474d2ea438512790ab9592f66e720ddb87be566aef09d7e3156495a5cbf193",
+  "request_tokens": 785,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "queued_at": 1798219691.0819333,
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "OK",
+  "started_at": 1798219691.0819333,
+  "finish_reason": "stop",
+  "receipt": {
+    "id": "resp_ft_4eaf11ba20e045b8949a52402fa8482f",
+    "object": "chat.completion",
+    "created": 1798219695,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " {\"high_level_keywords\":[\"share repurchases\",\"quarterly shareholder returns\",\"2021 to 2022 comparison\"],\"low_level_keywords\":[\"Home Depot Inc\",\"2021\",\"2022\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 659,
+      "completion_tokens": 42,
+      "total_tokens": 701
+    },
+    "service_tier": "default"
+  },
+  "http_status": 200,
+  "ended_at": 1798219697.656884
+}

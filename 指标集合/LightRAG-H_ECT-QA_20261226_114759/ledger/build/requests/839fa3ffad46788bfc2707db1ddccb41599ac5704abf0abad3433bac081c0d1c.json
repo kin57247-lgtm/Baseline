@@ -1,0 +1,65 @@
+{
+  "request_id": "839fa3ffad46788bfc2707db1ddccb41599ac5704abf0abad3433bac081c0d1c",
+  "item": "ectqa:VICI:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Adjusted EBITDA\n\nDescription List:\n\n```\n{\"Description\": \"Adjusted EBITDA is a financial performance metric used to evaluate a company's operational profitability by adjusting earnings before interest, taxes, depreciation, and amortization for various items. The descriptions provided reference figures for multiple distinct companies, summarized separately below.\\n\\nFor Enterprise Products Partners (EPD), adjusted EBITDA was $8 billion for the trailing 12 months ended June 30, 2020, and this figure remained at $8 billion for the trailing 12-month period ended September 30, 2020. The company's adjusted EBITDA grew to $2.1 billion for the fourth quarter of 2021 and $8.4 billion for the full 12 months ended December 31, 2021. In the first quarter of 2022, the metric increased 11% year over year when excluding the effects of Winter Storm Uri. Enterprise reported $2.3 billion in adjusted EBITDA for the first quarter of 2023, with its trailing 12-month adjusted EBITDA rising 11.7% to $9.4 billion. For the full year 2023, Enterprise Products Partners' adjusted EBITDA was $9.3 billion.\\n\\nFor Marathon Petroleum, adjusted EBITDA for the second quarter of 2021 was $2.194 billion, which was more than $600 million higher than the prior quarter, driven primarily by refining and marketing operations.\\n\\nFor Baidu, adjusted EBITDA was RMB8.6 billion for the fourth quarter of 2020, while Baidu Core specifically generated RMB9.4 billion (approximately $1.4 billion) in adjusted EBITDA for the same quarter.\"}\n{\"Description\": \"RMB 8.9 billion for Baidu with a margin of 27%; RMB 8.2 billion for Baidu Core with a margin of 33%.\"}\n{\"Description\": \"Adjusted EBITDA of $3.4 billion as defined in the credit agreement, flat sequentially, resulting in a leverage ratio of 2.8 times.\"}\n{\"Description\": \"Adjusted EBITDA at the end of the first quarter of $4.2 billion, as defined in the credit agreement, resulting in a gross leverage ratio of 2.0 times, the lowest in three years.\"}\n{\"Description\": \"Trailing 12-month adjusted EBITDA of $4.8 billion at the end of the second quarter, yielding a gross leverage ratio of 1.5 times.\"}\n{\"Description\": \"Quarterly figure of $406 million; Global RIM adjusted EBITDA was $430 million; full-year guidance of $1.6 billion to $1.635 billion.\"}\n{\"Description\": \"A profitability metric that increased 11% year on year to $1.635 billion, with 2022 guidance in the range of $1.8 billion to $1.85 billion.\"}\n{\"Description\": \"Measure used in leverage calculation; net debt to annualized Q4 adjusted EBITDA is approximately 5.5 times; increase in adjusted EBITDA relative to revenue growth highlights the efficient triple-net model.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "3d5dd40749a246e5188df7cf917c0670eb159852451cbfbeefa953cfc0b892bf",
+  "request_tokens": 1165,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798107648.7336862,
+  "status": "OK",
+  "started_at": 1798107648.749834,
+  "http_status": 200,
+  "ended_at": 1798107654.0994186,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Adjusted EBITDA is a financial performance metric used to evaluate a company's operational profitability. It starts with earnings before interest, taxes, depreciation, and amortization (EBITDA) and applies further adjustments for various items to better reflect core operating performance. It is also commonly used in credit agreements and leverage calculations, such as net debt to annualized adjusted EBITDA ratios.\n\nThe descriptions reference figures for multiple distinct companies, summarized separately below.\n\nEnterprise Products Partners (EPD): Adjusted EBITDA was $8 billion for the trailing 12 months ended June 30, 2020, and remained at $8 billion for the trailing 12-month period ended September 30, 2020. It grew to $2.1 billion in the fourth quarter of 2021 and $8.4 billion for the full 12 months ended December 31, 2021. In the first quarter of 2022, the metric increased 11% year over year when excluding the effects of Winter Storm Uri. Enterprise reported $2.3 billion for the first quarter of 2023, with trailing 12-month adjusted EBITDA rising 11.7% to $9.4 billion, and $9.3 billion for the full year 2023.\n\nMarathon Petroleum: Adjusted EBITDA for the second quarter of 2021 was $2.194 billion, more than $600 million higher than the prior quarter, driven primarily by refining and marketing operations.\n\nBaidu: Adjusted EBITDA was RMB8.6 billion in the fourth quarter of 2020 (Baidu Core: RMB9.4 billion, approximately $1.4 billion). In another reported period, adjusted EBITDA was RMB8.9 billion with a 27% margin, and Baidu Core generated RMB8.2 billion with a 33% margin.\n\nA company using a credit-agreement definition reported adjusted EBITDA of $3.4 billion, flat sequentially, with a leverage ratio of 2.8 times. The same or a similar credit-agreement-based measure stood at $4.2 billion at the end of the first quarter, yielding a gross leverage ratio of 2.0 times—the lowest in three years—and $4.8 billion (trailing 12 months) at the end of the second quarter, yielding a gross leverage ratio of 1.5 times.\n\nAnother company reported quarterly adjusted EBITDA of $406 million, with Global RIM adjusted EBITDA at $430 million and full-year guidance of $1.6 billion to $1.635 billion. The same profitability metric increased 11% year on year to $1.635 billion, with 2022 guidance of $1.8 billion to $1.85 billion.\n\nFinally, adjusted EBITDA is used in leverage calculations for a triple-net model company, where net debt to annualized Q4 adjusted EBITDA is approximately 5.5 times; the increase in adjusted EBITDA relative to revenue growth highlights the efficiency of the triple-net model.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798107654,
+    "id": "20261224182049058f89847c514e40",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224182049058f89847c514e40",
+    "usage": {
+      "completion_tokens": 634,
+      "completion_tokens_details": {
+        "reasoning_tokens": 633
+      },
+      "prompt_tokens": 1077,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1711
+    }
+  }
+}

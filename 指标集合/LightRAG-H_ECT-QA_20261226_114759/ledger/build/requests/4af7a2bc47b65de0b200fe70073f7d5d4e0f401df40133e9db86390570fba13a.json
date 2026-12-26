@@ -1,0 +1,65 @@
+{
+  "request_id": "4af7a2bc47b65de0b200fe70073f7d5d4e0f401df40133e9db86390570fba13a",
+  "item": "ectqa:MPC:2022:q2",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (MPLX, Marathon Petroleum Corporation)\n\nDescription List:\n\n```\n{\"Description\": \"MPLX is a business unit within Marathon Petroleum Corporation that planned $700 million capital reductions and $200 million operating expense reductions, and pays distributions to MPC.\"}\n{\"Description\": \"MPC will not use Speedway sale proceeds to buy in MPLX and supports MPLX unit buybacks funded by MPLX free cash flow after distributions and capital.\"}\n{\"Description\": \"MPLX contributes a substantial portion of MPC's Midstream EBITDA and provides significant stable distributions included in MPC's leverage metrics.\"}\n{\"Description\": \"MPLX is Marathon Petroleum's midstream entity, which reduced third-party debt by approximately $800 million and is expected to decrease structural costs by $300 million by the end of 2021.\"}\n{\"Description\": \"MPLX announced a 2.5% increase to its base distribution plus a special distribution, and MPC will receive a total of $829 million; MPLX also borrowed $877 million under the Marathon intercompany loan agreement.\"}\n{\"Description\": \"MPLX is MPC's midstream entity that provided $2.2 billion of contributions to MPC in 2021.\"}\n{\"Description\": \"MPLX is part of MPC's portfolio and paid MPC $2.2 billion of distributions last year.\"}\n{\"Description\": \"MPLX is MPC's midstream partnership and a source of durable earnings in the MPC portfolio.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "82cbb61123f5bf97c4518d21970714cb0db4c4d2ba941b6ba1c7461a53f440df",
+  "request_tokens": 834,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798096958.8120615,
+  "status": "OK",
+  "started_at": 1798096958.8130634,
+  "http_status": 200,
+  "ended_at": 1798096961.6286092,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "MPLX is the midstream partnership and business unit of Marathon Petroleum Corporation (MPC), serving as a key component of MPC's portfolio and a source of durable earnings. MPLX contributes a substantial portion of MPC's Midstream EBITDA and provides significant, stable distributions that are included in MPC's leverage metrics.\n\nFinancially, MPLX has undertaken notable cost and capital reduction initiatives, including plans for $700 million in capital reductions and $200 million in operating expense reductions. It also reduced third-party debt by approximately $800 million and was expected to decrease structural costs by $300 million by the end of 2021.\n\nMPLX maintains a close financial relationship with its parent company through distributions. It provided $2.2 billion of contributions to MPC in 2021, having paid MPC $2.2 billion of distributions the prior year. MPLX announced a 2.5% increase to its base distribution along with a special distribution, from which MPC received a total of $829 million. Additionally, MPLX borrowed $877 million under the Marathon intercompany loan agreement.\n\nRegarding capital allocation, MPC has stated it will not use Speedway sale proceeds to buy in MPLX units, and supports MPLX unit buybacks funded by MPLX's free cash flow after distributions and capital spending.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798096962,
+    "id": "2026122415223918f14c42c5e14bac",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122415223918f14c42c5e14bac",
+    "usage": {
+      "completion_tokens": 264,
+      "completion_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "prompt_tokens": 714,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 978
+    }
+  }
+}

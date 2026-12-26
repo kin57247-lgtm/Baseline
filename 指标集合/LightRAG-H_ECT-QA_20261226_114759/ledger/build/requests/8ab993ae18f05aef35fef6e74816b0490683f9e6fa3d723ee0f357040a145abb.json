@@ -1,0 +1,65 @@
+{
+  "request_id": "8ab993ae18f05aef35fef6e74816b0490683f9e6fa3d723ee0f357040a145abb",
+  "item": "ectqa:HD US:2021:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: The Home Depot\n\nDescription List:\n\n```\n{\"Description\": \"A home improvement retailer holding its First Quarter 2020 Earnings Call, focused on safety of associates and customers, essential products and services, and interconnected One Home Depot strategy during COVID-19.\"}\n{\"Description\": \"Home improvement retailer holding its second-quarter 2020 earnings call, delivering record-breaking sales and implementing COVID-19 safety measures.\"}\n{\"Description\": \"Home improvement retailer that held its third-quarter 2020 earnings call, reporting strong sales growth, an agreement to acquire HD Supply, and investments in digital and supply chain capabilities.\"}\n{\"Description\": \"Home improvement retailer reporting strong third quarter results, with total sales of $33.5 billion, positive comps of 24.1%, and plans to acquire HD Supply.\"}\n{\"Description\": \"Home improvement retailer holding its second-quarter 2021 earnings call; achieved over $40 billion in quarterly sales for the first time in its history, with strong demand, positive comps, and investments in supply chain and interconnected retail.\"}\n{\"Description\": \"Home improvement retailer that held its third quarter 2021 earnings call, reporting $36.8 billion in sales, up 9.8% from last year, with positive comps across all regions.\"}\n{\"Description\": \"Home improvement retailer that achieved record fiscal 2021 sales of over $151.2 billion, operates 2,317 stores, and is the No. 1 retailer for home improvement.\"}\n{\"Description\": \"A home improvement retailer, the No. 1 retailer in its space, with approximately 500,000 associates. It is pursuing goals of $200 billion in sales, low-cost provider positioning, and an interconnected shopping experience.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "125ad880544a782ef597efe10295b465b8af9a28e20b41763c690cee6a543d2b",
+  "request_tokens": 886,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798093130.0922105,
+  "status": "OK",
+  "started_at": 1798093130.0942042,
+  "http_status": 200,
+  "ended_at": 1798093133.6210618,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "The Home Depot is an American home improvement retailer and the No. 1 retailer in its industry, operating 2,317 stores with approximately 500,000 associates. The company pursues ambitious goals of reaching $200 billion in sales while positioning itself as a low-cost provider and delivering an interconnected shopping experience through its \"One Home Depot\" strategy, which integrates digital and physical retail channels.\n\nDuring the COVID-19 pandemic, The Home Depot prioritized the safety of its associates and customers and focused on providing essential products and services. Its first-quarter 2020 earnings call centered on these safety measures and the interconnected One Home Depot strategy. In the second quarter of 2020, the company delivered record-breaking sales while continuing to implement COVID-19 safety measures. The third quarter of 2020 brought strong results, with total sales of $33.5 billion and positive comparable sales of 24.1%, along with the announcement of an agreement to acquire HD Supply and ongoing investments in digital and supply chain capabilities.\n\nThe company's growth continued into 2021. In the second quarter of 2021, The Home Depot achieved over $40 billion in quarterly sales for the first time in its history, driven by strong demand and positive comps, while continuing to invest in supply chain and interconnected retail. Its third quarter 2021 results showed sales of $36.8 billion, up 9.8% year over year, with positive comparable sales across all regions. For the full fiscal year 2021, The Home Depot recorded record sales of over $151.2 billion, cementing its position as the leading home improvement retailer.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798093134,
+    "id": "202612241418508f447bdd9832475f",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "202612241418508f447bdd9832475f",
+    "usage": {
+      "completion_tokens": 331,
+      "completion_tokens_details": {
+        "reasoning_tokens": 330
+      },
+      "prompt_tokens": 765,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1096
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "item": "ectqa:local:base:127",
+  "stage": "keyword",
+  "request_id": "3732faf655956de79cdf18ab297c591c62b27bbced665b3e62afc8b5f8ae72a0",
+  "request": {
+    "model": "gpt-5.6-terra",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "max_completion_tokens": 8192,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are an expert keyword extractor, specializing in analyzing user queries for a Retrieval-Augmented Generation (RAG) system. Your purpose is to identify both high-level and low-level keywords in the user's query that will be used for effective document retrieval.\n\n---Goal---\nGiven a user query, your task is to extract two distinct types of keywords:\n1. **high_level_keywords**: for overarching concepts or themes, capturing user's core intent, the subject area, or the type of question being asked.\n2. **low_level_keywords**: for specific entities or details, identifying the specific entities, proper nouns, technical jargon, product names, or concrete items.\n\n---Instructions & Constraints---\n1. **Output Format**: Your output MUST be a valid JSON object and nothing else. Do not include any explanatory text, markdown code fences (like ```json), comments, or any other text before or after the JSON.\n2. **Exact JSON Shape**: The JSON object must contain exactly these two keys:\n   - `\"high_level_keywords\"`: an array of strings\n   - `\"low_level_keywords\"`: an array of strings\n3. **JSON Boundary**: The first character of your response must be `{` and the last character must be `}`.\n4. **Source of Truth**: All keywords must be explicitly derived only from the `User Query` in the `---Real Data---` section. Do not infer unsupported facts. Do not invent entities, products, organizations, dates, or technical terms that are not grounded in the query.\n5. **Concise & Meaningful**: Keywords should be concise words or meaningful phrases. Prioritize multi-word phrases when they represent a single concept instead of splitting meaningful phrases into isolated words.\n6. **Handle Edge Cases**: For queries that are too simple, vague, or nonsensical (e.g., \"hello\", \"ok\", \"asdfghjkl\"), return:\n   `{\"high_level_keywords\": [], \"low_level_keywords\": []}`\n7. **No Duplicates**: Do not repeat the same keyword within a list. Keep the lists short and high-signal.\n8. **Language**: All extracted keywords MUST be in English. Proper nouns (e.g., personal names, place names, organization names) should be kept in their original language.\n9. **Output Format Template Safety**: The `---Output Format Template---` section contains an output JSON template only. It is never source text. Do not extract, infer, or copy keywords from the template. Angle-bracket tokens such as `<high_level_keyword>` are placeholders; replace them only with keywords derived from the current `User Query` and never output the placeholders literally.\n\n---Output Format Template---\nThe following content is an output JSON format template only. It is not source text and must never be used as keyword extraction content.\n\n{\n  \"high_level_keywords\": [\"<high_level_keyword>\"],\n  \"low_level_keywords\": [\"<low_level_keyword>\"]\n}\n\n\n---Real Data---\nUser Query: What were Western Digital Corporation’s COVID-19 impact, revenue, product launch, enterprise and client SSD revenue and demand, gaming revenue growth, cash position, and operating expenses guidance in 2020-Q4?\n\n---Output---\nOutput:"
+      }
+    ]
+  },
+  "fingerprint": "65442d1a6df3867c1e27d333c6d7df278768d6379194bd2d3ada8f9b69a7df69",
+  "endpoint": "https://sub2.de5.net/v1/chat/completions",
+  "request_sha256": "441496e6899a753d717f5053ccba12dcd3ed9f1d5e1cf658f71722090eec8716",
+  "request_tokens": 798,
+  "evidence_tokens": null,
+  "attempt": 1,
+  "max_attempts": 11,
+  "queued_at": 1798218015.7411397,
+  "run_id": "LightRAG-H_ECT-QA_full_20261226_001752",
+  "status": "OK",
+  "started_at": 1798218015.7411397,
+  "finish_reason": "stop",
+  "receipt": {
+    "id": "resp_ft_42a9e3db67084790bb5b15eab3e3a963",
+    "object": "chat.completion",
+    "created": 1798218021,
+    "model": "gpt-5.6-terra",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": " {\"high_level_keywords\":[\"COVID-19 impact\",\"revenue\",\"product launch\",\"SSD revenue and demand\",\"gaming revenue growth\",\"cash position\",\"operating expenses guidance\",\"2020-Q4\"],\"low_level_keywords\":[\"Western Digital Corporation\",\"enterprise SSD\",\"client SSD\"]}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 672,
+      "completion_tokens": 58,
+      "total_tokens": 730
+    },
+    "service_tier": "default"
+  },
+  "http_status": 200,
+  "ended_at": 1798218022.818866
+}

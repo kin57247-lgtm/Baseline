@@ -1,0 +1,65 @@
+{
+  "request_id": "103dfd9f8ff94172ed8a7f46e4678506a57c9701c9b8e27c0a2922ec45bab526",
+  "item": "ectqa:EOG:2023:q1",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (EOG Resources, Special Dividend)\n\nDescription List:\n\n```\n{\"Description\": \"EOG declared a $1 per share special dividend totaling $600 million to return cash to shareholders.\"}\n{\"Description\": \"EOG Resources declared a $2 per share special dividend, the second special dividend in 2021.\"}\n{\"Description\": \"EOG announced an additional $1 per share special dividend payable in March as part of its 2022 cash return.\"}\n{\"Description\": \"EOG Resources declared special dividends totaling $2.80 per share in 2022, including a $1.80 per share dividend following last quarter's $1 per share.\"}\n{\"Description\": \"EOG Resources declared a third special dividend of $1.50 per share for the year.\"}\n{\"Description\": \"EOG declared its fourth special dividend of 2022 of $1.50 per share, bringing year-end special dividends to $5.80 per share.\"}\n{\"Description\": \"EOG Resources declared a $1 per share special dividend to start 2023 in addition to its regular dividend.\"}\n{\"Description\": \"EOG Resources paid a $1 per share special dividend on March 30, 2023, declared in February.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "4ba183065526afcdf0281e117ebb41813e8cceaa6f0653bc70886e5b04a4f1e7",
+  "request_tokens": 790,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798096117.916536,
+  "status": "OK",
+  "started_at": 1798096117.916536,
+  "http_status": 200,
+  "ended_at": 1798096121.820425,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "EOG Resources has a history of paying special dividends to its shareholders as part of its cash return framework, supplementing its regular dividend program. These special dividends occurred repeatedly across multiple years, primarily in 2021, 2022, and 2023.\n\nIn 2021, EOG Resources declared a $1 per share special dividend, totaling approximately $600 million, as a means of returning cash to shareholders. Later in the same year, the company declared a $2 per share special dividend, which was noted as the second special dividend of 2021.\n\nThe company's special dividend activity expanded significantly in 2022. EOG Resources announced an additional $1 per share special dividend payable in March as part of its 2022 cash return plan. Subsequently, the company declared special dividends totaling $2.80 per share in 2022, which included a $1.80 per share special dividend that followed an earlier $1 per share dividend. As the year progressed, EOG Resources declared a third special dividend of $1.50 per share for the year. Later, it declared its fourth special dividend of 2022, also at $1.50 per share, which brought the total special dividends declared for the year-end to $5.80 per share.\n\nThe pattern of returning capital continued into 2023. EOG Resources declared a $1 per share special dividend to start 2023, paid in addition to its regular dividend. This dividend was declared in February 2023 and was paid on March 30, 2023.\n\nOverall, the special dividends declared by EOG Resources demonstrate a consistent strategy of distributing excess cash to shareholders, with amounts escalating notably in 2022 to $5.80 per share across four separate declarations, before continuing with further distributions in early 2023.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798096122,
+    "id": "20261224150838274f85bfdfc34ab1",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224150838274f85bfdfc34ab1",
+    "usage": {
+      "completion_tokens": 370,
+      "completion_tokens_details": {
+        "reasoning_tokens": 369
+      },
+      "prompt_tokens": 667,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1037
+    }
+  }
+}

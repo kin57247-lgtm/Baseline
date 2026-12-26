@@ -1,0 +1,65 @@
+{
+  "request_id": "fe5e7117365c8c0ad06314a7b18e4979b9526744d365b8980b48d0d4c10018b8",
+  "item": "ectqa:OKE:2023:q4",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nRelation Name: (Kevin Burdick, ONEOK)\n\nDescription List:\n\n```\n{\"Description\": \"Kevin Burdick serves as an executive at ONEOK, a midstream energy company. Multiple descriptions consistently identify him as the Executive Vice President and Chief Operating Officer of ONEOK, which is his primary and most widely cited role within the company.\\n\\nIn this capacity as Executive Vice President and Chief Operating Officer, Kevin Burdick has been actively involved in the company's investor and earnings communications. He provided operational updates on earnings calls and delivered operational briefings to stakeholders. Additionally, he reviewed segment operations and growth drivers, offering insight into the performance and expansion of ONEOK's business segments.\\n\\nOne description references him as Executive Vice President and Chief Commercial Officer at ONEOK, which may reflect an earlier or alternative title he held within the organization, though the predominant and recurring designation is Executive Vice President and Chief Operating Officer.\\n\\nOverall, the relationship between Kevin Burdick and ONEOK is defined by his senior executive leadership role, in which he oversees operations, communicates operational performance and growth initiatives to investors, and plays a key part in the company's strategic and commercial activities.\"}\n{\"Description\": \"Kevin Burdick is an Executive Vice President and Chief Commercial Officer at ONEOK who delivered the commercial update.\"}\n{\"Description\": \"Kevin Burdick is the Executive Vice President and Chief Commercial Officer at ONEOK and delivered the commercial update.\"}\n{\"Description\": \"Kevin Burdick is ONEOK's Executive Vice President and Chief Commercial Officer.\"}\n{\"Description\": \"Kevin Burdick is the Executive Vice President and Chief Commercial Officer at ONEOK.\"}\n{\"Description\": \"Kevin Burdick is ONEOK's executive vice president and chief commercial officer.\"}\n{\"Description\": \"Kevin Burdick assumed the newly created position of Executive Vice President and Chief Enterprise Services Officer at ONEOK.\"}\n{\"Description\": \"Kevin Burdick is the Executive Vice President of chief enterprise services at ONEOK.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "2f45402507ea994f24f7e799081a46a65e5814b1344e1fd6f131b77d175ca3eb",
+  "request_tokens": 946,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798097769.2851071,
+  "status": "OK",
+  "started_at": 1798097769.2851071,
+  "http_status": 200,
+  "ended_at": 1798097772.3964593,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Kevin Burdick is a senior executive at ONEOK, a midstream energy company, where he has held multiple high-level leadership roles. The most frequently cited title identifies him as Executive Vice President and Chief Commercial Officer at ONEOK, a role in which he delivered commercial updates and communications to stakeholders. Several descriptions also identify him as Executive Vice President and Chief Operating Officer, which may represent a subsequent or alternative designation; in that capacity, he provided operational updates on earnings calls, delivered operational briefings, and reviewed segment operations and growth drivers, offering insight into the performance and expansion of ONEOK's business segments.\n\nIn addition, Kevin Burdick assumed the newly created position of Executive Vice President and Chief Enterprise Services Officer at ONEOK, and one description references him as Executive Vice President of chief enterprise services, suggesting this was another stage of his tenure with the company.\n\nOverall, the relationship between Kevin Burdick and ONEOK is defined by his progression through several senior executive positions—spanning commercial, operational, and enterprise services responsibilities—in which he oversees key aspects of the company's business, communicates performance and growth initiatives to investors, and plays a significant role in ONEOK's strategic and commercial activities.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798097772,
+    "id": "20261224153609b3cd95efc0944085",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224153609b3cd95efc0944085",
+    "usage": {
+      "completion_tokens": 242,
+      "completion_tokens_details": {
+        "reasoning_tokens": 241
+      },
+      "prompt_tokens": 818,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1060
+    }
+  }
+}

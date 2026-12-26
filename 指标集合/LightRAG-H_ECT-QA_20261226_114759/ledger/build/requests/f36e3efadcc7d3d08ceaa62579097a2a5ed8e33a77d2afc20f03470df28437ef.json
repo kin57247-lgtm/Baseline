@@ -1,0 +1,65 @@
+{
+  "request_id": "f36e3efadcc7d3d08ceaa62579097a2a5ed8e33a77d2afc20f03470df28437ef",
+  "item": "ectqa:HD US:2023:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Isabel Janci\n\nDescription List:\n\n```\n{\"Description\": \"Isabel Janci is a corporate executive at The Home Depot, where she serves as Vice President of Investor Relations and Treasurer. In this role, she is responsible for hosting the company's earnings calls, through which The Home Depot communicates its financial performance to investors, analysts, and other stakeholders.\\n\\nThroughout 2020, Isabel Janci hosted a series of quarterly earnings calls for The Home Depot. She served as the host of the first-quarter 2020 earnings call, the second-quarter 2020 earnings call, the third-quarter 2020 earnings call, and the fourth-quarter and fiscal-year 2020 earnings call, during which she was identified as both Vice President of Investor Relations and Treasurer of the company.\\n\\nHer role continued into 2021, when she again hosted each of The Home Depot's quarterly earnings calls. She hosted the first-quarter 2021 earnings call and the second-quarter 2021 earnings call in her capacity as Vice President of Investor Relations. For the third-quarter 2021 earnings call, she opened the call in her role as Investor Relations host and reminded participants about forward-looking statements, a standard practice in earnings communications to caution listeners that forward-looking remarks are subject to risks and uncertainties. She concluded the year by hosting the fourth-quarter and fiscal-year 2021 earnings call.\\n\\nOverall, Isabel Janci has been a consistent presence in The Home Depot's investor communications, having hosted all quarterly earnings calls across fiscal years 2020 and 2021, serving as the primary point of contact between the company and the investment community during these financial reporting events.\"}\n{\"Description\": \"Vice President of Investor Relations at The Home Depot who hosted the first quarter 2022 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations at Home Depot who hosted the second quarter 2022 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations at Home Depot who hosted the third-quarter 2022 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations at The Home Depot who hosted the fourth quarter 2022 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations and Treasurer at The Home Depot who hosted the first-quarter 2023 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations and Treasurer at The Home Depot, hosting the second-quarter 2023 earnings call.\"}\n{\"Description\": \"Vice President of Investor Relations at Home Depot, host of the third-quarter 2023 earnings call.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "c404115657e71021725120e50928d08b978a1f9fe81293f31b548e539fc89d72",
+  "request_tokens": 1054,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798093431.6000588,
+  "status": "OK",
+  "started_at": 1798093431.6000588,
+  "http_status": 200,
+  "ended_at": 1798093435.4427004,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Isabel Janci is a corporate executive at The Home Depot, where she serves as Vice President of Investor Relations and Treasurer. In this capacity, she acts as the primary point of contact between the company and the investment community, hosting the company's quarterly earnings calls through which The Home Depot communicates its financial performance to investors, analysts, and other stakeholders.\n\nIsabel Janci has been a consistent presence in The Home Depot's investor communications over multiple years. Throughout fiscal year 2020, she hosted all of the company's quarterly earnings calls, including the first-quarter, second-quarter, third-quarter, and fourth-quarter and fiscal-year 2020 calls, during which she was identified as both Vice President of Investor Relations and Treasurer.\n\nHer role continued uninterrupted into 2021, when she again hosted each quarterly earnings call. She hosted the first-quarter and second-quarter 2021 calls as Vice President of Investor Relations. For the third-quarter 2021 earnings call, she opened the call in her role as Investor Relations host and reminded participants about forward-looking statements, a standard practice in earnings communications to caution listeners that forward-looking remarks are subject to risks and uncertainties. She concluded the year by hosting the fourth-quarter and fiscal-year 2021 earnings call.\n\nShe maintained this responsibility throughout 2022, hosting all four quarterly earnings calls in her capacity as Vice President of Investor Relations, including the first-quarter, second-quarter, third-quarter, and fourth-quarter 2022 calls. Her role continued into 2023, during which she hosted the first-quarter and second-quarter 2023 earnings calls while identified as Vice President of Investor Relations and Treasurer, and hosted the third-quarter 2023 earnings call as Vice President of Investor Relations.\n\nAcross fiscal years 2020 through 2023, Isabel Janci has consistently served as the host of The Home Depot's quarterly earnings calls, functioning as the primary link between the company and the investment community during these financial reporting events.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798093435,
+    "id": "20261224142352af1637e2ca5a4285",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "20261224142352af1637e2ca5a4285",
+    "usage": {
+      "completion_tokens": 393,
+      "completion_tokens_details": {
+        "reasoning_tokens": 392
+      },
+      "prompt_tokens": 933,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 1326
+    }
+  }
+}

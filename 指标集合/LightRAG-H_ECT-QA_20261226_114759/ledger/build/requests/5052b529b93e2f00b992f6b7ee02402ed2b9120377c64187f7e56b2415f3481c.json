@@ -1,0 +1,65 @@
+{
+  "request_id": "5052b529b93e2f00b992f6b7ee02402ed2b9120377c64187f7e56b2415f3481c",
+  "item": "ectqa:MPC:2021:q3",
+  "chunk_id": null,
+  "stage": "build",
+  "operation": "summary",
+  "dependency": "c7474295ee8916b05a5184699f69a559cf5ed1eaa5ecb5fc815f7dd8fe6853df",
+  "request": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "stream": false,
+    "n": 1,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536,
+    "messages": [
+      {
+        "role": "user",
+        "content": "---Role---\nYou are a Knowledge Graph Specialist, proficient in data curation and synthesis.\n\n---Task---\nYour task is to synthesize a list of descriptions of a given entity or relation into a single, comprehensive, and cohesive summary.\n\n---Instructions---\n1. Input Format: The description list is provided in JSON format. Each JSON object (representing a single description) appears on a new line within the `Description List` section.\n2. Output Format: The merged description will be returned as plain text, presented in multiple paragraphs, without any additional formatting or extraneous comments before or after the summary.\n3. Comprehensiveness: The summary must integrate all key information from *every* provided description. Do not omit any important facts or details.\n4. Context: Ensure the summary is written from an objective, third-person perspective; explicitly mention the name of the entity or relation for full clarity and context.\n5. Context & Objectivity:\n  - Write the summary from an objective, third-person perspective.\n  - Explicitly mention the full name of the entity or relation at the beginning of the summary to ensure immediate clarity and context.\n6. Conflict Handling:\n  - In cases of conflicting or inconsistent descriptions, first determine if these conflicts arise from multiple, distinct entities or relationships that share the same name.\n  - If distinct entities/relations are identified, summarize each one *separately* within the overall output.\n  - If conflicts within a single entity/relation (e.g., historical discrepancies) exist, attempt to reconcile them or present both viewpoints with noted uncertainty.\n7. Length Constraint: The summary's total length must not exceed 600 tokens, while still maintaining depth and completeness.\n8. Language: The entire output must be written in English. Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n---Input---\nEntity Name: Kristina Kazarian\n\nDescription List:\n\n```\n{\"Description\": \"Vice President, Investor Relations at Marathon Petroleum Corporation, hosted the second-quarter 2020 earnings call.\"}\n{\"Description\": \"Vice President, Investor Relations Officer at MPC who opened the earnings call and moderated the Q&A session.\"}\n{\"Description\": \"Vice President of Investor Relations at Marathon Petroleum who opened the fourth-quarter 2020 earnings call.\"}\n{\"Description\": \"Vice President, Investor Relations who opened the line to questions.\"}\n{\"Description\": \"Managing Director who hosted MPC's first-quarter 2021 earnings call and introduced the executives and the safe harbor statements.\"}\n{\"Description\": \"Managing director and Head of the MLP, Midstream, who hosted Marathon Petroleum Corporation's second-quarter 2021 earnings call.\"}\n{\"Description\": \"Managing director and Head of the MLP, Midstream, who managed the call and opened it for questions.\"}\n{\"Description\": \"Vice President of Investor Relations at Marathon Petroleum Corporation who opened the third quarter 2021 earnings call and introduced the executive team.\"}\n{\"Description\": \"Vice President of Investor Relations who opened the call for questions.\"}\n```\n\n---Output---"
+      }
+    ]
+  },
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "request_sha256": "52d8fb06ebcb357efcc95f464c360265d40b2fb1db50a3efedada62ea1a73afe",
+  "request_tokens": 772,
+  "construction_refusal": null,
+  "mixed_build": false,
+  "attempt": 1,
+  "max_attempts": 1,
+  "queued_at": 1798096865.504856,
+  "status": "OK",
+  "started_at": 1798096865.5060277,
+  "http_status": 200,
+  "ended_at": 1798096869.5400798,
+  "finish_reason": "stop",
+  "receipt": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "content": "Kristina Kazarian is an investor relations professional at Marathon Petroleum Corporation (MPC), where she has served as the company's primary host and moderator of quarterly earnings calls from 2020 through 2021. Over this period, her listed title evolved: she was identified as Vice President, Investor Relations (also described as Investor Relations Officer) during 2020 and the third quarter of 2021, while in the first and second quarters of 2021 she was described as Managing Director, including as Head of the MLP, Midstream.\n\nIn her role, Kazarian consistently performed key functions during MPC's earnings calls. She hosted the second-quarter 2020 earnings call and opened the fourth-quarter 2020 earnings call. She moderated the question-and-answer sessions, opened the lines for questions, and introduced members of the executive team to participants. During the first-quarter 2021 call, she introduced the company's executives and presented the safe harbor statements. For the second-quarter 2021 call, in her capacity as Managing Director and Head of the MLP, Midstream, she managed the call and opened it to questions.\n\nAcross all documented appearances, Kazarian's responsibilities centered on facilitating communication between Marathon Petroleum's leadership and the investment community, handling the operational conduct of earnings calls, including opening remarks, introductions, safe harbor disclosures, and Q&A moderation.",
+          "role": "assistant"
+        }
+      }
+    ],
+    "created": 1798096869,
+    "id": "2026122415210615a994acfffc43a0",
+    "model": "glm-5.3-flash",
+    "object": "chat.completion",
+    "request_id": "2026122415210615a994acfffc43a0",
+    "usage": {
+      "completion_tokens": 275,
+      "completion_tokens_details": {
+        "reasoning_tokens": 274
+      },
+      "prompt_tokens": 652,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "total_tokens": 927
+    }
+  }
+}
