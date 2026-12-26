@@ -1,0 +1,63 @@
+{
+  "id": "843b46b35b444115af88005f6fe0afed95c7bf216a7910c86c8c00ff3b6e9bad",
+  "request_sha256": "542de6804ebeaaea5f55ce732a86f4705876add768dec3ae2f1d990fb9cfc4d8",
+  "logical_id": "336659fcc4cc7a6d3765e4cd80b564080b57e6e28481fa742de036c1da1fe757",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"RYOBI\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6838822,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"RYOBI\"]\nDescription List: [\"Home Depot carries the Ryobi brand across tools and outdoor power equipment\", \"Ryobi is Home Depot's exclusive leading cordless outdoor power brand\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228970.3494532,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot is a major retailer that carries the Ryobi brand across its tools and outdoor power equipment product lines. Ryobi holds a particularly strong position within Home Depot's offerings, serving as the retailer's exclusive leading cordless outdoor power brand. This partnership means that Ryobi products, spanning both general tools and outdoor power equipment, are prominently featured and available through Home Depot, with Ryobi distinguished as the top cordless outdoor power equipment brand sold exclusively at the retailer.\",\"role\":\"assistant\"}}],\"created\":1798228970,\"id\":\"202612260402489c8b42078e5e4b1f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260402489c8b42078e5e4b1f\",\"usage\":{\"completion_tokens\":95,\"completion_tokens_details\":{\"reasoning_tokens\":94},\"prompt_tokens\":180,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":275}}",
+  "provider_request_id": "808321d4-ac1f-404d-a2e9-90543fad3a4c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 95,
+    "completion_tokens_details": {
+      "reasoning_tokens": 94
+    },
+    "prompt_tokens": 180,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 275
+  },
+  "provider_id": "202612260402489c8b42078e5e4b1f",
+  "content": "Home Depot is a major retailer that carries the Ryobi brand across its tools and outdoor power equipment product lines. Ryobi holds a particularly strong position within Home Depot's offerings, serving as the retailer's exclusive leading cordless outdoor power brand. This partnership means that Ryobi products, spanning both general tools and outdoor power equipment, are prominently featured and available through Home Depot, with Ryobi distinguished as the top cordless outdoor power equipment brand sold exclusively at the retailer.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.934600830078125,
+  "queue_s": 0.015012979507446289,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"RYOBI\"]",
+  "reused": true,
+  "original_receipt_id": "a69c99e6149da69bf996b78581c8aeb963568dfd12280c92d83e55af5fe0d9e0"
+}

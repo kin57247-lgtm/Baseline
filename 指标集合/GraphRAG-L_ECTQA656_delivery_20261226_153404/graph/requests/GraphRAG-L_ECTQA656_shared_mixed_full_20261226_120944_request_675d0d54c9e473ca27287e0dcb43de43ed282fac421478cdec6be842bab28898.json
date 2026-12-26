@@ -1,0 +1,63 @@
+{
+  "id": "675d0d54c9e473ca27287e0dcb43de43ed282fac421478cdec6be842bab28898",
+  "request_sha256": "b290e6194985e7fa9fe92f98b0d3feda33b9621c460d32a77a277a7cb6a37721",
+  "logical_id": "d571428e1e3490dd21c320239f2cbb92b20079ce3a8a20447e5cc707da5ee549",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU\", \"BAIDU WORLD\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3322787,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU\", \"BAIDU WORLD\"]\nDescription List: [\"Baidu World is Baidu's event\", \"Baidu World is Baidu's event showcasing its AI solutions\", \"Baidu World is Baidu's own event showcasing product development\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230239.557479,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Baidu World is Baidu's own event, showcasing its AI solutions and product development.\",\"role\":\"assistant\"}}],\"created\":1798230238,\"id\":\"20261226042358984a5d8bd2cf4c4d\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042358984a5d8bd2cf4c4d\",\"usage\":{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":19},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":207}}",
+  "provider_request_id": "08aae57a-cb62-47a4-af79-3a54b17ffa90",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 207
+  },
+  "provider_id": "20261226042358984a5d8bd2cf4c4d",
+  "content": "Baidu World is Baidu's own event, showcasing its AI solutions and product development.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1399259567260742,
+  "queue_s": 0.00951695442199707,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU\", \"BAIDU WORLD\"]",
+  "reused": true,
+  "original_receipt_id": "d6ea5c6451dd76f9189f43cd64ded856c0e2abdfd52c6ea22378067e385c37d4"
+}

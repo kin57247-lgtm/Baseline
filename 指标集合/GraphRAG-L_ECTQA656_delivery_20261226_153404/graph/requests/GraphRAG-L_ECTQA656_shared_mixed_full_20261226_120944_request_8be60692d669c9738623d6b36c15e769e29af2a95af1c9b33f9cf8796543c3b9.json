@@ -1,0 +1,63 @@
+{
+  "id": "8be60692d669c9738623d6b36c15e769e29af2a95af1c9b33f9cf8796543c3b9",
+  "request_sha256": "704a88cd9cc4d6e89f40b5272db5076344334dbf4d7e9f0d7d6d24fc4ad2f9d3",
+  "logical_id": "14441ef231c557fa78751484e9df86cb7b25dac34dccf3539c3ae920e333d186",
+  "attempt": 0,
+  "sample_id": "description-[\"YUM CHINA\", \"NATIONAL DAY HOLIDAY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"YUM CHINA\", \"NATIONAL DAY HOLIDAY\"]\nDescription List: [\"Holiday travel decline signals reduced consumer traffic impacting Yum China's Q4 outlook\", \"Yum China saw sequential sales recovery during the National Day holiday in early October\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229293.8964634,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Yum China experienced a sequential sales recovery during the National Day holiday in early October, which provided a positive signal for the company's performance. However, this recovery occurred against a backdrop of concern, as an overall decline in holiday travel indicated reduced consumer traffic, which was seen as a factor that could negatively impact Yum China's fourth-quarter outlook. Thus, while the National Day holiday brought some short-term improvement in sales for Yum China, the broader decline in holiday travel suggested potential headwinds for consumer demand going into Q4.\",\"role\":\"assistant\"}}],\"created\":1798229294,\"id\":\"202612260408125efc43dbc85c4059\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260408125efc43dbc85c4059\",\"usage\":{\"completion_tokens\":109,\"completion_tokens_details\":{\"reasoning_tokens\":108},\"prompt_tokens\":186,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":295}}",
+  "provider_request_id": "3d208124-9d64-4f21-9a39-677cd7ea066c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "prompt_tokens": 186,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 295
+  },
+  "provider_id": "202612260408125efc43dbc85c4059",
+  "content": "Yum China experienced a sequential sales recovery during the National Day holiday in early October, which provided a positive signal for the company's performance. However, this recovery occurred against a backdrop of concern, as an overall decline in holiday travel indicated reduced consumer traffic, which was seen as a factor that could negatively impact Yum China's fourth-quarter outlook. Thus, while the National Day holiday brought some short-term improvement in sales for Yum China, the broader decline in holiday travel suggested potential headwinds for consumer demand going into Q4.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.0121383666992188,
+  "queue_s": 0.0014927387237548828,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"YUM CHINA\", \"NATIONAL DAY HOLIDAY\"]",
+  "reused": true,
+  "original_receipt_id": "54480039208da9944fce7471cba6cf097a7d4a88d3939db1c55ad19476be7bbf"
+}

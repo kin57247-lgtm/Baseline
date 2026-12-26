@@ -1,0 +1,63 @@
+{
+  "id": "fb22a76ecfb7ec213ede67ca9bea2652e8c07ca2fce66cf72e4caa96554c56b2",
+  "request_sha256": "cc011bdef97ac300263932a1a6de889eabe10302c307ed527207313068849884",
+  "logical_id": "6349a075c31956bbebe00023154892f174d7ad61b359300210c8b3c05cccb87d",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG\", \"TIM\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9338078,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG\", \"TIM\"]\nDescription List: [\"Tim is an executive highlighting EOG's financial performance\", \"Tim presented EOG's financial priorities, including the special dividend and cash position\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 279,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229349.7124372,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Tim, an executive, presented EOG's financial performance and priorities, including details about the special dividend and the company's cash position.\",\"role\":\"assistant\"}}],\"created\":1798229349,\"id\":\"20261226040908f894a6bb06724211\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040908f894a6bb06724211\",\"usage\":{\"completion_tokens\":29,\"completion_tokens_details\":{\"reasoning_tokens\":28},\"prompt_tokens\":174,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":203}}",
+  "provider_request_id": "914115ea-2fd2-4705-8094-afa62b55dade",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 29,
+    "completion_tokens_details": {
+      "reasoning_tokens": 28
+    },
+    "prompt_tokens": 174,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 203
+  },
+  "provider_id": "20261226040908f894a6bb06724211",
+  "content": "Tim, an executive, presented EOG's financial performance and priorities, including details about the special dividend and the company's cash position.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.498213768005371,
+  "queue_s": 0.010010004043579102,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG\", \"TIM\"]",
+  "reused": true,
+  "original_receipt_id": "b2ba96cbb5941a8bac9a58b9e8e6eda42cb83987c1dccd8675fc47aa1fd3bee4"
+}

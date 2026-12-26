@@ -1,0 +1,63 @@
+{
+  "id": "24be7ca98638cff79df0e8bf2ce0f4ee04abd5dcbaa5c4f2e9ca829277d79553",
+  "request_sha256": "e3055cfc4aec14aea104e008ed1dd44ca8ba46fcaf0bc4cb7d35f98597e4004c",
+  "logical_id": "c6f1fba72962630e66e19e7a5ed34a2e7b191ea20b976fb9e5c0e65f7e60ad5f",
+  "attempt": 0,
+  "sample_id": "description-[\"KFC\", \"HANGZHOU KFC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"KFC\", \"HANGZHOU KFC\"]\nDescription List: [\"Hangzhou KFC is a KFC business consolidated into Yum China's results\", \"Hangzhou KFC is a KFC entity consolidated into Yum China's financials\", \"Hangzhou KFC is a KFC entity consolidated into Yum China's results\", \"Hangzhou KFC is a KFC joint venture consolidated into KFC's financials\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 323,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229303.0535033,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Hangzhou KFC is a KFC entity that operates as a joint venture. It is consolidated into Yum China's financial results, meaning its business performance is included in Yum China's consolidated financials. As part of the KFC brand, Hangzhou KFC represents the KFC business operations in Hangzhou, with its results being consolidated into the broader financial reporting of Yum China.\",\"role\":\"assistant\"}}],\"created\":1798229302,\"id\":\"20261226040821bf4fdab86a2448f1\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040821bf4fdab86a2448f1\",\"usage\":{\"completion_tokens\":81,\"completion_tokens_details\":{\"reasoning_tokens\":80},\"prompt_tokens\":224,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":305}}",
+  "provider_request_id": "bd662aa2-5758-4de4-a5d7-4aa814296c21",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 81,
+    "completion_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "prompt_tokens": 224,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 305
+  },
+  "provider_id": "20261226040821bf4fdab86a2448f1",
+  "content": "Hangzhou KFC is a KFC entity that operates as a joint venture. It is consolidated into Yum China's financial results, meaning its business performance is included in Yum China's consolidated financials. As part of the KFC brand, Hangzhou KFC represents the KFC business operations in Hangzhou, with its results being consolidated into the broader financial reporting of Yum China.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6689002513885498,
+  "queue_s": 0.0006618499755859375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"KFC\", \"HANGZHOU KFC\"]",
+  "reused": true,
+  "original_receipt_id": "03412a2add17455afaa1e9201a18bc124d1451f692d0dee587d7cb9d746c6266"
+}

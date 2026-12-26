@@ -1,0 +1,63 @@
+{
+  "id": "5e6671d7794cf1fe7fd4d035f2091050611b7860286c367c27f389c6bca7abcd",
+  "request_sha256": "5daf05fd743b7380c76dc8a81a77e0621f14facfc4ec429d876f022702942ff2",
+  "logical_id": "abd7ef6a87a2e4e8f8b6dfd407ce00d1b5e0fdff86d952b8a934955ce39d14aa",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS INC.\", \"HEYDUDE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.640365,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS INC.\", \"HEYDUDE\"]\nDescription List: [\"Crocs Inc. acquired HEYDUDE and owns and operates the brand\", \"HEYDUDE is a reportable operating segment of Crocs Inc., acquired in February 2022\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228900.0093791,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"CROCS INC. is the parent company that acquired HEYDUDE in February 2022. Following the acquisition, CROCS INC. owns and operates the HEYDUDE brand, which functions as a reportable operating segment within CROCS INC.'s corporate structure.\",\"role\":\"assistant\"}}],\"created\":1798228899,\"id\":\"20261226040138ac78d4888d24445c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040138ac78d4888d24445c\",\"usage\":{\"completion_tokens\":60,\"completion_tokens_details\":{\"reasoning_tokens\":59},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":248}}",
+  "provider_request_id": "f3f2dfac-3ca8-4708-833f-5360dabf715f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 60,
+    "completion_tokens_details": {
+      "reasoning_tokens": 59
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 248
+  },
+  "provider_id": "20261226040138ac78d4888d24445c",
+  "content": "CROCS INC. is the parent company that acquired HEYDUDE in February 2022. Following the acquisition, CROCS INC. owns and operates the HEYDUDE brand, which functions as a reportable operating segment within CROCS INC.'s corporate structure.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4470572471618652,
+  "queue_s": 0.011006593704223633,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS INC.\", \"HEYDUDE\"]",
+  "reused": true,
+  "original_receipt_id": "3a8dc6476e3fe8f90a6ca42f870f1ccbdcf6c9ccec515967a31bfbb20df506f6"
+}

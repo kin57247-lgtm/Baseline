@@ -1,0 +1,63 @@
+{
+  "id": "e8753006044faaf8c07c38a8108224e7231985d7f7cede61d1fc57cb02bcdcfc",
+  "request_sha256": "2e8f1f396bb9d2cc02fca6b15d537b24e7bb4738d3a515ff264c93b9d622182f",
+  "logical_id": "04c8523ea636b4c55d6f51ecdbea0a060d957848c3401b1994e6e9aa5cfffdfd",
+  "attempt": 0,
+  "sample_id": "description-[\"DXC\", \"COVID\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258237.4951906,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DXC\", \"COVID\"]\nDescription List: [\"COVID environment impacted DXC's cash flow, strategic evaluations, and delayed project work\", \"COVID uncertainty affects DXC's guidance and business outlook\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230337.7742743,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DXC was significantly affected by the COVID environment, which impacted the company's cash flow, strategic evaluations, and delayed project work. The uncertainty stemming from COVID also affected DXC's guidance and business outlook.\",\"role\":\"assistant\"}}],\"created\":1798230337,\"id\":\"20261226042536082b370b95994aff\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042536082b370b95994aff\",\"usage\":{\"completion_tokens\":43,\"completion_tokens_details\":{\"reasoning_tokens\":42},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":218}}",
+  "provider_request_id": "39924bbe-6e73-4ec4-aadf-fc33e4602638",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+      "reasoning_tokens": 42
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 218
+  },
+  "provider_id": "20261226042536082b370b95994aff",
+  "content": "DXC was significantly affected by the COVID environment, which impacted the company's cash flow, strategic evaluations, and delayed project work. The uncertainty stemming from COVID also affected DXC's guidance and business outlook.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4212119579315186,
+  "queue_s": 0.00713038444519043,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DXC\", \"COVID\"]",
+  "reused": true,
+  "original_receipt_id": "bd0568a0bdb58db4d3b42f8388fd11b4e5a61001b369cf6977eb749b5fc2470c"
+}

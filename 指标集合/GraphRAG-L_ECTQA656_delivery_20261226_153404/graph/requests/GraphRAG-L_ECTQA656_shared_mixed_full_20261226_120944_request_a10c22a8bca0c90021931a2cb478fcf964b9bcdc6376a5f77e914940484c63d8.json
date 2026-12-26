@@ -1,0 +1,63 @@
+{
+  "id": "a10c22a8bca0c90021931a2cb478fcf964b9bcdc6376a5f77e914940484c63d8",
+  "request_sha256": "0b080cc5ac5795e6a7cdc94af7e71e50561efa6a4748e3a667ec379ceebec2dd",
+  "logical_id": "d268e90a5d8108acd7fd69ea9cd7f9420e5244d64233af424d601839deb18c28",
+  "attempt": 0,
+  "sample_id": "description-[\"CANYON RANCH\", \"JOHN GOFF\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.3317614,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CANYON RANCH\", \"JOHN GOFF\"]\nDescription List: [\"John Goff is Chairman and principal owner of Canyon Ranch\", \"John Goff is the owner of Canyon Ranch\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230975.785166,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"John Goff is the Chairman and principal owner of Canyon Ranch.\",\"role\":\"assistant\"}}],\"created\":1798230975,\"id\":\"2026122604361471ce3e70f47d44f7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604361471ce3e70f47d44f7\",\"usage\":{\"completion_tokens\":15,\"completion_tokens_details\":{\"reasoning_tokens\":14},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":190}}",
+  "provider_request_id": "dc8a45fb-bc19-4040-97ef-460eeb605b24",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 15,
+    "completion_tokens_details": {
+      "reasoning_tokens": 14
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 190
+  },
+  "provider_id": "2026122604361471ce3e70f47d44f7",
+  "content": "John Goff is the Chairman and principal owner of Canyon Ranch.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1872446537017822,
+  "queue_s": 0.0005054473876953125,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CANYON RANCH\", \"JOHN GOFF\"]",
+  "reused": true,
+  "original_receipt_id": "c4a26cb64c700fdd24e8ba3100828d2a8e0046af9e47e448ab3d2fc70a4adccf"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "d93451d42641f6aefcd9ef28d20a52d9e97b8e3e0281300d51e831e6738c33f7",
+  "request_sha256": "f0d9ad7672c0f128ac38fcd2521b16604b69219398c39d129d525ce865f8d7fa",
+  "logical_id": "352e5f1f9bd3422504b92c3a3cbe4333720dfe072c66e29c138dc837d17858bb",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6558506,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]\nDescription List: [\"Home Depot files press releases and reports with the SEC\", \"The Home Depot files disclosures with the SEC\", \"The Home Depot files disclosures with the SEC identifying risks and uncertainties\", \"The Home Depot files documents with the SEC identifying risks and uncertainties\", \"The Home Depot files documents with the Securities and Exchange Commission containing identified risk factors\", \"The Home Depot makes filings with the Securities and Exchange Commission containing risk factors\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 342,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228921.1636662,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Home Depot files various documents and disclosures with the Securities and Exchange Commission (SEC). These filings include press releases, reports, and other disclosures that identify risks and uncertainties, as well as documents containing identified risk factors. Through these filings with the SEC, The Home Depot provides information about the risk factors and uncertainties relevant to its business.\",\"role\":\"assistant\"}}],\"created\":1798228920,\"id\":\"202612260401595390b58480ac477c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260401595390b58480ac477c\",\"usage\":{\"completion_tokens\":68,\"completion_tokens_details\":{\"reasoning_tokens\":67},\"prompt_tokens\":238,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":306}}",
+  "provider_request_id": "ada38e1d-1db8-48a0-abc4-7ed685c0d9da",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 68,
+    "completion_tokens_details": {
+      "reasoning_tokens": 67
+    },
+    "prompt_tokens": 238,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 306
+  },
+  "provider_id": "202612260401595390b58480ac477c",
+  "content": "The Home Depot files various documents and disclosures with the Securities and Exchange Commission (SEC). These filings include press releases, reports, and other disclosures that identify risks and uncertainties, as well as documents containing identified risk factors. Through these filings with the SEC, The Home Depot provides information about the risk factors and uncertainties relevant to its business.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6322946548461914,
+  "queue_s": 0.002671957015991211,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]",
+  "reused": true,
+  "original_receipt_id": "113e6c58dde9f762447d79ef0ac969a4fcb31c629d659179981fd77aaff1742b"
+}

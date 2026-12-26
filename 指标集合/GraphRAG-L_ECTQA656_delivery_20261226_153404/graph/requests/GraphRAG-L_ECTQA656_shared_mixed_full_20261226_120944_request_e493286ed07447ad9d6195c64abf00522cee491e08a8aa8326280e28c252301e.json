@@ -1,0 +1,63 @@
+{
+  "id": "e493286ed07447ad9d6195c64abf00522cee491e08a8aa8326280e28c252301e",
+  "request_sha256": "ef3db037f2d5a4d82df1c6dc2b3792c43b350b981dd439e57881fcbe34b43855",
+  "logical_id": "4d4aacd31a5c6095b041c9493b10d28ab16036bf4aefd7b32239fdfb09339b25",
+  "attempt": 0,
+  "sample_id": "description-[\"AON PLC\", \"COMMERCIAL RISK SOLUTIONS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1728094,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"AON PLC\", \"COMMERCIAL RISK SOLUTIONS\"]\nDescription List: [\"Commercial Risk Solutions is Aon's business unit with 2% organic revenue growth in Q3 2020\", \"Commercial Risk Solutions is a business segment of Aon Plc\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229764.9606848,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"AON PLC's Commercial Risk Solutions is a business segment/unit of Aon Plc, which reported 2% organic revenue growth in Q3 2020.\",\"role\":\"assistant\"}}],\"created\":1798229764,\"id\":\"20261226041603e30d0eb520364393\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041603e30d0eb520364393\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":190,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":225}}",
+  "provider_request_id": "c328599a-ad22-49b0-ae10-7d1b213c24a3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 190,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 225
+  },
+  "provider_id": "20261226041603e30d0eb520364393",
+  "content": "AON PLC's Commercial Risk Solutions is a business segment/unit of Aon Plc, which reported 2% organic revenue growth in Q3 2020.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1883752346038818,
+  "queue_s": 0.003200054168701172,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"AON PLC\", \"COMMERCIAL RISK SOLUTIONS\"]",
+  "reused": true,
+  "original_receipt_id": "76acb734a0aa7a013a9f9ceafcef99c9213b4c9fe958c071a9f045e0ddf3bfa9"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "52557d3d9ea380b52fc7243785f5386b268584a7d825f8db5d15daedcf03fd50",
+  "request_sha256": "3807d00155899ee41d990c9a688b6a9c23f9143bd53ceebeeea701c0ac9c0989",
+  "logical_id": "e5e34cd1df599e6a5ddbdba0a4b5973d6dbbec30f5f0c3eb4b8933a526f07042",
+  "attempt": 0,
+  "sample_id": "description-[\"ASIA PACIFIC\", \"CHINA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6428554,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ASIA PACIFIC\", \"CHINA\"]\nDescription List: [\"China is a market within the APAC region where sales declined 20%\", \"China is part of the Asia Pacific region and led Crocs brand growth with over triple-digit increases\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 291,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228901.478605,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ASIA PACIFIC (APAC) is a region that includes China as one of its markets. Within this region, China has shown mixed performance: sales in China declined 20%, yet China also led Crocs brand growth with over triple-digit increases. This suggests that while overall market sales in China experienced a downturn, the Crocs brand specifically achieved exceptional growth there, driving brand performance across the Asia Pacific region.\",\"role\":\"assistant\"}}],\"created\":1798228901,\"id\":\"20261226040140b943d71d1f834e5c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040140b943d71d1f834e5c\",\"usage\":{\"completion_tokens\":85,\"completion_tokens_details\":{\"reasoning_tokens\":84},\"prompt_tokens\":185,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":270}}",
+  "provider_request_id": "1f1ec0a6-eb3a-4877-b80b-d1a362f02388",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 85,
+    "completion_tokens_details": {
+      "reasoning_tokens": 84
+    },
+    "prompt_tokens": 185,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 270
+  },
+  "provider_id": "20261226040140b943d71d1f834e5c",
+  "content": "ASIA PACIFIC (APAC) is a region that includes China as one of its markets. Within this region, China has shown mixed performance: sales in China declined 20%, yet China also led Crocs brand growth with over triple-digit increases. This suggests that while overall market sales in China experienced a downturn, the Crocs brand specifically achieved exceptional growth there, driving brand performance across the Asia Pacific region.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.011913776397705,
+  "queue_s": 0.010185956954956055,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ASIA PACIFIC\", \"CHINA\"]",
+  "reused": true,
+  "original_receipt_id": "b1f6f945bc9da7e0374894223588a895ce373d731f4bb4c38cef77864cd8008d"
+}

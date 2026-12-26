@@ -1,0 +1,63 @@
+{
+  "id": "40294f2108434695f0ae413d2140779cd18ec61a19d0041f1009d3709f4edb41",
+  "request_sha256": "5662f560b4ccdb66fd00520f24ff312bded520bfc95084cac1a0d1bfba0b3938",
+  "logical_id": "41bf5d51e696ad449918e11fbbdbc31db3bb3892e81d0eea655f8c18d7b2b4a8",
+  "attempt": 0,
+  "sample_id": "ectqa-EPD-2020-q1-chunk-1",
+  "stage": "extract_graph",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258195.0020163,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\n-Goal-\nGiven a text document that is potentially relevant to this activity and a list of entity types, identify all entities of those types from the text and all relationships among the identified entities.\n \n-Steps-\n1. Identify all entities. For each identified entity, extract the following information:\n- entity_name: Name of the entity, capitalized\n- entity_type: One of the following types: [organization,person,geo,event]\n- entity_description: Comprehensive description of the entity's attributes and activities\nFormat each entity as (\"entity\"<|><entity_name><|><entity_type><|><entity_description>)\n \n2. From the entities identified in step 1, identify all pairs of (source_entity, target_entity) that are *clearly related* to each other.\nFor each pair of related entities, extract the following information:\n- source_entity: name of the source entity, as identified in step 1\n- target_entity: name of the target entity, as identified in step 1\n- relationship_description: explanation as to why you think the source entity and the target entity are related to each other\n- relationship_strength: a numeric score indicating strength of the relationship between the source entity and target entity\n Format each relationship as (\"relationship\"<|><source_entity><|><target_entity><|><relationship_description><|><relationship_strength>)\n \n3. Return output in English as a single list of all the entities and relationships identified in steps 1 and 2. Use **##** as the list delimiter.\n \n4. When finished, output <|COMPLETE|>\n \n######################\n-Examples-\n######################\nExample 1:\nEntity_types: ORGANIZATION,PERSON\nText:\nThe Verdantis's Central Institution is scheduled to meet on Monday and Thursday, with the institution planning to release its latest policy decision on Thursday at 1:30 p.m. PDT, followed by a press conference where Central Institution Chair Martin Smith will take questions. Investors expect the Market Strategy Committee to hold its benchmark interest rate steady in a range of 3.5%-3.75%.\n######################\nOutput:\n(\"entity\"<|>CENTRAL INSTITUTION<|>ORGANIZATION<|>The Central Institution is the Federal Reserve of Verdantis, which is setting interest rates on Monday and Thursday)\n##\n(\"entity\"<|>MARTIN SMITH<|>PERSON<|>Martin Smith is the chair of the Central Institution)\n##\n(\"entity\"<|>MARKET STRATEGY COMMITTEE<|>ORGANIZATION<|>The Central Institution committee makes key decisions about interest rates and the growth of Verdantis's money supply)\n##\n(\"relationship\"<|>MARTIN SMITH<|>CENTRAL INSTITUTION<|>Martin Smith is the Chair of the Central Institution and will answer questions at a press conference<|>9)\n<|COMPLETE|>\n\n######################\nExample 2:\nEntity_types: ORGANIZATION\nText:\nTechGlobal's (TG) stock skyrocketed in its opening day on the Global Exchange Thursday. But IPO experts warn that the semiconductor corporation's debut on the public markets isn't indicative of how other newly listed companies may perform.\n\nTechGlobal, a formerly public company, was taken private by Vision Holdings in 2014. The well-established chip designer says it powers 85% of premium smartphones.\n######################\nOutput:\n(\"entity\"<|>TECHGLOBAL<|>ORGANIZATION<|>TechGlobal is a stock now listed on the Global Exchange which powers 85% of premium smartphones)\n##\n(\"entity\"<|>VISION HOLDINGS<|>ORGANIZATION<|>Vision Holdings is a firm that previously owned TechGlobal)\n##\n(\"relationship\"<|>TECHGLOBAL<|>VISION HOLDINGS<|>Vision Holdings formerly owned TechGlobal from 2014 until present<|>5)\n<|COMPLETE|>\n\n######################\nExample 3:\nEntity_types: ORGANIZATION,GEO,PERSON\nText:\nFive Aurelians jailed for 8 years in Firuzabad and widely regarded as hostages are on their way home to Aurelia.\n\nThe swap orchestrated by Quintara was finalized when $8bn of Firuzi funds were transferred to financial institutions in Krohaara, the capital of Quintara.\n\nThe exchange initiated in Firuzabad's capital, Tiruzia, led to the four men and one woman, who are also Firuzi nationals, boarding a chartered flight to Krohaara.\n\nThey were welcomed by senior Aurelian officials and are now on their way to Aurelia's capital, Cashion.\n\nThe Aurelians include 39-year-old businessman Samuel Namara, who has been held in Tiruzia's Alhamia Prison, as well as journalist Durke Bataglani, 59, and environmentalist Meggie Tazbah, 53, who also holds Bratinas nationality.\n######################\nOutput:\n(\"entity\"<|>FIRUZABAD<|>GEO<|>Firuzabad held Aurelians as hostages)\n##\n(\"entity\"<|>AURELIA<|>GEO<|>Country seeking to release hostages)\n##\n(\"entity\"<|>QUINTARA<|>GEO<|>Country that negotiated a swap of money in exchange for hostages)\n##\n##\n(\"entity\"<|>TIRUZIA<|>GEO<|>Capital of Firuzabad where the Aurelians were being held)\n##\n(\"entity\"<|>KROHAARA<|>GEO<|>Capital city in Quintara)\n##\n(\"entity\"<|>CASHION<|>GEO<|>Capital city in Aurelia)\n##\n(\"entity\"<|>SAMUEL NAMARA<|>PERSON<|>Aurelian who spent time in Tiruzia's Alhamia Prison)\n##\n(\"entity\"<|>ALHAMIA PRISON<|>GEO<|>Prison in Tiruzia)\n##\n(\"entity\"<|>DURKE BATAGLANI<|>PERSON<|>Aurelian journalist who was held hostage)\n##\n(\"entity\"<|>MEGGIE TAZBAH<|>PERSON<|>Bratinas national and environmentalist who was held hostage)\n##\n(\"relationship\"<|>FIRUZABAD<|>AURELIA<|>Firuzabad negotiated a hostage exchange with Aurelia<|>2)\n##\n(\"relationship\"<|>QUINTARA<|>AURELIA<|>Quintara brokered the hostage exchange between Firuzabad and Aurelia<|>2)\n##\n(\"relationship\"<|>QUINTARA<|>FIRUZABAD<|>Quintara brokered the hostage exchange between Firuzabad and Aurelia<|>2)\n##\n(\"relationship\"<|>SAMUEL NAMARA<|>ALHAMIA PRISON<|>Samuel Namara was a prisoner at Alhamia prison<|>8)\n##\n(\"relationship\"<|>SAMUEL NAMARA<|>MEGGIE TAZBAH<|>Samuel Namara and Meggie Tazbah were exchanged in the same hostage release<|>2)\n##\n(\"relationship\"<|>SAMUEL NAMARA<|>DURKE BATAGLANI<|>Samuel Namara and Durke Bataglani were exchanged in the same hostage release<|>2)\n##\n(\"relationship\"<|>MEGGIE TAZBAH<|>DURKE BATAGLANI<|>Meggie Tazbah and Durke Bataglani were exchanged in the same hostage release<|>2)\n##\n(\"relationship\"<|>SAMUEL NAMARA<|>FIRUZABAD<|>Samuel Namara was a hostage in Firuzabad<|>2)\n##\n(\"relationship\"<|>MEGGIE TAZBAH<|>FIRUZABAD<|>Meggie Tazbah was a hostage in Firuzabad<|>2)\n##\n(\"relationship\"<|>DURKE BATAGLANI<|>FIRUZABAD<|>Durke Bataglani was a hostage in Firuzabad<|>2)\n<|COMPLETE|>\n\n######################\n-Real Data-\n######################\nEntity_types: organization,person,geo,event\nText: published debt ratings through April 23, 2020. So it takes into consideration three of our formally investment-grade customers that have become high-yield fallen angels in the past few weeks. Only 11% of the revenues from our top 200 customers represented independent E&P companies.\nOur earnings are typically 80% to 90% fee-based depending on the commodity price and spread environment. When we break down the fee-based areas, we compartmentalize those into three broad categories. The first, take-or-pay or minimum volume commitments, which comprised 45% to 55% of our fee-based earnings. Second, durable fee earnings, which we think of as storage throughput and wholesale deliveries -- wholesale residential deliveries make up another 20% to 30%. Fee earnings with more volumetric exposure such as wellhead dedication and certain demand-based volumes make up the balance. Even within our volumetric-based earnings, we have a high degree of confidence in a lot of the earnings capture given the many ways our commercial and operational teams have hussled to keep our assets full such as repurposing storage and pipeline assets.\nFinally, I'd like to iterate our financial objectives as to defend and maintain our distribution, our strong balance sheet and our debt rate, maintain ample liquidity and continue to high grade and invest in projects underwritten by high credit quality customers, long-term fee-based contracts and underpinned by solid long-term fundamentals.\nBefore I turn the call over to Randy, we would like to thank our long-term investors for their feedback, confidence and support through these volatile times. To all of you and your families, stay safe.\nRandy Burkhalter\n--\nVice President, Investor Relations\nOkay. Tina, this is Randy. We're ready to take questions from our listeners. But before we do, I'd like to remind them that please just limit your questions to one question and one follow-up. Okay, Tina. Thank you.\n######################\nOutput:"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 2387,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798219194.1575084,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"(\\\"entity\\\"<|>RANDY BURKHALTER<|>PERSON<|>Vice President of Investor Relations who is moderating the earnings call and taking questions from listeners)\\n##\\n(\\\"entity\\\"<|>TINA<|>PERSON<|>Call operator or coordinator whom Randy addresses to begin the question-and-answer portion of the call)\\n##\\n(\\\"entity\\\"<|>INVESTOR RELATIONS<|>ORGANIZATION<|>Department function represented by Randy Burkhalter, responsible for communicating with investors and managing the earnings call)\\n##\\n(\\\"relationship\\\"<|>RANDY BURKHALTER<|>INVESTOR RELATIONS<|>Randy Burkhalter serves as Vice President of Investor Relations and is leading the Q&A session<|>9)\\n##\\n(\\\"relationship\\\"<|>RANDY BURKHALTER<|>TINA<|>Randy addresses Tina on the call to open the listener question-and-answer session<|>6)\\n<|COMPLETE|>\",\"reasoning_content\":\"Extract entities: Randy Burkhalter (person), Tina (person), company unnamed. Events minimal.\",\"role\":\"assistant\"}}],\"created\":1798219195,\"id\":\"202612260119527e867f3396fe47a4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260119527e867f3396fe47a4\",\"usage\":{\"completion_tokens\":227,\"completion_tokens_details\":{\"reasoning_tokens\":20},\"prompt_tokens\":2140,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":2367}}",
+  "provider_request_id": "0d2ba30a-3c5a-4875-bce7-664a7e1843a9",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 227,
+    "completion_tokens_details": {
+      "reasoning_tokens": 20
+    },
+    "prompt_tokens": 2140,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2367
+  },
+  "provider_id": "202612260119527e867f3396fe47a4",
+  "content": "(\"entity\"<|>RANDY BURKHALTER<|>PERSON<|>Vice President of Investor Relations who is moderating the earnings call and taking questions from listeners)\n##\n(\"entity\"<|>TINA<|>PERSON<|>Call operator or coordinator whom Randy addresses to begin the question-and-answer portion of the call)\n##\n(\"entity\"<|>INVESTOR RELATIONS<|>ORGANIZATION<|>Department function represented by Randy Burkhalter, responsible for communicating with investors and managing the earnings call)\n##\n(\"relationship\"<|>RANDY BURKHALTER<|>INVESTOR RELATIONS<|>Randy Burkhalter serves as Vice President of Investor Relations and is leading the Q&A session<|>9)\n##\n(\"relationship\"<|>RANDY BURKHALTER<|>TINA<|>Randy addresses Tina on the call to open the listener question-and-answer session<|>6)\n<|COMPLETE|>",
+  "reasoning": "Extract entities: Randy Burkhalter (person), Tina (person), company unnamed. Events minimal.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.823463201522827,
+  "queue_s": 0.015246152877807617,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "ectqa-EPD-2020-q1-chunk-1",
+  "reused": true,
+  "original_receipt_id": "ed582f380c6b52e7b5dc9f3162710ca31e1abbf54224fdfd056eff2657b0f2ae"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "22b7a6a9d1e1babf912db078bd56712ecf0f171694b6a5475a1d6c1fe92d6ea0",
+  "request_sha256": "1757c9c963d760436ef846f1ea62107c6cfdda5e39b006ebfc274708e94878fc",
+  "logical_id": "c377668df6bf2d19aa5d4f13f21d661b83a4e79661efe7d0ceb67e7c53b87bfc",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5628815,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS\", \"COVID-19\"]\nDescription List: [\"COVID-19 caused store closures and disrupted Crocs' business but accelerated its e-commerce growth\", \"Crocs' business was significantly impacted by COVID-19 through store closures and revenue declines\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228783.7308562,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Crocs, the footwear company, was significantly impacted by the COVID-19 pandemic. The virus caused widespread store closures and disrupted Crocs' business operations, leading to revenue declines. However, the pandemic also accelerated Crocs' e-commerce growth, as the shift in consumer behavior toward online shopping helped offset some of the negative effects of physical store closures.\",\"role\":\"assistant\"}}],\"created\":1798228783,\"id\":\"202612260359425f3c3e4cb87b4d65\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260359425f3c3e4cb87b4d65\",\"usage\":{\"completion_tokens\":72,\"completion_tokens_details\":{\"reasoning_tokens\":71},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":259}}",
+  "provider_request_id": "2e370290-ce9f-4c1e-8a9a-4a261de35cff",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 72,
+    "completion_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 259
+  },
+  "provider_id": "202612260359425f3c3e4cb87b4d65",
+  "content": "Crocs, the footwear company, was significantly impacted by the COVID-19 pandemic. The virus caused widespread store closures and disrupted Crocs' business operations, leading to revenue declines. However, the pandemic also accelerated Crocs' e-commerce growth, as the shift in consumer behavior toward online shopping helped offset some of the negative effects of physical store closures.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6700146198272705,
+  "queue_s": 0.0021135807037353516,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "4d90ebb9550a27d19432216d8c4b7de4b4047f9a9b05fdd81b3ef81db7dbdd9c"
+}

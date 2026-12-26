@@ -1,0 +1,63 @@
+{
+  "id": "f5970f641e55a63d7afaffbccbd3750f7963a38fcb218812103b2802f2216592",
+  "request_sha256": "de01dca75086e14fc2ec2f1d21ec593f43af3981598ace8929a40e65ce890dea",
+  "logical_id": "2a632deb026d50d89932c4b8558c82366c3ea836e71186a69ab4c0d5f92c4bfd",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"PRUDENTIAL OF JAPAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.350695,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"PRUDENTIAL OF JAPAN\"]\nDescription List: [\"Prudential of Japan is part of Prudential's international businesses\", \"Prudential of Japan is part of Prudential's international life insurance businesses\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230026.6691587,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Prudential of Japan is part of Prudential's international businesses, specifically forming a component of Prudential's international life insurance businesses.\",\"role\":\"assistant\"}}],\"created\":1798230026,\"id\":\"202612260420256d967b45a9b34dc3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260420256d967b45a9b34dc3\",\"usage\":{\"completion_tokens\":31,\"completion_tokens_details\":{\"reasoning_tokens\":30},\"prompt_tokens\":186,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":217}}",
+  "provider_request_id": "2d9d5416-2e71-4b73-a0ed-2bf2e9562ab4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 31,
+    "completion_tokens_details": {
+      "reasoning_tokens": 30
+    },
+    "prompt_tokens": 186,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 217
+  },
+  "provider_id": "202612260420256d967b45a9b34dc3",
+  "content": "Prudential of Japan is part of Prudential's international businesses, specifically forming a component of Prudential's international life insurance businesses.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.236314296722412,
+  "queue_s": 0.010586738586425781,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"PRUDENTIAL OF JAPAN\"]",
+  "reused": true,
+  "original_receipt_id": "0448f395bc4444ba0483a2f29531fba712008b39363eb5218fadad2df4887670"
+}

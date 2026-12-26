@@ -1,0 +1,63 @@
+{
+  "id": "fa03f9cf4dac8abe254e618ed98f6fdbb81934203f9d6701c8a03be5f68c16b9",
+  "request_sha256": "db03862e02089719cb26a58cd199c995b46138865fe0fe488fe5b7ca6812bcc2",
+  "logical_id": "51a06154c2d52f68dbed0023d3973326e12e1137ac784fd9f3dd355788b45d14",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"CRAIG\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6613836,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"CRAIG\"]\nDescription List: [\"Craig is an executive at The Home Depot who spoke about associate benefits on the call\", \"Craig is an executive speaking on the company's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228933.763955,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Craig is an executive at The Home Depot who spoke on the company's earnings call, where he discussed associate benefits.\",\"role\":\"assistant\"}}],\"created\":1798228933,\"id\":\"20261226040212738c0d495c824789\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040212738c0d495c824789\",\"usage\":{\"completion_tokens\":25,\"completion_tokens_details\":{\"reasoning_tokens\":24},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":206}}",
+  "provider_request_id": "f079eecd-30cb-4987-8de4-1dd5a7f059af",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 25,
+    "completion_tokens_details": {
+      "reasoning_tokens": 24
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 206
+  },
+  "provider_id": "20261226040212738c0d495c824789",
+  "content": "Craig is an executive at The Home Depot who spoke on the company's earnings call, where he discussed associate benefits.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1428296566009521,
+  "queue_s": 0.005323648452758789,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"CRAIG\"]",
+  "reused": true,
+  "original_receipt_id": "566c624bdcdfe8dcee42d1014e90271afaf4770e890e3386c27d75b48c52a306"
+}

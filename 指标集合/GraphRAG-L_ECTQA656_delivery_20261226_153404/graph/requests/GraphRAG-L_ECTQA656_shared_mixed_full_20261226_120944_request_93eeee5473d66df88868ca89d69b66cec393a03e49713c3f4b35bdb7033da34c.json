@@ -1,0 +1,63 @@
+{
+  "id": "93eeee5473d66df88868ca89d69b66cec393a03e49713c3f4b35bdb7033da34c",
+  "request_sha256": "a87eaef8f00ccd44bbeb684b21983b40e5c77be92318d5528be9d607bad9aef9",
+  "logical_id": "3bfc5f2c949d3d47bf975977dd344ad4b4b6750aaddcea1d3e142ba0c211613c",
+  "attempt": 0,
+  "sample_id": "description-[\"BILL MEANEY\", \"PROJECT SUMMIT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.9835253,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BILL MEANEY\", \"PROJECT SUMMIT\"]\nDescription List: [\"Bill Meaney discussed Project Summit's progress and benefits on the call\", \"Bill Meaney provided updates on the progress and benefits of Project Summit\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 285,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230529.978243,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bill Meaney discussed Project Summit's progress and benefits on a call, during which he provided updates on both the project's progress and the benefits it offers.\",\"role\":\"assistant\"}}],\"created\":1798230529,\"id\":\"202612260428481d5a3f65764749f7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260428481d5a3f65764749f7\",\"usage\":{\"completion_tokens\":33,\"completion_tokens_details\":{\"reasoning_tokens\":32},\"prompt_tokens\":179,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":212}}",
+  "provider_request_id": "73d467ea-d337-40c6-9fe8-21e8cfc5af6c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 33,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 212
+  },
+  "provider_id": "202612260428481d5a3f65764749f7",
+  "content": "Bill Meaney discussed Project Summit's progress and benefits on a call, during which he provided updates on both the project's progress and the benefits it offers.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.323918104171753,
+  "queue_s": 0.008014678955078125,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BILL MEANEY\", \"PROJECT SUMMIT\"]",
+  "reused": true,
+  "original_receipt_id": "e6e8c513b7af65a3e0488458cc70179b7b9fa308459a4a2e6dcd5995f66e8d27"
+}

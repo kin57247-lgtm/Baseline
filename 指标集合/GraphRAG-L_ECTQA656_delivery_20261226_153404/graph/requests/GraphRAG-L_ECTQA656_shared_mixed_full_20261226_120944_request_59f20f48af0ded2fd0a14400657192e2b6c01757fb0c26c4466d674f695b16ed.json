@@ -1,0 +1,63 @@
+{
+  "id": "59f20f48af0ded2fd0a14400657192e2b6c01757fb0c26c4466d674f695b16ed",
+  "request_sha256": "4fe88d35c9f2e559dac466938b9513cd8653133acd60f996eed343043e80072d",
+  "logical_id": "b4a6aa0af40eee96ba5891fdb5156b79894b422bda3c21e42c031bfb9b8ff66a",
+  "attempt": 0,
+  "sample_id": "description-[\"GLOBAL RIM\", \"GLOBAL DATA CENTER BUSINESS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0230992,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"GLOBAL RIM\", \"GLOBAL DATA CENTER BUSINESS\"]\nDescription List: [\"Both are Iron Mountain business segments discussed side by side in quarterly performance results\", \"Both are business segments of the same company reporting quarterly performance\", \"Both are business segments of the same company reporting quarterly results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 296,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230568.7649665,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"GLOBAL RIM and GLOBAL DATA CENTER BUSINESS are two business segments of the same company, Iron Mountain. Both segments are regularly discussed side by side in the company's quarterly performance results, with each reporting its own quarterly performance figures.\",\"role\":\"assistant\"}}],\"created\":1798230568,\"id\":\"20261226042927cd201d5cd8b043c4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042927cd201d5cd8b043c4\",\"usage\":{\"completion_tokens\":47,\"completion_tokens_details\":{\"reasoning_tokens\":46},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":238}}",
+  "provider_request_id": "248cf3b9-6a2a-4b0d-9725-41c234a6a664",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 47,
+    "completion_tokens_details": {
+      "reasoning_tokens": 46
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 238
+  },
+  "provider_id": "20261226042927cd201d5cd8b043c4",
+  "content": "GLOBAL RIM and GLOBAL DATA CENTER BUSINESS are two business segments of the same company, Iron Mountain. Both segments are regularly discussed side by side in the company's quarterly performance results, with each reporting its own quarterly performance figures.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3978357315063477,
+  "queue_s": 0.007717132568359375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"GLOBAL RIM\", \"GLOBAL DATA CENTER BUSINESS\"]",
+  "reused": true,
+  "original_receipt_id": "089426795c93e9fe0b5486986225c0575de48c14a662e15c8de48b15f6019ba3"
+}

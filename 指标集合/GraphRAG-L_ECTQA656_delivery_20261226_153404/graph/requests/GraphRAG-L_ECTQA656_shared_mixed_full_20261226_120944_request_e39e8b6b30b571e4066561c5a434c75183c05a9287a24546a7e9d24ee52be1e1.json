@@ -1,0 +1,63 @@
+{
+  "id": "e39e8b6b30b571e4066561c5a434c75183c05a9287a24546a7e9d24ee52be1e1",
+  "request_sha256": "b81cc54f7c046bf202caf5ad80598d354edbee046901461cd81f5a5d8a72e7b3",
+  "logical_id": "d31798ce326ae3d95469fba5b12bd5c6183a66af945748389fdd8197c36a076c",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL FINANCIAL\", \"PRUDENTIAL OF KOREA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3166099,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL FINANCIAL\", \"PRUDENTIAL OF KOREA\"]\nDescription List: [\"Prudential of Korea is Prudential's business being sold with expected $1.7 billion proceeds\", \"Prudential of Korea is a subsidiary divested by Prudential Financial for USD 1.6 billion\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 305,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229975.7403982,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Prudential of Korea is a subsidiary of Prudential Financial. Prudential Financial divested Prudential of Korea, its Korean business, in a sale transaction. The reported proceeds from this divestiture are approximately USD 1.6–1.7 billion, with figures cited as an expected $1.7 billion and a completed sale value of $1.6 billion.\",\"role\":\"assistant\"}}],\"created\":1798229975,\"id\":\"2026122604193471d6718488cd4864\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604193471d6718488cd4864\",\"usage\":{\"completion_tokens\":81,\"completion_tokens_details\":{\"reasoning_tokens\":80},\"prompt_tokens\":202,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":283}}",
+  "provider_request_id": "99f2c6fd-5558-4dd8-9dd7-b33701b85104",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 81,
+    "completion_tokens_details": {
+      "reasoning_tokens": 80
+    },
+    "prompt_tokens": 202,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 283
+  },
+  "provider_id": "2026122604193471d6718488cd4864",
+  "content": "Prudential of Korea is a subsidiary of Prudential Financial. Prudential Financial divested Prudential of Korea, its Korean business, in a sale transaction. The reported proceeds from this divestiture are approximately USD 1.6–1.7 billion, with figures cited as an expected $1.7 billion and a completed sale value of $1.6 billion.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7367935180664062,
+  "queue_s": 0.0027086734771728516,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL FINANCIAL\", \"PRUDENTIAL OF KOREA\"]",
+  "reused": true,
+  "original_receipt_id": "7d21c11f1b7dbd40e9936455bf07c61687f3cf9a5496e40d3ef6d0a24f9f328d"
+}

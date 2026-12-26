@@ -1,0 +1,63 @@
+{
+  "id": "8d423e65183681a3c1519bea26ef73e8b08ec5511e4288751b5d70d25966420b",
+  "request_sha256": "b3b3ce4626443d610c381e26da5cd6319ed6de5abfe2482dd2b9ecd9f3a185cd",
+  "logical_id": "9fe29beada2a9fa032cb2f9f9f8ec3103e52aa83f9f07142d0962ba40b4c6f1d",
+  "attempt": 0,
+  "sample_id": "description-[\"BEIJING\", \"YIZHUANG\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3506563,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BEIJING\", \"YIZHUANG\"]\nDescription List: [\"Yizhuang is a region of Beijing\", \"Yizhuang is a region of Beijing where Baidu's ACE project operates\", \"Yizhuang is a region of Beijing with a high-level automated driving demonstration area\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 299,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230257.8499186,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Yizhuang is a region of Beijing. It is notable for being the location where Baidu's ACE project operates, and it also features a high-level automated driving demonstration area, highlighting its role as a hub for advanced autonomous driving initiatives in the city.\",\"role\":\"assistant\"}}],\"created\":1798230257,\"id\":\"20261226042416643e87d3e9a44918\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042416643e87d3e9a44918\",\"usage\":{\"completion_tokens\":54,\"completion_tokens_details\":{\"reasoning_tokens\":53},\"prompt_tokens\":197,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":251}}",
+  "provider_request_id": "8667c4f5-1060-45a5-8170-5bcde9edbab3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 54,
+    "completion_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "prompt_tokens": 197,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 251
+  },
+  "provider_id": "20261226042416643e87d3e9a44918",
+  "content": "Yizhuang is a region of Beijing. It is notable for being the location where Baidu's ACE project operates, and it also features a high-level automated driving demonstration area, highlighting its role as a hub for advanced autonomous driving initiatives in the city.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4797086715698242,
+  "queue_s": 0.005524873733520508,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BEIJING\", \"YIZHUANG\"]",
+  "reused": true,
+  "original_receipt_id": "b39f835798445ff8542dc910df0896cbdf1c28d92cc7fbb39d06ecea287f709b"
+}

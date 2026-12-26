@@ -1,0 +1,63 @@
+{
+  "id": "d4bb4631dd09b652d2b4277850d8191b5ee6b381a26045d1b63afa36b4edb6f8",
+  "request_sha256": "faefe1e0b8ec7780ab9865fd40804627419fbca807a6f463f96e7c4b40c741d9",
+  "logical_id": "13d76a3767e0cc0632cd8f0e8393b0363b5ea7ae80a178af8f089c58433362e7",
+  "attempt": 0,
+  "sample_id": "description-[\"AUTODESK\", \"MAYA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.6044304,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"AUTODESK\", \"MAYA\"]\nDescription List: [\"Maya is an Autodesk product included in the customer EBA\", \"Maya is one of Autodesk's rapidly growing 3D products\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 281,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230071.8237312,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Maya is a 3D product developed by Autodesk. It is one of Autodesk's rapidly growing 3D products and is included in the customer EBA (Enterprise Business Agreement). As part of Autodesk's product portfolio, Maya represents a key offering in the company's expanding 3D software lineup.\",\"role\":\"assistant\"}}],\"created\":1798230071,\"id\":\"2026122604211007285643559d47ea\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604211007285643559d47ea\",\"usage\":{\"completion_tokens\":63,\"completion_tokens_details\":{\"reasoning_tokens\":62},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":240}}",
+  "provider_request_id": "8c57222a-d8fe-40c1-9c0a-ccb536ccc18e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 63,
+    "completion_tokens_details": {
+      "reasoning_tokens": 62
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 240
+  },
+  "provider_id": "2026122604211007285643559d47ea",
+  "content": "Maya is a 3D product developed by Autodesk. It is one of Autodesk's rapidly growing 3D products and is included in the customer EBA (Enterprise Business Agreement). As part of Autodesk's product portfolio, Maya represents a key offering in the company's expanding 3D software lineup.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6004981994628906,
+  "queue_s": 0.01805257797241211,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"AUTODESK\", \"MAYA\"]",
+  "reused": true,
+  "original_receipt_id": "c6a646a3403de9fb2c51fdd9447949598995a16b153c869fe061075d767bc0ee"
+}

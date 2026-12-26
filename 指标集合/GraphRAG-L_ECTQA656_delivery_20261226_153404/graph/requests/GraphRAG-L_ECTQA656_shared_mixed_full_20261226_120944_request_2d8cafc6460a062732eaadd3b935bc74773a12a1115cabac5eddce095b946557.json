@@ -1,0 +1,63 @@
+{
+  "id": "2d8cafc6460a062732eaadd3b935bc74773a12a1115cabac5eddce095b946557",
+  "request_sha256": "174d744a8aaedbcd7dec5f46980fd16316a83238004dd7a2150eb06f3981a8b2",
+  "logical_id": "c2be18bdcc07bff3c321206f619f88bcd262b174c88cfc197c44606442789ada",
+  "attempt": 0,
+  "sample_id": "description-[\"PRIMARK\", \"TYSONS CORNER\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.08344,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRIMARK\", \"TYSONS CORNER\"]\nDescription List: [\"A new Primark deal was announced at Tysons Corner\", \"Primark is opening a store at Tysons Corner\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230644.057073,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"PRIMARK at TYSONS CORNER: A new deal has been announced for Primark to open a store at Tysons Corner. This means Primark will be establishing a retail location at the Tysons Corner shopping center.\",\"role\":\"assistant\"}}],\"created\":1798230643,\"id\":\"20261226043042988eb3a51fed4299\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043042988eb3a51fed4299\",\"usage\":{\"completion_tokens\":48,\"completion_tokens_details\":{\"reasoning_tokens\":47},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":223}}",
+  "provider_request_id": "04f01ada-0ba0-4347-ace2-d940202c2aeb",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 48,
+    "completion_tokens_details": {
+      "reasoning_tokens": 47
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 223
+  },
+  "provider_id": "20261226043042988eb3a51fed4299",
+  "content": "PRIMARK at TYSONS CORNER: A new deal has been announced for Primark to open a store at Tysons Corner. This means Primark will be establishing a retail location at the Tysons Corner shopping center.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3009662628173828,
+  "queue_s": 0.013880491256713867,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRIMARK\", \"TYSONS CORNER\"]",
+  "reused": true,
+  "original_receipt_id": "bc08fc5f36c1656554adbe01eac70355e0c828ead21c6879044c07fefab9cf6e"
+}

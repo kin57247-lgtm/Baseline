@@ -1,0 +1,63 @@
+{
+  "id": "c08fdb2090f7033ecd2ec634ac34442d0e9f6631a1eeb3d3b191e65b431999ed",
+  "request_sha256": "6580765e9cbb82db505846a2d0615e670cce1c5d185f70b11a61df19efa7167e",
+  "logical_id": "3df708aa68e8537c1ad2355d08a2d4ab9fda413c42d2796a70d35986ee1c259c",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"BILLY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7013288,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"BILLY\"]\nDescription List: [\"Billy is an executive at The Home Depot who presented merchandising updates on the earnings call\", \"Billy is an executive presenting merchandising strategy on The Home Depot's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228991.923765,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"BILLY is an executive at THE HOME DEPOT who presented merchandising updates and discussed merchandising strategy during the company's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798228991,\"id\":\"2026122604031045284faf2d0549c7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604031045284faf2d0549c7\",\"usage\":{\"completion_tokens\":33,\"completion_tokens_details\":{\"reasoning_tokens\":32},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":221}}",
+  "provider_request_id": "d0b1218f-02d1-4707-8ca2-a593091578e8",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 33,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 221
+  },
+  "provider_id": "2026122604031045284faf2d0549c7",
+  "content": "BILLY is an executive at THE HOME DEPOT who presented merchandising updates and discussed merchandising strategy during the company's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2723817825317383,
+  "queue_s": 0.016525745391845703,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"BILLY\"]",
+  "reused": true,
+  "original_receipt_id": "891609c462c9f99fcc1768af5af2cb3b76fec04ac1fb51aaedb2d49d8ccef498"
+}

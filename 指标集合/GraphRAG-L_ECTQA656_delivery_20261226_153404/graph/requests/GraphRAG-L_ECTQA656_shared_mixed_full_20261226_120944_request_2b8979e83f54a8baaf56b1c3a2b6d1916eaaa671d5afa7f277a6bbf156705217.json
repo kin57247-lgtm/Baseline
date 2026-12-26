@@ -1,0 +1,63 @@
+{
+  "id": "2b8979e83f54a8baaf56b1c3a2b6d1916eaaa671d5afa7f277a6bbf156705217",
+  "request_sha256": "b031e98a35256612ba9d09802d70db83fd29e060abe9fa322e8d394ba1437561",
+  "logical_id": "5186c96b3f88ef88871f03a3823e19206c3e548b662227d1e271f87fa3fcb559",
+  "attempt": 0,
+  "sample_id": "description-[\"PIZZA HUT\", \"CHINA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8802722,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PIZZA HUT\", \"CHINA\"]\nDescription List: [\"Pizza Hut operates 3,312 stores in China\", \"Pizza Hut operates stores across China as part of Yum China\", \"Pizza Hut operates stores and grows membership across China\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 290,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229280.6234229,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Pizza Hut operates a significant presence in China, with a total of 3,312 stores across the country. As part of Yum China, Pizza Hut operates stores throughout China and also focuses on growing its membership base in the region.\",\"role\":\"assistant\"}}],\"created\":1798229280,\"id\":\"20261226040759a14ec979323f476c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040759a14ec979323f476c\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":237}}",
+  "provider_request_id": "6036dae3-e724-483e-a53b-8817b0a0ebce",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 237
+  },
+  "provider_id": "20261226040759a14ec979323f476c",
+  "content": "Pizza Hut operates a significant presence in China, with a total of 3,312 stores across the country. As part of Yum China, Pizza Hut operates stores throughout China and also focuses on growing its membership base in the region.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.531590461730957,
+  "queue_s": 0.002344846725463867,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PIZZA HUT\", \"CHINA\"]",
+  "reused": true,
+  "original_receipt_id": "9c82bdacfa4f78a3318f3d59309c45cb17b75ef14b7df70c00f11b4942ef86a9"
+}

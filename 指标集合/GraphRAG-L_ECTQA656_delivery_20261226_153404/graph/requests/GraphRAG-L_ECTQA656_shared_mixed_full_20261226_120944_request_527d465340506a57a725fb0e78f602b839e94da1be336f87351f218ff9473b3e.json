@@ -1,0 +1,63 @@
+{
+  "id": "527d465340506a57a725fb0e78f602b839e94da1be336f87351f218ff9473b3e",
+  "request_sha256": "9454854ac0e78861f276d39d15fe59603f73cb3b387710f1063a39c428b6129a",
+  "logical_id": "cbd2598abf546699795c097e286b7b877e8ce4308df8ca3414ffc21235c51d56",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"RICHARD LIU\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7033324,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"RICHARD LIU\"]\nDescription List: [\"Richard Liu is the CEO of JD.com\", \"Richard Liu is the group CEO of JD.com\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 275,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228993.213819,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Richard Liu is the Group CEO of JD.com, serving as the company's chief executive leader.\",\"role\":\"assistant\"}}],\"created\":1798228992,\"id\":\"2026122604031116fac15039724928\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604031116fac15039724928\",\"usage\":{\"completion_tokens\":21,\"completion_tokens_details\":{\"reasoning_tokens\":20},\"prompt_tokens\":170,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":191}}",
+  "provider_request_id": "57573265-82b8-426a-9375-a96645f4d989",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 21,
+    "completion_tokens_details": {
+      "reasoning_tokens": 20
+    },
+    "prompt_tokens": 170,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 191
+  },
+  "provider_id": "2026122604031116fac15039724928",
+  "content": "Richard Liu is the Group CEO of JD.com, serving as the company's chief executive leader.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1730778217315674,
+  "queue_s": 0.006586551666259766,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"RICHARD LIU\"]",
+  "reused": true,
+  "original_receipt_id": "8b7fdb69e335724b89a193276e71f8653c7a6e467d6b225f290e3322c75ce13a"
+}

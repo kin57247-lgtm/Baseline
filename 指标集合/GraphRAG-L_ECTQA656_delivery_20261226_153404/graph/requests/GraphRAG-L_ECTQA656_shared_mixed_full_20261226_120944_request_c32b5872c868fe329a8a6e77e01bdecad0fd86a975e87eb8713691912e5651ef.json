@@ -1,0 +1,63 @@
+{
+  "id": "c32b5872c868fe329a8a6e77e01bdecad0fd86a975e87eb8713691912e5651ef",
+  "request_sha256": "ff25a3f8d24acfb261d2d2234ec9c59fb837292afb20570d3e9c22b14a8c3db5",
+  "logical_id": "ff3784471248e1544c5ac7a6e62c399e95b8595c95a02c40c159d767a70ec7d5",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU\", \"YY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3235664,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU\", \"YY\"]\nDescription List: [\"Baidu is acquiring and deeply integrating YY onto its platform to grow non-advertising revenue\", \"Baidu is acquiring and integrating YY into its platform\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230217.0296156,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Baidu is acquiring YY and deeply integrating it onto its platform, a strategic move aimed at growing Baidu's non-advertising revenue.\",\"role\":\"assistant\"}}],\"created\":1798230216,\"id\":\"2026122604233562eacc5c822243ba\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604233562eacc5c822243ba\",\"usage\":{\"completion_tokens\":29,\"completion_tokens_details\":{\"reasoning_tokens\":28},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":206}}",
+  "provider_request_id": "e14d1f04-ad1e-45f8-b9dc-92bbbcb30cbb",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 29,
+    "completion_tokens_details": {
+      "reasoning_tokens": 28
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 206
+  },
+  "provider_id": "2026122604233562eacc5c822243ba",
+  "content": "Baidu is acquiring YY and deeply integrating it onto its platform, a strategic move aimed at growing Baidu's non-advertising revenue.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2764408588409424,
+  "queue_s": 0.0017790794372558594,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU\", \"YY\"]",
+  "reused": true,
+  "original_receipt_id": "346cb89e3d870e69c6cfb44f7992048f98de24dd8d4948c4e0eaf86e0d170c09"
+}

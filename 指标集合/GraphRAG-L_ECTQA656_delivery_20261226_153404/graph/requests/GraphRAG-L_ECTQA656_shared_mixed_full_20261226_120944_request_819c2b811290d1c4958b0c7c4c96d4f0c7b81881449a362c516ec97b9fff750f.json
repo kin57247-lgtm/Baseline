@@ -1,0 +1,63 @@
+{
+  "id": "819c2b811290d1c4958b0c7c4c96d4f0c7b81881449a362c516ec97b9fff750f",
+  "request_sha256": "e975c8a9785ce1a94b64baa7b0907c212e74a304040648aa74c3e95ac6ec6e16",
+  "logical_id": "65fe334ec8622c721ef2b077baad4f2227325fe2c1169210c45d962b0843483a",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"HALLOWEEN EVENT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"HALLOWEEN EVENT\"]\nDescription List: [\"Home Depot hosted the Halloween event which achieved record sales in 2022\", \"Home Depot hosted the Halloween event with record sales\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228979.0160496,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"HOME DEPOT, HALLOWEEN EVENT: Home Depot hosted a Halloween event that achieved record sales in 2022.\",\"role\":\"assistant\"}}],\"created\":1798228978,\"id\":\"2026122604025735f16cfc80054c19\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604025735f16cfc80054c19\",\"usage\":{\"completion_tokens\":28,\"completion_tokens_details\":{\"reasoning_tokens\":27},\"prompt_tokens\":178,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":206}}",
+  "provider_request_id": "76a5451e-f55f-4d7e-a432-187fb96299fb",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+      "reasoning_tokens": 27
+    },
+    "prompt_tokens": 178,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 206
+  },
+  "provider_id": "2026122604025735f16cfc80054c19",
+  "content": "HOME DEPOT, HALLOWEEN EVENT: Home Depot hosted a Halloween event that achieved record sales in 2022.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.275320291519165,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"HALLOWEEN EVENT\"]",
+  "reused": true,
+  "original_receipt_id": "622933a6dc82d7febc7a770c431ddb7d99fbf56626595730a7271d0628fbd46c"
+}

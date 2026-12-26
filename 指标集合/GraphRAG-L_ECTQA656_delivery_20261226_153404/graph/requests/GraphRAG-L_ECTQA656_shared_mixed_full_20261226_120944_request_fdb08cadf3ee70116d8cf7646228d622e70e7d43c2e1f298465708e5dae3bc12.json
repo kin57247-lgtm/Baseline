@@ -1,0 +1,63 @@
+{
+  "id": "fdb08cadf3ee70116d8cf7646228d622e70e7d43c2e1f298465708e5dae3bc12",
+  "request_sha256": "b942eaf4686290cda7e64f3d310b0b3c8f41139c3e215b6d6e969e4056df4cf6",
+  "logical_id": "e6fc3c02c4d454dd77697c04e2a7c67717964c08ccb9d29e197e8784ed9fa1e2",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"GIBRALTAR\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3166099,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"GIBRALTAR\"]\nDescription List: [\"Gibraltar is a Prudential business in Japan that launched a website for teachers\", \"Gibraltar is one of Prudential's international life insurance businesses\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229961.7951908,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Gibraltar is one of Prudential's international life insurance businesses, operating in Japan. As a Prudential business, Gibraltar launched a website for teachers.\",\"role\":\"assistant\"}}],\"created\":1798229961,\"id\":\"202612260419203475c90453044944\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260419203475c90453044944\",\"usage\":{\"completion_tokens\":34,\"completion_tokens_details\":{\"reasoning_tokens\":33},\"prompt_tokens\":183,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":217}}",
+  "provider_request_id": "ceb30ae1-e63a-4d54-b3e3-78543e60c734",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 183,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 217
+  },
+  "provider_id": "202612260419203475c90453044944",
+  "content": "Gibraltar is one of Prudential's international life insurance businesses, operating in Japan. As a Prudential business, Gibraltar launched a website for teachers.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4419243335723877,
+  "queue_s": 0.011024236679077148,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"GIBRALTAR\"]",
+  "reused": true,
+  "original_receipt_id": "cd807dbe8ff47c35100bdb839b3bf03083882af4e2eb442cc62599af8c5296a7"
+}

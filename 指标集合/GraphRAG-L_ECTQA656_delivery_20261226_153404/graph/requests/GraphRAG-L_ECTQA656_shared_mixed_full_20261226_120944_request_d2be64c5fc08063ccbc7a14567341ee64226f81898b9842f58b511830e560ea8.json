@@ -1,0 +1,63 @@
+{
+  "id": "d2be64c5fc08063ccbc7a14567341ee64226f81898b9842f58b511830e560ea8",
+  "request_sha256": "070817fe69e6c798b445b246d2c48ac40c85c7ae234b8537d63d604bc1b417da",
+  "logical_id": "0b98f23ad57289a13a9a38f8e77ff6e1b2f2819f64b6020ce1e7b806a371f1c5",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"JD LOGISTICS (JDL)\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7369432,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"JD LOGISTICS (JDL)\"]\nDescription List: [\"JD Logistics is JD.com's logistics business segment\", \"JD Logistics is JD.com's logistics subsidiary and an important pillar of its supply chain capabilities\", \"JD Logistics is a business segment of JD.com focused on integrated supply chain logistics services\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 302,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229044.6131685,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"JD Logistics (JDL) is JD.com's logistics business segment and subsidiary. It serves as an important pillar of JD.com's supply chain capabilities, focusing on providing integrated supply chain logistics services.\",\"role\":\"assistant\"}}],\"created\":1798229044,\"id\":\"202612260404037e74603716eb463f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260404037e74603716eb463f\",\"usage\":{\"completion_tokens\":41,\"completion_tokens_details\":{\"reasoning_tokens\":40},\"prompt_tokens\":199,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":240}}",
+  "provider_request_id": "c6acba63-8ff8-425f-b183-d43f7c0afa55",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 41,
+    "completion_tokens_details": {
+      "reasoning_tokens": 40
+    },
+    "prompt_tokens": 199,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 240
+  },
+  "provider_id": "202612260404037e74603716eb463f",
+  "content": "JD Logistics (JDL) is JD.com's logistics business segment and subsidiary. It serves as an important pillar of JD.com's supply chain capabilities, focusing on providing integrated supply chain logistics services.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2979624271392822,
+  "queue_s": 0.005587100982666016,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"JD LOGISTICS (JDL)\"]",
+  "reused": true,
+  "original_receipt_id": "e5fa218b1bffec7815be8b5e5ff357f33ec711c5b10cec46268ff6633084b0df"
+}

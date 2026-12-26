@@ -1,0 +1,63 @@
+{
+  "id": "e9652273915300498e96cf280c0d0e32ed2bb5ed787eb639a0267c8b5eea3fb2",
+  "request_sha256": "c501efc2772a5354bd3d3e56702fdd7ae5ded70269af48f08d227bc31a0ff0ed",
+  "logical_id": "58737e5cc20509baa3b6662d88f22491a304c7f43cb3a8eb3968f062614954f4",
+  "attempt": 0,
+  "sample_id": "description-[\"DADA\", \"SHOP NOW\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.748964,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DADA\", \"SHOP NOW\"]\nDescription List: [\"Shop Now is an on-demand retail platform operating under Dada\", \"Shop Now is an on-demand retail service under Dada\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 278,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229060.32925,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DADA is a company that operates an on-demand retail platform known as \\\"Shop Now.\\\" Shop Now is an on-demand retail service provided under Dada, offering customers the ability to shop and receive goods on demand. In summary, Shop Now functions as the on-demand retail arm of Dada, delivering retail services to users through its platform.\",\"role\":\"assistant\"}}],\"created\":1798229060,\"id\":\"2026122604041840f5360f944f47c2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604041840f5360f944f47c2\",\"usage\":{\"completion_tokens\":70,\"completion_tokens_details\":{\"reasoning_tokens\":69},\"prompt_tokens\":173,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":243}}",
+  "provider_request_id": "4e561de1-e2c2-42b3-8a8c-9d1501de9d6b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 70,
+    "completion_tokens_details": {
+      "reasoning_tokens": 69
+    },
+    "prompt_tokens": 173,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 243
+  },
+  "provider_id": "2026122604041840f5360f944f47c2",
+  "content": "DADA is a company that operates an on-demand retail platform known as \"Shop Now.\" Shop Now is an on-demand retail service provided under Dada, offering customers the ability to shop and receive goods on demand. In summary, Shop Now functions as the on-demand retail arm of Dada, delivering retail services to users through its platform.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7140300273895264,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DADA\", \"SHOP NOW\"]",
+  "reused": true,
+  "original_receipt_id": "f4844862d1b54b064dd80eae171c8c9868723901271888305273867aa863564c"
+}

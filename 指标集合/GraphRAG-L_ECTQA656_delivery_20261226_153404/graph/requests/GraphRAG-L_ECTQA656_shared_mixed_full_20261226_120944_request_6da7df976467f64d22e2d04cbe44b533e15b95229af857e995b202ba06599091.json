@@ -1,0 +1,63 @@
+{
+  "id": "6da7df976467f64d22e2d04cbe44b533e15b95229af857e995b202ba06599091",
+  "request_sha256": "6811b1b8a4f069413f60b7dc28f6c43d50cb347e5cf224011b87bf763906f1a9",
+  "logical_id": "a54a06f699c854d90b4dfda9214947d9468b7cedd2b3169d777a316f8aebe1fa",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"MAGELLAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8522139,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"MAGELLAN\"]\nDescription List: [\"ONEOK acquired Magellan, completed September 25th, 2023, and is integrating its systems and workforce\", \"ONEOK is acquiring Magellan Midstream in a pending merger transaction\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229606.897295,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ONEOK acquired Magellan Midstream in a merger transaction completed on September 25th, 2023, and is currently integrating Magellan's systems and workforce.\",\"role\":\"assistant\"}}],\"created\":1798229606,\"id\":\"202612260413252bfb7c58003a495c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260413252bfb7c58003a495c\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":223}}",
+  "provider_request_id": "7e9a1721-2d72-477c-8cad-dacf4afdd25f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 223
+  },
+  "provider_id": "202612260413252bfb7c58003a495c",
+  "content": "ONEOK acquired Magellan Midstream in a merger transaction completed on September 25th, 2023, and is currently integrating Magellan's systems and workforce.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.302316665649414,
+  "queue_s": 0.003886699676513672,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"MAGELLAN\"]",
+  "reused": true,
+  "original_receipt_id": "a94e54565e8e1d7f4dcc00bec3971a20cba8dfea263569eaf1987802ab5bc3f3"
+}

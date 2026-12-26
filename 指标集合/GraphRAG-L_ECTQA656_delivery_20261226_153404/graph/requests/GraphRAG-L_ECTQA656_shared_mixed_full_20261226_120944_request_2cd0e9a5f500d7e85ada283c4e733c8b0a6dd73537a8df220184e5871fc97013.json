@@ -1,0 +1,63 @@
+{
+  "id": "2cd0e9a5f500d7e85ada283c4e733c8b0a6dd73537a8df220184e5871fc97013",
+  "request_sha256": "7dca4fbe102570ec0f3f7036bbc79477784fb00645c50c1c6b78cceb23c3b845",
+  "logical_id": "a29bc98f6c5ec21afb9bc36c1c75d8c57106c632754ec6ed38da426c539f521f",
+  "attempt": 0,
+  "sample_id": "description-[\"DAVID GOECKELER\", \"WISSAM\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.9733849,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DAVID GOECKELER\", \"WISSAM\"]\nDescription List: [\"Wissam handed the call back over to David after presenting guidance\", \"Wissam presented financials and handed the call back to CEO David Goeckeler\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230489.9214816,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"David Goeckeler is the CEO of the company and participates in earnings calls or investor calls. During such a call, Wissam presented the financials and guidance, and then handed the call back over to David Goeckeler, the CEO.\",\"role\":\"assistant\"}}],\"created\":1798230489,\"id\":\"20261226042808d6e4f4eae37d4f06\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042808d6e4f4eae37d4f06\",\"usage\":{\"completion_tokens\":54,\"completion_tokens_details\":{\"reasoning_tokens\":53},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":241}}",
+  "provider_request_id": "3ff18cd5-2d8b-4943-bc3c-fc3379ee9400",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 54,
+    "completion_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 241
+  },
+  "provider_id": "20261226042808d6e4f4eae37d4f06",
+  "content": "David Goeckeler is the CEO of the company and participates in earnings calls or investor calls. During such a call, Wissam presented the financials and guidance, and then handed the call back over to David Goeckeler, the CEO.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5529289245605469,
+  "queue_s": 0.0010089874267578125,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DAVID GOECKELER\", \"WISSAM\"]",
+  "reused": true,
+  "original_receipt_id": "68904c3448e063bd50a42a3836560f3ff491346352503a1ac4b5cb41b7fefd02"
+}

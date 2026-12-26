@@ -1,0 +1,63 @@
+{
+  "id": "9ee498f1e3889c50218d407914ff118ef297856526ded8833067058c594fe570",
+  "request_sha256": "5bcfb5c7d56e04fe1f96b2e84ebc618d5a9b4bcb4b2a29a453de3945fcc01d52",
+  "logical_id": "0f4b71b26c31d3e322bb7586f1dd8a641d559dd5e7e6a1f512ffb61da64e07b8",
+  "attempt": 0,
+  "sample_id": "description-\"FIRST QUARTER 2022 EARNINGS CONFERENCE CALL\"",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258197.1493454,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: \"FIRST QUARTER 2022 EARNINGS CONFERENCE CALL\"\nDescription List: [\"Cincinnati Financial's earnings call for Q1 2022, covering results including a $273 million net loss and 89.9% combined ratio\", \"Occidental's first quarter 2022 earnings conference call where executives discussed record earnings, free cash flow, debt repayment, and guidance updates\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 317,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798227302.6045425,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**FIRST QUARTER 2022 EARNINGS CONFERENCE CALL**\\n\\nThe FIRST QUARTER 2022 EARNINGS CONFERENCE CALL refers to earnings conference calls held for the first quarter of 2022 by publicly traded companies, as represented by two notable examples.\\n\\nCincinnati Financial held its first quarter 2022 earnings conference call to discuss its results, which included a net loss of $273 million and a combined ratio of 89.9%.\\n\\nOccidental (Occidental Petroleum) also held its first quarter 2022 earnings conference call, during which executives discussed record earnings, strong free cash flow, debt repayment, and updates to company guidance.\\n\\nTogether, these descriptions indicate that the FIRST QUARTER 2022 EARNINGS CONFERENCE CALL encompasses quarterly earnings discussions from this period, covering a range of financial topics including reported losses and combined ratios (in Cincinnati Financial's case), as well as record earnings, free cash flow generation, debt repayment progress, and forward-looking guidance updates (in Occidental's case).\",\"reasoning_content\":\"Two entities share the name? Just combine.\",\"role\":\"assistant\"}}],\"created\":1798227303,\"id\":\"20261226033501bfea7e72dfda41c2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226033501bfea7e72dfda41c2\",\"usage\":{\"completion_tokens\":218,\"completion_tokens_details\":{\"reasoning_tokens\":9},\"prompt_tokens\":215,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":433}}",
+  "provider_request_id": "aa66a098-67de-43ed-8f8a-9498e82b0d04",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 218,
+    "completion_tokens_details": {
+      "reasoning_tokens": 9
+    },
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 433
+  },
+  "provider_id": "20261226033501bfea7e72dfda41c2",
+  "content": "**FIRST QUARTER 2022 EARNINGS CONFERENCE CALL**\n\nThe FIRST QUARTER 2022 EARNINGS CONFERENCE CALL refers to earnings conference calls held for the first quarter of 2022 by publicly traded companies, as represented by two notable examples.\n\nCincinnati Financial held its first quarter 2022 earnings conference call to discuss its results, which included a net loss of $273 million and a combined ratio of 89.9%.\n\nOccidental (Occidental Petroleum) also held its first quarter 2022 earnings conference call, during which executives discussed record earnings, strong free cash flow, debt repayment, and updates to company guidance.\n\nTogether, these descriptions indicate that the FIRST QUARTER 2022 EARNINGS CONFERENCE CALL encompasses quarterly earnings discussions from this period, covering a range of financial topics including reported losses and combined ratios (in Cincinnati Financial's case), as well as record earnings, free cash flow generation, debt repayment progress, and forward-looking guidance updates (in Occidental's case).",
+  "reasoning": "Two entities share the name? Just combine.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 3.1095452308654785,
+  "queue_s": 0.015247583389282227,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-\"FIRST QUARTER 2022 EARNINGS CONFERENCE CALL\"",
+  "reused": true,
+  "original_receipt_id": "38030e8bf622f7192da42465677c398344c4e449a4c781a290ab8e966c71d02c"
+}

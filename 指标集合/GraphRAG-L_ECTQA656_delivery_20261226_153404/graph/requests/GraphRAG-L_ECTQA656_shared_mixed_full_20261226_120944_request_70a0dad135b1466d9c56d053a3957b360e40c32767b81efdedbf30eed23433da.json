@@ -1,0 +1,63 @@
+{
+  "id": "70a0dad135b1466d9c56d053a3957b360e40c32767b81efdedbf30eed23433da",
+  "request_sha256": "53d6a3d178145c6ca98e44966782c5d584532993d051f6b32508901e50cf369a",
+  "logical_id": "3ace1595f34d285d7bfea71106ad748dcb2a317d7215c6ad76debd7128962c16",
+  "attempt": 0,
+  "sample_id": "description-[\"PLANGRID\", \"JACOBS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3857677,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PLANGRID\", \"JACOBS\"]\nDescription List: [\"Jacobs added PlanGrid to one of its divisions and is using it on a $1 billion infrastructure project\", \"Jacobs added PlanGrid to one of its divisions for a $1 billion infrastructure project\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 295,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230066.863431,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Jacobs added PlanGrid to one of its divisions and is using it on a $1 billion infrastructure project.\",\"role\":\"assistant\"}}],\"created\":1798230066,\"id\":\"202612260421051c291a576d164976\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260421051c291a576d164976\",\"usage\":{\"completion_tokens\":24,\"completion_tokens_details\":{\"reasoning_tokens\":23},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":215}}",
+  "provider_request_id": "dde73743-e17f-4eeb-a0b6-86074e4ddbca",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 24,
+    "completion_tokens_details": {
+      "reasoning_tokens": 23
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 215
+  },
+  "provider_id": "202612260421051c291a576d164976",
+  "content": "Jacobs added PlanGrid to one of its divisions and is using it on a $1 billion infrastructure project.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.114201545715332,
+  "queue_s": 0.015384674072265625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PLANGRID\", \"JACOBS\"]",
+  "reused": true,
+  "original_receipt_id": "657484bd87d9c6ead4f5a7b6845b01f94cf9cd4f3847694d6cdc1b8604a4c2e3"
+}

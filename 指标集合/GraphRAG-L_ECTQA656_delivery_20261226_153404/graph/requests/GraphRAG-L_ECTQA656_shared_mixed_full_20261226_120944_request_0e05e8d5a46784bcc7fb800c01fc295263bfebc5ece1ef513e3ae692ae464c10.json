@@ -1,0 +1,63 @@
+{
+  "id": "0e05e8d5a46784bcc7fb800c01fc295263bfebc5ece1ef513e3ae692ae464c10",
+  "request_sha256": "7d8d246276fab8553f65ff663b0f1a58853c3da19317cf65d55cac9026b21449",
+  "logical_id": "c17e62c4ce04a4784185db2488742c10d694927524c7f72ecd0676c107fa30ab",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"ALEXFORBES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.350695,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"ALEXFORBES\"]\nDescription List: [\"Prudential acquired a minority interest in Alexforbes\", \"Prudential acquired a minority stake in Alexforbes and is increasing its stake through a tender offer\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 290,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230018.2245026,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Prudential acquired a minority interest in Alexforbes and has been increasing its stake in the company through a tender offer. This demonstrates Prudential's growing investment and involvement in Alexforbes, moving from an initial minority position toward a potentially larger ownership share.\",\"role\":\"assistant\"}}],\"created\":1798230018,\"id\":\"20261226042016d324e79af4fd43b4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042016d324e79af4fd43b4\",\"usage\":{\"completion_tokens\":55,\"completion_tokens_details\":{\"reasoning_tokens\":54},\"prompt_tokens\":185,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":240}}",
+  "provider_request_id": "eaec13ca-3bad-4717-baa7-d53037e0a5f7",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 185,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 240
+  },
+  "provider_id": "20261226042016d324e79af4fd43b4",
+  "content": "Prudential acquired a minority interest in Alexforbes and has been increasing its stake in the company through a tender offer. This demonstrates Prudential's growing investment and involvement in Alexforbes, moving from an initial minority position toward a potentially larger ownership share.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5994203090667725,
+  "queue_s": 0.011880159378051758,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"ALEXFORBES\"]",
+  "reused": true,
+  "original_receipt_id": "49bad02174e073e4b268d56a598f9e8cdfd2621c1ad7dc88dd7a49763b7f73e2"
+}

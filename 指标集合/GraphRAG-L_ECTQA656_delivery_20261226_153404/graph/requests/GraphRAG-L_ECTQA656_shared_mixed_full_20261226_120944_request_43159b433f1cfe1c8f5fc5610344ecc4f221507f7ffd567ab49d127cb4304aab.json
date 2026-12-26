@@ -1,0 +1,63 @@
+{
+  "id": "43159b433f1cfe1c8f5fc5610344ecc4f221507f7ffd567ab49d127cb4304aab",
+  "request_sha256": "deae7d83ae54f3946fd0c29d0570bf22950bf03107234aad0d7ec5a23b94dd6f",
+  "logical_id": "da906f0877225367fd2f03aab6fdafca62524f22dd69fb0a0ecfa2f9d3b865ab",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG RESOURCES\", \"TIM DRIGGERS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9175966,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG RESOURCES\", \"TIM DRIGGERS\"]\nDescription List: [\"Tim Driggers is the CFO of EOG Resources\", \"Tim Driggers is the CFO of EOG Resources and hosted the earnings call\", \"Tim Driggers is the Chief Financial Officer of EOG Resources\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 299,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229333.1043243,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Tim Driggers serves as the Chief Financial Officer (CFO) of EOG Resources. In addition to his role as CFO, Tim Driggers hosted EOG Resources' earnings call.\",\"role\":\"assistant\"}}],\"created\":1798229332,\"id\":\"202612260408519ebf23746c664ffe\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260408519ebf23746c664ffe\",\"usage\":{\"completion_tokens\":39,\"completion_tokens_details\":{\"reasoning_tokens\":38},\"prompt_tokens\":194,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":233}}",
+  "provider_request_id": "a8a90447-d6f0-432b-8fa4-25c9b2a8c267",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 39,
+    "completion_tokens_details": {
+      "reasoning_tokens": 38
+    },
+    "prompt_tokens": 194,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 233
+  },
+  "provider_id": "202612260408519ebf23746c664ffe",
+  "content": "Tim Driggers serves as the Chief Financial Officer (CFO) of EOG Resources. In addition to his role as CFO, Tim Driggers hosted EOG Resources' earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2926247119903564,
+  "queue_s": 0.0066814422607421875,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG RESOURCES\", \"TIM DRIGGERS\"]",
+  "reused": true,
+  "original_receipt_id": "98d69a60e4a217853feb2692e992528fe383547d71bb1e582e819b5ebf700ac4"
+}

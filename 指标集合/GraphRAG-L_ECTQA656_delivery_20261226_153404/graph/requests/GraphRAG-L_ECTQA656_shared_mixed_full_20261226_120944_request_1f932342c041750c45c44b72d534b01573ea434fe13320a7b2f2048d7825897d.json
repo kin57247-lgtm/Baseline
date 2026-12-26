@@ -1,0 +1,63 @@
+{
+  "id": "1f932342c041750c45c44b72d534b01573ea434fe13320a7b2f2048d7825897d",
+  "request_sha256": "b82595a0b9708821e59142569513452297cae67361cadf68872772ffd9ad46f1",
+  "logical_id": "f74162feb032d143b92c526275633b5efed28f3b386f41ee0e73d7d529cf9632",
+  "attempt": 0,
+  "sample_id": "description-[\"SCOTTSDALE FASHION SQUARE\", \"HERMES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1342263,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SCOTTSDALE FASHION SQUARE\", \"HERMES\"]\nDescription List: [\"Hermes signed a lease at Scottsdale Fashion Square\", \"Hermes signed a lease for its first Arizona store at Scottsdale Fashion Square\", \"Hermes store is part of the luxury offerings at the Nordstrom wing of Scottsdale Fashion Square\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 306,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230700.833696,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Hermes signed a lease at Scottsdale Fashion Square for its first Arizona store. The Hermes store is part of the luxury offerings located in the Nordstrom wing of Scottsdale Fashion Square.\",\"role\":\"assistant\"}}],\"created\":1798230700,\"id\":\"2026122604313914140e47fcc14d82\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604313914140e47fcc14d82\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"reasoning_tokens\":39},\"prompt_tokens\":205,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":245}}",
+  "provider_request_id": "78cdff63-25be-4236-9937-6877afcbce94",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    },
+    "prompt_tokens": 205,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 245
+  },
+  "provider_id": "2026122604313914140e47fcc14d82",
+  "content": "Hermes signed a lease at Scottsdale Fashion Square for its first Arizona store. The Hermes store is part of the luxury offerings located in the Nordstrom wing of Scottsdale Fashion Square.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3303143978118896,
+  "queue_s": 0.004789590835571289,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SCOTTSDALE FASHION SQUARE\", \"HERMES\"]",
+  "reused": true,
+  "original_receipt_id": "bde3ac5f3e73fea47691c3ad2ec708936fa47600c04b61ac0d68f0401bfed6cc"
+}

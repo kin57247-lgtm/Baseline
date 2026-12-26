@@ -1,0 +1,63 @@
+{
+  "id": "b674cb8819ac189e2af97c599b64668cbe07d964184ec8ae6ef2b0fb5efbb0cc",
+  "request_sha256": "96bf245849befa37da6f7163a2816db13967b684f2af9b8801d56be3d739c76c",
+  "logical_id": "00ad457a7d3296827070e82df0079f409daa24e07c5257c43e25f909250825bf",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM SYSTEMS\", \"POLSOURCE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258247.1323402,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM SYSTEMS\", \"POLSOURCE\"]\nDescription List: [\"EPAM announced the acquisition of PolSource, a salesforce consultancy\", \"PolSource is one of EPAM's largest acquisitions, contributing to cyber advanced analytics\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230397.620509,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EPAM Systems announced the acquisition of PolSource, a Salesforce consultancy firm. This acquisition represents one of EPAM's largest acquisitions to date and is noted for contributing to the company's cyber advanced analytics capabilities. Through this deal, EPAM Systems strengthens its position in the market while PolSource becomes part of EPAM's portfolio, enhancing its expertise in Salesforce consultancy services and advanced analytics.\",\"role\":\"assistant\"}}],\"created\":1798230397,\"id\":\"2026122604263694949f9059fb4dda\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604263694949f9059fb4dda\",\"usage\":{\"completion_tokens\":78,\"completion_tokens_details\":{\"reasoning_tokens\":77},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":260}}",
+  "provider_request_id": "55f5f7de-1ed7-4ca4-b67c-02d9c46b9b63",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 78,
+    "completion_tokens_details": {
+      "reasoning_tokens": 77
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 260
+  },
+  "provider_id": "2026122604263694949f9059fb4dda",
+  "content": "EPAM Systems announced the acquisition of PolSource, a Salesforce consultancy firm. This acquisition represents one of EPAM's largest acquisitions to date and is noted for contributing to the company's cyber advanced analytics capabilities. Through this deal, EPAM Systems strengthens its position in the market while PolSource becomes part of EPAM's portfolio, enhancing its expertise in Salesforce consultancy services and advanced analytics.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7325987815856934,
+  "queue_s": 0.015525102615356445,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM SYSTEMS\", \"POLSOURCE\"]",
+  "reused": true,
+  "original_receipt_id": "52b6f9325561ce799833fe24b1e46d54509bde0e7addfe9df6230277a1a5ef58"
+}

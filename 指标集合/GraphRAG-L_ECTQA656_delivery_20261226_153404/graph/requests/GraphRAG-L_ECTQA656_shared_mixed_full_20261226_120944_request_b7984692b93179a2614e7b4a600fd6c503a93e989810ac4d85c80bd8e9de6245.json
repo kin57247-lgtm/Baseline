@@ -1,0 +1,63 @@
+{
+  "id": "b7984692b93179a2614e7b4a600fd6c503a93e989810ac4d85c80bd8e9de6245",
+  "request_sha256": "adabacbbbd14bb87763c42c72618454508e86079e3a5cbe1465f08d6eba69462",
+  "logical_id": "e549cc3b86f0835bde82409d6923d1dee134de27ce8e13ca422581009a028a27",
+  "attempt": 0,
+  "sample_id": "description-[\"PGIM\", \"PRUDENTIAL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3156068,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PGIM\", \"PRUDENTIAL\"]\nDescription List: [\"PGIM is Prudential's investment management business whose expertise is leveraged in managing the investment portfolio\", \"PGIM is a business segment of Prudential\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229958.6492686,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"PGIM is a business segment of Prudential, serving as the company's investment management business. Prudential leverages PGIM's expertise in managing its investment portfolio.\",\"role\":\"assistant\"}}],\"created\":1798229958,\"id\":\"202612260419178e7a195181b64690\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260419178e7a195181b64690\",\"usage\":{\"completion_tokens\":37,\"completion_tokens_details\":{\"reasoning_tokens\":36},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":218}}",
+  "provider_request_id": "f8762892-14a6-4ac7-a0a7-c0dfb312f4db",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 37,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 218
+  },
+  "provider_id": "202612260419178e7a195181b64690",
+  "content": "PGIM is a business segment of Prudential, serving as the company's investment management business. Prudential leverages PGIM's expertise in managing its investment portfolio.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2365803718566895,
+  "queue_s": 0.015976428985595703,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PGIM\", \"PRUDENTIAL\"]",
+  "reused": true,
+  "original_receipt_id": "b129bff60e324a75892b7bd4ab8b8b84674a68695a7ff8b70864e5ffa8a91feb"
+}

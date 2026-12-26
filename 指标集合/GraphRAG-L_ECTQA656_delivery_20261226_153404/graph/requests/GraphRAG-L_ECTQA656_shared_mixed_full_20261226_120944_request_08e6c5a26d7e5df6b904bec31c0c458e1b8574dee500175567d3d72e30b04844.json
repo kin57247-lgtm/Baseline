@@ -1,0 +1,63 @@
+{
+  "id": "08e6c5a26d7e5df6b904bec31c0c458e1b8574dee500175567d3d72e30b04844",
+  "request_sha256": "a007b0c6380fb385d0c6737c2f1b44691af323c0d472982ef2606b88ff6dcd60",
+  "logical_id": "f8b9241dbbe63d48cbc2a7ab1574209bf83d4ade62e36b0c82cebb61b21b4c87",
+  "attempt": 0,
+  "sample_id": "description-[\"WILLISTON BASIN\", \"ROCKY MOUNTAIN REGION\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8280187,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WILLISTON BASIN\", \"ROCKY MOUNTAIN REGION\"]\nDescription List: [\"The Williston Basin is located in the Rocky Mountain region where ONEOK's assets are concentrated\", \"The Williston Basin is located within the Rocky Mountain region\", \"The Williston Basin is part of ONEOK's Rocky Mountain region operations\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 309,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229567.3820717,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Williston Basin is located within the Rocky Mountain region, where ONEOK's assets and operations are concentrated. It is part of ONEOK's Rocky Mountain region operations.\",\"role\":\"assistant\"}}],\"created\":1798229566,\"id\":\"20261226041245589b546df8ac4520\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041245589b546df8ac4520\",\"usage\":{\"completion_tokens\":36,\"completion_tokens_details\":{\"reasoning_tokens\":35},\"prompt_tokens\":204,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":240}}",
+  "provider_request_id": "78b0e3fc-1ac4-471e-b38b-892fd6a81f2b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 36,
+    "completion_tokens_details": {
+      "reasoning_tokens": 35
+    },
+    "prompt_tokens": 204,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 240
+  },
+  "provider_id": "20261226041245589b546df8ac4520",
+  "content": "The Williston Basin is located within the Rocky Mountain region, where ONEOK's assets and operations are concentrated. It is part of ONEOK's Rocky Mountain region operations.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2887191772460938,
+  "queue_s": 0.004038333892822266,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WILLISTON BASIN\", \"ROCKY MOUNTAIN REGION\"]",
+  "reused": true,
+  "original_receipt_id": "2494428edec049057f02c23f4a76bc801d0b7a2c6d3c0d37d4d7515998ce848d"
+}

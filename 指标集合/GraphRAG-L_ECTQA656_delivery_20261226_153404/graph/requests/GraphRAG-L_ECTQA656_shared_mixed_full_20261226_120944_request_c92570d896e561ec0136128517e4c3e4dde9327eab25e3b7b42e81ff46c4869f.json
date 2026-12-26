@@ -1,0 +1,63 @@
+{
+  "id": "c92570d896e561ec0136128517e4c3e4dde9327eab25e3b7b42e81ff46c4869f",
+  "request_sha256": "dc9893d8bd4d5bf40b7daeae4ee80aa20de59a457fc64b749f273e09c815bcce",
+  "logical_id": "07a4f76e8868f7efdc3da8cd4ce1427e7144f155e4349800d408d926e1cde3e9",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL\", \"STEVE SOLORIA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2170248,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL\", \"STEVE SOLORIA\"]\nDescription List: [\"Steve Soloria is an executive present on the Cincinnati Financial earnings call\", \"Steve Soloria is senior vice president of investments at Cincinnati Financial\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 289,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229828.9516752,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Steve Soloria is an executive at Cincinnati Financial who participates in the company's earnings calls. He holds the position of senior vice president of investments at Cincinnati Financial.\",\"role\":\"assistant\"}}],\"created\":1798229828,\"id\":\"20261226041707579a4989a08a41e6\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041707579a4989a08a41e6\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":222}}",
+  "provider_request_id": "e8e39d72-95b2-471e-8132-b342e91340b2",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 222
+  },
+  "provider_id": "20261226041707579a4989a08a41e6",
+  "content": "Steve Soloria is an executive at Cincinnati Financial who participates in the company's earnings calls. He holds the position of senior vice president of investments at Cincinnati Financial.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.218820333480835,
+  "queue_s": 0.0066335201263427734,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL\", \"STEVE SOLORIA\"]",
+  "reused": true,
+  "original_receipt_id": "ce4821b7bdb0f5be478790c0f785f0266c35eee45d156b5cec9c912c78231e0f"
+}

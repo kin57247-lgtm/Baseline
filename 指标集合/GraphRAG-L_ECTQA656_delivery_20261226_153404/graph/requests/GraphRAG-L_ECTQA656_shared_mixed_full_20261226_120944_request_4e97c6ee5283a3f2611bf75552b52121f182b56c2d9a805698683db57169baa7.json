@@ -1,0 +1,63 @@
+{
+  "id": "4e97c6ee5283a3f2611bf75552b52121f182b56c2d9a805698683db57169baa7",
+  "request_sha256": "7b3cc63eab6d17ce4da0298a1ee13c05bf99644d26231b42dc74b02813f187f3",
+  "logical_id": "78ad0be9de23dcd4f3b41224c7a95faf7beb1a3ad63c6418f5985aa5d8aca4a1",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"FITCH\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.832121,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"FITCH\"]\nDescription List: [\"Fitch issued ONEOK a first-time investment-grade rating of BBB in November\", \"Fitch reaffirmed ONEOK's investment-grade credit rating\", \"ONEOK maintains an investment-grade rating with Fitch\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229571.8928103,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ONEOK, an energy company, maintains an investment-grade credit rating with Fitch, the credit rating agency. Fitch initially issued ONEOK a first-time investment-grade rating of BBB in November, and has since reaffirmed this rating, confirming that ONEOK continues to hold an investment-grade rating with the agency.\",\"role\":\"assistant\"}}],\"created\":1798229571,\"id\":\"20261226041250319b61158ad74068\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041250319b61158ad74068\",\"usage\":{\"completion_tokens\":64,\"completion_tokens_details\":{\"reasoning_tokens\":63},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":252}}",
+  "provider_request_id": "85cb3c84-af5e-4da5-ab9b-877c3439a8d2",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 64,
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 252
+  },
+  "provider_id": "20261226041250319b61158ad74068",
+  "content": "ONEOK, an energy company, maintains an investment-grade credit rating with Fitch, the credit rating agency. Fitch initially issued ONEOK a first-time investment-grade rating of BBB in November, and has since reaffirmed this rating, confirming that ONEOK continues to hold an investment-grade rating with the agency.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7757062911987305,
+  "queue_s": 0.006866931915283203,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"FITCH\"]",
+  "reused": true,
+  "original_receipt_id": "8559c498772c59cc62d8ff2d9e3fc905d081dff739311cb7792f24a8d54b8de0"
+}

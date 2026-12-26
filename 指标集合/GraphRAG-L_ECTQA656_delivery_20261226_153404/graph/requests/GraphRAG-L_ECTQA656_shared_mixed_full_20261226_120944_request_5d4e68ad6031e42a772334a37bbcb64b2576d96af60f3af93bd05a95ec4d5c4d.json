@@ -1,0 +1,63 @@
+{
+  "id": "5d4e68ad6031e42a772334a37bbcb64b2576d96af60f3af93bd05a95ec4d5c4d",
+  "request_sha256": "f092f1fb46cb4ade168223cf48b290824b64cadf2bce8e087121cf4e853162d4",
+  "logical_id": "f8eaefd93ba0cafdf8f30b10f7ff6d0108ebebff7cd58903dc95ccb69bd40506",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"BLACK FRIDAY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6802807,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"BLACK FRIDAY\"]\nDescription List: [\"Home Depot held Black Friday events in Q4 2022, which set a record sales year\", \"Home Depot modified its Black Friday and gift center events for safety, achieving record sell-through\", \"Home Depot plans annual holiday and Black Friday events for the fourth quarter\", \"Home Depot plans its annual Black Friday holiday event for the fourth quarter\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 323,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228965.0083184,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**HOME DEPOT** and **BLACK FRIDAY** are closely linked, as Black Friday serves as a key promotional event for the retailer. Home Depot held Black Friday events during the fourth quarter of 2022, which contributed to a record sales year for the company. These events were modified—including Black Friday and gift center events—for safety reasons, and as a result, Home Depot achieved record sell-through. Looking ahead, Home Depot plans to continue hosting its annual holiday and Black Friday events in the fourth quarter of each year.\",\"role\":\"assistant\"}}],\"created\":1798228965,\"id\":\"20261226040243a0f109f0f62249e3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040243a0f109f0f62249e3\",\"usage\":{\"completion_tokens\":109,\"completion_tokens_details\":{\"reasoning_tokens\":108},\"prompt_tokens\":220,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":329}}",
+  "provider_request_id": "79135368-15f6-44d5-af11-086bb490b115",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "prompt_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 329
+  },
+  "provider_id": "20261226040243a0f109f0f62249e3",
+  "content": "**HOME DEPOT** and **BLACK FRIDAY** are closely linked, as Black Friday serves as a key promotional event for the retailer. Home Depot held Black Friday events during the fourth quarter of 2022, which contributed to a record sales year for the company. These events were modified—including Black Friday and gift center events—for safety reasons, and as a result, Home Depot achieved record sell-through. Looking ahead, Home Depot plans to continue hosting its annual holiday and Black Friday events in the fourth quarter of each year.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.9143409729003906,
+  "queue_s": 0.008278846740722656,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"BLACK FRIDAY\"]",
+  "reused": true,
+  "original_receipt_id": "59e318faf1982776bc18ddec7f41d49a0a9947c9c8a120aa7e29a5471fced40c"
+}

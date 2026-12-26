@@ -1,0 +1,63 @@
+{
+  "id": "7575ea4fde41e2c1354b41fa68903aaf1c1fce758d592106e2ccf54c83140dda",
+  "request_sha256": "a7e74e38b032f99b071eb9d273b34ac204cc3630527f9a94116e2037772d09a9",
+  "logical_id": "5b80ef8e0da7e3a35650bc2f461d8070cb6dcc9c8a98f6c8af5f5f59795d20a8",
+  "attempt": 0,
+  "sample_id": "description-[\"ASIA\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5697854,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ASIA\", \"COVID-19\"]\nDescription List: [\"Asia saw COVID-related inventory impairment charges affecting Crocs' reported gross margin\", \"Asia's retail decline of 26.7% resulted from COVID-19 store closures and traffic declines\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 290,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228796.011973,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ASIA and COVID-19: COVID-19 significantly impacted business operations in Asia, where the pandemic caused store closures and declining customer traffic. These conditions led to a 26.7% retail decline in Asia and also resulted in COVID-related inventory impairment charges that affected Crocs' reported gross margin in that region.\",\"role\":\"assistant\"}}],\"created\":1798228795,\"id\":\"2026122603595434bf7aca3a8f4068\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122603595434bf7aca3a8f4068\",\"usage\":{\"completion_tokens\":65,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens\":185,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "d1ce6e76-8ae3-4063-8f6c-e45d52084abb",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 65,
+    "completion_tokens_details": {
+      "reasoning_tokens": 64
+    },
+    "prompt_tokens": 185,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "2026122603595434bf7aca3a8f4068",
+  "content": "ASIA and COVID-19: COVID-19 significantly impacted business operations in Asia, where the pandemic caused store closures and declining customer traffic. These conditions led to a 26.7% retail decline in Asia and also resulted in COVID-related inventory impairment charges that affected Crocs' reported gross margin in that region.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.652946949005127,
+  "queue_s": 0.0018687248229980469,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ASIA\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "df18cf3cd75f9b4f81ef6eefa61b26e109667a82733cb111ab7819719d899560"
+}

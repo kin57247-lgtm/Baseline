@@ -1,0 +1,63 @@
+{
+  "id": "a8bd43a9edc1074e64ff15464389587ae3dc302ad2bacf58e6886877411ac720",
+  "request_sha256": "362ce9aa62a24c12c0e6086daf02cdd02868c3f7a3e20fd366894d94da371606",
+  "logical_id": "031141fdc54e0dc35fcbd841a5d58d0f31b2e818ae4a314687c9f1e289961709",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS INC.\", \"ICR CONFERENCE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6456332,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS INC.\", \"ICR CONFERENCE\"]\nDescription List: [\"Crocs Inc. announced segment reporting changes at the ICR Conference\", \"Crocs announced its segment reporting change at the ICR Conference in January\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228904.928575,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Crocs Inc. announced segment reporting changes at the ICR Conference, which took place in January. The company made this announcement during its presentation at the conference.\",\"role\":\"assistant\"}}],\"created\":1798228904,\"id\":\"20261226040143cacd0c2cfaae4f6e\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040143cacd0c2cfaae4f6e\",\"usage\":{\"completion_tokens\":34,\"completion_tokens_details\":{\"reasoning_tokens\":33},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":215}}",
+  "provider_request_id": "ab20c5b6-c43f-47d6-842c-cce1ac19a953",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 215
+  },
+  "provider_id": "20261226040143cacd0c2cfaae4f6e",
+  "content": "Crocs Inc. announced segment reporting changes at the ICR Conference, which took place in January. The company made this announcement during its presentation at the conference.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3013839721679688,
+  "queue_s": 0.004525184631347656,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS INC.\", \"ICR CONFERENCE\"]",
+  "reused": true,
+  "original_receipt_id": "e0f0f4a9d3a0d3ea2ab2e31517d947d45735dd95c9e68da9a69e2de94ddde4d3"
+}

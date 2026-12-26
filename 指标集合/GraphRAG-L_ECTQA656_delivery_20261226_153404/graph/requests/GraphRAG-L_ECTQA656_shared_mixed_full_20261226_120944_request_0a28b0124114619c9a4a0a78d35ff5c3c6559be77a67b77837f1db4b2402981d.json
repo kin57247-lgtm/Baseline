@@ -1,0 +1,63 @@
+{
+  "id": "0a28b0124114619c9a4a0a78d35ff5c3c6559be77a67b77837f1db4b2402981d",
+  "request_sha256": "b77db7f3eadd8bb11366d738fda6da3b99199bcb7a31f5cf5d11397fd7e2b2e2",
+  "logical_id": "d7044a2e56b44d76839d52a8e21673e8a89ee478bcc8885f42fd43afd11cc77e",
+  "attempt": 0,
+  "sample_id": "description-[\"OCCIDENTAL\", \"JEFF ALVAREZ\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1009288,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"OCCIDENTAL\", \"JEFF ALVAREZ\"]\nDescription List: [\"Jeff Alvarez is Occidental's vice president of investor relations and hosted the earnings call\", \"Jeff Alvarez is Vice President of Investor Relations at Occidental and hosted its earnings call\", \"Jeff Alvarez is vice president of investor relations at Occidental\", \"Jeff Alvarez is vice president of investor relations at Occidental and hosted the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 320,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229665.9390836,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Jeff Alvarez is Vice President of Investor Relations at Occidental. In this role, he hosted the company's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798229665,\"id\":\"20261226041424193ff3bf00324fd0\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041424193ff3bf00324fd0\",\"usage\":{\"completion_tokens\":26,\"completion_tokens_details\":{\"reasoning_tokens\":25},\"prompt_tokens\":219,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":245}}",
+  "provider_request_id": "9569bb1d-23d8-42a1-b750-7e96acaf9597",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 26,
+    "completion_tokens_details": {
+      "reasoning_tokens": 25
+    },
+    "prompt_tokens": 219,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 245
+  },
+  "provider_id": "20261226041424193ff3bf00324fd0",
+  "content": "Jeff Alvarez is Vice President of Investor Relations at Occidental. In this role, he hosted the company's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3351638317108154,
+  "queue_s": 0.007590532302856445,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"OCCIDENTAL\", \"JEFF ALVAREZ\"]",
+  "reused": true,
+  "original_receipt_id": "d451e2ec02e97ac7cfbb3e2c2d3bfa53872ee85e97d8e5e9c0b4b26dff4a3469"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "83589c41ae63d80358c501117b05057c061a0ac7771b02a9deb28175d6146b69",
+  "request_sha256": "5cdb2d45d9b407c63ee2d1ab5c667a421a8342fcb048fc041b2a235dafda86d0",
+  "logical_id": "4857f330e2140fc67805abb490f6dd08db3e743112123aad6e54fe2aed3d3a95",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH\", \"FLATIRON CROSSING\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.152944,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH\", \"FLATIRON CROSSING\"]\nDescription List: [\"FlatIron Crossing is a Macerich property with multifamily leasing interest\", \"Macerich owns FlatIron Crossing and is planning a multifamily project there\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230722.5104034,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Macerich owns FlatIron Crossing, a property in which the company has multifamily leasing interest. Macerich is planning a multifamily project at FlatIron Crossing.\",\"role\":\"assistant\"}}],\"created\":1798230722,\"id\":\"20261226043201a8d830a680804cf3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043201a8d830a680804cf3\",\"usage\":{\"completion_tokens\":36,\"completion_tokens_details\":{\"reasoning_tokens\":35},\"prompt_tokens\":183,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":219}}",
+  "provider_request_id": "5b46056e-5055-40c2-9586-4e656c3a4837",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 36,
+    "completion_tokens_details": {
+      "reasoning_tokens": 35
+    },
+    "prompt_tokens": 183,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 219
+  },
+  "provider_id": "20261226043201a8d830a680804cf3",
+  "content": "Macerich owns FlatIron Crossing, a property in which the company has multifamily leasing interest. Macerich is planning a multifamily project at FlatIron Crossing.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.304938793182373,
+  "queue_s": 0.014616966247558594,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH\", \"FLATIRON CROSSING\"]",
+  "reused": true,
+  "original_receipt_id": "faefd1b6f406ff688ac8d44ab85ace2ab258f37b3c1501a4595b01d08f7edcde"
+}

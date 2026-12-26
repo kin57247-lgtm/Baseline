@@ -1,0 +1,63 @@
+{
+  "id": "530c2c817fae9e2efcc8b31753366b282781878b51c0326b41fdef22716395d9",
+  "request_sha256": "d14a08a13c558e5faa2e58dfc905a07f432ddd77e93ede64e17fcd76c0fd1b33",
+  "logical_id": "ac9d5a260f208ad050f1537f820e1bd4f8f42c5f2da63a9f96b68c99e3f1a147",
+  "attempt": 0,
+  "sample_id": "description-[\"MARKEL CORPORATION\", \"HAGERTY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2748206,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARKEL CORPORATION\", \"HAGERTY\"]\nDescription List: [\"Markel holds an equity method investment in Hagerty valued at $239 million carrying value\", \"Markel owns 23% of Hagerty valued at $1.1 billion\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229902.860766,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"MARKEL CORPORATION and HAGERTY: Markel Corporation holds an equity method investment in Hagerty. Markel owns 23% of Hagerty, with the investment reported at a carrying value of $239 million under the equity method, while its market value is approximately $1.1 billion.\",\"role\":\"assistant\"}}],\"created\":1798229902,\"id\":\"20261226041821d6092c8207884f29\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041821d6092c8207884f29\",\"usage\":{\"completion_tokens\":63,\"completion_tokens_details\":{\"reasoning_tokens\":62},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "21a870ac-9fa2-4b66-af9d-f63013530e6f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 63,
+    "completion_tokens_details": {
+      "reasoning_tokens": 62
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "20261226041821d6092c8207884f29",
+  "content": "MARKEL CORPORATION and HAGERTY: Markel Corporation holds an equity method investment in Hagerty. Markel owns 23% of Hagerty, with the investment reported at a carrying value of $239 million under the equity method, while its market value is approximately $1.1 billion.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.352717638015747,
+  "queue_s": 0.008107423782348633,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARKEL CORPORATION\", \"HAGERTY\"]",
+  "reused": true,
+  "original_receipt_id": "71d524b1ef4ad62d6c331ea26779d8b3a3e270269daf89d8c41095a431b739eb"
+}

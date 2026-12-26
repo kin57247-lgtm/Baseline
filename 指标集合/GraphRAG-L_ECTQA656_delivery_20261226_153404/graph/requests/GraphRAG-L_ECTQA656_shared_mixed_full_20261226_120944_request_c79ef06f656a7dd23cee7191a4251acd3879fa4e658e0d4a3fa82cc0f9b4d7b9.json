@@ -1,0 +1,63 @@
+{
+  "id": "c79ef06f656a7dd23cee7191a4251acd3879fa4e658e0d4a3fa82cc0f9b4d7b9",
+  "request_sha256": "c7b7d7329ad68faec82b34f12f63e81296edfeaa4898dff3fa21408ad9c960d3",
+  "logical_id": "a39f222f8ca7026b0065be540d389563a7522711bc63d96b14c5db1303b34399",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"WEST TEXAS LPG PIPELINE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8024297,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"WEST TEXAS LPG PIPELINE\"]\nDescription List: [\"ONEOK owns and expanded the West Texas LPG Pipeline, completed in May\", \"West Texas LPG Pipeline is a ONEOK pipeline system being expanded\", \"West Texas LPG pipeline is an ONEOK asset expanded in the Permian Basin\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 302,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229519.4480493,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ONEOK owns the West Texas LPG Pipeline, a pipeline system that ONEOK has expanded in the Permian Basin, with the expansion completed in May.\",\"role\":\"assistant\"}}],\"created\":1798229518,\"id\":\"20261226041158a95ab313db144f4f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041158a95ab313db144f4f\",\"usage\":{\"completion_tokens\":33,\"completion_tokens_details\":{\"reasoning_tokens\":32},\"prompt_tokens\":201,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":234}}",
+  "provider_request_id": "054de22c-a5db-4ac3-9218-0e9a62be2b60",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 33,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "prompt_tokens": 201,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 234
+  },
+  "provider_id": "20261226041158a95ab313db144f4f",
+  "content": "ONEOK owns the West Texas LPG Pipeline, a pipeline system that ONEOK has expanded in the Permian Basin, with the expansion completed in May.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3318347930908203,
+  "queue_s": 0.012109994888305664,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"WEST TEXAS LPG PIPELINE\"]",
+  "reused": true,
+  "original_receipt_id": "a2fc911f5cd952ad696cbc6c232d7939909cb0638949d6e892b070280c208183"
+}

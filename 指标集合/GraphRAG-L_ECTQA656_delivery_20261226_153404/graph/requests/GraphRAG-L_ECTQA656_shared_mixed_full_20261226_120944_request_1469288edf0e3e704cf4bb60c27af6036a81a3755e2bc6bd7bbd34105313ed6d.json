@@ -1,0 +1,63 @@
+{
+  "id": "1469288edf0e3e704cf4bb60c27af6036a81a3755e2bc6bd7bbd34105313ed6d",
+  "request_sha256": "98b4a5266d07738395d52126cd4d3ae25fac0f632dae22c937c0f8fd49889ad9",
+  "logical_id": "957b8432f0df98f43001b8f6ff5d46ceecd2b4484d20ae9746d7073d3683a1bb",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH\", \"BROADWAY PLAZA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1452823,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH\", \"BROADWAY PLAZA\"]\nDescription List: [\"Broadway Plaza is a Macerich property with multiple new store openings\", \"Broadway Plaza is a property in Macerich's portfolio\", \"Macerich operates Broadway Plaza as part of its portfolio\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 298,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230713.8815193,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Broadway Plaza is a shopping property owned and operated by Macerich as part of its portfolio. The property has seen multiple new store openings, reflecting Macerich's active management of the asset.\",\"role\":\"assistant\"}}],\"created\":1798230713,\"id\":\"20261226043152a4e27be719ac4246\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043152a4e27be719ac4246\",\"usage\":{\"completion_tokens\":42,\"completion_tokens_details\":{\"reasoning_tokens\":41},\"prompt_tokens\":194,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":236}}",
+  "provider_request_id": "7622246e-09ab-4e22-b68a-fa66a52f7974",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 42,
+    "completion_tokens_details": {
+      "reasoning_tokens": 41
+    },
+    "prompt_tokens": 194,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 236
+  },
+  "provider_id": "20261226043152a4e27be719ac4246",
+  "content": "Broadway Plaza is a shopping property owned and operated by Macerich as part of its portfolio. The property has seen multiple new store openings, reflecting Macerich's active management of the asset.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4514012336730957,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH\", \"BROADWAY PLAZA\"]",
+  "reused": true,
+  "original_receipt_id": "45a4980daf22a523cad90a2d3528dbe7d134acad582b170c9a5113bef9141322"
+}

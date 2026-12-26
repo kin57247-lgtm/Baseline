@@ -1,0 +1,63 @@
+{
+  "id": "5540657e51b04097fa9dd5bd693d2a9dc84c4660799e226d2703cb1027e6c3e3",
+  "request_sha256": "d5313a8245f4245fe00cd21320f75f2fe7b9f8b33f78d8e2a96cd293f1c297f4",
+  "logical_id": "8b3327fd31edb671839e83561985f807ecbf874c5c61ffaeb98de3ca7137c8de",
+  "attempt": 0,
+  "sample_id": "description-[\"ASIA\", \"INDIA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6083412,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ASIA\", \"INDIA\"]\nDescription List: [\"India is a market within the Asia region\", \"India is a market within the Asia region that continues to outperform\", \"India is an outperforming market within the Asia region for Crocs\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 290,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228854.7831411,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"India is a market within the Asia region, and it continues to outperform within that region for Crocs, making it an outperforming market in Asia.\",\"role\":\"assistant\"}}],\"created\":1798228854,\"id\":\"202612260400539bc0d0c137fe4654\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260400539bc0d0c137fe4654\",\"usage\":{\"completion_tokens\":34,\"completion_tokens_details\":{\"reasoning_tokens\":33},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":221}}",
+  "provider_request_id": "622f42ad-fcb3-498e-a3fa-7c768288c1ac",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 221
+  },
+  "provider_id": "202612260400539bc0d0c137fe4654",
+  "content": "India is a market within the Asia region, and it continues to outperform within that region for Crocs, making it an outperforming market in Asia.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1721603870391846,
+  "queue_s": 0.0017485618591308594,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ASIA\", \"INDIA\"]",
+  "reused": true,
+  "original_receipt_id": "85e7fa3d6e182b242a58757c7a79690da1325f6a77e492b7663663b6c083edce"
+}

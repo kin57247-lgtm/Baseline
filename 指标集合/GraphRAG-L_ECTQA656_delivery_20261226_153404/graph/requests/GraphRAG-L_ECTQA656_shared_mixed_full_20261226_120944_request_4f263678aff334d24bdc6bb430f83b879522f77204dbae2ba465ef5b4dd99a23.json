@@ -1,0 +1,63 @@
+{
+  "id": "4f263678aff334d24bdc6bb430f83b879522f77204dbae2ba465ef5b4dd99a23",
+  "request_sha256": "adc3fcef241e2cfb51aaf8cdb1b4e51a867148c8eba60403e632641e18737926",
+  "logical_id": "cc1b2547d50519b8b21df412a86bacefb778fd4b8b653ae12e68898b1cd65e43",
+  "attempt": 0,
+  "sample_id": "description-[\"COVID-19\", \"INDIA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5581615,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"COVID-19\", \"INDIA\"]\nDescription List: [\"India is one of the severely COVID-19 impacted areas affecting DXC employees\", \"India was impacted by COVID-19 with many Crocs stores closed\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 284,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228776.6789417,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"COVID-19 severely impacted India, which was one of the most severely affected areas by the pandemic. This impact extended to multiple organizations operating in India: DXC employees in India were affected by the outbreak, and Crocs was forced to close many of its stores in the country as a result of COVID-19's spread.\",\"role\":\"assistant\"}}],\"created\":1798228776,\"id\":\"20261226035935c7c16697de694acf\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226035935c7c16697de694acf\",\"usage\":{\"completion_tokens\":67,\"completion_tokens_details\":{\"reasoning_tokens\":66},\"prompt_tokens\":179,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":246}}",
+  "provider_request_id": "c96215e9-6b37-446a-8107-93043bf09c01",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 67,
+    "completion_tokens_details": {
+      "reasoning_tokens": 66
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 246
+  },
+  "provider_id": "20261226035935c7c16697de694acf",
+  "content": "COVID-19 severely impacted India, which was one of the most severely affected areas by the pandemic. This impact extended to multiple organizations operating in India: DXC employees in India were affected by the outbreak, and Crocs was forced to close many of its stores in the country as a result of COVID-19's spread.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.8948538303375244,
+  "queue_s": 0.018210887908935547,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"COVID-19\", \"INDIA\"]",
+  "reused": true,
+  "original_receipt_id": "c442ec3084c72ddff22df3512be0d9405281d9d1256c4a5a746fdbdeea79d46f"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "e25b9b436436b7b18ec2828d64ec10fb1e258d133128733907e62881e8e6388c",
+  "request_sha256": "78af7baacffd916c477749e40e92224357aaf2cb730c7862a8d2556a719d09a5",
+  "logical_id": "74827fcae61f9ef56a3382d361a80d53b80482d2a928918a8a711a1781fe34d0",
+  "attempt": 0,
+  "sample_id": "description-[\"SKECHERS\", \"NETHERLANDS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.776278,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SKECHERS\", \"NETHERLANDS\"]\nDescription List: [\"SKECHERS stores in the Netherlands are starting to reopen\", \"Skechers temporarily closed several stores in the Netherlands due to local health restrictions\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229106.497342,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"SKECHERS operates retail stores in the NETHERLANDS, which were temporarily closed due to local health restrictions, but these stores are now starting to reopen.\",\"role\":\"assistant\"}}],\"created\":1798229105,\"id\":\"20261226040505caf4bd5e4b824083\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040505caf4bd5e4b824083\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":216}}",
+  "provider_request_id": "e35480d2-7e61-416d-948b-00a16c5b3c56",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 216
+  },
+  "provider_id": "20261226040505caf4bd5e4b824083",
+  "content": "SKECHERS operates retail stores in the NETHERLANDS, which were temporarily closed due to local health restrictions, but these stores are now starting to reopen.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2951850891113281,
+  "queue_s": 0.008171319961547852,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SKECHERS\", \"NETHERLANDS\"]",
+  "reused": true,
+  "original_receipt_id": "39bde85ec4b9d496884a9f0e9575e0a2c63c1d3ec7ab45192172474965e8daf0"
+}

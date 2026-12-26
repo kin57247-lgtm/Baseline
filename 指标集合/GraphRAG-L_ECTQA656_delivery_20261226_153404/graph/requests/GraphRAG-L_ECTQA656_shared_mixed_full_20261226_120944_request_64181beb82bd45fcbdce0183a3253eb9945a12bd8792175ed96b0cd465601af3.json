@@ -1,0 +1,63 @@
+{
+  "id": "64181beb82bd45fcbdce0183a3253eb9945a12bd8792175ed96b0cd465601af3",
+  "request_sha256": "35e127042808e7063d1f117740bd73a8abca1e9f3d192dbd4f074165c88b7b40",
+  "logical_id": "0bff70222ed9501886e857fcdf234b9516caf78fd1067a64e81899ff5490762a",
+  "attempt": 0,
+  "sample_id": "description-[\"GREG CASE\", \"CHRISTA DAVIES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1836858,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"GREG CASE\", \"CHRISTA DAVIES\"]\nDescription List: [\"Greg Case and Christa Davies are executive colleagues at Aon plc presenting together on the earnings call\", \"Greg Case and Christa Davies are executive colleagues at Aon plc, CEO and CFO respectively\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 295,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229780.0877082,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Greg Case and Christa Davies are executive colleagues at Aon plc, where Greg Case serves as CEO and Christa Davies serves as CFO. They have presented together on the company's earnings calls.\",\"role\":\"assistant\"}}],\"created\":1798229779,\"id\":\"20261226041618720e657c9c6349c2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041618720e657c9c6349c2\",\"usage\":{\"completion_tokens\":41,\"completion_tokens_details\":{\"reasoning_tokens\":40},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":232}}",
+  "provider_request_id": "941f6b16-d01c-4019-b63d-e1f9d4c4911c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 41,
+    "completion_tokens_details": {
+      "reasoning_tokens": 40
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 232
+  },
+  "provider_id": "20261226041618720e657c9c6349c2",
+  "content": "Greg Case and Christa Davies are executive colleagues at Aon plc, where Greg Case serves as CEO and Christa Davies serves as CFO. They have presented together on the company's earnings calls.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3168864250183105,
+  "queue_s": 0.007288694381713867,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"GREG CASE\", \"CHRISTA DAVIES\"]",
+  "reused": true,
+  "original_receipt_id": "4c6b613994ccdec4e567a62fda4ac74db5832388f9334d1cfb567775aaa5fbbf"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "8caa62f8f8afe62fdd6e63158f2e046b183f7f47b88aee2ad1b10303e77218c2",
+  "request_sha256": "bb3a91db56cc3038fe613cef24eff625bd1bf350066bed24d936d36d74bad878",
+  "logical_id": "558870035b1c9dea06ce4d4965722ff97712bee193231f36fc40586ec2d57601",
+  "attempt": 0,
+  "sample_id": "description-[\"YUM CHINA\", \"COFFII & JOY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8742628,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"YUM CHINA\", \"COFFII & JOY\"]\nDescription List: [\"COFFii & JOY is a Yum China coffee brand\", \"COFFii & JOY is a Yum China coffee brand supporting the Lavazza partnership\", \"COFFii & JOY is a coffee brand operated by Yum China\", \"COFFii & JOY is one of Yum China's emerging coffee brands\", \"COFFii & Joy was a coffee operation owned by Yum China being wound down\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 340,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229271.381216,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"COFFii & JOY is a coffee brand operated by Yum China. It is one of Yum China's emerging coffee brands and also supports the company's Lavazza partnership. At some point, the brand was owned by Yum China as a coffee operation that was being wound down. Thus, COFFii & JOY can be understood as a Yum China-owned coffee brand that, while originally positioned as an emerging brand within the company's coffee portfolio and supportive of the Lavazza partnership, was subsequently in the process of being phased out.\",\"role\":\"assistant\"}}],\"created\":1798229271,\"id\":\"20261226040749a66c0ad1bcff4fd2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040749a66c0ad1bcff4fd2\",\"usage\":{\"completion_tokens\":115,\"completion_tokens_details\":{\"reasoning_tokens\":114},\"prompt_tokens\":242,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":357}}",
+  "provider_request_id": "8a12763b-3ebc-4b4b-a90b-0f0a0a9d3630",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 114
+    },
+    "prompt_tokens": 242,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 357
+  },
+  "provider_id": "20261226040749a66c0ad1bcff4fd2",
+  "content": "COFFii & JOY is a coffee brand operated by Yum China. It is one of Yum China's emerging coffee brands and also supports the company's Lavazza partnership. At some point, the brand was owned by Yum China as a coffee operation that was being wound down. Thus, COFFii & JOY can be understood as a Yum China-owned coffee brand that, while originally positioned as an emerging brand within the company's coffee portfolio and supportive of the Lavazza partnership, was subsequently in the process of being phased out.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.033578395843506,
+  "queue_s": 0.007343292236328125,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"YUM CHINA\", \"COFFII & JOY\"]",
+  "reused": true,
+  "original_receipt_id": "e47db3c9f2667af80cac89809dee6f629e2db9ec516408c8db2e5686591c167b"
+}

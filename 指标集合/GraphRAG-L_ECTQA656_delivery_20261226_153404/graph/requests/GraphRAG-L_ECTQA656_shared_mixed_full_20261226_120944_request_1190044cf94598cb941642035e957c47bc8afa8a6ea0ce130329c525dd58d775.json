@@ -1,0 +1,63 @@
+{
+  "id": "1190044cf94598cb941642035e957c47bc8afa8a6ea0ce130329c525dd58d775",
+  "request_sha256": "ce75960ffb879457c225c03dd6dbbe5095187193262115ac1b39c9a3971a501f",
+  "logical_id": "2d59dde2c58b3ca36d283cbbbde38aead6a1c6c71515b3de8543166001304587",
+  "attempt": 0,
+  "sample_id": "description-\"DEBBIE\"",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258197.417608,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: \"DEBBIE\"\nDescription List: [\"Debbie is an executive at Autodesk who presented financial targets and handed over to CEO Andrew Anagnost\", \"Operator mentioned during the earnings call handoff to Greer Aviv\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798227765.4394188,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Debbie is an executive at Autodesk who participated in an earnings call. During the call, she presented the company's financial targets to attendees. Following her presentation of these financial targets, Debbie handed over the call to Autodesk's CEO, Andrew Anagnost, continuing the progression of the earnings call proceedings. Note that the operator, a separate individual, was mentioned during the earnings call handoff to Greer Aviv, indicating the structured handoff process typical of corporate earnings calls, though Debbie's specific handoff was to CEO Andrew Anagnost.\",\"reasoning_content\":\"Contradiction: handed to Andrew Anagnost vs. operator handoff to Greer Aviv—note operator is separate person; Debbie handed to CEO.\",\"role\":\"assistant\"}}],\"created\":1798227766,\"id\":\"20261226034243dc0a4786ad10467a\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226034243dc0a4786ad10467a\",\"usage\":{\"completion_tokens\":138,\"completion_tokens_details\":{\"reasoning_tokens\":30},\"prompt_tokens\":178,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":316}}",
+  "provider_request_id": "a2d34817-5f06-4ae1-98f9-b973f628209e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 138,
+    "completion_tokens_details": {
+      "reasoning_tokens": 30
+    },
+    "prompt_tokens": 178,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 316
+  },
+  "provider_id": "20261226034243dc0a4786ad10467a",
+  "content": "Debbie is an executive at Autodesk who participated in an earnings call. During the call, she presented the company's financial targets to attendees. Following her presentation of these financial targets, Debbie handed over the call to Autodesk's CEO, Andrew Anagnost, continuing the progression of the earnings call proceedings. Note that the operator, a separate individual, was mentioned during the earnings call handoff to Greer Aviv, indicating the structured handoff process typical of corporate earnings calls, though Debbie's specific handoff was to CEO Andrew Anagnost.",
+  "reasoning": "Contradiction: handed to Andrew Anagnost vs. operator handoff to Greer Aviv—note operator is separate person; Debbie handed to CEO.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.548597574234009,
+  "queue_s": 0.008884429931640625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-\"DEBBIE\"",
+  "reused": true,
+  "original_receipt_id": "838de603d12b772634e24b9eacce7389907dcb5d1a9107536cde9a42951adaf8"
+}

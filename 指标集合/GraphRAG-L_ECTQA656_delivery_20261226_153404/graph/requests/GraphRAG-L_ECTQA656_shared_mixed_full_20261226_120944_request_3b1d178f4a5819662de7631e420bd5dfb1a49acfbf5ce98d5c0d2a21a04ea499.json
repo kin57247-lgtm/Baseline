@@ -1,0 +1,63 @@
+{
+  "id": "3b1d178f4a5819662de7631e420bd5dfb1a49acfbf5ce98d5c0d2a21a04ea499",
+  "request_sha256": "d1cd050727033850f59a2b941dc39b5641e3a95e0faa4ef6c5b4d194c86dc6f7",
+  "logical_id": "9a750ddab945baa46893c7977f8cd16125e7f9f377e55f57ac05540c98cb249f",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"BOB MCLAUGHLIN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.350695,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"BOB MCLAUGHLIN\"]\nDescription List: [\"Bob McLaughlin is Vice President of Investor Relations at Prudential\", \"Bob McLaughlin is Vice President of Investor Relations at Prudential and hosted its earnings call\", \"Bob McLaughlin is Vice President of Investor Relations at Prudential and hosted the earnings call\", \"Bob McLaughlin is Vice President of Investor Relations at Prudential and opened the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 332,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230014.9944046,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bob McLaughlin is Vice President of Investor Relations at Prudential. In this role, he hosted the company's earnings call, which he also opened.\",\"role\":\"assistant\"}}],\"created\":1798230014,\"id\":\"2026122604201386210a9ccbb14f61\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604201386210a9ccbb14f61\",\"usage\":{\"completion_tokens\":34,\"completion_tokens_details\":{\"reasoning_tokens\":33},\"prompt_tokens\":231,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":265}}",
+  "provider_request_id": "23f6f4fc-35e1-4f57-b4d1-7e8eae96431b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 231,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 265
+  },
+  "provider_id": "2026122604201386210a9ccbb14f61",
+  "content": "Bob McLaughlin is Vice President of Investor Relations at Prudential. In this role, he hosted the company's earnings call, which he also opened.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3689565658569336,
+  "queue_s": 0.0027420520782470703,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"BOB MCLAUGHLIN\"]",
+  "reused": true,
+  "original_receipt_id": "d43cf82cc1ebbdf0088253dd9a30d819f06928c81f3cf2ed46404f72d6f8298d"
+}

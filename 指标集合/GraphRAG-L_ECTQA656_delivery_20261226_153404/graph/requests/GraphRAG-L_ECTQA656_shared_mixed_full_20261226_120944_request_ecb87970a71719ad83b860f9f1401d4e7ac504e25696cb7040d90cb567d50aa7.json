@@ -1,0 +1,63 @@
+{
+  "id": "ecb87970a71719ad83b860f9f1401d4e7ac504e25696cb7040d90cb567d50aa7",
+  "request_sha256": "ac357553a1702e2c75fba3ed8741d29e02e9e5c74329b3f3b5b6b66cf52db92d",
+  "logical_id": "a605ccd406ceb58c5631a958002bd7ab5bacb5cdb168aaeeb8b4d91282ca34a7",
+  "attempt": 0,
+  "sample_id": "description-[\"KEN TANJI\", \"QUARTERLY EARNINGS CONFERENCE CALL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3678055,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"KEN TANJI\", \"QUARTERLY EARNINGS CONFERENCE CALL\"]\nDescription List: [\"Ken Tanji presented earnings details on the call\", \"Ken Tanji provided third-quarter earnings guidance on the call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 284,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230032.7750528,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Ken Tanji presented earnings details and provided third-quarter earnings guidance on the Quarterly Earnings Conference Call.\",\"role\":\"assistant\"}}],\"created\":1798230032,\"id\":\"20261226042031405328b2267d42a5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042031405328b2267d42a5\",\"usage\":{\"completion_tokens\":22,\"completion_tokens_details\":{\"reasoning_tokens\":21},\"prompt_tokens\":179,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":201}}",
+  "provider_request_id": "fda61901-b26a-489e-a554-94e3632ba4da",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 22,
+    "completion_tokens_details": {
+      "reasoning_tokens": 21
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 201
+  },
+  "provider_id": "20261226042031405328b2267d42a5",
+  "content": "Ken Tanji presented earnings details and provided third-quarter earnings guidance on the Quarterly Earnings Conference Call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1329264640808105,
+  "queue_s": 0.006793022155761719,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"KEN TANJI\", \"QUARTERLY EARNINGS CONFERENCE CALL\"]",
+  "reused": true,
+  "original_receipt_id": "43f0c6f1417c35435ccd14b1e8dd5de1b95b28081f06590d61c87142c22accab"
+}

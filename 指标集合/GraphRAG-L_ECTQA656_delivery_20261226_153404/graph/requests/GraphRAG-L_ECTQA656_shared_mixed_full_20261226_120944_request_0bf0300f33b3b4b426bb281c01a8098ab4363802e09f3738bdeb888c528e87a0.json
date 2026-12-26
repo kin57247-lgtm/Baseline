@@ -1,0 +1,63 @@
+{
+  "id": "0bf0300f33b3b4b426bb281c01a8098ab4363802e09f3738bdeb888c528e87a0",
+  "request_sha256": "fb29888dabd70ec32bc03da5755cc40243cff252c8d731ef5c7187735cf52cf0",
+  "logical_id": "fbd9f7206adc6ea9e41f6b11b3c6fc37e99a7d684e5a20a805a8f7c1b3e94c5f",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"SHOP NOW\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7429533,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"SHOP NOW\"]\nDescription List: [\"Shop Now is JD's one-hour delivery service within its omnichannel business\", \"Shop Now is JD.com's intracity on-demand retail business\", \"Shop Now is JD.com's one-hour delivery service within its omnichannel business\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 296,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229053.0425558,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"JD.COM operates \\\"Shop Now,\\\" a service that functions as the company's intracity on-demand retail business. Shop Now is JD.com's one-hour delivery service within its omnichannel business, combining on-demand retail with rapid delivery capabilities to serve customers within cities.\",\"role\":\"assistant\"}}],\"created\":1798229052,\"id\":\"202612260404119cfecbce4ff74e94\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260404119cfecbce4ff74e94\",\"usage\":{\"completion_tokens\":55,\"completion_tokens_details\":{\"reasoning_tokens\":54},\"prompt_tokens\":195,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "558a4881-4ea7-4bf6-bd5a-407e0ab68227",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 195,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "202612260404119cfecbce4ff74e94",
+  "content": "JD.COM operates \"Shop Now,\" a service that functions as the company's intracity on-demand retail business. Shop Now is JD.com's one-hour delivery service within its omnichannel business, combining on-demand retail with rapid delivery capabilities to serve customers within cities.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5256004333496094,
+  "queue_s": 0.008022785186767578,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"SHOP NOW\"]",
+  "reused": true,
+  "original_receipt_id": "62360a4c8fc384593a2a370c51e0ffb23e729ccb87f91e38fa772743711b847e"
+}

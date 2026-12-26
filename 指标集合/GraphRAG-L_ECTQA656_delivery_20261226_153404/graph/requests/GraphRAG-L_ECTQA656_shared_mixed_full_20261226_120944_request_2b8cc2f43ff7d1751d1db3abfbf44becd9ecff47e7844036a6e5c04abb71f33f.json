@@ -1,0 +1,63 @@
+{
+  "id": "2b8cc2f43ff7d1751d1db3abfbf44becd9ecff47e7844036a6e5c04abb71f33f",
+  "request_sha256": "f1da9a0882a7ce0035147df09df52a94db7c359848d1aaa2fb21848ef5f76b4b",
+  "logical_id": "685b4a551278889a6125d09480d97afc6bd8d8ef1db01a8be4ad7ed61e08fbe6",
+  "attempt": 0,
+  "sample_id": "description-[\"TERRY SPENCER\", \"KEVIN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8170397,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"TERRY SPENCER\", \"KEVIN\"]\nDescription List: [\"Kevin concluded his remarks and handed over to Terry Spencer during the call\", \"Kevin delivered remarks on operations and then handed off to Terry Spencer, who continued the presentation\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229549.2066796,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"TERRY SPENCER and KEVIN participated together in a call/presentation. Kevin delivered remarks covering operations, and after concluding his remarks, he handed over to Terry Spencer, who then continued the presentation.\",\"role\":\"assistant\"}}],\"created\":1798229549,\"id\":\"202612260412276c16960424bf4fdc\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260412276c16960424bf4fdc\",\"usage\":{\"completion_tokens\":43,\"completion_tokens_details\":{\"reasoning_tokens\":42},\"prompt_tokens\":183,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":226}}",
+  "provider_request_id": "b9875cff-6b97-4f22-b999-d7ed3eacda0c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+      "reasoning_tokens": 42
+    },
+    "prompt_tokens": 183,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 226
+  },
+  "provider_id": "202612260412276c16960424bf4fdc",
+  "content": "TERRY SPENCER and KEVIN participated together in a call/presentation. Kevin delivered remarks covering operations, and after concluding his remarks, he handed over to Terry Spencer, who then continued the presentation.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6257588863372803,
+  "queue_s": 0.007456779479980469,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"TERRY SPENCER\", \"KEVIN\"]",
+  "reused": true,
+  "original_receipt_id": "a76e35561686141552ed2f002bd1edfeccafa67c1585ed58a08807817c2e8266"
+}

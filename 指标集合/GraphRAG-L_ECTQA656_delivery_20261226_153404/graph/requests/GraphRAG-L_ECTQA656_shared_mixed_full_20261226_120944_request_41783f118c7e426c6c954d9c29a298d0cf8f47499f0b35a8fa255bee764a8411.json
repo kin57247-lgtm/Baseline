@@ -1,0 +1,63 @@
+{
+  "id": "41783f118c7e426c6c954d9c29a298d0cf8f47499f0b35a8fa255bee764a8411",
+  "request_sha256": "95ad8d2869b1547b785c291d63ae25d9a8223cc278c76cee752b5f0a34aac044",
+  "logical_id": "e5a2339bccb5d6a9f795efee4c843a13d1856b62c8515e92d84451a8ef92d997",
+  "attempt": 0,
+  "sample_id": "description-[\"SKECHERS\", \"APAC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.828313,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SKECHERS\", \"APAC\"]\nDescription List: [\"APAC is a sales region for Skechers that was flat due to China lockdowns\", \"Skechers APAC sales grew 21% to $521.5 million in Q1 2023\", \"Skechers sales in APAC grew 9% year over year to $460.6 million\", \"Skechers' APAC sales decreased 7% year over year\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 334,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229198.67513,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"SKECHERS' APAC (Asia-Pacific) region is one of the company's key sales regions, and its performance has fluctuated across different reporting periods. In Q1 2023, Skechers reported strong growth in the region, with APAC sales growing 21% to reach $521.5 million. At another point, the region showed more modest growth of 9% year over year, generating $460.6 million in sales. However, Skechers' APAC sales have also experienced periods of decline, decreasing 7% year over year in one reporting period. Additionally, the region's sales were at one point flat (showing no growth), which was attributed to lockdowns in China that impacted business activity in the region. Overall, the APAC region has demonstrated variable performance for Skechers across time periods, ranging from strong double-digit growth to modest growth, flat performance, and even declines, largely influenced by market conditions in China.\",\"reasoning_content\":\"Resolve contradictions as different time periods.\",\"role\":\"assistant\"}}],\"created\":1798229199,\"id\":\"202612260406379d8fea61a99a4ddc\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260406379d8fea61a99a4ddc\",\"usage\":{\"completion_tokens\":205,\"completion_tokens_details\":{\"reasoning_tokens\":7},\"prompt_tokens\":231,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":436}}",
+  "provider_request_id": "62354ea7-2111-43df-8215-b32f4995d5e1",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 205,
+    "completion_tokens_details": {
+      "reasoning_tokens": 7
+    },
+    "prompt_tokens": 231,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 436
+  },
+  "provider_id": "202612260406379d8fea61a99a4ddc",
+  "content": "SKECHERS' APAC (Asia-Pacific) region is one of the company's key sales regions, and its performance has fluctuated across different reporting periods. In Q1 2023, Skechers reported strong growth in the region, with APAC sales growing 21% to reach $521.5 million. At another point, the region showed more modest growth of 9% year over year, generating $460.6 million in sales. However, Skechers' APAC sales have also experienced periods of decline, decreasing 7% year over year in one reporting period. Additionally, the region's sales were at one point flat (showing no growth), which was attributed to lockdowns in China that impacted business activity in the region. Overall, the APAC region has demonstrated variable performance for Skechers across time periods, ranging from strong double-digit growth to modest growth, flat performance, and even declines, largely influenced by market conditions in China.",
+  "reasoning": "Resolve contradictions as different time periods.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.784977912902832,
+  "queue_s": 0.02109360694885254,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SKECHERS\", \"APAC\"]",
+  "reused": true,
+  "original_receipt_id": "186183d4e67872511e68046eadf14347420668ea6801fe7c74d9940937e9bd79"
+}

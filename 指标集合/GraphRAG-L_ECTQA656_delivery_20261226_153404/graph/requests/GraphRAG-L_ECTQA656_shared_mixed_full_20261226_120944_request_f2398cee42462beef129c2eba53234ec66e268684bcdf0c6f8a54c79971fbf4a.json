@@ -1,0 +1,63 @@
+{
+  "id": "f2398cee42462beef129c2eba53234ec66e268684bcdf0c6f8a54c79971fbf4a",
+  "request_sha256": "29e3dbfa391c108b7017170e4214cc8859a114cf1c78a3722ab2175f5e3f0a3c",
+  "logical_id": "6a4f204d183c6862aa41946597d4a2ecad2137ccedf3e1853758db3e4715c260",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM SYSTEMS\", \"NORTH AMERICA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258243.2024486,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM SYSTEMS\", \"NORTH AMERICA\"]\nDescription List: [\"North America is EPAM's largest region at 59.8% of Q2 revenues\", \"North America is EPAM's largest revenue region at 59.8% of Q3 revenues\", \"North America is EPAM's largest revenue region at 59.9% of Q1 revenues\", \"North America is EPAM's largest revenue region at 60.4% of Q2 revenues\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 338,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230373.7961986,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"North America is EPAM SYSTEMS' largest revenue-generating region, consistently accounting for approximately 60% of the company's revenues across multiple quarters. Specifically, North America represented 59.9% of revenues in Q1, 59.8% in Q2, and again 59.8% in Q3, with one report citing 60.4% for Q2. This demonstrates a stable and dominant contribution from the North American market to EPAM's overall business.\",\"role\":\"assistant\"}}],\"created\":1798230374,\"id\":\"20261226042612121b3b6610b14bf2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042612121b3b6610b14bf2\",\"usage\":{\"completion_tokens\":100,\"completion_tokens_details\":{\"reasoning_tokens\":99},\"prompt_tokens\":233,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":333}}",
+  "provider_request_id": "1ee69391-0c4a-43d7-983d-5f062760ba9e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 100,
+    "completion_tokens_details": {
+      "reasoning_tokens": 99
+    },
+    "prompt_tokens": 233,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 333
+  },
+  "provider_id": "20261226042612121b3b6610b14bf2",
+  "content": "North America is EPAM SYSTEMS' largest revenue-generating region, consistently accounting for approximately 60% of the company's revenues across multiple quarters. Specifically, North America represented 59.9% of revenues in Q1, 59.8% in Q2, and again 59.8% in Q3, with one report citing 60.4% for Q2. This demonstrates a stable and dominant contribution from the North American market to EPAM's overall business.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.005631446838379,
+  "queue_s": 0.011207342147827148,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM SYSTEMS\", \"NORTH AMERICA\"]",
+  "reused": true,
+  "original_receipt_id": "8b9fb281651d0e22b4f000884de23c5cb472e4ae895244ecd66819caf8d78c45"
+}

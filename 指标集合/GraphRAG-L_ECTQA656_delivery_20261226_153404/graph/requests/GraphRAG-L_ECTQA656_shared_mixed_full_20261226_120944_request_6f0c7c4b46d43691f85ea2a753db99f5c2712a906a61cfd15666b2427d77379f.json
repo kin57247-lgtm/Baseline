@@ -1,0 +1,63 @@
+{
+  "id": "6f0c7c4b46d43691f85ea2a753db99f5c2712a906a61cfd15666b2427d77379f",
+  "request_sha256": "29b5365ce595d3efb6e05b71dbce97cdbc07c4624b471665c756dbfdf034d1ae",
+  "logical_id": "15eff9332883a11c4aa800a780755b087c47d8864cad5a60fc3dee2cadd38f01",
+  "attempt": 0,
+  "sample_id": "description-\"H&M\"",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258211.9842844,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: \"H&M\"\nDescription List: [\"Apparel retailer with a store at Queens Center and a lease there\", \"Retailer with presence in both China and the U.S. that reopened after COVID-related closures\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228212.0301294,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"H&M is an apparel retailer with a physical store at Queens Center, where it holds a lease. The company also has a retail presence in both China and the United States. During the COVID-19 pandemic, H&M's stores were subject to closures, but the retailer subsequently reopened following the lifting of COVID-related restrictions.\",\"role\":\"assistant\"}}],\"created\":1798228212,\"id\":\"20261226035010a785dec71aeb45a0\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226035010a785dec71aeb45a0\",\"usage\":{\"completion_tokens\":66,\"completion_tokens_details\":{\"reasoning_tokens\":65},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":243}}",
+  "provider_request_id": "37b14ee6-39bc-4b70-a4e1-1d4eb93ee3e3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 66,
+    "completion_tokens_details": {
+      "reasoning_tokens": 65
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 243
+  },
+  "provider_id": "20261226035010a785dec71aeb45a0",
+  "content": "H&M is an apparel retailer with a physical store at Queens Center, where it holds a lease. The company also has a retail presence in both China and the United States. During the COVID-19 pandemic, H&M's stores were subject to closures, but the retailer subsequently reopened following the lifting of COVID-related restrictions.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.9273204803466797,
+  "queue_s": 0.00780177116394043,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-\"H&M\"",
+  "reused": true,
+  "original_receipt_id": "43bbfb3314b581e35349c1edc951197bf0d567bf1c984d526f3accf4a8973316"
+}

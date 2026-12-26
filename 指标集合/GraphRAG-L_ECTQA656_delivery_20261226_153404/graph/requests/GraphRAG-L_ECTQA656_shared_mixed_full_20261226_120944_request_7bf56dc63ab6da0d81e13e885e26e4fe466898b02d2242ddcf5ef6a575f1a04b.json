@@ -1,0 +1,63 @@
+{
+  "id": "7bf56dc63ab6da0d81e13e885e26e4fe466898b02d2242ddcf5ef6a575f1a04b",
+  "request_sha256": "3d75e5aaf7f032a59f9daf4afc7197cdfa15133ebe36b226cd1888773a9bea53",
+  "logical_id": "1fc7c3d2f2c8841524430ab547279ae1ff7f30a21d95c937cc2ada22926b8986",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI INSURANCE\", \"STEVE SPRAY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.20893,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI INSURANCE\", \"STEVE SPRAY\"]\nDescription List: [\"Steve Spray is Chief Insurance Officer of Cincinnati Insurance\", \"Steve Spray is chief insurance officer of Cincinnati Insurance\", \"Steve Spray is the president of Cincinnati Insurance and all U.S. subsidiary companies\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 297,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229811.456958,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**Summary:**\\n\\nSteve Spray is a senior executive at Cincinnati Insurance, where he serves as Chief Insurance Officer. In addition to this role, he also holds the position of president of Cincinnati Insurance and all of its U.S. subsidiary companies.\",\"role\":\"assistant\"}}],\"created\":1798229811,\"id\":\"202612260416504f17e0ba1adc4688\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260416504f17e0ba1adc4688\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":194,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":244}}",
+  "provider_request_id": "f94c6856-844f-4435-ae3f-3c80f206ad04",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 194,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 244
+  },
+  "provider_id": "202612260416504f17e0ba1adc4688",
+  "content": "**Summary:**\n\nSteve Spray is a senior executive at Cincinnati Insurance, where he serves as Chief Insurance Officer. In addition to this role, he also holds the position of president of Cincinnati Insurance and all of its U.S. subsidiary companies.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5776851177215576,
+  "queue_s": 0.013007402420043945,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI INSURANCE\", \"STEVE SPRAY\"]",
+  "reused": true,
+  "original_receipt_id": "d881e55ad76ac85002560479057b2024a0130d8f8b3ea136cf7621382f8ebb8b"
+}

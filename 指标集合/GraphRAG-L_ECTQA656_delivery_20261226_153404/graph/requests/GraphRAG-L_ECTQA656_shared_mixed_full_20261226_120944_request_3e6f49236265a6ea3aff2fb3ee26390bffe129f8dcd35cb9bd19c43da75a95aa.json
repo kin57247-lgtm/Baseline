@@ -1,0 +1,63 @@
+{
+  "id": "3e6f49236265a6ea3aff2fb3ee26390bffe129f8dcd35cb9bd19c43da75a95aa",
+  "request_sha256": "a345f352cf757976248f0704ef9e6521027644e5b5f34ed8564050b0db1397ce",
+  "logical_id": "5373056a296cbc44527d970cf776ddb9bdb5b1bc5e37d0b39ad7269ca4d84123",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"CHRISTINE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"CHRISTINE\"]\nDescription List: [\"Christine coordinates the Q&A session of The Home Depot's earnings call\", \"Christine is coordinating the Q&A session of the company's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228984.8922155,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Christine is responsible for coordinating the Q&A session of The Home Depot's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798228984,\"id\":\"202612260403039441f5fdb3a64844\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260403039441f5fdb3a64844\",\"usage\":{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":19},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":202}}",
+  "provider_request_id": "4b31029c-365b-4827-af13-a452c3d21eca",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 202
+  },
+  "provider_id": "202612260403039441f5fdb3a64844",
+  "content": "Christine is responsible for coordinating the Q&A session of The Home Depot's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4935553073883057,
+  "queue_s": 0.01318049430847168,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"CHRISTINE\"]",
+  "reused": true,
+  "original_receipt_id": "d4240b4835d3d31a2d22df91336485eaf11f3b185a180d0f5796e23f1d334a8e"
+}

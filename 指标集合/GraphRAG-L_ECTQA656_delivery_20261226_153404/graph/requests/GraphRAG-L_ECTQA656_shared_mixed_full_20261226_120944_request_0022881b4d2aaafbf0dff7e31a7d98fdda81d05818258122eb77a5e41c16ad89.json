@@ -1,0 +1,63 @@
+{
+  "id": "0022881b4d2aaafbf0dff7e31a7d98fdda81d05818258122eb77a5e41c16ad89",
+  "request_sha256": "53f8210a7956c4bdb0b9a23dc054b93d69813cac6c78b684a2a02512395b288b",
+  "logical_id": "fecfed1b4e2302d018cd3a9caddda9d5d88329ce1b3ac85530e7ed5aef371f72",
+  "attempt": 0,
+  "sample_id": "description-[\"DXC\", \"FITCH\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258237.3971403,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DXC\", \"FITCH\"]\nDescription List: [\"Fitch issued an updated credit report on DXC, reaffirming ratings but revising outlook to negative\", \"Fitch revised DXC's credit rating to BBB\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 285,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230318.0891216,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DXC and FITCH are related through credit rating activities. Fitch, the credit rating agency, issued an updated credit report on DXC Technology, a company it evaluates. In this report, Fitch affirmed DXC's existing credit ratings but revised the outlook to negative, while also assigning DXC a credit rating of BBB. This indicates that while DXC maintains investment-grade status at the BBB level, Fitch's negative outlook suggests increased risk that the rating could be downgraded in the future, reflecting concerns about DXC's financial or business prospects.\",\"role\":\"assistant\"}}],\"created\":1798230318,\"id\":\"202612260425166e830ad5bd694ca7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260425166e830ad5bd694ca7\",\"usage\":{\"completion_tokens\":113,\"completion_tokens_details\":{\"reasoning_tokens\":112},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":294}}",
+  "provider_request_id": "4ae8cc8d-7375-4b7c-adf2-dfa349cd3397",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 113,
+    "completion_tokens_details": {
+      "reasoning_tokens": 112
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 294
+  },
+  "provider_id": "202612260425166e830ad5bd694ca7",
+  "content": "DXC and FITCH are related through credit rating activities. Fitch, the credit rating agency, issued an updated credit report on DXC Technology, a company it evaluates. In this report, Fitch affirmed DXC's existing credit ratings but revised the outlook to negative, while also assigning DXC a credit rating of BBB. This indicates that while DXC maintains investment-grade status at the BBB level, Fitch's negative outlook suggests increased risk that the rating could be downgraded in the future, reflecting concerns about DXC's financial or business prospects.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.3380885124206543,
+  "queue_s": 0.014063119888305664,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DXC\", \"FITCH\"]",
+  "reused": true,
+  "original_receipt_id": "13824c465ff6161efa9b174b56efc7f6d3368c83f42f2831907f4f922fc5c610"
+}

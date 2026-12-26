@@ -1,0 +1,63 @@
+{
+  "id": "88cc06d5bd9a86d74f1ebb694ff8e78d343b4341399f5fbabf6b88b6f9db5630",
+  "request_sha256": "d1489b4e295824e72cff5f0156d659322d83a069f134ebfadfa1dc2af5b08e47",
+  "logical_id": "462908c000289ecaf418c431c80f41dd871d9ef083918431ab83d205250b244a",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"BILLY BASTEK\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"BILLY BASTEK\"]\nDescription List: [\"Billy Bastek is Executive Vice President of Merchandising at The Home Depot\", \"Billy Bastek is Executive Vice President of Merchandising at The Home Depot and a 33-year veteran of the company\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 300,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228988.4765193,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**THE HOME DEPOT, BILLY BASTEK**: Billy Bastek serves as Executive Vice President of Merchandising at The Home Depot. He is a 33-year veteran of the company, having spent more than three decades with the home improvement retailer.\",\"role\":\"assistant\"}}],\"created\":1798228988,\"id\":\"20261226040307ec768b37a1014326\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040307ec768b37a1014326\",\"usage\":{\"completion_tokens\":56,\"completion_tokens_details\":{\"reasoning_tokens\":55},\"prompt_tokens\":196,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":252}}",
+  "provider_request_id": "64eba2a8-ebaf-4d17-af52-998faf81675b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 56,
+    "completion_tokens_details": {
+      "reasoning_tokens": 55
+    },
+    "prompt_tokens": 196,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 252
+  },
+  "provider_id": "20261226040307ec768b37a1014326",
+  "content": "**THE HOME DEPOT, BILLY BASTEK**: Billy Bastek serves as Executive Vice President of Merchandising at The Home Depot. He is a 33-year veteran of the company, having spent more than three decades with the home improvement retailer.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4739410877227783,
+  "queue_s": 0.008645296096801758,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"BILLY BASTEK\"]",
+  "reused": true,
+  "original_receipt_id": "6a878f559367808221d7e944f971c8b4d5ef3a8870c69f5f8e98ada9cd80eeda"
+}

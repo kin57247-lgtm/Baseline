@@ -1,0 +1,63 @@
+{
+  "id": "755abd4e0f7def9cfb7351d124088a505446db2ea742cacd360315129e0f29a7",
+  "request_sha256": "89c0c7688fddc3215af029211d34279f8e0700c5906f39ac3d7d341ff5f9144a",
+  "logical_id": "666eadd42de7313c640995e79b88c08cf8ba4884f73aca819c5fd6f5103a96b1",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG\", \"BILLY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9175966,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG\", \"BILLY\"]\nDescription List: [\"Billy is an EOG executive who presented the company's plans during the call\", \"Billy is an EOG executive who spoke about the company's ESG and cost performance\", \"Billy is an executive at EOG who discussed the company's operations and efficiency improvements\", \"Billy is an executive of EOG who presented operational updates\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 315,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229331.4392734,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Billy is an executive at EOG who actively participated in the company's investor call. During the call, Billy presented the company's plans and provided operational updates, discussing EOG's operations and efficiency improvements. He also spoke about the company's ESG (environmental, social, and governance) and cost performance, highlighting the company's progress and achievements in these areas.\",\"role\":\"assistant\"}}],\"created\":1798229331,\"id\":\"20261226040850c3877a499b3144cb\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040850c3877a499b3144cb\",\"usage\":{\"completion_tokens\":76,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens\":214,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":290}}",
+  "provider_request_id": "f0a636de-5dae-4389-9a46-eb7d0bf5367a",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 76,
+    "completion_tokens_details": {
+      "reasoning_tokens": 75
+    },
+    "prompt_tokens": 214,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 290
+  },
+  "provider_id": "20261226040850c3877a499b3144cb",
+  "content": "Billy is an executive at EOG who actively participated in the company's investor call. During the call, Billy presented the company's plans and provided operational updates, discussing EOG's operations and efficiency improvements. He also spoke about the company's ESG (environmental, social, and governance) and cost performance, highlighting the company's progress and achievements in these areas.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6556334495544434,
+  "queue_s": 0.006436347961425781,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG\", \"BILLY\"]",
+  "reused": true,
+  "original_receipt_id": "287665a2a003f581af6dd7a163acb608287a45865b3b5cbadd6d357574ba2add"
+}

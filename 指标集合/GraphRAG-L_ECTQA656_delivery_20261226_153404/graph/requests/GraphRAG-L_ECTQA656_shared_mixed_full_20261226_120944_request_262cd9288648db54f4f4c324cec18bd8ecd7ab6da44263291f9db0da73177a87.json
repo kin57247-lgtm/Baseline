@@ -1,0 +1,63 @@
+{
+  "id": "262cd9288648db54f4f4c324cec18bd8ecd7ab6da44263291f9db0da73177a87",
+  "request_sha256": "680e1ce62f3e625f3d7b66ffc2614d7cbef9748daa8067936d90faa11267be53",
+  "logical_id": "8a66b4a88aa4a48917e2d5cf84b31ec3bd6c5dddb5fc17652a6809a6ba437b11",
+  "attempt": 0,
+  "sample_id": "description-[\"OCCIDENTAL PETROLEUM\", \"ANADARKO\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.0741878,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"OCCIDENTAL PETROLEUM\", \"ANADARKO\"]\nDescription List: [\"Occidental acquired Anadarko\", \"Occidental acquired Anadarko, incurring acquisition-related costs and reducing downtime on legacy Anadarko acreage\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229622.6549993,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Occidental Petroleum acquired Anadarko. As part of the acquisition, Occidental incurred acquisition-related costs and worked to reduce downtime on legacy Anadarko acreage.\",\"role\":\"assistant\"}}],\"created\":1798229622,\"id\":\"202612260413419ed012d071a848b9\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260413419ed012d071a848b9\",\"usage\":{\"completion_tokens\":37,\"completion_tokens_details\":{\"reasoning_tokens\":36},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":225}}",
+  "provider_request_id": "9e2b3536-b7cf-4145-9140-e57294c6ba45",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 37,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 225
+  },
+  "provider_id": "202612260413419ed012d071a848b9",
+  "content": "Occidental Petroleum acquired Anadarko. As part of the acquisition, Occidental incurred acquisition-related costs and worked to reduce downtime on legacy Anadarko acreage.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4167916774749756,
+  "queue_s": 0.0012857913970947266,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"OCCIDENTAL PETROLEUM\", \"ANADARKO\"]",
+  "reused": true,
+  "original_receipt_id": "1b9ac797912b789e71e277cb1de5a05944eb7a3cc268025b036dabb859ea7077"
+}

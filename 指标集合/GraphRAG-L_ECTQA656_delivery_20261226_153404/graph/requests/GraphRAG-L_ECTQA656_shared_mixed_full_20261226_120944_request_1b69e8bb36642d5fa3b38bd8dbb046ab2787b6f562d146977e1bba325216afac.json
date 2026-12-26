@@ -1,0 +1,63 @@
+{
+  "id": "1b69e8bb36642d5fa3b38bd8dbb046ab2787b6f562d146977e1bba325216afac",
+  "request_sha256": "93095a07d4a8cf725b8377aa230b7c5859daa38759aab042783c48e8933e00d2",
+  "logical_id": "1ee34abd742dbf02d555b5fac3a68f8e70fb775d396eaceb9f3a6beffd85e833",
+  "attempt": 0,
+  "sample_id": "description-[\"U.S.\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3367398,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"U.S.\", \"COVID-19\"]\nDescription List: [\"75,000 COVID-19-related fatalities were assumed in the U.S. for first quarter claims\", \"COVID-19 pandemic impacted the company's U.S. insurance businesses through mortality and health benefit costs\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229992.2184286,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The U.S. was significantly impacted by the COVID-19 pandemic. Approximately 75,000 COVID-19-related fatalities were assumed in the U.S. for first quarter claims. The COVID-19 pandemic impacted companies' U.S. insurance businesses through increased mortality and health benefit costs, with the fatalities contributing to mortality claims during the first quarter.\",\"role\":\"assistant\"}}],\"created\":1798229992,\"id\":\"20261226041950763b691818fb4eeb\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041950763b691818fb4eeb\",\"usage\":{\"completion_tokens\":71,\"completion_tokens_details\":{\"reasoning_tokens\":70},\"prompt_tokens\":189,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":260}}",
+  "provider_request_id": "01f98829-0642-4833-b315-f80f046475cf",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 71,
+    "completion_tokens_details": {
+      "reasoning_tokens": 70
+    },
+    "prompt_tokens": 189,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 260
+  },
+  "provider_id": "20261226041950763b691818fb4eeb",
+  "content": "The U.S. was significantly impacted by the COVID-19 pandemic. Approximately 75,000 COVID-19-related fatalities were assumed in the U.S. for first quarter claims. The COVID-19 pandemic impacted companies' U.S. insurance businesses through increased mortality and health benefit costs, with the fatalities contributing to mortality claims during the first quarter.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.608947515487671,
+  "queue_s": 0.00313568115234375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"U.S.\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "9de78faed017e8640e3588a1bd10d4c1a57f65679263cc6ae2339c3a1f92ab3a"
+}

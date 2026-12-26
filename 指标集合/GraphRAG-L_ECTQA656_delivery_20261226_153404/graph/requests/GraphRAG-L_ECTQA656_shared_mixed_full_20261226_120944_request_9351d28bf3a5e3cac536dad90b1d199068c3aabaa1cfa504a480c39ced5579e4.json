@@ -1,0 +1,63 @@
+{
+  "id": "9351d28bf3a5e3cac536dad90b1d199068c3aabaa1cfa504a480c39ced5579e4",
+  "request_sha256": "164650b6a080781ae185e02ffddc1b184f381e867f63ce4298fbda5683825f8b",
+  "logical_id": "6d004ce8f97e3aa7251f7a71073992531337efa487644ba81d140a2d4e5c8239",
+  "attempt": 0,
+  "sample_id": "description-[\"KFC\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8712575,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"KFC\", \"COVID-19\"]\nDescription List: [\"COVID-19 caused temporary closures and limited services at KFC stores\", \"KFC sales were impacted by COVID through transportation and tourist hub declines and delayed school holidays\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229267.4299598,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"KFC, the fast-food chain, was significantly affected by the COVID-19 pandemic. The virus caused temporary closures and limited services at KFC stores, restricting normal operations. Additionally, KFC's sales were negatively impacted by COVID-19 through declines in transportation and tourist hub traffic, which reduced customer flow at affected locations, as well as delayed school holidays, which further affected demand. Overall, COVID-19 disrupted KFC's business through both operational restrictions and reduced sales.\",\"role\":\"assistant\"}}],\"created\":1798229267,\"id\":\"2026122604074546b8a6bbb1c642d7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604074546b8a6bbb1c642d7\",\"usage\":{\"completion_tokens\":97,\"completion_tokens_details\":{\"reasoning_tokens\":96},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":278}}",
+  "provider_request_id": "62ac62c3-34ab-46ea-9914-b8f80ae9b19b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 97,
+    "completion_tokens_details": {
+      "reasoning_tokens": 96
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 278
+  },
+  "provider_id": "2026122604074546b8a6bbb1c642d7",
+  "content": "KFC, the fast-food chain, was significantly affected by the COVID-19 pandemic. The virus caused temporary closures and limited services at KFC stores, restricting normal operations. Additionally, KFC's sales were negatively impacted by COVID-19 through declines in transportation and tourist hub traffic, which reduced customer flow at affected locations, as well as delayed school holidays, which further affected demand. Overall, COVID-19 disrupted KFC's business through both operational restrictions and reduced sales.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.9676246643066406,
+  "queue_s": 0.0050928592681884766,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"KFC\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "275b84a58984c1d7f974b269c3ec4d73fec9b5de9baf3b3600c7f53a8df9459f"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "e0b5058053b444cf91680a75f9c96867d2cbad8e5ea81973f5fdeb572afaeca6",
+  "request_sha256": "f50ca198e299047318775a9b32e73cd682a6bd40341fc50d7fdd10d9cc60cef2",
+  "logical_id": "a6af6b84945f0ea5ed7082d8f08e2f49c442ad5088b2ece05cda626b3cf4ccc0",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"IBM\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.350695,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"IBM\"]\nDescription List: [\"IBM selected Prudential for 50% participation in a $16 billion pension risk transfer transaction\", \"Prudential completed the second-largest pension risk transfer transaction in U.S. history with IBM\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 291,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230023.5732605,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"IBM selected Prudential for 50% participation in a $16 billion pension risk transfer transaction, one of the largest deals of its kind. Through this transaction, Prudential completed the second-largest pension risk transfer transaction in U.S. history with IBM, assuming responsibility for a significant portion of IBM's pension obligations.\",\"role\":\"assistant\"}}],\"created\":1798230023,\"id\":\"20261226042022a513a2572c33483f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042022a513a2572c33483f\",\"usage\":{\"completion_tokens\":66,\"completion_tokens_details\":{\"reasoning_tokens\":65},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":253}}",
+  "provider_request_id": "b7099649-211b-48d1-891e-a2cc75adc40e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 66,
+    "completion_tokens_details": {
+      "reasoning_tokens": 65
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 253
+  },
+  "provider_id": "20261226042022a513a2572c33483f",
+  "content": "IBM selected Prudential for 50% participation in a $16 billion pension risk transfer transaction, one of the largest deals of its kind. Through this transaction, Prudential completed the second-largest pension risk transfer transaction in U.S. history with IBM, assuming responsibility for a significant portion of IBM's pension obligations.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5597989559173584,
+  "queue_s": 0.0005078315734863281,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"IBM\"]",
+  "reused": true,
+  "original_receipt_id": "bdb63e2a15864f08655e32a4f2ae47546af43bc4cc1e6a97835a4c8ebc0148fa"
+}

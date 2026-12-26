@@ -1,0 +1,63 @@
+{
+  "id": "6a6803b77c35172542d5a484ba25713fa320d63a5a0f748add89c1d7056e51f6",
+  "request_sha256": "6d2fbb08c23dfa8705070293b0d3b5e901dc47497b38b1b40e9d3dc31c124263",
+  "logical_id": "9b69d10d2ae23b0e293c3a7864cc300ebc58c9ec7e980003a13075d3acdfa32b",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"CANADA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6812842,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"CANADA\"]\nDescription List: [\"Canada is a Home Depot market that posted positive comps\", \"Canada posted double-digit positive comps for Home Depot in local currency\", \"Home Depot operates stores in Canada that posted comps above the company average\", \"Home Depot operates stores in Canada which posted above-average comps\", \"Home Depot operates stores in Canada which posted comps above the company average\", \"Home Depot operates stores in Canada which posted comps below the company average\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 336,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228966.943001,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"HOME DEPOT operates stores in CANADA, which is one of its markets. Canada posted positive comparable sales (comps) for Home Depot, including double-digit positive comps in local currency. While most descriptions indicate that Home Depot's stores in Canada posted comps above the company average, one description states they posted comps below the company average. Overall, the dominant characterization is that Canada was a strong market for Home Depot, delivering positive comps—reportedly double-digit growth in local currency—generally outperforming the company average.\",\"role\":\"assistant\"}}],\"created\":1798228967,\"id\":\"20261226040245e9a4c62c27414f26\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040245e9a4c62c27414f26\",\"usage\":{\"completion_tokens\":108,\"completion_tokens_details\":{\"reasoning_tokens\":107},\"prompt_tokens\":232,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":340}}",
+  "provider_request_id": "5e378d77-f714-4ed3-835a-5f704ea7b84c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 108,
+    "completion_tokens_details": {
+      "reasoning_tokens": 107
+    },
+    "prompt_tokens": 232,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 340
+  },
+  "provider_id": "20261226040245e9a4c62c27414f26",
+  "content": "HOME DEPOT operates stores in CANADA, which is one of its markets. Canada posted positive comparable sales (comps) for Home Depot, including double-digit positive comps in local currency. While most descriptions indicate that Home Depot's stores in Canada posted comps above the company average, one description states they posted comps below the company average. Overall, the dominant characterization is that Canada was a strong market for Home Depot, delivering positive comps—reportedly double-digit growth in local currency—generally outperforming the company average.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.8842072486877441,
+  "queue_s": 0.011019706726074219,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"CANADA\"]",
+  "reused": true,
+  "original_receipt_id": "b5155888dd6fd8f03fb4014870551d0a16bf7ddf6d9df695bc148c1a964d7bcf"
+}

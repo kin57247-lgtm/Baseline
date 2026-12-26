@@ -1,0 +1,63 @@
+{
+  "id": "d4cfabe91d41b775b0f10cccbed527e77ef77d656645751319c752939b4852c5",
+  "request_sha256": "390c3e8e3dde5714668f609d2d1a2ce0eedefb450bc686b24384d9c025562198",
+  "logical_id": "c709374d5cb6ac42c4fcebb974b8bc0d3bdfc1efe036d80fe515402068ce8c07",
+  "attempt": 0,
+  "sample_id": "description-[\"AON PLC\", \"ERIC ANDERSEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1507483,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"AON PLC\", \"ERIC ANDERSEN\"]\nDescription List: [\"Eric Andersen is President of Aon Plc and joined the call\", \"Eric Andersen is the President of Aon PLC\", \"Eric Andersen is the President of Aon Plc\", \"Eric Andersen is the President of Aon plc\", \"Eric Andersen is the president of Aon plc and participated in the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 318,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229747.052612,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Eric Andersen is the President of Aon PLC. He joined and participated in the company's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798229746,\"id\":\"20261226041545daf27a51f2a148e8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041545daf27a51f2a148e8\",\"usage\":{\"completion_tokens\":23,\"completion_tokens_details\":{\"reasoning_tokens\":22},\"prompt_tokens\":215,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":238}}",
+  "provider_request_id": "7856587c-f8d6-436a-ab98-48e51dfac014",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+      "reasoning_tokens": 22
+    },
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 238
+  },
+  "provider_id": "20261226041545daf27a51f2a148e8",
+  "content": "Eric Andersen is the President of Aon PLC. He joined and participated in the company's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2120437622070312,
+  "queue_s": 0.001998424530029297,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"AON PLC\", \"ERIC ANDERSEN\"]",
+  "reused": true,
+  "original_receipt_id": "f9bb9c5dd092f175f866e55b90616cfdcd0c518951bda1bf1fd39b071ce00107"
+}

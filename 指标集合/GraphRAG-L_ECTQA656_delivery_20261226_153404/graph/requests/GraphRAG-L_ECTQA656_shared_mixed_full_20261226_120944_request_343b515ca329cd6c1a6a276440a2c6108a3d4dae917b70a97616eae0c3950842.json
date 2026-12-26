@@ -1,0 +1,63 @@
+{
+  "id": "343b515ca329cd6c1a6a276440a2c6108a3d4dae917b70a97616eae0c3950842",
+  "request_sha256": "a7b18a610dc7ad898f2758f332e1c0ec29abcf26222bab2b17ad3609f0508eda",
+  "logical_id": "c76fa3f19b8e62535c1f81fd01073a20222e43952b6c8148f6889c6f6bf8f735",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU\", \"HONG KONG STOCK EXCHANGE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3302736,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU\", \"HONG KONG STOCK EXCHANGE\"]\nDescription List: [\"Baidu files documents with the Hong Kong Stock Exchange\", \"Baidu listed on the Hong Kong Stock Exchange under ticker 9888 raising $3.1 billion\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 291,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230223.6896036,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"BAIDU and the HONG KONG STOCK EXCHANGE are related through Baidu's listing activities. Baidu has filed documents with the Hong Kong Stock Exchange and is listed on the exchange under the ticker symbol 9888, through which it raised $3.1 billion.\",\"role\":\"assistant\"}}],\"created\":1798230223,\"id\":\"202612260423427b2cd056ad7a48cb\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260423427b2cd056ad7a48cb\",\"usage\":{\"completion_tokens\":59,\"completion_tokens_details\":{\"reasoning_tokens\":58},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":246}}",
+  "provider_request_id": "810ff088-d404-454c-8b1e-85e65abdb11a",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 59,
+    "completion_tokens_details": {
+      "reasoning_tokens": 58
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 246
+  },
+  "provider_id": "202612260423427b2cd056ad7a48cb",
+  "content": "BAIDU and the HONG KONG STOCK EXCHANGE are related through Baidu's listing activities. Baidu has filed documents with the Hong Kong Stock Exchange and is listed on the exchange under the ticker symbol 9888, through which it raised $3.1 billion.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4882102012634277,
+  "queue_s": 0.01657271385192871,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU\", \"HONG KONG STOCK EXCHANGE\"]",
+  "reused": true,
+  "original_receipt_id": "7c83f841569c24399cc5029be1e6009d1606626c2671f0605976d0bdd3cffa80"
+}

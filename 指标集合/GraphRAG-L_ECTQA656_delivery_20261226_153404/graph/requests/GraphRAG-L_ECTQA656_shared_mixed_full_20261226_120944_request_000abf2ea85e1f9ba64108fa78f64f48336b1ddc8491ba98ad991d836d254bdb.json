@@ -1,0 +1,63 @@
+{
+  "id": "000abf2ea85e1f9ba64108fa78f64f48336b1ddc8491ba98ad991d836d254bdb",
+  "request_sha256": "11b6988bc6733adc560e80f6b817b16ab7c04b8a9cf04533671b098069c9292e",
+  "logical_id": "f7095fd1fbc9fc518e79edf53bbc7b02c70a32e4bc37ec31df60e686e7373bf9",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG\", \"KEN BOEDEKER\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9266932,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG\", \"KEN BOEDEKER\"]\nDescription List: [\"Ken Boedeker is Executive Vice President of Exploration and Production at EOG and presented the Dorado discovery\", \"Ken Boedeker is the Executive Vice President of Exploration and Production at EOG\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 295,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229341.531597,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Ken Boedeker is the Executive Vice President of Exploration and Production at EOG. In this role, he presented the Dorado discovery, a notable exploration achievement for the company.\",\"role\":\"assistant\"}}],\"created\":1798229341,\"id\":\"202612260409003bde9829ba694f5f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260409003bde9829ba694f5f\",\"usage\":{\"completion_tokens\":38,\"completion_tokens_details\":{\"reasoning_tokens\":37},\"prompt_tokens\":190,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":228}}",
+  "provider_request_id": "d7fcf0f7-549b-459b-99e6-d195b2280e3f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 190,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 228
+  },
+  "provider_id": "202612260409003bde9829ba694f5f",
+  "content": "Ken Boedeker is the Executive Vice President of Exploration and Production at EOG. In this role, he presented the Dorado discovery, a notable exploration achievement for the company.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3077502250671387,
+  "queue_s": 0.006957292556762695,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG\", \"KEN BOEDEKER\"]",
+  "reused": true,
+  "original_receipt_id": "04412406aeac64287a2b94fb02603c0ae07e334ed8310ba52a87dd8bbf0c0661"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "1d0411106222ace531731d695f799b5112c9df1401713dc1486c55c151782d10",
+  "request_sha256": "336b606704800faa59e610a74b59778a1b3f1cafd31badae0391a6396cff0566",
+  "logical_id": "5708f0e9c928e31583870a5201c3bb5eed08be3e30591aec33ed14f62315da45",
+  "attempt": 0,
+  "sample_id": "description-[\"GALVESTON BAY REFINERY\", \"STAR PROJECT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.7829149,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"GALVESTON BAY REFINERY\", \"STAR PROJECT\"]\nDescription List: [\"The STAR project was completed at the Galveston Bay refinery\", \"The STAR project will increase crude capacity at the Galveston Bay refinery\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229494.929087,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The STAR project was completed at the Galveston Bay refinery. This project will increase the crude capacity at the Galveston Bay refinery.\",\"role\":\"assistant\"}}],\"created\":1798229494,\"id\":\"20261226041133f9e133ec26c54ba5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041133f9e133ec26c54ba5\",\"usage\":{\"completion_tokens\":30,\"completion_tokens_details\":{\"reasoning_tokens\":29},\"prompt_tokens\":183,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":213}}",
+  "provider_request_id": "5ebbb016-2c5f-4b5c-ad00-c39551f13b70",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 30,
+    "completion_tokens_details": {
+      "reasoning_tokens": 29
+    },
+    "prompt_tokens": 183,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 213
+  },
+  "provider_id": "20261226041133f9e133ec26c54ba5",
+  "content": "The STAR project was completed at the Galveston Bay refinery. This project will increase the crude capacity at the Galveston Bay refinery.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7156448364257812,
+  "queue_s": 0.013445138931274414,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"GALVESTON BAY REFINERY\", \"STAR PROJECT\"]",
+  "reused": true,
+  "original_receipt_id": "c8319eadd86fae125e2a5a5cc3be0044818805d48c13bd52ae6156c007d0a434"
+}

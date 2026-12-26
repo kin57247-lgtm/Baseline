@@ -1,0 +1,63 @@
+{
+  "id": "d8941111d0283545fe016eef5f4839749d3ef5ddc72c6fde4635f2c77bdc4321",
+  "request_sha256": "af125875964c5132eca12f819e1f4960b65c20b437573daab39c32593fed8dd7",
+  "logical_id": "233e49a80b1a5a3eb749ac0e043e4fc5563661baf8fcaa3d16b1061ca826abd2",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH\", \"SCOTT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.114902,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH\", \"SCOTT\"]\nDescription List: [\"Scott is an executive at Macerich who spoke on the call\", \"Scott is an executive presenting Macerich's financing and deleveraging results\", \"Scott is an executive presenting Macerich's results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 296,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230681.1136258,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Scott is an executive at Macerich who spoke on the company's call, presenting Macerich's financing and deleveraging results as well as the company's overall results.\",\"role\":\"assistant\"}}],\"created\":1798230680,\"id\":\"20261226043119dd871d30a1874050\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043119dd871d30a1874050\",\"usage\":{\"completion_tokens\":38,\"completion_tokens_details\":{\"reasoning_tokens\":37},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":229}}",
+  "provider_request_id": "e1f568af-8851-4e8b-ae6c-b3cac1c1d1c6",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 229
+  },
+  "provider_id": "20261226043119dd871d30a1874050",
+  "content": "Scott is an executive at Macerich who spoke on the company's call, presenting Macerich's financing and deleveraging results as well as the company's overall results.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2724387645721436,
+  "queue_s": 0.007866859436035156,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH\", \"SCOTT\"]",
+  "reused": true,
+  "original_receipt_id": "be67d472cd2b324671a2e89ff61348dea32da9218230e3e75aaa33787128d2f9"
+}

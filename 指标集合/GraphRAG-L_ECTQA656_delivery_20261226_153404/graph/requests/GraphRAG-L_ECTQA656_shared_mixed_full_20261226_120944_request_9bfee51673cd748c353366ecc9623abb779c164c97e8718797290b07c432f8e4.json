@@ -1,0 +1,63 @@
+{
+  "id": "9bfee51673cd748c353366ecc9623abb779c164c97e8718797290b07c432f8e4",
+  "request_sha256": "7fe9e598674af581fee10bf3d984c699ec6b1f790e50830612cd6944c1b8ae55",
+  "logical_id": "1be737c5c3a9aeb32a229c5ed382371fe703f2ede3075e90bb51030067cee51e",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM SYSTEMS\", \"EUROPE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258243.203588,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM SYSTEMS\", \"EUROPE\"]\nDescription List: [\"Europe is a revenue region for EPAM representing 34.2% of Q1 revenues\", \"Europe represents 32.9% of EPAM's Q3 revenues\", \"Europe represents 33% of EPAM's Q2 revenues\", \"Europe represents 33.4% of EPAM's Q2 revenues\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 320,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230375.812584,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EPAM SYSTEMS operates in EUROPE as one of its revenue regions, contributing approximately one-third of the company's quarterly revenues throughout the year. Specifically, EUROPE represented 34.2% of EPAM's Q1 revenues, 33% (reported in one disclosure as 33.4%) of Q2 revenues, and 32.9% of Q3 revenues. This consistent revenue contribution highlights EUROPE as a significant and stable market for EPAM SYSTEMS.\",\"role\":\"assistant\"}}],\"created\":1798230375,\"id\":\"202612260426141bd318511e4b4a77\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260426141bd318511e4b4a77\",\"usage\":{\"completion_tokens\":98,\"completion_tokens_details\":{\"reasoning_tokens\":97},\"prompt_tokens\":215,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":313}}",
+  "provider_request_id": "8b0e6904-40d9-4c2e-9d93-77da1273eba1",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 98,
+    "completion_tokens_details": {
+      "reasoning_tokens": 97
+    },
+    "prompt_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 313
+  },
+  "provider_id": "202612260426141bd318511e4b4a77",
+  "content": "EPAM SYSTEMS operates in EUROPE as one of its revenue regions, contributing approximately one-third of the company's quarterly revenues throughout the year. Specifically, EUROPE represented 34.2% of EPAM's Q1 revenues, 33% (reported in one disclosure as 33.4%) of Q2 revenues, and 32.9% of Q3 revenues. This consistent revenue contribution highlights EUROPE as a significant and stable market for EPAM SYSTEMS.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.8711118698120117,
+  "queue_s": 0.0023040771484375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM SYSTEMS\", \"EUROPE\"]",
+  "reused": true,
+  "original_receipt_id": "1e72014ab90de6d4f9bc665044bc53ee622756c2c1d8c429b2d28b525a392b02"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "69817675b880f0b76167a4d0b99ae316f2b16cd0bf875d83f2774b0fdca9364c",
+  "request_sha256": "6cbeff2f4fde8b267fa3ab3c782e3cd3951824319675451a571dd174c7c1f1ce",
+  "logical_id": "4cca6cbc397e6679120f6b42d662c5965b7e9de94ea51b2f10d1973fe9b0bffc",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL FINANCIAL\", \"PGIM\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3166099,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL FINANCIAL\", \"PGIM\"]\nDescription List: [\"PGIM is Prudential's global investment management business\", \"PGIM is Prudential's global investment management business segment\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229974.3535383,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"PGIM is Prudential Financial's global investment management business and operates as its global investment management business segment.\",\"role\":\"assistant\"}}],\"created\":1798229973,\"id\":\"202612260419321c6940e7abee4afc\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260419321c6940e7abee4afc\",\"usage\":{\"completion_tokens\":24,\"completion_tokens_details\":{\"reasoning_tokens\":23},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":201}}",
+  "provider_request_id": "13a753ba-2ff8-4ff8-97b6-27f6587441a8",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 24,
+    "completion_tokens_details": {
+      "reasoning_tokens": 23
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 201
+  },
+  "provider_id": "202612260419321c6940e7abee4afc",
+  "content": "PGIM is Prudential Financial's global investment management business and operates as its global investment management business segment.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3750474452972412,
+  "queue_s": 0.005730867385864258,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL FINANCIAL\", \"PGIM\"]",
+  "reused": true,
+  "original_receipt_id": "54da8b9eba1430e93989ef85631ea56291c58e5c2c7dcea5108227413bf3830e"
+}

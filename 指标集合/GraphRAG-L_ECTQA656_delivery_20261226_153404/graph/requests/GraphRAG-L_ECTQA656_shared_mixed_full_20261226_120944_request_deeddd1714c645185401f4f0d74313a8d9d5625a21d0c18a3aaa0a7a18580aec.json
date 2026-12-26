@@ -1,0 +1,63 @@
+{
+  "id": "deeddd1714c645185401f4f0d74313a8d9d5625a21d0c18a3aaa0a7a18580aec",
+  "request_sha256": "4e6a0c7aa55907adbdda5dfccd83b8dd2bd2850155ad763dca2477b7a3266a2b",
+  "logical_id": "8b531488dc05472fe1873adf73a14aa42f8cf8f9b62e0c1799356da8aa40410b",
+  "attempt": 0,
+  "sample_id": "description-[\"WILLISTON BASIN\", \"BAKKEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8170397,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WILLISTON BASIN\", \"BAKKEN\"]\nDescription List: [\"The Bakken is located within the Williston Basin\", \"The Bakken is within the Williston Basin area discussed regarding producer activity\", \"The Williston Basin is located within the Bakken region where ONEOK operates\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 301,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229561.1306927,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Bakken is a geological formation located within the Williston Basin. It is considered part of the Williston Basin area, which is discussed in the context of producer activity. The Williston Basin serves as the broader region in which the Bakken sits, and it is an area where ONEOK operates. (Note: descriptions suggesting the Williston Basin is located within the Bakken reflect a reversal of their actual relationship; the Bakken is properly understood as a formation contained within the Williston Basin.)\",\"reasoning_content\":\"Contradiction: third says Williston Basin is within Bakken; resolve correctly.\",\"role\":\"assistant\"}}],\"created\":1798229561,\"id\":\"20261226041239db038d58449a4689\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041239db038d58449a4689\",\"usage\":{\"completion_tokens\":119,\"completion_tokens_details\":{\"reasoning_tokens\":17},\"prompt_tokens\":196,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":315}}",
+  "provider_request_id": "ec84f182-e79d-4a51-8b62-0991e013bf66",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 119,
+    "completion_tokens_details": {
+      "reasoning_tokens": 17
+    },
+    "prompt_tokens": 196,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 315
+  },
+  "provider_id": "20261226041239db038d58449a4689",
+  "content": "The Bakken is a geological formation located within the Williston Basin. It is considered part of the Williston Basin area, which is discussed in the context of producer activity. The Williston Basin serves as the broader region in which the Bakken sits, and it is an area where ONEOK operates. (Note: descriptions suggesting the Williston Basin is located within the Bakken reflect a reversal of their actual relationship; the Bakken is properly understood as a formation contained within the Williston Basin.)",
+  "reasoning": "Contradiction: third says Williston Basin is within Bakken; resolve correctly.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.5345053672790527,
+  "queue_s": 0.0064697265625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WILLISTON BASIN\", \"BAKKEN\"]",
+  "reused": true,
+  "original_receipt_id": "4f8760f85a76b90a614634c79b9a37381b43003705e4ac6200e6ecb05a1f8835"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "da73542cce787ed3663bcfbd2bb6263e31537c4b3bb43fb9c61dca7e39b81692",
+  "request_sha256": "c8e0323429c0f99e858049babb605d04db8d0390a1c26dc5ebf4d0ff261145d5",
+  "logical_id": "94d1dc0d96fc4f8311e7e5ed5d4b3945f56d53b9199fd97d91536b5ee67c652f",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL\", \"SEC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1840758,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL\", \"SEC\"]\nDescription List: [\"Cincinnati Financial directs investors to its filings with the SEC regarding risks and uncertainties\", \"Cincinnati Financial files reports such as its 10-Q with the SEC\", \"Cincinnati Financial maintains various filings with the SEC\", \"Cincinnati Financial makes various filings with the SEC\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 311,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229794.4456046,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Cincinnati Financial maintains various filings with the SEC, including reports such as its 10-Q. The company directs investors to these filings with the SEC for information regarding risks and uncertainties.\",\"role\":\"assistant\"}}],\"created\":1798229793,\"id\":\"202612260416334811e6cd37714098\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260416334811e6cd37714098\",\"usage\":{\"completion_tokens\":38,\"completion_tokens_details\":{\"reasoning_tokens\":37},\"prompt_tokens\":207,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":245}}",
+  "provider_request_id": "ef2e94b6-dde5-40df-b9be-9c5460b18da3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 207,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 245
+  },
+  "provider_id": "202612260416334811e6cd37714098",
+  "content": "Cincinnati Financial maintains various filings with the SEC, including reports such as its 10-Q. The company directs investors to these filings with the SEC for information regarding risks and uncertainties.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.273137092590332,
+  "queue_s": 0.006380319595336914,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL\", \"SEC\"]",
+  "reused": true,
+  "original_receipt_id": "7649a0e344a76c24a3d37b3b732d7ee0a2201d35e95431ed6eb622d10ff719f3"
+}

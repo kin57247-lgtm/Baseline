@@ -1,0 +1,63 @@
+{
+  "id": "9048e948ad2a70d79e449c5df7d45421843b9c097f434532019669d98036850a",
+  "request_sha256": "65adb0b892ae11bce08915aa8fa9f0177bc8b903e8119330ac892e20b040f4d1",
+  "logical_id": "d5284433a514b07e718962682217c5d2e0917817e8679400324451511858ef41",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI GLOBAL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2054133,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI GLOBAL\"]\nDescription List: [\"Cincinnati Global is a subsidiary of Cincinnati Financial\", \"Cincinnati Global is an insurance subsidiary of Cincinnati Financial\", \"Cincinnati Global is an international insurance subsidiary of Cincinnati Financial\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 299,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229806.2915716,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Cincinnati Global is an international insurance subsidiary of Cincinnati Financial Corporation. As part of the Cincinnati Financial organization, Cincinnati Global operates within the insurance industry, extending the parent company's operations internationally. Through this subsidiary relationship, Cincinnati Financial Corporation maintains a presence in the global insurance market via Cincinnati Global.\",\"role\":\"assistant\"}}],\"created\":1798229806,\"id\":\"20261226041644a7c8ab9888194db8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041644a7c8ab9888194db8\",\"usage\":{\"completion_tokens\":59,\"completion_tokens_details\":{\"reasoning_tokens\":58},\"prompt_tokens\":195,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":254}}",
+  "provider_request_id": "4bdf897c-5f49-47c2-81e3-96de67f94884",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 59,
+    "completion_tokens_details": {
+      "reasoning_tokens": 58
+    },
+    "prompt_tokens": 195,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 254
+  },
+  "provider_id": "20261226041644a7c8ab9888194db8",
+  "content": "Cincinnati Global is an international insurance subsidiary of Cincinnati Financial Corporation. As part of the Cincinnati Financial organization, Cincinnati Global operates within the insurance industry, extending the parent company's operations internationally. Through this subsidiary relationship, Cincinnati Financial Corporation maintains a presence in the global insurance market via Cincinnati Global.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6002416610717773,
+  "queue_s": 0.007096767425537109,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI GLOBAL\"]",
+  "reused": true,
+  "original_receipt_id": "4d65560e51a28b73131f523bbe2984902563f3233ec4d1a4dbb394348a9acc3b"
+}

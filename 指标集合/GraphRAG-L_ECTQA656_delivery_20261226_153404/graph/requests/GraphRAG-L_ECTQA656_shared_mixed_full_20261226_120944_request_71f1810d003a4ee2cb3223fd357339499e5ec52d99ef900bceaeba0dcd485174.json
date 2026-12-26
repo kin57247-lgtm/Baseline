@@ -1,0 +1,63 @@
+{
+  "id": "71f1810d003a4ee2cb3223fd357339499e5ec52d99ef900bceaeba0dcd485174",
+  "request_sha256": "3e5c3dd4f2bcf1fb89b47eeec2d32bbc849fe72ad11198778a85e89df1316b7f",
+  "logical_id": "0f7a46a746f5cfe577a7ae7092bef6ad21bab82e95c3045613237e13a23d4e75",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"JD HEALTH\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7093987,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"JD HEALTH\"]\nDescription List: [\"JD Health is JD.com's health business unit\", \"JD Health is JD.com's healthcare business unit\", \"JD Health is a business segment of JD.com\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229001.3654616,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"JD Health is a business unit of JD.com, operating as the company's dedicated health and healthcare division. As a business segment within the broader JD.com corporate structure, JD Health represents JD.com's strategic presence in the healthcare industry, encompassing the company's health-related products and services offerings.\",\"role\":\"assistant\"}}],\"created\":1798229001,\"id\":\"202612260403194f04325384de4786\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260403194f04325384de4786\",\"usage\":{\"completion_tokens\":60,\"completion_tokens_details\":{\"reasoning_tokens\":59},\"prompt_tokens\":179,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":239}}",
+  "provider_request_id": "f9f3e96c-0b04-4f96-b787-aecfe80f2549",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 60,
+    "completion_tokens_details": {
+      "reasoning_tokens": 59
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 239
+  },
+  "provider_id": "202612260403194f04325384de4786",
+  "content": "JD Health is a business unit of JD.com, operating as the company's dedicated health and healthcare division. As a business segment within the broader JD.com corporate structure, JD Health represents JD.com's strategic presence in the healthcare industry, encompassing the company's health-related products and services offerings.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6792924404144287,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"JD HEALTH\"]",
+  "reused": true,
+  "original_receipt_id": "30e584fff67f2891cce89b23ee2c93cee5b8a75a8d68fe7c697311e394465055"
+}

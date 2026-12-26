@@ -1,0 +1,63 @@
+{
+  "id": "124658d330bccc9a054a5b4d8757518efb04ef38183418166d5bd54f04b68fd4",
+  "request_sha256": "67335de9b671cf67aa798f0f484dbd7308068a3e2a7c8e886ffa624d5681095b",
+  "logical_id": "79f55e7c13df3799601833452f56e1f0a4efd3d8e0b817448a532c8e1c03b5da",
+  "attempt": 0,
+  "sample_id": "description-[\"BARRY HYTINEN\", \"BILL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0030496,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BARRY HYTINEN\", \"BILL\"]\nDescription List: [\"Bill handed the earnings call over to Barry Hytinen to discuss third-quarter results\", \"Bill turned the call over to Barry\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 281,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230536.9949615,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bill handed the earnings call over to Barry Hytinen so that Barry could discuss the third-quarter results. In other words, Bill turned the call over to Barry.\",\"role\":\"assistant\"}}],\"created\":1798230536,\"id\":\"202612260428551516fa81a15c4988\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260428551516fa81a15c4988\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":176,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":211}}",
+  "provider_request_id": "c7409ab6-238e-4846-b9c3-4c83504f18d4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 176,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 211
+  },
+  "provider_id": "202612260428551516fa81a15c4988",
+  "content": "Bill handed the earnings call over to Barry Hytinen so that Barry could discuss the third-quarter results. In other words, Bill turned the call over to Barry.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4195551872253418,
+  "queue_s": 0.007366180419921875,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BARRY HYTINEN\", \"BILL\"]",
+  "reused": true,
+  "original_receipt_id": "45329ff0884ee5a1cf9ad2bebd87ab1e898e22083d6424a6dc81a0b3a48b361e"
+}

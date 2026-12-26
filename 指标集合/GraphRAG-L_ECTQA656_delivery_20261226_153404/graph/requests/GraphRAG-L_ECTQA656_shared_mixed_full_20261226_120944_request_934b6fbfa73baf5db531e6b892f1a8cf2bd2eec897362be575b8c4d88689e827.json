@@ -1,0 +1,63 @@
+{
+  "id": "934b6fbfa73baf5db531e6b892f1a8cf2bd2eec897362be575b8c4d88689e827",
+  "request_sha256": "f897c9662e35c713a7e92a88b082d4b667e0af67a2784108758316e6f2ecc99d",
+  "logical_id": "538c36fb1de91bff2458105d84359de298f3980d11a631994155f46f109642c9",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM\", \"DAVID STRAUBE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258254.0603042,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM\", \"DAVID STRAUBE\"]\nDescription List: [\"David Straube is EPAM's Head of Investor Relations\", \"David Straube is EPAM's head of investor relations\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230424.7567947,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EPAM's Head of Investor Relations is David Straube.\",\"role\":\"assistant\"}}],\"created\":1798230424,\"id\":\"20261226042703ffeebeb8f6a14470\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042703ffeebeb8f6a14470\",\"usage\":{\"completion_tokens\":14,\"completion_tokens_details\":{\"reasoning_tokens\":13},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":189}}",
+  "provider_request_id": "0d338549-6856-456e-a159-28a71bece687",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 14,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 189
+  },
+  "provider_id": "20261226042703ffeebeb8f6a14470",
+  "content": "EPAM's Head of Investor Relations is David Straube.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4954030513763428,
+  "queue_s": 0.003856658935546875,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM\", \"DAVID STRAUBE\"]",
+  "reused": true,
+  "original_receipt_id": "bf3541bb4cbbccca9031592ba56e0158a6e5e4add7de9bd94855b984c6bb6b27"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "d311badd93d0aa6ca2c4ef666e391b1259450d4ccc3197004be253a7a13f3c40",
+  "request_sha256": "4a91f542de777c189d1ea40f68bac5b60407367d9b50a941306c31a74a63a81a",
+  "logical_id": "b4ed181553a0621290816dd5664096832a40eca018ded152bb558fe6fcafb02c",
+  "attempt": 0,
+  "sample_id": "description-[\"LAVAZZA\", \"HANGZHOU\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"LAVAZZA\", \"HANGZHOU\"]\nDescription List: [\"Hangzhou is a leading Tier 2 city covered by Lavazza's store expansion\", \"Lavazza expanded to Hangzhou\", \"Lavazza opened its first store outside Shanghai in Hangzhou\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229286.9527864,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"LAVAZZA and HANGZHOU: Lavazza, the coffee brand, has pursued a store expansion strategy that includes coverage of leading Tier 2 cities in China. As part of this expansion, Lavazza expanded to Hangzhou, a leading Tier 2 city. Notably, Hangzhou was chosen as the location of Lavazza's first store outside of Shanghai, marking a significant milestone in the company's growth beyond its original Shanghai footprint.\",\"role\":\"assistant\"}}],\"created\":1798229286,\"id\":\"202612260408057804c64a14a54b08\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260408057804c64a14a54b08\",\"usage\":{\"completion_tokens\":95,\"completion_tokens_details\":{\"reasoning_tokens\":94},\"prompt_tokens\":194,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":289}}",
+  "provider_request_id": "85827bee-ce02-43e5-aedd-c8d3de6a031d",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 95,
+    "completion_tokens_details": {
+      "reasoning_tokens": 94
+    },
+    "prompt_tokens": 194,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 289
+  },
+  "provider_id": "202612260408057804c64a14a54b08",
+  "content": "LAVAZZA and HANGZHOU: Lavazza, the coffee brand, has pursued a store expansion strategy that includes coverage of leading Tier 2 cities in China. As part of this expansion, Lavazza expanded to Hangzhou, a leading Tier 2 city. Notably, Hangzhou was chosen as the location of Lavazza's first store outside of Shanghai, marking a significant milestone in the company's growth beyond its original Shanghai footprint.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.752338171005249,
+  "queue_s": 0.012428045272827148,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"LAVAZZA\", \"HANGZHOU\"]",
+  "reused": true,
+  "original_receipt_id": "91eafb7833df1e5188860d14b283da1cfa5deaedc63937c1482ee6a795b61069"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "5986eab9a891420b61c5f7556e90e0d541ebbcb9fb51249a8f5fb9e0ba8aa3d0",
+  "request_sha256": "6bd47b47c6e3e2c8857837d9d671b6a8d37e2bd8e5eb59debced392d7f07c9a3",
+  "logical_id": "dae817dd37cb08772ed97366f58fa2f510682ae576ec4d26afb8740ded6bff3d",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU\", \"HERMAN YU\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.284516,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU\", \"HERMAN YU\"]\nDescription List: [\"Herman Yu is Baidu's CFO\", \"Herman Yu is Baidu's CFO and newly appointed Chief Strategy Officer\", \"Herman Yu is Baidu's CSO and former CFO\", \"Herman Yu is Baidu's Chief Financial Officer\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 307,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230154.0329933,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Herman Yu is a senior executive at Baidu, the Chinese technology company. According to the provided information, Herman Yu serves as Baidu's Chief Financial Officer (CFO). Additionally, he has been newly appointed as Baidu's Chief Strategy Officer (CSO). One description indicates he may have transitioned from the CFO role to focus on the CSO position, but the most consistent information shows that Herman Yu holds the CFO role and has taken on the additional responsibility of Chief Strategy Officer.\",\"reasoning_content\":\"Contradictions on roles; most recent: CFO and newly appointed CSO; also says former CFO. Resolve: Herman Yu serves as Baidu's CFO and was newly appointed CSO.\",\"role\":\"assistant\"}}],\"created\":1798230155,\"id\":\"20261226042232c6b3485b13e84661\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042232c6b3485b13e84661\",\"usage\":{\"completion_tokens\":139,\"completion_tokens_details\":{\"reasoning_tokens\":38},\"prompt_tokens\":201,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":340}}",
+  "provider_request_id": "31112dd9-2bdf-4065-9579-a473f4558a28",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 139,
+    "completion_tokens_details": {
+      "reasoning_tokens": 38
+    },
+    "prompt_tokens": 201,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 340
+  },
+  "provider_id": "20261226042232c6b3485b13e84661",
+  "content": "Herman Yu is a senior executive at Baidu, the Chinese technology company. According to the provided information, Herman Yu serves as Baidu's Chief Financial Officer (CFO). Additionally, he has been newly appointed as Baidu's Chief Strategy Officer (CSO). One description indicates he may have transitioned from the CFO role to focus on the CSO position, but the most consistent information shows that Herman Yu holds the CFO role and has taken on the additional responsibility of Chief Strategy Officer.",
+  "reasoning": "Contradictions on roles; most recent: CFO and newly appointed CSO; also says former CFO. Resolve: Herman Yu serves as Baidu's CFO and was newly appointed CSO.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.91988468170166,
+  "queue_s": 0.0062103271484375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU\", \"HERMAN YU\"]",
+  "reused": true,
+  "original_receipt_id": "5c02ac7e81afa461e55aeb7c6421df87e40676f11def5f94ffd8bf99e2775ca7"
+}

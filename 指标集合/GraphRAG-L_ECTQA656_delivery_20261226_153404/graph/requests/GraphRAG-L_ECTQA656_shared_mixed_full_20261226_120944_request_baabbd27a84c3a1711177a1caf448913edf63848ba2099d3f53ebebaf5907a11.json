@@ -1,0 +1,63 @@
+{
+  "id": "baabbd27a84c3a1711177a1caf448913edf63848ba2099d3f53ebebaf5907a11",
+  "request_sha256": "f2e04d978ba9f748d16513208a4526830cff36cd10e711f19782fe7b451301bc",
+  "logical_id": "dcc6ce797d7a5cc2831a051f6156f2029837775a84036ef73a40ee5092f49476",
+  "attempt": 0,
+  "sample_id": "description-[\"APOLLO GO\", \"CHINA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3773499,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"APOLLO GO\", \"CHINA\"]\nDescription List: [\"Apollo Go operates on public roads in China\", \"Apollo Go operates robotaxi services in China, providing 839,000 rides in Q4\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230280.9288857,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"APOLLO GO is a robotaxi service provider operating in CHINA. The company runs its autonomous ride-hailing services on public roads across China. During the fourth quarter, Apollo Go provided 839,000 rides, demonstrating significant operational scale in the Chinese market.\",\"role\":\"assistant\"}}],\"created\":1798230280,\"id\":\"202612260424393ddf90eef10f4910\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260424393ddf90eef10f4910\",\"usage\":{\"completion_tokens\":57,\"completion_tokens_details\":{\"reasoning_tokens\":56},\"prompt_tokens\":180,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":237}}",
+  "provider_request_id": "9cc57638-3ab6-4e7a-a216-8fb23f569293",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 57,
+    "completion_tokens_details": {
+      "reasoning_tokens": 56
+    },
+    "prompt_tokens": 180,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 237
+  },
+  "provider_id": "202612260424393ddf90eef10f4910",
+  "content": "APOLLO GO is a robotaxi service provider operating in CHINA. The company runs its autonomous ride-hailing services on public roads across China. During the fourth quarter, Apollo Go provided 839,000 rides, demonstrating significant operational scale in the Chinese market.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6711833477020264,
+  "queue_s": 0.008863449096679688,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"APOLLO GO\", \"CHINA\"]",
+  "reused": true,
+  "original_receipt_id": "7da3f45a0789d7bfa5a4f3de21d88ef27f97913d02c6a12d6c0950425f238138"
+}

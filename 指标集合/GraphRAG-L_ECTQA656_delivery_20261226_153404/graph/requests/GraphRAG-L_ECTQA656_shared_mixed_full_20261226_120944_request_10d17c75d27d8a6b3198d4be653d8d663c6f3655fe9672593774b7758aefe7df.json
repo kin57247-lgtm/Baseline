@@ -1,0 +1,63 @@
+{
+  "id": "10d17c75d27d8a6b3198d4be653d8d663c6f3655fe9672593774b7758aefe7df",
+  "request_sha256": "bdcc3cdac71e85446527a12265667b923c3141c855cca0628bf5aa9f6b60e4b0",
+  "logical_id": "ec325171d54cc4766e267c19a411c01e67eb4f27e70b34ba6c8b87f6c0dd784a",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"U.S.\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"U.S.\"]\nDescription List: [\"Home Depot's U.S. comps grew 25% in Q4 across all 19 U.S. regions\", \"The U.S. is Home Depot's primary market with 19 regions all posting positive comps\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 297,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228977.5369227,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot's U.S. operations, the company's primary market, are organized into 19 regions across the U.S., all of which posted positive comparable sales growth. In Q4, Home Depot's U.S. comps grew 25%, with this growth achieved across all 19 U.S. regions.\",\"role\":\"assistant\"}}],\"created\":1798228977,\"id\":\"20261226040256d80eab0bce644fa7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040256d80eab0bce644fa7\",\"usage\":{\"completion_tokens\":64,\"completion_tokens_details\":{\"reasoning_tokens\":63},\"prompt_tokens\":192,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":256}}",
+  "provider_request_id": "94486c19-a70a-4aaf-8c90-7c209ec5bcda",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 64,
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    },
+    "prompt_tokens": 192,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 256
+  },
+  "provider_id": "20261226040256d80eab0bce644fa7",
+  "content": "Home Depot's U.S. operations, the company's primary market, are organized into 19 regions across the U.S., all of which posted positive comparable sales growth. In Q4, Home Depot's U.S. comps grew 25%, with this growth achieved across all 19 U.S. regions.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4673454761505127,
+  "queue_s": 0.0011856555938720703,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"U.S.\"]",
+  "reused": true,
+  "original_receipt_id": "1c30d313ccd1b6ca7d74dcae41dfff061b6b61aa2a3d77d807f5ad648f4d8bcb"
+}

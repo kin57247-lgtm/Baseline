@@ -1,0 +1,63 @@
+{
+  "id": "79071fcc513df7d3b958896395555f78b2fe24bb8e1fc3b0707c780c25badbf4",
+  "request_sha256": "38b9117b0a82107f7e6805c8f8d46232fe56daa0299a6293d84160de51d782ff",
+  "logical_id": "60ac2623042b265ecc3242c4bc1bde139c069896bbf957e16a49625cefbf4a8d",
+  "attempt": 0,
+  "sample_id": "description-[\"PGIM\", \"MONTANA CAPITAL PARTNERS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3487687,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PGIM\", \"MONTANA CAPITAL PARTNERS\"]\nDescription List: [\"PGIM acquired Montana Capital Partners last year\", \"PGIM announced a deal to acquire Montana Capital Partners in July\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 279,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230009.7243671,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"PGIM acquired Montana Capital Partners, with the acquisition deal announced in July. The transaction was completed the following year after the announcement.\",\"role\":\"assistant\"}}],\"created\":1798230009,\"id\":\"20261226042008aa2fc11cf2ac4cb8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042008aa2fc11cf2ac4cb8\",\"usage\":{\"completion_tokens\":28,\"completion_tokens_details\":{\"reasoning_tokens\":27},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":203}}",
+  "provider_request_id": "7e44da6a-0085-45ee-ac72-900a456ff774",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+      "reasoning_tokens": 27
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 203
+  },
+  "provider_id": "20261226042008aa2fc11cf2ac4cb8",
+  "content": "PGIM acquired Montana Capital Partners, with the acquisition deal announced in July. The transaction was completed the following year after the announcement.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2708957195281982,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PGIM\", \"MONTANA CAPITAL PARTNERS\"]",
+  "reused": true,
+  "original_receipt_id": "686c90f277e75b6da2ea27df9c0b9c1bb0317fd1c63bc91a3cc18f5a178ff129"
+}

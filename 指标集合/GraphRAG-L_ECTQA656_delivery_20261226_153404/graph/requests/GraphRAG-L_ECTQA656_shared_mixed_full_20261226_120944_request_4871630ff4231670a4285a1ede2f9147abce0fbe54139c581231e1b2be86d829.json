@@ -1,0 +1,63 @@
+{
+  "id": "4871630ff4231670a4285a1ede2f9147abce0fbe54139c581231e1b2be86d829",
+  "request_sha256": "bcd1f164a05f7e78327dee8a5a40a6983f535e4852c27affc95f6a2b43943d1e",
+  "logical_id": "8ed9f7da2b8881c28a9a460a06d7bbf3fae6373154d8b1af8da46dafebb13f89",
+  "attempt": 0,
+  "sample_id": "description-[\"MARATHON PETROLEUM CORPORATION\", \"GALLUP REFINERY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.7428057,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARATHON PETROLEUM CORPORATION\", \"GALLUP REFINERY\"]\nDescription List: [\"Gallup is an MPC refinery being indefinitely idled\", \"Gallup refinery is an MPC refinery that was idled\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229440.8059957,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Marathon Petroleum Corporation (MPC) is the parent company of the Gallup Refinery. Gallup is an MPC refinery that has been idled, and this idling is indefinite in nature, meaning no definite timeline for restarting operations has been established.\",\"role\":\"assistant\"}}],\"created\":1798229440,\"id\":\"202612260410395afd8e95064a463d\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260410395afd8e95064a463d\",\"usage\":{\"completion_tokens\":51,\"completion_tokens_details\":{\"reasoning_tokens\":50},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":233}}",
+  "provider_request_id": "70b409f3-b301-4425-81f7-3b8f1077fa36",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 51,
+    "completion_tokens_details": {
+      "reasoning_tokens": 50
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 233
+  },
+  "provider_id": "202612260410395afd8e95064a463d",
+  "content": "Marathon Petroleum Corporation (MPC) is the parent company of the Gallup Refinery. Gallup is an MPC refinery that has been idled, and this idling is indefinite in nature, meaning no definite timeline for restarting operations has been established.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5587494373321533,
+  "queue_s": 0.015631437301635742,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARATHON PETROLEUM CORPORATION\", \"GALLUP REFINERY\"]",
+  "reused": true,
+  "original_receipt_id": "3b147a9b139ead33cbcee6125731bd2dd85812bb9925fb48b61857e65484f877"
+}

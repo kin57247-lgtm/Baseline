@@ -1,0 +1,63 @@
+{
+  "id": "ed187b2523718eea1683e9d9a9efde1b0a97413414ea8f677ddf3a29a9df8101",
+  "request_sha256": "14aa41bed79c18bf58e2332542b2a6a015e762cc42a27a13d1cb586da9775df8",
+  "logical_id": "d6cae9836fa45fd4aaef7cb80718ad35e35771858d83e4dfbcaf0c722b1f0410",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL\", \"CINCINNATI INSURANCE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2170248,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL\", \"CINCINNATI INSURANCE\"]\nDescription List: [\"Cincinnati Insurance is a subsidiary of Cincinnati Financial\", \"Cincinnati Insurance is a subsidiary of Cincinnati Financial and its primary property casualty insurance segment\", \"Cincinnati Insurance is a subsidiary/segment of Cincinnati Financial\", \"Cincinnati Insurance is an insurance subsidiary of Cincinnati Financial\", \"Cincinnati Insurance is the insurance subsidiary associated with Cincinnati Financial's operations\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 331,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229826.0138628,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Cincinnati Insurance is a subsidiary of Cincinnati Financial Corporation. Specifically, it serves as Cincinnati Financial's insurance subsidiary and is the primary property casualty insurance segment through which Cincinnati Financial conducts its insurance operations. Cincinnati Insurance is the key operating entity associated with Cincinnati Financial's insurance business.\",\"role\":\"assistant\"}}],\"created\":1798229825,\"id\":\"2026122604170475fa36190ccc4d14\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604170475fa36190ccc4d14\",\"usage\":{\"completion_tokens\":55,\"completion_tokens_details\":{\"reasoning_tokens\":54},\"prompt_tokens\":229,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":284}}",
+  "provider_request_id": "bd657d35-d83e-46cf-82ad-e59203d4f657",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 229,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 284
+  },
+  "provider_id": "2026122604170475fa36190ccc4d14",
+  "content": "Cincinnati Insurance is a subsidiary of Cincinnati Financial Corporation. Specifically, it serves as Cincinnati Financial's insurance subsidiary and is the primary property casualty insurance segment through which Cincinnati Financial conducts its insurance operations. Cincinnati Insurance is the key operating entity associated with Cincinnati Financial's insurance business.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4920885562896729,
+  "queue_s": 0.008555173873901367,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL\", \"CINCINNATI INSURANCE\"]",
+  "reused": true,
+  "original_receipt_id": "6f51e9d18a97ea7247b1e5f6da11afafad14cdbb970c4d8491b10284eef8fe81"
+}

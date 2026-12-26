@@ -1,0 +1,63 @@
+{
+  "id": "c6a35060a2c779746da45f08258990aee441281633ddd6350d1cd858addc7e8f",
+  "request_sha256": "832a0d5494f7ee36cc6ab987d705e8fe8a7253c364864bd93d587f36c875c681",
+  "logical_id": "aa1c72f3f3e07b944844c606e78130f2fc08c33c3c276657d84b44bfc0cccab8",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH COMPANY\", \"THE SHOPS AT ATLAS PARK\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1176658,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH COMPANY\", \"THE SHOPS AT ATLAS PARK\"]\nDescription List: [\"Macerich closed a $65 million refinance of the Shops at Atlas Park\", \"Macerich closed a five-year $65 million refinance of The Shops at Atlas Park\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230683.7573173,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"MACERICH COMPANY closed a five-year $65 million refinance of THE SHOPS AT ATLAS PARK.\",\"role\":\"assistant\"}}],\"created\":1798230683,\"id\":\"202612260431224cd0430bdf66413c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260431224cd0430bdf66413c\",\"usage\":{\"completion_tokens\":24,\"completion_tokens_details\":{\"reasoning_tokens\":23},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":215}}",
+  "provider_request_id": "5c381ab6-674c-49f1-83ae-3f52ddddab92",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 24,
+    "completion_tokens_details": {
+      "reasoning_tokens": 23
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 215
+  },
+  "provider_id": "202612260431224cd0430bdf66413c",
+  "content": "MACERICH COMPANY closed a five-year $65 million refinance of THE SHOPS AT ATLAS PARK.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2746829986572266,
+  "queue_s": 0.005527496337890625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH COMPANY\", \"THE SHOPS AT ATLAS PARK\"]",
+  "reused": true,
+  "original_receipt_id": "a328041d5f1d716b55a69909c34f3d2a9bdb92df70e0f8b460efc5aed0e5bb79"
+}

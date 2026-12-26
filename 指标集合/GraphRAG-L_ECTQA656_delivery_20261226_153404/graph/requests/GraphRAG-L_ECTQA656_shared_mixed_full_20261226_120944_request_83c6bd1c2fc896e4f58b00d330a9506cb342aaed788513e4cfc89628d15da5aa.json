@@ -1,0 +1,63 @@
+{
+  "id": "83c6bd1c2fc896e4f58b00d330a9506cb342aaed788513e4cfc89628d15da5aa",
+  "request_sha256": "bbff00ce4b37900bfdbb5d71170370143d7cd9cafa6405d6f27a3cab7d4f89d5",
+  "logical_id": "32083c7498fba702bab012e1beb5206cff130eddf17442649f462a1a71b0c74f",
+  "attempt": 0,
+  "sample_id": "description-[\"KFC\", \"K COFFEE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8782692,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"KFC\", \"K COFFEE\"]\nDescription List: [\"K Coffee is KFC's coffee offering\", \"K Coffee is sold at over 7,000 KFC restaurants in China\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 280,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229277.2288032,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"KFC, through its K COFFEE brand, offers a coffee product line. K Coffee is KFC's coffee offering and is sold at over 7,000 KFC restaurants in China, making it a significant part of the company's beverage business in the Chinese market.\",\"role\":\"assistant\"}}],\"created\":1798229276,\"id\":\"202612260407557901838a74bb4bbe\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260407557901838a74bb4bbe\",\"usage\":{\"completion_tokens\":58,\"completion_tokens_details\":{\"reasoning_tokens\":57},\"prompt_tokens\":175,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":233}}",
+  "provider_request_id": "3ee82b0a-2808-4bf3-9947-25548aa6ee32",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 58,
+    "completion_tokens_details": {
+      "reasoning_tokens": 57
+    },
+    "prompt_tokens": 175,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 233
+  },
+  "provider_id": "202612260407557901838a74bb4bbe",
+  "content": "KFC, through its K COFFEE brand, offers a coffee product line. K Coffee is KFC's coffee offering and is sold at over 7,000 KFC restaurants in China, making it a significant part of the company's beverage business in the Chinese market.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.445997714996338,
+  "queue_s": 0.007115364074707031,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"KFC\", \"K COFFEE\"]",
+  "reused": true,
+  "original_receipt_id": "c45d41a8e3db33b02a2f1f051e535a5e993d4a8107990604e129f96e5f42f58a"
+}

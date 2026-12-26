@@ -1,0 +1,63 @@
+{
+  "id": "dd8e614cd128dd29ce5e7167b77ca0f1de60f0bcee2dccd117480c68034c6f52",
+  "request_sha256": "771d6a13e2f6ca8dd5dce62347c75a11faead8d84083e428051b5470091f2b6a",
+  "logical_id": "455346ee037185969ef33720008e623de1893f1abe1083587b02ca36711e8782",
+  "attempt": 0,
+  "sample_id": "description-[\"BLACKROCK\", \"STRATOS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1507483,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BLACKROCK\", \"STRATOS\"]\nDescription List: [\"BlackRock is investing $550 million in the STRATOS DAC facility through a managed fund\", \"BlackRock is the initial investment partner in the STRATOS DAC plant\", \"STRATOS is a joint venture with BlackRock\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 301,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229738.5173082,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"STRATOS is a direct air capture (DAC) facility developed as a joint venture involving BlackRock. BlackRock serves as the initial investment partner in the STRATOS DAC plant, committing $550 million through a managed fund to support the facility's development.\",\"role\":\"assistant\"}}],\"created\":1798229738,\"id\":\"2026122604153727c58d6165a8415a\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604153727c58d6165a8415a\",\"usage\":{\"completion_tokens\":54,\"completion_tokens_details\":{\"reasoning_tokens\":53},\"prompt_tokens\":196,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "bc277d54-7280-4828-a56d-88601b5c879f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 54,
+    "completion_tokens_details": {
+      "reasoning_tokens": 53
+    },
+    "prompt_tokens": 196,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "2026122604153727c58d6165a8415a",
+  "content": "STRATOS is a direct air capture (DAC) facility developed as a joint venture involving BlackRock. BlackRock serves as the initial investment partner in the STRATOS DAC plant, committing $550 million through a managed fund to support the facility's development.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5110039710998535,
+  "queue_s": 0.005850553512573242,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BLACKROCK\", \"STRATOS\"]",
+  "reused": true,
+  "original_receipt_id": "1a829d007b9c7fc65d259b95da87e0b9c3ea9c151831ca0f51846960f879b248"
+}

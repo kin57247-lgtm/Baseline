@@ -1,0 +1,63 @@
+{
+  "id": "ea23abba16f111a6f353ef7187bfcc75c7b562a22debceba1bd1bde574718b57",
+  "request_sha256": "0c951a7e5c745b6da77afc56ec4d9c6d370f3e0625609cd33ec142afdfb8734e",
+  "logical_id": "d2210e186616cf6a9898aaf8ed9a541933504f40e48173d08cede60c5591cc9c",
+  "attempt": 0,
+  "sample_id": "description-[\"KFC\", \"WUHAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"KFC\", \"WUHAN\"]\nDescription List: [\"KFC launched Hot Dry Noodles, a Wuhan specialty, nationwide after its success there\", \"KFC launched regional dishes from Wuhan such as hot dry noodles that became customer favorites\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 289,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229299.2699816,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"KFC launched Hot Dry Noodles, a specialty dish from Wuhan, nationwide following their success in the local market. The company introduced regional dishes from Wuhan, such as hot dry noodles, which became customer favorites. This initiative highlights KFC's strategy of popularizing beloved Wuhan regional cuisine across the country.\",\"role\":\"assistant\"}}],\"created\":1798229299,\"id\":\"20261226040817e555d8eea6b349c7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040817e555d8eea6b349c7\",\"usage\":{\"completion_tokens\":65,\"completion_tokens_details\":{\"reasoning_tokens\":64},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":252}}",
+  "provider_request_id": "371cf0d1-fe26-40b7-bea7-bc1e0ea82a91",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 65,
+    "completion_tokens_details": {
+      "reasoning_tokens": 64
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 252
+  },
+  "provider_id": "20261226040817e555d8eea6b349c7",
+  "content": "KFC launched Hot Dry Noodles, a specialty dish from Wuhan, nationwide following their success in the local market. The company introduced regional dishes from Wuhan, such as hot dry noodles, which became customer favorites. This initiative highlights KFC's strategy of popularizing beloved Wuhan regional cuisine across the country.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6854970455169678,
+  "queue_s": 0.008819103240966797,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"KFC\", \"WUHAN\"]",
+  "reused": true,
+  "original_receipt_id": "7964797ea235dcd3d12edbe6e7aaf1b9c4c497e7abdafa8b4add442f98ad12ba"
+}

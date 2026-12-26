@@ -1,0 +1,63 @@
+{
+  "id": "839dad44971128b6f0073ca9aad9040234e3483ed59ffae7c502d8fc53d8a0c3",
+  "request_sha256": "bfcc988c1a5606cdafc2872199879d68943d5320eda046e6d651fef59e753b78",
+  "logical_id": "662d7613a2c724b6974f07f4be9bdb7e8093afb033cf9308b90a7f1133089cd7",
+  "attempt": 0,
+  "sample_id": "description-[\"TYSONS CORNER CENTER\", \"PRIMARK\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1058857,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"TYSONS CORNER CENTER\", \"PRIMARK\"]\nDescription List: [\"Primark signed a 50,000-square-foot deal at Tysons Corner Center\", \"Primark signed a lease at Tysons Corner Center\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230670.8628445,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Primark signed a 50,000-square-foot lease at Tysons Corner Center, securing space in the shopping center.\",\"role\":\"assistant\"}}],\"created\":1798230670,\"id\":\"2026122604310987e718f2307545c4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604310987e718f2307545c4\",\"usage\":{\"completion_tokens\":26,\"completion_tokens_details\":{\"reasoning_tokens\":25},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":207}}",
+  "provider_request_id": "3de87606-026c-4bb0-9acb-d324525a18fc",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 26,
+    "completion_tokens_details": {
+      "reasoning_tokens": 25
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 207
+  },
+  "provider_id": "2026122604310987e718f2307545c4",
+  "content": "Primark signed a 50,000-square-foot lease at Tysons Corner Center, securing space in the shopping center.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7047405242919922,
+  "queue_s": 0.006777048110961914,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"TYSONS CORNER CENTER\", \"PRIMARK\"]",
+  "reused": true,
+  "original_receipt_id": "31af4b1b018e83f543e3ec4c93e6fa2034f015ea3888019615af118e7f838f46"
+}

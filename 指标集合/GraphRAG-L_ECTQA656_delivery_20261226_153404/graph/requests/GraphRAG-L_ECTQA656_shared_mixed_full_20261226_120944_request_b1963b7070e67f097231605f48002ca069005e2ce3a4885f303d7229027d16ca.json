@@ -1,0 +1,63 @@
+{
+  "id": "b1963b7070e67f097231605f48002ca069005e2ce3a4885f303d7229027d16ca",
+  "request_sha256": "214630052b61925741cc2d0251a2c5bfede05ca40008a91dbbfa9569775418dd",
+  "logical_id": "3518e167b1a2d4595d1993fe3bbd50135eccd9c71e4c1a1a733d7e716e985587",
+  "attempt": 0,
+  "sample_id": "description-[\"FITCH\", \"MOODY'S\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1170335,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"FITCH\", \"MOODY'S\"]\nDescription List: [\"Both are major credit rating agencies rating the company's debt one notch below investment grade with positive outlooks\", \"Moody's alongside Fitch assessed the company's improving credit profile\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 286,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229702.370954,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Both FITCH and MOODY'S are major credit rating agencies that have rated the company's debt one notch below investment grade, each assigning positive outlooks. Moody's, alongside Fitch, assessed the company's improving credit profile, reflecting their shared view that the company's creditworthiness is trending in a favorable direction.\",\"role\":\"assistant\"}}],\"created\":1798229702,\"id\":\"2026122604150039e255694ed84438\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604150039e255694ed84438\",\"usage\":{\"completion_tokens\":66,\"completion_tokens_details\":{\"reasoning_tokens\":65},\"prompt_tokens\":184,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "222fe5aa-2339-466a-a273-08e6471cd308",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 66,
+    "completion_tokens_details": {
+      "reasoning_tokens": 65
+    },
+    "prompt_tokens": 184,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "2026122604150039e255694ed84438",
+  "content": "Both FITCH and MOODY'S are major credit rating agencies that have rated the company's debt one notch below investment grade, each assigning positive outlooks. Moody's, alongside Fitch, assessed the company's improving credit profile, reflecting their shared view that the company's creditworthiness is trending in a favorable direction.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7411928176879883,
+  "queue_s": 0.006195545196533203,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"FITCH\", \"MOODY'S\"]",
+  "reused": true,
+  "original_receipt_id": "0ca98aaf8ef47ee01e5bbd486fcbe73b1214c6032a3fbb3241a62aa041dbe5ac"
+}

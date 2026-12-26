@@ -1,0 +1,63 @@
+{
+  "id": "495a7251acec2d4fb4b9a120b134fa89413a1fcb9d3dc832b54d163226bd8d21",
+  "request_sha256": "536d70f1d0a37107e62aaaf8f1aa3e45cfdb7af648e63733f2a61565b9cddbb8",
+  "logical_id": "bbd2906c0f8ea8f8206954f93fd464d59b09d0388ad6393c0fa54828619fd650",
+  "attempt": 0,
+  "sample_id": "description-[\"REALTY INCOME\", \"WALGREENS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1830742,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"REALTY INCOME\", \"WALGREENS\"]\nDescription List: [\"Walgreens is Realty Income's largest client at 5.5% of rental revenue\", \"Walgreens is Realty Income's largest tenant at 5.7% of rental revenue\", \"Walgreens is Realty Income's largest tenant at 5.8% of rental revenue\", \"Walgreens is Realty Income's largest tenant at 6% of rental revenue\", \"Walgreens is an existing Realty Income client expected to expand into primary care\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 345,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230758.428554,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Realty Income and Walgreens share a significant landlord-tenant relationship. Walgreens is Realty Income's largest tenant, consistently representing the biggest share of Realty Income's rental revenue, at roughly 5.5% to 6% over time (reported figures of 5.5%, 5.7%, 5.8%, and 6% indicate growth in Walgreens' share of Realty Income's rental revenue). Additionally, Walgreens is an existing Realty Income client that is expected to expand into primary care, which could further shape the relationship between the two companies.\",\"role\":\"assistant\"}}],\"created\":1798230758,\"id\":\"20261226043236c20a294454b643cb\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043236c20a294454b643cb\",\"usage\":{\"completion_tokens\":117,\"completion_tokens_details\":{\"reasoning_tokens\":116},\"prompt_tokens\":240,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":357}}",
+  "provider_request_id": "3aaf997b-3b35-446d-93c8-f08f6c218937",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 117,
+    "completion_tokens_details": {
+      "reasoning_tokens": 116
+    },
+    "prompt_tokens": 240,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 357
+  },
+  "provider_id": "20261226043236c20a294454b643cb",
+  "content": "Realty Income and Walgreens share a significant landlord-tenant relationship. Walgreens is Realty Income's largest tenant, consistently representing the biggest share of Realty Income's rental revenue, at roughly 5.5% to 6% over time (reported figures of 5.5%, 5.7%, 5.8%, and 6% indicate growth in Walgreens' share of Realty Income's rental revenue). Additionally, Walgreens is an existing Realty Income client that is expected to expand into primary care, which could further shape the relationship between the two companies.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.144275188446045,
+  "queue_s": 0.0068302154541015625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"REALTY INCOME\", \"WALGREENS\"]",
+  "reused": true,
+  "original_receipt_id": "4e33ff1852732a9c72895061780260ad1dcc75396e4f0197bb07b91e77904687"
+}

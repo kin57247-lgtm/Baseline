@@ -1,0 +1,63 @@
+{
+  "id": "ce2633e3552e3ec212766bf52e5a7e75f71d12ec7af51c01e8f46edf8361f66e",
+  "request_sha256": "f87b98b60ea7e60f7eef8465758c97c8ff4cb4bc71005d63bbda383a49895061",
+  "logical_id": "0de6c3540c26a5395a72dc2da1dcab743bfc4a6fffd930a9a17511e39dab4747",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH COMPANY\", \"GREEN ACRES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.125965,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH COMPANY\", \"GREEN ACRES\"]\nDescription List: [\"Green Acres is a Macerich property\", \"Green Acres is a Macerich property with a Prime Market tenant and maturing debt\", \"Macerich closed a $370 million refinance of the Green Acres campus loans\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 300,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230693.7109962,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"GREEN ACRES is a property owned by MACERICH COMPANY. The property has a Prime Market tenant and maturing debt. Macerich closed a $370 million refinance of the Green Acres campus loans, addressing the maturing debt.\",\"role\":\"assistant\"}}],\"created\":1798230693,\"id\":\"20261226043132eb85544804344d5f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043132eb85544804344d5f\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":196,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":246}}",
+  "provider_request_id": "b986dc9a-aa04-4fea-af2b-8c13e3cb6858",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 196,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 246
+  },
+  "provider_id": "20261226043132eb85544804344d5f",
+  "content": "GREEN ACRES is a property owned by MACERICH COMPANY. The property has a Prime Market tenant and maturing debt. Macerich closed a $370 million refinance of the Green Acres campus loans, addressing the maturing debt.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3672056198120117,
+  "queue_s": 0.005726337432861328,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH COMPANY\", \"GREEN ACRES\"]",
+  "reused": true,
+  "original_receipt_id": "97a3dec4e9364257efc9dae98e1ab4696d4616f1f222bc92a4f81e64cf746af4"
+}

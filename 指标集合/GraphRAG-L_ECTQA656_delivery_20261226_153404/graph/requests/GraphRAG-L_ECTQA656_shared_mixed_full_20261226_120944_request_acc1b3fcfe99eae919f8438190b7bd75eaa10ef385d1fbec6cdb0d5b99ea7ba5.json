@@ -1,0 +1,63 @@
+{
+  "id": "acc1b3fcfe99eae919f8438190b7bd75eaa10ef385d1fbec6cdb0d5b99ea7ba5",
+  "request_sha256": "04106ae65a51b8790036857c97987ede0a65bd85ddcfda3c40fd800549098a0f",
+  "logical_id": "6a8c7f9a83e0897ebf724aba9a7f3ee6dcb542aa37279fa947e7bb98b7db06a9",
+  "attempt": 0,
+  "sample_id": "description-[\"SANTA MONICA PLACE\", \"ARTE MUSEUM\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1432424,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SANTA MONICA PLACE\", \"ARTE MUSEUM\"]\nDescription List: [\"Arte Museum is opening at Santa Monica Place in 2024\", \"Arte Museum signed a lease to occupy the closed ArcLight Cinemas space at Santa Monica Place, opening 2024\", \"Arte Museum will occupy 48,000 square feet at Santa Monica Place\", \"Arte Museum will occupy 48,000 square feet on the third level of Santa Monica Place\", \"Arte Museum will open on the third level of Santa Monica Place\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 346,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230710.3146014,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"SANTA MONICA PLACE will be home to a new ARTE MUSEUM location, which is scheduled to open in 2024. Arte Museum signed a lease to occupy the space formerly held by the closed ArcLight Cinemas at Santa Monica Place. The museum will occupy approximately 48,000 square feet on the third level of the mall, where it will open as a new attraction for visitors.\",\"role\":\"assistant\"}}],\"created\":1798230710,\"id\":\"20261226043148dfda104be19f4bc1\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043148dfda104be19f4bc1\",\"usage\":{\"completion_tokens\":83,\"completion_tokens_details\":{\"reasoning_tokens\":82},\"prompt_tokens\":246,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":329}}",
+  "provider_request_id": "5ebe31d9-e07d-49e6-804a-99cce640dfc3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 83,
+    "completion_tokens_details": {
+      "reasoning_tokens": 82
+    },
+    "prompt_tokens": 246,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 329
+  },
+  "provider_id": "20261226043148dfda104be19f4bc1",
+  "content": "SANTA MONICA PLACE will be home to a new ARTE MUSEUM location, which is scheduled to open in 2024. Arte Museum signed a lease to occupy the space formerly held by the closed ArcLight Cinemas at Santa Monica Place. The museum will occupy approximately 48,000 square feet on the third level of the mall, where it will open as a new attraction for visitors.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6782848834991455,
+  "queue_s": 0.006012439727783203,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SANTA MONICA PLACE\", \"ARTE MUSEUM\"]",
+  "reused": true,
+  "original_receipt_id": "36c4d543bf6985198594d6c33de37b04c74aca251be7d6465306bcbf609705cb"
+}

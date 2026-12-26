@@ -1,0 +1,63 @@
+{
+  "id": "dbf169621a97bc1914944a92ba93ba701c5e14dae7e0efdfa7c0ac7773a2f9dc",
+  "request_sha256": "5f905d199f01166c49893fb9b09add52d7f3fa94abbdb27cf6d454de45eba5ed",
+  "logical_id": "9881ca606aee2fb6db648c33f8357e3ef52528220d508bb24b45ca50a5b10b0d",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL\", \"NEWARK\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.308486,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL\", \"NEWARK\"]\nDescription List: [\"Prudential employees supported the local community in Newark\", \"Prudential is investing in its home city of Newark, New Jersey to support revitalization\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 284,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229948.028654,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Prudential, headquartered in Newark, New Jersey, has demonstrated a strong commitment to its home city through community support and investment. Prudential employees have actively supported the local community in Newark, while the company itself has invested in Newark, New Jersey to support revitalization efforts in the area.\",\"role\":\"assistant\"}}],\"created\":1798229947,\"id\":\"20261226041906c1a2112b68774bb3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041906c1a2112b68774bb3\",\"usage\":{\"completion_tokens\":61,\"completion_tokens_details\":{\"reasoning_tokens\":60},\"prompt_tokens\":179,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":240}}",
+  "provider_request_id": "8d36b3fe-5b83-47ea-ba20-b2d66f852559",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 61,
+    "completion_tokens_details": {
+      "reasoning_tokens": 60
+    },
+    "prompt_tokens": 179,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 240
+  },
+  "provider_id": "20261226041906c1a2112b68774bb3",
+  "content": "Prudential, headquartered in Newark, New Jersey, has demonstrated a strong commitment to its home city through community support and investment. Prudential employees have actively supported the local community in Newark, while the company itself has invested in Newark, New Jersey to support revitalization efforts in the area.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5309860706329346,
+  "queue_s": 0.01659369468688965,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL\", \"NEWARK\"]",
+  "reused": true,
+  "original_receipt_id": "1a18056fac61604ef3c47cb88f914689812dd1c7e3e3dff607e974e09ec2e6f8"
+}

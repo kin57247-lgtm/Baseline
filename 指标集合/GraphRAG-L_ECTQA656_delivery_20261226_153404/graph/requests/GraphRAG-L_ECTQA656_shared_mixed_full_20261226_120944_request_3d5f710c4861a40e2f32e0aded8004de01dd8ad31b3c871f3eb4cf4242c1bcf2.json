@@ -1,0 +1,63 @@
+{
+  "id": "3d5f710c4861a40e2f32e0aded8004de01dd8ad31b3c871f3eb4cf4242c1bcf2",
+  "request_sha256": "1a868d64a077caae4868db6d8fbdfcb2904edbe238de8cc6e792460773fafaa0",
+  "logical_id": "8eabe9de0550a2a714271842691f828fe94670898bdf790c48bce505042fa4c1",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"MEXICO\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.660803,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"MEXICO\"]\nDescription List: [\"Home Depot opened one new store in Mexico during the quarter\", \"Home Depot operates stores in Mexico that posted comps above the company average\", \"Home Depot operates stores in Mexico which posted comps above the company average and opened two new stores\", \"Home Depot operates stores in Mexico which posted double-digit comps\", \"Home Depot operates stores in Mexico, posted double-digit comps, and opened one new store there\", \"Mexico is a Home Depot market that posted positive comps\", \"Mexico posted double-digit positive comps for Home Depot in local currency\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 360,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228928.982265,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot operates stores in Mexico, a market that has shown strong performance. During a quarter, Home Depot opened one new store in Mexico (one description mentions two new stores, but the majority indicate one). Mexico posted positive comps, with multiple descriptions noting double-digit comparable sales growth in local currency, exceeding the company average. Overall, Mexico is a strong-performing Home Depot market with above-average comps and continued store expansion.\",\"role\":\"assistant\"}}],\"created\":1798228929,\"id\":\"202612260402076fe654e614e64787\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260402076fe654e614e64787\",\"usage\":{\"completion_tokens\":86,\"completion_tokens_details\":{\"reasoning_tokens\":85},\"prompt_tokens\":256,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":342}}",
+  "provider_request_id": "0cfe8162-9d74-4250-993f-55641cd84149",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 86,
+    "completion_tokens_details": {
+      "reasoning_tokens": 85
+    },
+    "prompt_tokens": 256,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 342
+  },
+  "provider_id": "202612260402076fe654e614e64787",
+  "content": "Home Depot operates stores in Mexico, a market that has shown strong performance. During a quarter, Home Depot opened one new store in Mexico (one description mentions two new stores, but the majority indicate one). Mexico posted positive comps, with multiple descriptions noting double-digit comparable sales growth in local currency, exceeding the company average. Overall, Mexico is a strong-performing Home Depot market with above-average comps and continued store expansion.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.8021233081817627,
+  "queue_s": 0.007796525955200195,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"MEXICO\"]",
+  "reused": true,
+  "original_receipt_id": "21731d0e3103fce17bdf268b83f657b859aaf60698246a65b6143c772b84b39c"
+}

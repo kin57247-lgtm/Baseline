@@ -1,0 +1,63 @@
+{
+  "id": "282c6e39fe5efc19354dbbd7b403b826e3278d7e00c2ef1ca9b50aa983f42cd3",
+  "request_sha256": "b767975624dc70347c551891067f71d66cebe892a9a2108915caf5ca55a176dc",
+  "logical_id": "d138f52c3ad195ec469016d976b1e13339bfe645fe4f3a36908d4e88a9317811",
+  "attempt": 0,
+  "sample_id": "description-[\"ANDREW REES\", \"ANNE MEHLMAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5842795,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ANDREW REES\", \"ANNE MEHLMAN\"]\nDescription List: [\"Andrew Rees and Anne Mehlman are executive colleagues at Crocs presenting together on the earnings call\", \"Andrew Rees and Anne Mehlman are executive colleagues presenting at the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 298,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228832.5122106,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Andrew Rees and Anne Mehlman are executive colleagues at Crocs who present together on the company's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798228831,\"id\":\"202612260400313f3ebf56ab4a4cd8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260400313f3ebf56ab4a4cd8\",\"usage\":{\"completion_tokens\":26,\"completion_tokens_details\":{\"reasoning_tokens\":25},\"prompt_tokens\":192,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":218}}",
+  "provider_request_id": "14a57b3d-861f-4d77-8fdc-9fc03895722d",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 26,
+    "completion_tokens_details": {
+      "reasoning_tokens": 25
+    },
+    "prompt_tokens": 192,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 218
+  },
+  "provider_id": "202612260400313f3ebf56ab4a4cd8",
+  "content": "Andrew Rees and Anne Mehlman are executive colleagues at Crocs who present together on the company's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.210606336593628,
+  "queue_s": 0.012647151947021484,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ANDREW REES\", \"ANNE MEHLMAN\"]",
+  "reused": true,
+  "original_receipt_id": "363aafe9ecbab4d62edb13ec34a5375f4545fd2ff6c61626d0fb8768aa132dc0"
+}

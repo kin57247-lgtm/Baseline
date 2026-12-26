@@ -1,0 +1,63 @@
+{
+  "id": "dfe30d2c107356a82be57f973e3c4a4419ac2d49dbf8e3d2a194ead0fbea6110",
+  "request_sha256": "5e9e94174f7844ecdad77817cec5b69b992a65705fd2545c41046763967fdf0b",
+  "logical_id": "f6ecb00d92db616f057f0cd5717ef8347ff483673ee42f9dc33f14a8bcb172ce",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"SIDNEY HUANG\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7043338,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"SIDNEY HUANG\"]\nDescription List: [\"Sidney Huang is the CFO of JD.com\", \"Sidney Huang is the CFO of JD.com and presented Q1 2020 financial results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 284,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228994.4031441,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Sidney Huang is the Chief Financial Officer (CFO) of JD.com. In this role, Huang presented the company's Q1 2020 financial results, indicating his involvement in key financial reporting and communications on behalf of the company.\",\"role\":\"assistant\"}}],\"created\":1798228994,\"id\":\"20261226040312c4fa516357674e06\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040312c4fa516357674e06\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":180,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":230}}",
+  "provider_request_id": "6e281ef6-bb16-4003-a712-31849cc945d1",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 180,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 230
+  },
+  "provider_id": "20261226040312c4fa516357674e06",
+  "content": "Sidney Huang is the Chief Financial Officer (CFO) of JD.com. In this role, Huang presented the company's Q1 2020 financial results, indicating his involvement in key financial reporting and communications on behalf of the company.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4366424083709717,
+  "queue_s": 0.0042955875396728516,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"SIDNEY HUANG\"]",
+  "reused": true,
+  "original_receipt_id": "3e43c2cebc8b63b22bcb418c016b2c64f2a72843512420286a300bd9999a0b44"
+}

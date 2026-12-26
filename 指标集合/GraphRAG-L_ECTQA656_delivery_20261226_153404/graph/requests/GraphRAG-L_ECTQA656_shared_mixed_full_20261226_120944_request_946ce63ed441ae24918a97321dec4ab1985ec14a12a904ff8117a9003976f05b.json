@@ -1,0 +1,63 @@
+{
+  "id": "946ce63ed441ae24918a97321dec4ab1985ec14a12a904ff8117a9003976f05b",
+  "request_sha256": "3d9332af94ea68ffa9c6d296feacfb0f94a23c127f90968af934d7c30b86a7cc",
+  "logical_id": "2cc66107c473d7655339a2d3c3e48e5d42ca2de6443af35564b55972525538e4",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"TED\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6613836,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"TED\"]\nDescription List: [\"Ted announced the dividend increase on behalf of the company\", \"Ted is an executive at The Home Depot presenting on the earnings call\", \"Ted is an executive at The Home Depot who discussed 2023 actions on the earnings call\", \"Ted is an executive at The Home Depot who provided remarks referenced in the fiscal 2023 guidance\", \"Ted is an executive speaking on the company's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 332,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228931.8039904,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Ted is an executive at The Home Depot who speaks on the company's earnings calls. During these calls, Ted has taken on several key roles: he announced a dividend increase on behalf of the company, discussed the company's 2023 actions, and provided remarks that were referenced in the fiscal 2023 guidance. Through these activities, Ted serves as a representative voice for The Home Depot in communicating financial performance, strategic initiatives, and shareholder-related announcements to investors and analysts.\",\"role\":\"assistant\"}}],\"created\":1798228931,\"id\":\"2026122604021013d3d46b87454ac2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604021013d3d46b87454ac2\",\"usage\":{\"completion_tokens\":96,\"completion_tokens_details\":{\"reasoning_tokens\":95},\"prompt_tokens\":229,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":325}}",
+  "provider_request_id": "df6af131-cec2-4347-9307-5dafa1e65125",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+      "reasoning_tokens": 95
+    },
+    "prompt_tokens": 229,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 325
+  },
+  "provider_id": "2026122604021013d3d46b87454ac2",
+  "content": "Ted is an executive at The Home Depot who speaks on the company's earnings calls. During these calls, Ted has taken on several key roles: he announced a dividend increase on behalf of the company, discussed the company's 2023 actions, and provided remarks that were referenced in the fiscal 2023 guidance. Through these activities, Ted serves as a representative voice for The Home Depot in communicating financial performance, strategic initiatives, and shareholder-related announcements to investors and analysts.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.9465763568878174,
+  "queue_s": 0.009157180786132812,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"TED\"]",
+  "reused": true,
+  "original_receipt_id": "6d6465b8aa922416d99a3275e3410cfc913fc273ddbeac15f3061deb48aa4d68"
+}

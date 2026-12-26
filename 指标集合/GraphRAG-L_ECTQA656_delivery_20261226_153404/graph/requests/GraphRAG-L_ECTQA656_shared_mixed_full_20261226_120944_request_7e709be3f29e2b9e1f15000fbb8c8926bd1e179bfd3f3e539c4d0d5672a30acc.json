@@ -1,0 +1,63 @@
+{
+  "id": "7e709be3f29e2b9e1f15000fbb8c8926bd1e179bfd3f3e539c4d0d5672a30acc",
+  "request_sha256": "b92c1ce5ce85fbfb2a97a2c0cd31d5962d056a8d2032951bd49b4dadbf6a5fab",
+  "logical_id": "fb3acea13378046da1a067af776b171ba1beff53984bfc921904de02f99d74a8",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"HALLOWEEN EVENT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6663327,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"HALLOWEEN EVENT\"]\nDescription List: [\"Home Depot's Halloween program had record sales in 2023\", \"The Halloween event is The Home Depot's annual event, which achieved record sell-through in 2020\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 292,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228939.3438804,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"THE HOME DEPOT's HALLOWEEN EVENT is the company's annual Halloween event. This event has achieved notable commercial success, including record sell-through in 2020 and record sales in 2023, demonstrating consistent strong performance across multiple years.\",\"role\":\"assistant\"}}],\"created\":1798228939,\"id\":\"20261226040217012f136c60ac4379\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040217012f136c60ac4379\",\"usage\":{\"completion_tokens\":53,\"completion_tokens_details\":{\"reasoning_tokens\":52},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":241}}",
+  "provider_request_id": "638d6701-0ba1-4ead-8291-7c24c2ff751c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 53,
+    "completion_tokens_details": {
+      "reasoning_tokens": 52
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 241
+  },
+  "provider_id": "20261226040217012f136c60ac4379",
+  "content": "THE HOME DEPOT's HALLOWEEN EVENT is the company's annual Halloween event. This event has achieved notable commercial success, including record sell-through in 2020 and record sales in 2023, demonstrating consistent strong performance across multiple years.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4999375343322754,
+  "queue_s": 0.009113073348999023,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"HALLOWEEN EVENT\"]",
+  "reused": true,
+  "original_receipt_id": "05934509052e3b908828f366742c36c495640baf29cdbc236c4d807e820b4be0"
+}

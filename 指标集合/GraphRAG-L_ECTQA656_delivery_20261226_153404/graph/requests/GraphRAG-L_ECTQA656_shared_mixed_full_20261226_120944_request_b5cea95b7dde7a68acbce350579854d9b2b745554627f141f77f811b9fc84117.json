@@ -1,0 +1,63 @@
+{
+  "id": "b5cea95b7dde7a68acbce350579854d9b2b745554627f141f77f811b9fc84117",
+  "request_sha256": "882377bb097ad82c831681a9127bf97aa4c5bf73275b6bafcc75c55c655316b7",
+  "logical_id": "5f78c9676404f80d1e6e1f2261cd315509127f5158c48c4735b11b99e907bb24",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"BEAR CREEK PROCESSING PLANT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8084526,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"BEAR CREEK PROCESSING PLANT\"]\nDescription List: [\"Bear Creek processing plant is a ONEOK asset in the Williston Basin whose expansion was paused\", \"ONEOK owns and was expanding the Bear Creek processing plant before pausing the project\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 296,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229528.2268717,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ONEOK is a company that owns the Bear Creek processing plant, an asset located in the Williston Basin. ONEOK was undertaking an expansion of the Bear Creek processing plant, but the expansion project was subsequently paused. The Bear Creek processing plant remains a ONEOK asset in the Williston Basin, though its expansion efforts have been halted.\",\"role\":\"assistant\"}}],\"created\":1798229528,\"id\":\"2026122604120605c48aed08cd435a\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604120605c48aed08cd435a\",\"usage\":{\"completion_tokens\":69,\"completion_tokens_details\":{\"reasoning_tokens\":68},\"prompt_tokens\":191,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":260}}",
+  "provider_request_id": "d248ad71-09f8-40ff-ad56-554511b5e503",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 69,
+    "completion_tokens_details": {
+      "reasoning_tokens": 68
+    },
+    "prompt_tokens": 191,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 260
+  },
+  "provider_id": "2026122604120605c48aed08cd435a",
+  "content": "ONEOK is a company that owns the Bear Creek processing plant, an asset located in the Williston Basin. ONEOK was undertaking an expansion of the Bear Creek processing plant, but the expansion project was subsequently paused. The Bear Creek processing plant remains a ONEOK asset in the Williston Basin, though its expansion efforts have been halted.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6244261264801025,
+  "queue_s": 0.014082193374633789,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"BEAR CREEK PROCESSING PLANT\"]",
+  "reused": true,
+  "original_receipt_id": "f340b2dde41d8e2d8a06a32e14473e1064aa4df829e7b102b2db4fcb42d19ce9"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "30a337264c56385c34e568f41b5c0dbac88d5a69578e453d3a25e390ae9d3327",
+  "request_sha256": "5a2adbd89576c75f8d36029e34d159f14c393d65bd3546307d6d22034098fb6e",
+  "logical_id": "0363be55e4bc9ec8dae6ea1c0ce67b90fc26fef85267896af76ba0ab18eb6e75",
+  "attempt": 0,
+  "sample_id": "description-[\"DAVID WEINBERG\", \"JOHN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7863822,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DAVID WEINBERG\", \"JOHN\"]\nDescription List: [\"John concluded his remarks by turning the call over to David Weinberg for closing remarks\", \"John turned the call over to David Weinberg for closing remarks\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229145.4498408,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"David Weinberg and John appear together in the context of a call or conference. John delivered remarks during the call and, upon concluding his portion, turned the call over to David Weinberg to give the closing remarks.\",\"role\":\"assistant\"}}],\"created\":1798229145,\"id\":\"202612260405444214380b36f54eb5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260405444214380b36f54eb5\",\"usage\":{\"completion_tokens\":45,\"completion_tokens_details\":{\"reasoning_tokens\":44},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":227}}",
+  "provider_request_id": "d3a27b29-465d-4362-aae4-c0d1d8136943",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+      "reasoning_tokens": 44
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 227
+  },
+  "provider_id": "202612260405444214380b36f54eb5",
+  "content": "David Weinberg and John appear together in the context of a call or conference. John delivered remarks during the call and, upon concluding his portion, turned the call over to David Weinberg to give the closing remarks.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5027084350585938,
+  "queue_s": 0.0066225528717041016,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DAVID WEINBERG\", \"JOHN\"]",
+  "reused": true,
+  "original_receipt_id": "1dce1e3e3e0657f02c0870e0b39b2fceec0e4dd94ea11f8df163be639ab61d4f"
+}

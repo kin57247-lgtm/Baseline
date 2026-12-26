@@ -1,0 +1,63 @@
+{
+  "id": "f4b0e88a108f423583a2933bb46d35158014e4f97b72320fabedb3269ade7795",
+  "request_sha256": "ee066cdb0a9c1a2c0a7221eaa41c44375967fed184b3e6e7e6a0c2c5ff91a2ea",
+  "logical_id": "8dbfc468a1bd1efdba86efca1517b934d1e48610b8867a0e3ba525f0f2c5bf81",
+  "attempt": 0,
+  "sample_id": "description-\"UCLA MEDICAL CENTER\"",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258212.0339668,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: \"UCLA MEDICAL CENTER\"\nDescription List: [\"Medical center whose Clinical Head of Infectious Disease was engaged by Macerich to review safety protocols for reopening centers\", \"Medical center whose clinical head of Infectious Disease was engaged to review and advise Macerich on health protocols\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 295,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228280.5088549,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"UCLA Medical Center is a medical center whose Clinical Head of Infectious Disease was engaged by Macerich to review safety protocols for reopening centers, as well as to review and advise Macerich on health protocols.\",\"role\":\"assistant\"}}],\"created\":1798228280,\"id\":\"20261226035119527f2450359944f2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226035119527f2450359944f2\",\"usage\":{\"completion_tokens\":45,\"completion_tokens_details\":{\"reasoning_tokens\":44},\"prompt_tokens\":192,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":237}}",
+  "provider_request_id": "8f62d0ad-1cbf-49a8-828e-d6d06eb10b25",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+      "reasoning_tokens": 44
+    },
+    "prompt_tokens": 192,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 237
+  },
+  "provider_id": "20261226035119527f2450359944f2",
+  "content": "UCLA Medical Center is a medical center whose Clinical Head of Infectious Disease was engaged by Macerich to review safety protocols for reopening centers, as well as to review and advise Macerich on health protocols.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3654944896697998,
+  "queue_s": 0.0010449886322021484,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-\"UCLA MEDICAL CENTER\"",
+  "reused": true,
+  "original_receipt_id": "034ea0c562286ac11de30748b0eaad7540765d4651c5ea77436b138336f28683"
+}

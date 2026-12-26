@@ -1,0 +1,63 @@
+{
+  "id": "224127dd738a2faa7defb8b0e28af3fe34cea6c3b9cceb70a4bb20f20dc866df",
+  "request_sha256": "5a8bfda71760210a671e06b2df910eb78047e620c2bf49a3093e8d7689981931",
+  "logical_id": "157da881cbfff4e7207bb023b27325ba56c3235e316e84515e06b989ccd7f827",
+  "attempt": 0,
+  "sample_id": "description-[\"WASHINGTON SQUARE\", \"YETI\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.174302,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WASHINGTON SQUARE\", \"YETI\"]\nDescription List: [\"YETI opened at Washington Square\", \"YETI signed a lease at Washington Square\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 273,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230745.8107755,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"YETI signed a lease at and opened a store at Washington Square.\",\"role\":\"assistant\"}}],\"created\":1798230745,\"id\":\"20261226043224784b3e54dd2d41a7\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043224784b3e54dd2d41a7\",\"usage\":{\"completion_tokens\":17,\"completion_tokens_details\":{\"reasoning_tokens\":16},\"prompt_tokens\":167,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":184}}",
+  "provider_request_id": "6359f6d4-939d-4f23-9a17-04818dcc2ca5",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 17,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "prompt_tokens": 167,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 184
+  },
+  "provider_id": "20261226043224784b3e54dd2d41a7",
+  "content": "YETI signed a lease at and opened a store at Washington Square.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.164062738418579,
+  "queue_s": 0.014019012451171875,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WASHINGTON SQUARE\", \"YETI\"]",
+  "reused": true,
+  "original_receipt_id": "0ea001c324d17cc35f7838b007180927860a1489832c232f4dc86fc47f3cd21e"
+}

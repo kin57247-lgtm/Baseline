@@ -1,0 +1,63 @@
+{
+  "id": "516e93f85d0c4ed0c036a3aab7d5ce7d426672a30c86b8e4440399f8e9bf9206",
+  "request_sha256": "96fcae8804c61fcc2f829d5d1b86cd208a4f60045019420d31111f5420e043df",
+  "logical_id": "aecdb66d8f3fd97dfbebdfac836978e194a5aa164ef9fe0ee04bd109b6c800bf",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"U.S.\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6742516,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"U.S.\"]\nDescription List: [\"Home Depot operates U.S. stores that posted negative comps of -4.6%\", \"Home Depot operates stores in the U.S., its largest market with positive comps of 1.7%\", \"The Home Depot operates 19 U.S. regions which all posted double-digit positive comps\", \"The Home Depot operates stores in the U.S. and reported U.S. comp sales results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 335,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228954.4055433,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Home Depot is a home improvement retailer that operates a substantial network of stores in the U.S., which represents its largest market. The company's U.S. operations are organized into 19 regions, all of which posted double-digit positive comps during certain periods. However, the company's U.S. comp sales results have varied over time; at one point, U.S. stores posted negative comps of -4.6%, while in other periods the U.S. recorded positive comps of 1.7%. Overall, The Home Depot regularly reports and monitors U.S. comp sales results as a key performance indicator for its largest market, with performance fluctuating between negative and positive comparable sales growth depending on the reporting period.\",\"reasoning_content\":\"Contradictions: -4.6% vs +1.7% vs double-digit positive. Resolve: comps varied across periods/regions; likely note differing periods. Write summary.\",\"role\":\"assistant\"}}],\"created\":1798228955,\"id\":\"202612260402326dadeef17d0c40c6\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260402326dadeef17d0c40c6\",\"usage\":{\"completion_tokens\":183,\"completion_tokens_details\":{\"reasoning_tokens\":37},\"prompt_tokens\":228,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":411}}",
+  "provider_request_id": "5ae4e9c5-d49b-44c1-84d2-31d394711be6",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 183,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 228,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 411
+  },
+  "provider_id": "202612260402326dadeef17d0c40c6",
+  "content": "The Home Depot is a home improvement retailer that operates a substantial network of stores in the U.S., which represents its largest market. The company's U.S. operations are organized into 19 regions, all of which posted double-digit positive comps during certain periods. However, the company's U.S. comp sales results have varied over time; at one point, U.S. stores posted negative comps of -4.6%, while in other periods the U.S. recorded positive comps of 1.7%. Overall, The Home Depot regularly reports and monitors U.S. comp sales results as a key performance indicator for its largest market, with performance fluctuating between negative and positive comparable sales growth depending on the reporting period.",
+  "reasoning": "Contradictions: -4.6% vs +1.7% vs double-digit positive. Resolve: comps varied across periods/regions; likely note differing periods. Write summary.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.8436880111694336,
+  "queue_s": 0.023725032806396484,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"U.S.\"]",
+  "reused": true,
+  "original_receipt_id": "5bfb90c2188bd0b9ee3897bafff1227b5b230e01ee1d7393b654a8f5e1bd3b14"
+}

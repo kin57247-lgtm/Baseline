@@ -1,0 +1,63 @@
+{
+  "id": "57a1a586e8e5292665ef309998bd2561250271b4125ad71bd7bbbf606bf93bd3",
+  "request_sha256": "09e9ff2dc5e2c87d24e0a09e9b63f6303dbde025e635790190312ea310177258",
+  "logical_id": "bb2b931b60beaee54c82a6b69fc382c7184bc3bc7fe6e58c88d05ac4e0735ad7",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"JD PROPERTY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7124038,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"JD PROPERTY\"]\nDescription List: [\"JD Property is JD's business segment reported as profitable and in hyper-growth stage\", \"JD Property is JD.com's property business maintaining strong growth\", \"JD Property is JD.com's property business unit\", \"JD Property is JD.com's property business with disposal gains and impairments affecting segment results\", \"JD Property is JD.com's property development business\", \"JD Property is a JD.com business unit included in the new businesses segment\", \"JD Property is one of JD.com's business units\", \"JD Property is part of JD.com's new business segment\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 357,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229005.0101185,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"JD Property is JD.com's property business unit. It is one of JD.com's business units and is included in JD.com's new businesses segment. JD Property encompasses JD.com's property development business. The segment has been reported as profitable and in a hyper-growth stage, maintaining strong growth. However, its segment results can be affected by disposal gains and impairments.\",\"role\":\"assistant\"}}],\"created\":1798229004,\"id\":\"202612260403234511912eb1514c39\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260403234511912eb1514c39\",\"usage\":{\"completion_tokens\":76,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens\":259,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":335}}",
+  "provider_request_id": "a17c8a30-721c-4a12-aedc-51c9bb08e291",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 76,
+    "completion_tokens_details": {
+      "reasoning_tokens": 75
+    },
+    "prompt_tokens": 259,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 335
+  },
+  "provider_id": "202612260403234511912eb1514c39",
+  "content": "JD Property is JD.com's property business unit. It is one of JD.com's business units and is included in JD.com's new businesses segment. JD Property encompasses JD.com's property development business. The segment has been reported as profitable and in a hyper-growth stage, maintaining strong growth. However, its segment results can be affected by disposal gains and impairments.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5690441131591797,
+  "queue_s": 0.011160850524902344,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"JD PROPERTY\"]",
+  "reused": true,
+  "original_receipt_id": "2395d98abe34f5895dbf66866bc6d4210e0a52e647ca1add978165141826f421"
+}

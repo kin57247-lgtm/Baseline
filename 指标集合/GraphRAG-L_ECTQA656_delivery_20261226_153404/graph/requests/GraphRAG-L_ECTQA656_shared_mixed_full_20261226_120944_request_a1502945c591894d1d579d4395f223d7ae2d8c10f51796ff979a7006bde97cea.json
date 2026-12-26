@@ -1,0 +1,63 @@
+{
+  "id": "a1502945c591894d1d579d4395f223d7ae2d8c10f51796ff979a7006bde97cea",
+  "request_sha256": "855c56740f9fe1874c4ce591eccc3d1890ed03092fa072b19c5103783d07696b",
+  "logical_id": "e4eb99dfafb12652f50ce8d0e43da377159f8dd83cbeffb5814943776d108d22",
+  "attempt": 0,
+  "sample_id": "description-[\"ASIA\", \"SOUTH KOREA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.568509,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ASIA\", \"SOUTH KOREA\"]\nDescription List: [\"South Korea is a market within the Asia region\", \"South Korea is a market within the Asia region that continues to outperform\", \"South Korea is an outperforming market within the Asia region for Crocs\", \"South Korea is part of Crocs' Asia business and experienced significant sales declines\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 313,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228793.7562022,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"South Korea is a market within the Asia region and forms part of Crocs' Asia business. The descriptions provide somewhat conflicting information about its performance: some describe South Korea as an outperforming market within the Asia region that continues to outperform, while another notes it experienced significant sales declines. Reconciling these, South Korea has been recognized as a strong-performing market within Crocs' Asia region business, though at some point it faced notable sales declines, suggesting its performance has varied over time. Overall, South Korea is a key market in Crocs' Asia region, notable both for periods of outperformance and for experiencing significant sales declines.\",\"reasoning_content\":\"Contradiction: outperforming vs declines.\",\"role\":\"assistant\"}}],\"created\":1798228794,\"id\":\"20261226035952500f4d1a6e9644d6\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226035952500f4d1a6e9644d6\",\"usage\":{\"completion_tokens\":141,\"completion_tokens_details\":{\"reasoning_tokens\":10},\"prompt_tokens\":210,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":351}}",
+  "provider_request_id": "1be39c27-44ee-4163-a942-3dbe3f814db6",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 141,
+    "completion_tokens_details": {
+      "reasoning_tokens": 10
+    },
+    "prompt_tokens": 210,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 351
+  },
+  "provider_id": "20261226035952500f4d1a6e9644d6",
+  "content": "South Korea is a market within the Asia region and forms part of Crocs' Asia business. The descriptions provide somewhat conflicting information about its performance: some describe South Korea as an outperforming market within the Asia region that continues to outperform, while another notes it experienced significant sales declines. Reconciling these, South Korea has been recognized as a strong-performing market within Crocs' Asia region business, though at some point it faced notable sales declines, suggesting its performance has varied over time. Overall, South Korea is a key market in Crocs' Asia region, notable both for periods of outperformance and for experiencing significant sales declines.",
+  "reasoning": "Contradiction: outperforming vs declines.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.244901657104492,
+  "queue_s": 0.006556987762451172,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ASIA\", \"SOUTH KOREA\"]",
+  "reused": true,
+  "original_receipt_id": "cf734ff65351d573e679246846675224adfef77bdf602c1387495db2f5a5206c"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "9dfb07db4f1721c577a564961eda472f3e4b4e99328806a16c50ffb95da0a6f6",
+  "request_sha256": "23db1227378781d9253b3b5e489a734f836543aca4516d759096b4867634d44f",
+  "logical_id": "08ff3a71cb75867d79f78c51deab1feff2fcc3906c5b6bc3daa8f9a1fb3dcc6b",
+  "attempt": 0,
+  "sample_id": "description-[\"MARKEL CORPORATION\", \"HURRICANE IDA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2698107,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARKEL CORPORATION\", \"HURRICANE IDA\"]\nDescription List: [\"Hurricane Ida caused catastrophe losses for Markel in 2021\", \"Hurricane Ida contributed to Markel's 2021 catastrophe losses\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229894.82109,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Hurricane Ida contributed to catastrophe losses incurred by Markel Corporation in 2021.\",\"role\":\"assistant\"}}],\"created\":1798229894,\"id\":\"2026122604181391c4423678fc4d71\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604181391c4423678fc4d71\",\"usage\":{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":19},\"prompt_tokens\":183,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":203}}",
+  "provider_request_id": "6e1c325d-71a0-455b-9e62-929d5ff4c0a0",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 183,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 203
+  },
+  "provider_id": "2026122604181391c4423678fc4d71",
+  "content": "Hurricane Ida contributed to catastrophe losses incurred by Markel Corporation in 2021.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1543340682983398,
+  "queue_s": 0.011373758316040039,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARKEL CORPORATION\", \"HURRICANE IDA\"]",
+  "reused": true,
+  "original_receipt_id": "1c994efbc93412b461a6d4f7fe2bac87fb381a5b632c4ca608e912fbe6d598eb"
+}

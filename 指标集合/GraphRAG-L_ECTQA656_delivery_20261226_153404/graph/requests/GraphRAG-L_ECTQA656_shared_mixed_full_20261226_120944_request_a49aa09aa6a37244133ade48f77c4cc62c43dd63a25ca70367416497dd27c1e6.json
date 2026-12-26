@@ -1,0 +1,63 @@
+{
+  "id": "a49aa09aa6a37244133ade48f77c4cc62c43dd63a25ca70367416497dd27c1e6",
+  "request_sha256": "f01bc0aa2ad61637a2cba47542b8e1aef9cac91f5ce908e427c0dc78e160c94c",
+  "logical_id": "d7506c1f7b39ceb2724451ada2c674bf40c20408f3d15db479fd40197de4e050",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6822858,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]\nDescription List: [\"Home Depot files documents with the SEC containing risk factors\", \"Home Depot files documents with the SEC that contain risk factors relevant to forward-looking statements\", \"Home Depot files releases and reports with the SEC\", \"Home Depot makes filings with the SEC containing identified risks and uncertainties\", \"Home Depot makes filings with the Securities and Exchange Commission\", \"Home Depot makes filings with the Securities and Exchange Commission regarding forward-looking statements\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 341,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228968.8382075,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot regularly makes filings with the Securities and Exchange Commission (SEC), including documents, releases, and reports. These SEC filings contain risk factors, as well as identified risks and uncertainties, that are particularly relevant to forward-looking statements made by Home Depot.\",\"role\":\"assistant\"}}],\"created\":1798228968,\"id\":\"2026122604024767530e6b4a45467c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604024767530e6b4a45467c\",\"usage\":{\"completion_tokens\":52,\"completion_tokens_details\":{\"reasoning_tokens\":51},\"prompt_tokens\":237,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":289}}",
+  "provider_request_id": "6b8cf589-4504-49fa-b2e8-f956f7ed2291",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 52,
+    "completion_tokens_details": {
+      "reasoning_tokens": 51
+    },
+    "prompt_tokens": 237,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 289
+  },
+  "provider_id": "2026122604024767530e6b4a45467c",
+  "content": "Home Depot regularly makes filings with the Securities and Exchange Commission (SEC), including documents, releases, and reports. These SEC filings contain risk factors, as well as identified risks and uncertainties, that are particularly relevant to forward-looking statements made by Home Depot.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.490532636642456,
+  "queue_s": 0.005884885787963867,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"SECURITIES AND EXCHANGE COMMISSION\"]",
+  "reused": true,
+  "original_receipt_id": "96cd5d48d433e2f047dc3bcb0b4014fda5b63e90f36bbe0b28c3019f412ddeff"
+}

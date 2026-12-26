@@ -1,0 +1,63 @@
+{
+  "id": "e07e9a53e6d2323f61c5a93ca9525aaba596a3b2e5ad39d9fa10d66d1ec6ae06",
+  "request_sha256": "e6453681910d43888805c42a5ba138305c99c01e9c18380f90d8c815b5e6f8c8",
+  "logical_id": "4684b3913cff8f3af375ad5a26c6148bfd84517a9bee5b95f83fce46b8632a62",
+  "attempt": 0,
+  "sample_id": "description-[\"IRON MOUNTAIN\", \"WILLIAM MEANEY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.9763963,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"IRON MOUNTAIN\", \"WILLIAM MEANEY\"]\nDescription List: [\"William Meaney is President and CEO of Iron Mountain\", \"William Meaney is the President and CEO of Iron Mountain\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230492.8751032,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"William Meaney is the President and CEO of Iron Mountain, a role in which he leads the company.\",\"role\":\"assistant\"}}],\"created\":1798230492,\"id\":\"20261226042811bf2732374539458b\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042811bf2732374539458b\",\"usage\":{\"completion_tokens\":23,\"completion_tokens_details\":{\"reasoning_tokens\":22},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":200}}",
+  "provider_request_id": "1a37a44a-7209-41e7-a120-6a27c6c7c2e4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+      "reasoning_tokens": 22
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 200
+  },
+  "provider_id": "20261226042811bf2732374539458b",
+  "content": "William Meaney is the President and CEO of Iron Mountain, a role in which he leads the company.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1704952716827393,
+  "queue_s": 0.006262540817260742,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"IRON MOUNTAIN\", \"WILLIAM MEANEY\"]",
+  "reused": true,
+  "original_receipt_id": "b1750e2dff3ed577851d53c1f5b2722b20b55056aecae12913aa04656dd3858e"
+}

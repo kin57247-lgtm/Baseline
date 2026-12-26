@@ -1,0 +1,63 @@
+{
+  "id": "7f63845665b0b5cc736e6c69ee6665702711d38ce6b12e0644313baf49da9ba5",
+  "request_sha256": "eb39b18107770c5814924e1d39e1c7996a3c27b25a210b97ab575f56f0dfec62",
+  "logical_id": "dd0b1935fb3c413274106901d74530b39d7e1342880ce157a624b66351d15d26",
+  "attempt": 0,
+  "sample_id": "description-[\"ADNOC\", \"AL HOSN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1447942,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ADNOC\", \"AL HOSN\"]\nDescription List: [\"ADNOC and Occidental achieved record quarterly production at Al Hosn\", \"ADNOC partnered with Occidental on the Al Hosn expansion project\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 284,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229726.9291868,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ADNOC partnered with Occidental on the Al Hosn expansion project, and through this collaboration, the two companies achieved record quarterly production at Al Hosn.\",\"role\":\"assistant\"}}],\"created\":1798229726,\"id\":\"202612260415250ca562bf2172460d\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260415250ca562bf2172460d\",\"usage\":{\"completion_tokens\":34,\"completion_tokens_details\":{\"reasoning_tokens\":33},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":215}}",
+  "provider_request_id": "77266ba4-1c9d-49e7-b3db-474cbe3bcc08",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 215
+  },
+  "provider_id": "202612260415250ca562bf2172460d",
+  "content": "ADNOC partnered with Occidental on the Al Hosn expansion project, and through this collaboration, the two companies achieved record quarterly production at Al Hosn.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3988285064697266,
+  "queue_s": 0.007140159606933594,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ADNOC\", \"AL HOSN\"]",
+  "reused": true,
+  "original_receipt_id": "8bc8715efc797de17c7365130f281336328a4f62367b50625b14e009c156e310"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "762a95cb6a5aac5d367bb7eafe6f06df8c01b7b098a2d99c91f5c8a607c88e45",
+  "request_sha256": "d931d3030af7e16bd107f3e96b7eccbad63b7d6f037baf2a08a6f4da20038748",
+  "logical_id": "0ae33cf7e82e6adf79e513278ec8ab63bb02c141e30868f2fbf3742382f88878",
+  "attempt": 0,
+  "sample_id": "description-[\"THE MACERICH COMPANY\", \"DANBURY FAIR\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0680614,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE MACERICH COMPANY\", \"DANBURY FAIR\"]\nDescription List: [\"Danbury Fair is a Macerich property whose loan is being extended through mid-2022\", \"Danbury Fair is a Macerich property whose mortgage loan was extended\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230634.6393015,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Danbury Fair is a property owned by The Macerich Company. The mortgage loan associated with Danbury Fair was extended, with the extension running through mid-2022.\",\"role\":\"assistant\"}}],\"created\":1798230634,\"id\":\"20261226043033e64fc220949f4c10\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043033e64fc220949f4c10\",\"usage\":{\"completion_tokens\":37,\"completion_tokens_details\":{\"reasoning_tokens\":36},\"prompt_tokens\":190,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":227}}",
+  "provider_request_id": "edac95de-7c6a-470a-a26e-b3a0737ceff9",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 37,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 190,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 227
+  },
+  "provider_id": "20261226043033e64fc220949f4c10",
+  "content": "Danbury Fair is a property owned by The Macerich Company. The mortgage loan associated with Danbury Fair was extended, with the extension running through mid-2022.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.292231559753418,
+  "queue_s": 0.006697654724121094,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE MACERICH COMPANY\", \"DANBURY FAIR\"]",
+  "reused": true,
+  "original_receipt_id": "0bee19f0a52d31dedb51424310054526f29c0c1e956dd6d228ab37c58cabd747"
+}

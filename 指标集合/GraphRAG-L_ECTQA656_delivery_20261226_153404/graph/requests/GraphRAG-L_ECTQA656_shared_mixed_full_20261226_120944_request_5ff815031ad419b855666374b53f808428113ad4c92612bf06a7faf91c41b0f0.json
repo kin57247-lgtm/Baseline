@@ -1,0 +1,63 @@
+{
+  "id": "5ff815031ad419b855666374b53f808428113ad4c92612bf06a7faf91c41b0f0",
+  "request_sha256": "bf33e7df75daec6c4354a497a83fd03ad958cc7fa74c4c8484f8ca31b8a44700",
+  "logical_id": "6cfcb94da227ee993dbc5e118f09434ca45b86de859fb3145d92245d1dc2d690",
+  "attempt": 0,
+  "sample_id": "description-[\"ARKADIY DOBKIN\", \"JASON PETERSON\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258243.209175,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ARKADIY DOBKIN\", \"JASON PETERSON\"]\nDescription List: [\"Ark Dobkin handed the call over to Jason Peterson for financial details\", \"Both are executives of EPAM Systems presenting at the same earnings call\", \"Both are executives of EPAM Systems presenting the Q1 2021 earnings results together\", \"Both are executives of EPAM presenting at the same earnings call, Dobkin handing off to Peterson\", \"Both are senior executives of EPAM who presented on the same Q2 2020 earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 348,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230381.4774232,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ARKADIY DOBKIN and JASON PETERSON are senior executives of EPAM Systems who have presented together on multiple earnings calls, including the Q2 2020 earnings call and the Q1 2021 earnings results. During these presentations, Ark Dobkin handed the call over to Jason Peterson to provide the financial details, indicating that Dobkin typically leads the presentation while Peterson covers the financial specifics.\",\"role\":\"assistant\"}}],\"created\":1798230381,\"id\":\"20261226042620ea12c2a986fb4cab\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042620ea12c2a986fb4cab\",\"usage\":{\"completion_tokens\":84,\"completion_tokens_details\":{\"reasoning_tokens\":83},\"prompt_tokens\":244,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":328}}",
+  "provider_request_id": "40b6aca5-d95a-4bad-822b-d86aa78f2da5",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 84,
+    "completion_tokens_details": {
+      "reasoning_tokens": 83
+    },
+    "prompt_tokens": 244,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 328
+  },
+  "provider_id": "20261226042620ea12c2a986fb4cab",
+  "content": "ARKADIY DOBKIN and JASON PETERSON are senior executives of EPAM Systems who have presented together on multiple earnings calls, including the Q2 2020 earnings call and the Q1 2021 earnings results. During these presentations, Ark Dobkin handed the call over to Jason Peterson to provide the financial details, indicating that Dobkin typically leads the presentation while Peterson covers the financial specifics.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6256275177001953,
+  "queue_s": 0.009720087051391602,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ARKADIY DOBKIN\", \"JASON PETERSON\"]",
+  "reused": true,
+  "original_receipt_id": "62c2bcb8db3330d24860193b7237af38ebcf776b9ee4746cef736093608ff019"
+}

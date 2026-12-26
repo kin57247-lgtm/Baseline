@@ -1,0 +1,63 @@
+{
+  "id": "92e4d2a010b6fae6a7dcba5d12dd4961cd296541a54f8426886f26c79e2b266f",
+  "request_sha256": "7a18b7f613749d76eac888155260f5dcf680578a4cc579a76222a2e179aa6668",
+  "logical_id": "518e5e6074c7e94b95e771f27712942b3850fb75c9628ecb04a48ebb221326f7",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"DEWALT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"DEWALT\"]\nDescription List: [\"Dewalt is offered in Home Depot's exclusive branded battery platform lineup\", \"Home Depot carries the DeWalt brand across tools and outdoor power equipment\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 285,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228975.6651864,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"HOME DEPOT and DEWALT share a retail relationship in which the DeWalt brand is a featured product line at Home Depot stores. Home Depot carries the DeWalt brand across multiple product categories, including tools and outdoor power equipment. In addition to general availability, DeWalt is offered as part of Home Depot's exclusive branded battery platform lineup, making the brand a distinctive component of Home Depot's power tool offerings.\",\"role\":\"assistant\"}}],\"created\":1798228975,\"id\":\"202612260402542f561b952dba4745\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260402542f561b952dba4745\",\"usage\":{\"completion_tokens\":88,\"completion_tokens_details\":{\"reasoning_tokens\":87},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":269}}",
+  "provider_request_id": "a2c3732a-2b39-47d5-892d-95ce8af2353b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 88,
+    "completion_tokens_details": {
+      "reasoning_tokens": 87
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 269
+  },
+  "provider_id": "202612260402542f561b952dba4745",
+  "content": "HOME DEPOT and DEWALT share a retail relationship in which the DeWalt brand is a featured product line at Home Depot stores. Home Depot carries the DeWalt brand across multiple product categories, including tools and outdoor power equipment. In addition to general availability, DeWalt is offered as part of Home Depot's exclusive branded battery platform lineup, making the brand a distinctive component of Home Depot's power tool offerings.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.8614921569824219,
+  "queue_s": 0.0073778629302978516,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"DEWALT\"]",
+  "reused": true,
+  "original_receipt_id": "2fe9eaf162c1d8d3041575aedb0328c130a78712911ac50699b3bd4d68aea0d1"
+}

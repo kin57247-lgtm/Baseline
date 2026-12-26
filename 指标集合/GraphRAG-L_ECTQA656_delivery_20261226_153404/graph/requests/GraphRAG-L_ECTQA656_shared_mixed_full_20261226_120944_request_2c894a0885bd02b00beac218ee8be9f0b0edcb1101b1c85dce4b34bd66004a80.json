@@ -1,0 +1,63 @@
+{
+  "id": "2c894a0885bd02b00beac218ee8be9f0b0edcb1101b1c85dce4b34bd66004a80",
+  "request_sha256": "96733052bc26623bf4b1cd4497104515e29331cbba2c2fcdb953ef3035a10716",
+  "logical_id": "28d56a5bdf10fe057bb50279345d08c6f65bec8b872ce5eea2fab9dea555a216",
+  "attempt": 0,
+  "sample_id": "description-[\"DXC\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258237.403356,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DXC\", \"COVID-19\"]\nDescription List: [\"COVID-19 impacted DXC's revenue, project work, and led to suspension of fiscal '21 guidance and dividend\", \"DXC suspended fiscal '21 guidance due to COVID-19 uncertainty and expects revenue decline in Q1 from its impact\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 302,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230326.450354,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DXC, an IT services company, was significantly impacted by the COVID-19 pandemic. The pandemic affected DXC's revenue and project work, leading the company to suspend its fiscal 2021 guidance due to the uncertainty surrounding COVID-19's effects. Additionally, DXC suspended its dividend and anticipated a revenue decline in the first quarter as a result of the pandemic's impact.\",\"role\":\"assistant\"}}],\"created\":1798230326,\"id\":\"2026122604252573a086b39abe4a01\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604252573a086b39abe4a01\",\"usage\":{\"completion_tokens\":78,\"completion_tokens_details\":{\"reasoning_tokens\":77},\"prompt_tokens\":197,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":275}}",
+  "provider_request_id": "8c0ecb55-7e63-437b-a681-44a0c924e481",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 78,
+    "completion_tokens_details": {
+      "reasoning_tokens": 77
+    },
+    "prompt_tokens": 197,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 275
+  },
+  "provider_id": "2026122604252573a086b39abe4a01",
+  "content": "DXC, an IT services company, was significantly impacted by the COVID-19 pandemic. The pandemic affected DXC's revenue and project work, leading the company to suspend its fiscal 2021 guidance due to the uncertainty surrounding COVID-19's effects. Additionally, DXC suspended its dividend and anticipated a revenue decline in the first quarter as a result of the pandemic's impact.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7009007930755615,
+  "queue_s": 0.011824607849121094,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DXC\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "86990da6d7141e1706d436eab68b267f3bc5f9c9135e6420530c6a853334ba60"
+}

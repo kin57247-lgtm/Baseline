@@ -1,0 +1,63 @@
+{
+  "id": "82d560911fdea5e1423472859746d5d81f5c058de9f95ff89b0a36a901d91ddd",
+  "request_sha256": "3e863aebf5b11c2d052b14a3eb484c84712601e50993ff25cf83cf282c264b27",
+  "logical_id": "cac8f71547a07333d981cb5ef4427fb29f658b966e809f3879b6cab074b8b2a7",
+  "attempt": 0,
+  "sample_id": "description-[\"ENTERPRISE PRODUCTS PARTNERS\", \"JIM TEAGUE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.970072,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ENTERPRISE PRODUCTS PARTNERS\", \"JIM TEAGUE\"]\nDescription List: [\"Jim Teague is Co-CEO of Enterprise's General Partner and presented 2020 results on the call\", \"Jim Teague is Co-CEO of Enterprise's General Partner and presented results on the call\", \"Jim Teague is Co-CEO of Enterprise's General Partner and spoke on the earnings call\", \"Jim Teague is Co-CEO of Enterprise's general partner\", \"Jim Teague is Director and Co-CEO of Enterprise's general partner and presented results\", \"Jim Teague is Director and Co-CEO of Enterprise's general partner and spoke on the earnings call\", \"Jim Teague is Director and Co-Chief Executive Officer of Enterprise Products Partners\", \"Jim Teague is co-CEO of Enterprise's general partner and a main speaker on the call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 412,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229394.4748654,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Jim Teague is a Director and Co-Chief Executive Officer (Co-CEO) of the general partner of Enterprise Products Partners. In this role, he served as a main speaker on the company's earnings calls, where he presented results, including the 2020 results.\",\"role\":\"assistant\"}}],\"created\":1798229394,\"id\":\"20261226040953c798075d303d402d\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040953c798075d303d402d\",\"usage\":{\"completion_tokens\":57,\"completion_tokens_details\":{\"reasoning_tokens\":56},\"prompt_tokens\":310,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":367}}",
+  "provider_request_id": "96dec711-6d83-4b93-b9e3-cee9cf4465d8",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 57,
+    "completion_tokens_details": {
+      "reasoning_tokens": 56
+    },
+    "prompt_tokens": 310,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 367
+  },
+  "provider_id": "20261226040953c798075d303d402d",
+  "content": "Jim Teague is a Director and Co-Chief Executive Officer (Co-CEO) of the general partner of Enterprise Products Partners. In this role, he served as a main speaker on the company's earnings calls, where he presented results, including the 2020 results.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.55899977684021,
+  "queue_s": 0.009406566619873047,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ENTERPRISE PRODUCTS PARTNERS\", \"JIM TEAGUE\"]",
+  "reused": true,
+  "original_receipt_id": "fa36458fec69fd6fb63ce9321762d20d5c724fd90623f8eabe278ce0287b924f"
+}

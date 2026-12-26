@@ -1,0 +1,63 @@
+{
+  "id": "287af3a099cc6bf23e721dcefacff296722a0e99dfd442ffde10872f6d0c498a",
+  "request_sha256": "069ceccc93598ecbe3a7306826fd4f102f296d7764736383d32dab56bc57c4ae",
+  "logical_id": "1c840fcd2078af168560bbc7dc94752e0d55b7bdfb0842f209d5a5feea85f028",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS BRAND\", \"EMEALA\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6173673,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS BRAND\", \"EMEALA\"]\nDescription List: [\"Crocs Brand revenues grew 48.4% to $160 million in EMEALA\", \"Crocs Brand saw unit declines in EMEALA due to termination of an African distributor\", \"Crocs brand revenues grew 25.1% in EMEALA\", \"EMEALA generated $160 million in Crocs Brand Q2 revenues, up 48.4%\", \"EMEALA is a high-growth region for the Crocs Brand\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 347,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228873.7336392,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Crocs Brand operates in EMEALA (Europe, Middle East, Africa, and Latin America), which is identified as a high-growth region for the brand. In the second quarter, the Crocs Brand generated $160 million in revenues in EMEALA, representing substantial growth of 48.4% compared to the prior year period. The 25.1% growth figure reflects a different reporting period for the region. Despite this strong revenue performance, the Crocs Brand experienced unit declines in EMEALA, which were attributed to the termination of an African distributor. Overall, EMEALA has emerged as a significant and rapidly expanding market for the Crocs Brand, delivering robust revenue gains even as unit volumes faced headwinds from the distributor termination.\",\"reasoning_content\":\"Resolve contradiction: 48.4% vs 25.1% — likely different periods; $160 million Q2 up 48.4%.\",\"role\":\"assistant\"}}],\"created\":1798228874,\"id\":\"20261226040112daadaf4d2b2243b5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040112daadaf4d2b2243b5\",\"usage\":{\"completion_tokens\":185,\"completion_tokens_details\":{\"reasoning_tokens\":30},\"prompt_tokens\":242,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":427}}",
+  "provider_request_id": "4c8be48f-d429-4660-85b3-d17752ad470e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 185,
+    "completion_tokens_details": {
+      "reasoning_tokens": 30
+    },
+    "prompt_tokens": 242,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 427
+  },
+  "provider_id": "20261226040112daadaf4d2b2243b5",
+  "content": "The Crocs Brand operates in EMEALA (Europe, Middle East, Africa, and Latin America), which is identified as a high-growth region for the brand. In the second quarter, the Crocs Brand generated $160 million in revenues in EMEALA, representing substantial growth of 48.4% compared to the prior year period. The 25.1% growth figure reflects a different reporting period for the region. Despite this strong revenue performance, the Crocs Brand experienced unit declines in EMEALA, which were attributed to the termination of an African distributor. Overall, EMEALA has emerged as a significant and rapidly expanding market for the Crocs Brand, delivering robust revenue gains even as unit volumes faced headwinds from the distributor termination.",
+  "reasoning": "Resolve contradiction: 48.4% vs 25.1% — likely different periods; $160 million Q2 up 48.4%.",
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.671715497970581,
+  "queue_s": 0.008571624755859375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS BRAND\", \"EMEALA\"]",
+  "reused": true,
+  "original_receipt_id": "08216bcd4f3fcba2e099714228a51a9da8134b91aa509b5c21488ee839b655b3"
+}

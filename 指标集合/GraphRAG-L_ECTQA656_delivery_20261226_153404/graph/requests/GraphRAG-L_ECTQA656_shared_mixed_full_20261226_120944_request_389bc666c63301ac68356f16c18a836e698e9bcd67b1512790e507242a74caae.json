@@ -1,0 +1,63 @@
+{
+  "id": "389bc666c63301ac68356f16c18a836e698e9bcd67b1512790e507242a74caae",
+  "request_sha256": "170a04bea35c2c202254359621d330ccf249255db2d9c5a555c7f13b98284a9a",
+  "logical_id": "241236b245c72837b10ccc435caf31d4a73b7c3eef45c3174f5fc793e2b23d69",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU APP\", \"BAIDU HEALTH\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3469138,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU APP\", \"BAIDU HEALTH\"]\nDescription List: [\"Baidu Health is a vertical within Baidu App enabling search-to-telehealth consultation\", \"Baidu Health provides telehealth consultations within the Baidu App ecosystem\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 289,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230247.4570932,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"BAIDU HEALTH is a vertical within the BAIDU APP that enables search-to-telehealth consultation. Operating within the Baidu App ecosystem, Baidu Health provides telehealth consultations to users, connecting search functionality with healthcare services.\",\"role\":\"assistant\"}}],\"created\":1798230247,\"id\":\"202612260424065216f5911fcd4e22\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260424065216f5911fcd4e22\",\"usage\":{\"completion_tokens\":49,\"completion_tokens_details\":{\"reasoning_tokens\":48},\"prompt_tokens\":184,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":233}}",
+  "provider_request_id": "1a5bb1d9-5ba5-4831-b656-19ab45bf8c4b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 49,
+    "completion_tokens_details": {
+      "reasoning_tokens": 48
+    },
+    "prompt_tokens": 184,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 233
+  },
+  "provider_id": "202612260424065216f5911fcd4e22",
+  "content": "BAIDU HEALTH is a vertical within the BAIDU APP that enables search-to-telehealth consultation. Operating within the Baidu App ecosystem, Baidu Health provides telehealth consultations to users, connecting search functionality with healthcare services.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.443052053451538,
+  "queue_s": 0.012495279312133789,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU APP\", \"BAIDU HEALTH\"]",
+  "reused": true,
+  "original_receipt_id": "fe446125775e09c07fd876469f151d283647134c5b61f031ed05effd6342b491"
+}

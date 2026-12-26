@@ -1,0 +1,63 @@
+{
+  "id": "b39d993bb302478dcdd5406c0a18a6a4f3a3acb3bdf35b7e9cdc9021d1b8c6ef",
+  "request_sha256": "769b60b27caae81da2bc79d443e2075070e47f8cd64bb7fbc76c01ce3784648d",
+  "logical_id": "66c05082bed7dba7d2384d9fb2d5420031268fe918e9b3cf32e724a421269691",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"UNITED STATES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6595612,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"UNITED STATES\"]\nDescription List: [\"Home Depot operates a majority of its 2,298 stores in the U.S., which posted 29.9% comps\", \"Home Depot operates stores across the U.S., with 19 U.S. regions delivering positive comps\", \"Home Depot posted positive US comps of 7.5% and operates divisions and regions across the US\", \"Home Depot's U.S. stores operations are overseen by Ann-Marie Campbell, and U.S. comp sales were negative 0.3% in Q4\", \"Home Depot's largest market with 2,316 stores and 19 U.S. regions delivering positive comps\", \"United States is Home Depot's largest market with strongest comp sales growth\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 395,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228926.750376,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot's largest market is the United States, where the majority of its stores are located. Home Depot operates approximately 2,298 to 2,316 stores across the U.S., with operations organized into divisions and 19 U.S. regions. Several of these regions delivered positive comparable sales. U.S. comp sales figures varied across reporting periods, ranging from a strong 29.9% in one period, to 7.5% positive comps in another, while Q4 saw slightly negative comp sales of 0.3%. Overall, the United States represents Home Depot's largest market with its strongest comp sales growth. Home Depot's U.S. stores operations are overseen by Ann-Marie Campbell.\",\"role\":\"assistant\"}}],\"created\":1798228927,\"id\":\"20261226040205103d2fb33b5244fe\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040205103d2fb33b5244fe\",\"usage\":{\"completion_tokens\":148,\"completion_tokens_details\":{\"reasoning_tokens\":147},\"prompt_tokens\":294,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":442}}",
+  "provider_request_id": "1e4774ec-cd65-490b-be1e-e6ce891279c5",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 148,
+    "completion_tokens_details": {
+      "reasoning_tokens": 147
+    },
+    "prompt_tokens": 294,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 442
+  },
+  "provider_id": "20261226040205103d2fb33b5244fe",
+  "content": "Home Depot's largest market is the United States, where the majority of its stores are located. Home Depot operates approximately 2,298 to 2,316 stores across the U.S., with operations organized into divisions and 19 U.S. regions. Several of these regions delivered positive comparable sales. U.S. comp sales figures varied across reporting periods, ranging from a strong 29.9% in one period, to 7.5% positive comps in another, while Q4 saw slightly negative comp sales of 0.3%. Overall, the United States represents Home Depot's largest market with its strongest comp sales growth. Home Depot's U.S. stores operations are overseen by Ann-Marie Campbell.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.2167203426361084,
+  "queue_s": 0.009102344512939453,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"UNITED STATES\"]",
+  "reused": true,
+  "original_receipt_id": "21241f27ebc43a088d8caba1f9443801183176d19a9c9d630109d041456b7c03"
+}

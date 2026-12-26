@@ -1,0 +1,63 @@
+{
+  "id": "b0dc8d69755878ed66c75485954c59219b6410e136f6c4d4573fd32824f8e052",
+  "request_sha256": "9c36c9b24bf908a7cc0c640bcfdd676567a8a8c495336be12de0ed2da281cc28",
+  "logical_id": "ed9d4997abc2bd7b2529b50d7770afc0d6dcb0c86eb4940d090d249c9de3290d",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG RESOURCES\", \"TRINIDAD\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9479945,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG RESOURCES\", \"TRINIDAD\"]\nDescription List: [\"EOG has international operations in Trinidad with a delayed rig arrival\", \"EOG's 2023 plan includes one offshore rig in Trinidad\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229369.2750041,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EOG Resources has international operations in Trinidad. The company's 2023 plan includes one offshore rig in Trinidad, though there has been a delayed rig arrival affecting its operations there.\",\"role\":\"assistant\"}}],\"created\":1798229368,\"id\":\"202612260409278e60ffe6570348a4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260409278e60ffe6570348a4\",\"usage\":{\"completion_tokens\":38,\"completion_tokens_details\":{\"reasoning_tokens\":37},\"prompt_tokens\":178,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":216}}",
+  "provider_request_id": "bc263999-5d46-4a00-8dbe-489c1f12d334",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 38,
+    "completion_tokens_details": {
+      "reasoning_tokens": 37
+    },
+    "prompt_tokens": 178,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 216
+  },
+  "provider_id": "202612260409278e60ffe6570348a4",
+  "content": "EOG Resources has international operations in Trinidad. The company's 2023 plan includes one offshore rig in Trinidad, though there has been a delayed rig arrival affecting its operations there.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.353135108947754,
+  "queue_s": 0.006548643112182617,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG RESOURCES\", \"TRINIDAD\"]",
+  "reused": true,
+  "original_receipt_id": "f7dcd394f8292f15878f02947a75f500039089df23cd5925d21788854153ff31"
+}

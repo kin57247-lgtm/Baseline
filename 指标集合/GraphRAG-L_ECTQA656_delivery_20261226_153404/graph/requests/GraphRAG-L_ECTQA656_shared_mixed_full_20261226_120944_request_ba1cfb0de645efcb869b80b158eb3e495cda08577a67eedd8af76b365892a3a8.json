@@ -1,0 +1,63 @@
+{
+  "id": "ba1cfb0de645efcb869b80b158eb3e495cda08577a67eedd8af76b365892a3a8",
+  "request_sha256": "b7defdbfe7a24b7b80ed08323104e1cdeb32f9e75f02f516775b5300eeaa30be",
+  "logical_id": "5941f2d549d6e91c9a16f578cebe2a203c5887fec495f8c5fd6175be20142c45",
+  "attempt": 0,
+  "sample_id": "description-[\"THE HOME DEPOT\", \"HD SUPPLY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6692426,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE HOME DEPOT\", \"HD SUPPLY\"]\nDescription List: [\"The Home Depot acquired HD Supply in the fourth quarter of 2020\", \"The Home Depot is acquiring HD Supply through a cash tender offer at $56 per share, expected to close in the fiscal fourth quarter\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 298,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228942.8712497,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"The Home Depot acquired HD Supply through a cash tender offer at $56 per share, with the transaction expected to close in the fiscal fourth quarter of 2020.\",\"role\":\"assistant\"}}],\"created\":1798228942,\"id\":\"202612260402210a88b72ef1be4db8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260402210a88b72ef1be4db8\",\"usage\":{\"completion_tokens\":35,\"completion_tokens_details\":{\"reasoning_tokens\":34},\"prompt_tokens\":194,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":229}}",
+  "provider_request_id": "24cedade-4bc4-4df9-8014-21ec93ea3d2f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 35,
+    "completion_tokens_details": {
+      "reasoning_tokens": 34
+    },
+    "prompt_tokens": 194,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 229
+  },
+  "provider_id": "202612260402210a88b72ef1be4db8",
+  "content": "The Home Depot acquired HD Supply through a cash tender offer at $56 per share, with the transaction expected to close in the fiscal fourth quarter of 2020.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3107612133026123,
+  "queue_s": 0.015287637710571289,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE HOME DEPOT\", \"HD SUPPLY\"]",
+  "reused": true,
+  "original_receipt_id": "5f970e80f982a09de27849fb69996d3ecd56ad03e9617454d88b5dcac3830cc7"
+}

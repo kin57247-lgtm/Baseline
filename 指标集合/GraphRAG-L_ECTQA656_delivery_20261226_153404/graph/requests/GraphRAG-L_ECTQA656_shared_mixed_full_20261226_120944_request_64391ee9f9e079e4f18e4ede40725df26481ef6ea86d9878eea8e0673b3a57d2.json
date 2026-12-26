@@ -1,0 +1,63 @@
+{
+  "id": "64391ee9f9e079e4f18e4ede40725df26481ef6ea86d9878eea8e0673b3a57d2",
+  "request_sha256": "867b4974331b5bb48abddec8c0d5a261b7fb90d19f1a10544deb17a299ab34ed",
+  "logical_id": "03bc9a3020db878e79d6bbe29e921886f0cf7ce4b0e704f3513b46fc46262c4a",
+  "attempt": 0,
+  "sample_id": "description-[\"COVID-19\", \"U.S.\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2447667,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"COVID-19\", \"U.S.\"]\nDescription List: [\"COVID-19 government shutdown and stay-at-home orders in the U.S. forced store and property closures\", \"COVID-19 shutdowns rapidly closed the U.S. economy, reducing new business submissions\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 294,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229857.7443323,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"COVID-19 government shutdown and stay-at-home orders in the U.S. forced store and property closures and rapidly shut down the economy, which in turn reduced new business submissions.\",\"role\":\"assistant\"}}],\"created\":1798229857,\"id\":\"20261226041736240b37607b204c0b\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041736240b37607b204c0b\",\"usage\":{\"completion_tokens\":37,\"completion_tokens_details\":{\"reasoning_tokens\":36},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":225}}",
+  "provider_request_id": "9fd833a1-2919-43ff-b7b9-19b915a4d8a2",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 37,
+    "completion_tokens_details": {
+      "reasoning_tokens": 36
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 225
+  },
+  "provider_id": "20261226041736240b37607b204c0b",
+  "content": "COVID-19 government shutdown and stay-at-home orders in the U.S. forced store and property closures and rapidly shut down the economy, which in turn reduced new business submissions.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3669428825378418,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"COVID-19\", \"U.S.\"]",
+  "reused": true,
+  "original_receipt_id": "73d5700a162dcf5994e772d6cefb188a00d1d2904d0506288cebeb2350769aa5"
+}

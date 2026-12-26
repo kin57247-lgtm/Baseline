@@ -1,0 +1,63 @@
+{
+  "id": "847090a8c5836b18893e5ccf36997ca52aae033b4e6859eebe15927c12d2fb39",
+  "request_sha256": "8c3d21e0a1f930c835071e2882402f79cabc87fe799c989c24bb364d22e1ff59",
+  "logical_id": "24c7f8808452f94512740e295dde703eaadc89346b2835f7dbc513becccc0f01",
+  "attempt": 0,
+  "sample_id": "description-[\"HANGZHOU KFC\", \"KFC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HANGZHOU KFC\", \"KFC\"]\nDescription List: [\"Hangzhou KFC is a KFC business being consolidated into the company's financials\", \"Hangzhou KFC is a KFC business joint venture consolidated into the company's results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 291,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229306.5503788,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"KFC is a global fast-food restaurant chain, and HANGZHOU KFC represents a KFC business operating in Hangzhou. Hangzhou KFC is structured as a joint venture that is consolidated into the company's financial results, meaning its operations and financials are fully integrated into the company's reported financials despite being a joint venture arrangement.\",\"role\":\"assistant\"}}],\"created\":1798229306,\"id\":\"20261226040825a56f8d5da52a46d3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040825a56f8d5da52a46d3\",\"usage\":{\"completion_tokens\":72,\"completion_tokens_details\":{\"reasoning_tokens\":71},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":260}}",
+  "provider_request_id": "25be7049-6a14-4b58-bdbd-e5b98a2c225c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 72,
+    "completion_tokens_details": {
+      "reasoning_tokens": 71
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 260
+  },
+  "provider_id": "20261226040825a56f8d5da52a46d3",
+  "content": "KFC is a global fast-food restaurant chain, and HANGZHOU KFC represents a KFC business operating in Hangzhou. Hangzhou KFC is structured as a joint venture that is consolidated into the company's financial results, meaning its operations and financials are fully integrated into the company's reported financials despite being a joint venture arrangement.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6672685146331787,
+  "queue_s": 0.0191957950592041,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HANGZHOU KFC\", \"KFC\"]",
+  "reused": true,
+  "original_receipt_id": "999c1a9eff398fad5300d0c5a64f0adc5877cb41758383da84c145ccebd8f2fb"
+}

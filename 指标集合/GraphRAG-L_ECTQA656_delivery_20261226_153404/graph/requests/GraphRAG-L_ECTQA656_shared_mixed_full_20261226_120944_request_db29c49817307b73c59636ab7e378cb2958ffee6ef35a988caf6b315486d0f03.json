@@ -1,0 +1,63 @@
+{
+  "id": "db29c49817307b73c59636ab7e378cb2958ffee6ef35a988caf6b315486d0f03",
+  "request_sha256": "d7c3511af75bb22c239286c189fa17b6a47fbb3d5e2ad18670a0236354afe5b9",
+  "logical_id": "82a07ba7d5d81e8ea309087b5b452c9016cc80da478599a84e8ac6ca6f5842f8",
+  "attempt": 0,
+  "sample_id": "description-[\"BILL MEANEY\", \"BARRY HYTINEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.9988382,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BILL MEANEY\", \"BARRY HYTINEN\"]\nDescription List: [\"Bill Meaney and Barry Hytinen are executive colleagues presenting on Iron Mountain's earnings call\", \"Bill Meaney and Barry Hytinen are executive colleagues presenting the earnings call together\", \"Both are Iron Mountain executives presenting at the Q2 2020 earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 312,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230531.315133,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bill Meaney and Barry Hytinen are executive colleagues at Iron Mountain who together presented the company's Q2 2020 earnings call.\",\"role\":\"assistant\"}}],\"created\":1798230530,\"id\":\"202612260428494d9c95b635d041a5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260428494d9c95b635d041a5\",\"usage\":{\"completion_tokens\":30,\"completion_tokens_details\":{\"reasoning_tokens\":29},\"prompt_tokens\":207,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":237}}",
+  "provider_request_id": "f26908a7-aebe-4ccb-93a4-41309e413c11",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 30,
+    "completion_tokens_details": {
+      "reasoning_tokens": 29
+    },
+    "prompt_tokens": 207,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 237
+  },
+  "provider_id": "202612260428494d9c95b635d041a5",
+  "content": "Bill Meaney and Barry Hytinen are executive colleagues at Iron Mountain who together presented the company's Q2 2020 earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2319793701171875,
+  "queue_s": 0.006405830383300781,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BILL MEANEY\", \"BARRY HYTINEN\"]",
+  "reused": true,
+  "original_receipt_id": "eb4536d2a6b07e200a25f509543513b7aeab8bd99357cf8b3ea9fd9d81dbdb96"
+}

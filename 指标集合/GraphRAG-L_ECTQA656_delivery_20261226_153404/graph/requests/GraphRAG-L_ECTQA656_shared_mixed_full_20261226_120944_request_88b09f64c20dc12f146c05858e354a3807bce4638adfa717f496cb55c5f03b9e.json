@@ -1,0 +1,63 @@
+{
+  "id": "88b09f64c20dc12f146c05858e354a3807bce4638adfa717f496cb55c5f03b9e",
+  "request_sha256": "4b46a4293095d7f4dc899d7f63ebaa19a164d265a4be1e10a248731a3137459d",
+  "logical_id": "56d0f06a7ba13cc03a59bc9bc384139a355cb9a7c7641d2a8d90352f7a5c2afb",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG\", \"BILL THOMAS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9175966,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG\", \"BILL THOMAS\"]\nDescription List: [\"Bill Thomas is Chairman and CEO of EOG\", \"Bill Thomas is Chairman and CEO of EOG and delivered concluding remarks\", \"Bill Thomas is the Chairman and CEO of EOG\", \"Bill Thomas is the Chairman and CEO of EOG and delivered concluding remarks at the company's earnings presentation\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 313,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229330.1503484,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bill Thomas is the Chairman and CEO of EOG. In his capacity as Chairman and CEO, Bill Thomas delivered concluding remarks at the company's earnings presentation.\",\"role\":\"assistant\"}}],\"created\":1798229329,\"id\":\"2026122604084815373742d95c4ddf\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604084815373742d95c4ddf\",\"usage\":{\"completion_tokens\":33,\"completion_tokens_details\":{\"reasoning_tokens\":32},\"prompt_tokens\":208,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":241}}",
+  "provider_request_id": "af0eb086-070e-4712-b280-d8ebc740ede6",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 33,
+    "completion_tokens_details": {
+      "reasoning_tokens": 32
+    },
+    "prompt_tokens": 208,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 241
+  },
+  "provider_id": "2026122604084815373742d95c4ddf",
+  "content": "Bill Thomas is the Chairman and CEO of EOG. In his capacity as Chairman and CEO, Bill Thomas delivered concluding remarks at the company's earnings presentation.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2728543281555176,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG\", \"BILL THOMAS\"]",
+  "reused": true,
+  "original_receipt_id": "c07b385c2e0738ee419b9d587c4244de1d20022643df788614b952179a2abf3d"
+}

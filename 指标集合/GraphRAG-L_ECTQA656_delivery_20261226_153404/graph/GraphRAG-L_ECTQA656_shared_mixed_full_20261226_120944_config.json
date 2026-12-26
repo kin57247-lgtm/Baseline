@@ -1,0 +1,886 @@
+{
+  "resolved_config": {
+    "task_id": "ect__GraphRAG-L",
+    "mock": false,
+    "method": {
+      "repository": "https://github.com/microsoft/graphrag",
+      "commit": "fdb7e3835badc483f50605db476d8636aeea7156",
+      "version": "2.7.0",
+      "mode": "local",
+      "top_k_entities": 10,
+      "top_k_relationships": 10,
+      "text_unit_prop": 0.5,
+      "community_prop": 0.15,
+      "max_context_tokens": 65536,
+      "max_gleanings": 0,
+      "claim_extraction": false,
+      "max_cluster_size": 10,
+      "use_lcc": true,
+      "leiden_seed": 3735928559,
+      "response_type": "Multiple Paragraphs",
+      "extra_short_answer_instruction": false
+    },
+    "community_level": 2,
+    "common": {
+      "model_roles": {
+        "build": {
+          "model": "glm-5.3-flash",
+          "reasoning_effort": "low",
+          "thinking": {
+            "type": "enabled"
+          },
+          "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+          "output_limit_wire_field": "max_tokens",
+          "keep_native_description_length_targets": true,
+          "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK",
+          "n": 1,
+          "stream": false,
+          "physical_output_limit": 65536
+        },
+        "online": {
+          "model": "gpt-5.6-terra",
+          "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+          "reasoning_effort": "low",
+          "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+          "official_OpenAI_endpoint": false,
+          "temperature": "OMIT_FIELD",
+          "top_p": "OMIT_FIELD",
+          "do_not_send_fields": [
+            "thinking",
+            "max_tokens"
+          ],
+          "stream": false,
+          "n": 1,
+          "max_completion_tokens_by_role": {
+            "topic_navigation": 4096,
+            "subtopic_navigation": 8192,
+            "query_keywords": 8192,
+            "global_map": 8192,
+            "final_answer_or_global_reduce": 65536
+          }
+        },
+        "embedding": {
+          "repo_id": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+          "dimension": 1024,
+          "output_mode": "dense_only",
+          "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+          "dtype": "float32",
+          "l2_normalization": true,
+          "similarity": "cosine",
+          "max_seq_length_bge_tokens": 8192,
+          "query_instruction": null,
+          "same_query_document_weights": true,
+          "trust_remote_code": false,
+          "silent_truncation": false,
+          "external_reranker": null,
+          "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+          "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+          "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+          "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+          "reference_encoding_environment": {
+            "sentence-transformers": "3.4.1",
+            "transformers": "4.57.6",
+            "numpy": "1.26.4",
+            "torch": "2.12.1+cu130",
+            "batch_size": 16
+          }
+        },
+        "credentials": {
+          "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+          "read_research_workspace_or_historical_credentials": false,
+          "include_secrets_in_returned_artifacts": false,
+          "automatic_endpoint_or_model_fallback": false,
+          "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS"
+        }
+      },
+      "evidence_proxy_limit": 65536,
+      "answer_request_proxy_limit": 81920,
+      "answer_output_limit": 65536,
+      "planning_output_limit": 32768,
+      "navigation_output_limits": {
+        "topic": 4096,
+        "subtopic": 8192,
+        "keywords": 8192
+      },
+      "tokenizer": "o200k_base",
+      "tiktoken_version": "0.14.0",
+      "source_windows": "USE_BUNDLED_EXACT_WINDOWS_NO_SECOND_CHUNKING",
+      "actual_max_window_tokens": 3000,
+      "actual_overlap_tokens": 300,
+      "build_gleaning": 0,
+      "keep_native_prompt_templates_and_fewshot": true,
+      "preserve_native_response_type": true,
+      "force_json_answer": false,
+      "force_shared_short_answer_prompt": false,
+      "max_concurrent_api_calls_per_account": 8,
+      "automatic_retries": 0,
+      "judge": false,
+      "web_search": false,
+      "additional_external_reranker": false,
+      "native_method_reranker_exception": "DyG native cross-encoder retained",
+      "construction_fallback": "TERRA_ONLY_FOR_SAVED_PROVIDER_REFUSAL; KEEP_NATIVE_PROMPT; RECORD_MIXED_BUILD_AND_EACH_CALL",
+      "do_not_add_parametric_facts_to_corpus": true
+    },
+    "sources": {
+      "documents.jsonl": "a4f57bcfd431638e7289cb564b9a573bf19b7aae3f155ccf002adb252727cf73",
+      "windows.jsonl": "2c2f74838e5e6943780be95a3413208dd9fc24f6e8ce2de523a377d49437113f"
+    },
+    "prompt_hash": "7237314dd788b88db15c135e5e2ca118bb8efcf46bb7a15d45d16596650ab296",
+    "code": {
+      "bge_m3.py": "6f22d1517b0448cee97ae4b3920553f48d490ab3efacbef3ac6e39b611bbdbaf",
+      "common.py": "335af6cc8290331cb31ab6f66395f40d3ae6f671773e9a2ee06f9bacd5ddf35c",
+      "fixed_windows.py": "304ac972d82cc5e271646853c5b3768ea1ebb7d5f0b12637d9a724494f43f932",
+      "hooks.py": "ff594b4718cae2a999c02e0f9ba03b885517cdbd52767142bf0e00901eb02c0b",
+      "search.py": "341edba080602472e95959dc77e1a614e343e3be0db5129871cd7a44b0aa1462",
+      "settings.py": "2523f401e1f67c46a17105edb6c8be3d6384ea6613541a0df75b2c1d23557994",
+      "transport.py": "e3d97c088ecac5ec74ac1770349aaba833341b6ea16f3f0bce733b61f6785beb",
+      "build_graph.py": "e6d38d34474437f3d690e50b05616ac872093f09338bc3cbcd1449b79e315f75"
+    },
+    "graph_config": {
+      "build": {
+        "root_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944",
+        "models": {
+          "default_chat_model": {
+            "api_key": "unused-by-adapter",
+            "auth_type": "api_key",
+            "type": "ect_chat",
+            "model_provider": null,
+            "model": "glm-5.3-flash",
+            "encoding_model": "o200k_base",
+            "api_base": null,
+            "api_version": null,
+            "deployment_name": null,
+            "organization": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "none",
+            "max_retries": 1,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 4,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0.0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1.0,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+          },
+          "default_embedding_model": {
+            "api_key": "unused-by-adapter",
+            "auth_type": "api_key",
+            "type": "ect_bge_m3",
+            "model_provider": null,
+            "model": "BAAI/bge-m3",
+            "encoding_model": "o200k_base",
+            "api_base": null,
+            "api_version": null,
+            "deployment_name": null,
+            "organization": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "none",
+            "max_retries": 1,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 1,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0.0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1.0,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+          }
+        },
+        "input": {
+          "storage": {
+            "type": "file",
+            "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\input",
+            "connection_string": null,
+            "container_name": null,
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+          },
+          "file_type": "text",
+          "encoding": "utf-8",
+          "file_pattern": ".*\\.txt$",
+          "file_filter": null,
+          "text_column": "text",
+          "title_column": null,
+          "metadata": null
+        },
+        "chunks": {
+          "size": 3000,
+          "overlap": 300,
+          "group_by_columns": [
+            "id"
+          ],
+          "strategy": "tokens",
+          "encoding_model": "o200k_base",
+          "prepend_metadata": false,
+          "chunk_size_includes_metadata": false
+        },
+        "output": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\graph",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "outputs": null,
+        "update_index_output": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\update_output",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "cache": {
+          "type": "file",
+          "base_dir": "cache",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "reporting": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\logs",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null
+        },
+        "vector_store": {
+          "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\db",
+            "url": null,
+            "api_key": null,
+            "audience": null,
+            "container_name": "default",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {
+              "entity.description": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              },
+              "community.full_content": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              },
+              "text_unit.text": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              }
+            }
+          }
+        },
+        "workflows": [
+          "load_input_documents",
+          "ect_fixed_windows",
+          "create_final_documents",
+          "extract_graph",
+          "finalize_graph",
+          "extract_covariates",
+          "create_communities",
+          "create_final_text_units",
+          "create_community_reports",
+          "generate_text_embeddings"
+        ],
+        "embed_text": {
+          "model_id": "default_embedding_model",
+          "vector_store_id": "default_vector_store",
+          "batch_size": 1,
+          "batch_max_tokens": 8192,
+          "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+          ],
+          "strategy": null
+        },
+        "extract_graph": {
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+          ],
+          "max_gleanings": 0,
+          "strategy": null
+        },
+        "summarize_descriptions": {
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "max_length": 500,
+          "max_input_tokens": 4000,
+          "strategy": null
+        },
+        "extract_graph_nlp": {
+          "normalize_edge_weights": true,
+          "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+              "stuff",
+              "thing",
+              "things",
+              "bunch",
+              "bit",
+              "bits",
+              "people",
+              "person",
+              "okay",
+              "hey",
+              "hi",
+              "hello",
+              "laughter",
+              "oh"
+            ],
+            "exclude_entity_tags": [
+              "DATE"
+            ],
+            "exclude_pos_tags": [
+              "DET",
+              "PRON",
+              "INTJ",
+              "X"
+            ],
+            "noun_phrase_tags": [
+              "PROPN",
+              "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+              "PROPN,PROPN": "PROPN",
+              "NOUN,NOUN": "NOUNS",
+              "NOUNS,NOUN": "NOUNS",
+              "ADJ,ADJ": "ADJ",
+              "ADJ,NOUN": "NOUNS"
+            }
+          },
+          "concurrent_requests": 25,
+          "async_mode": "threaded"
+        },
+        "prune_graph": {
+          "min_node_freq": 2,
+          "max_node_freq_std": null,
+          "min_node_degree": 1,
+          "max_node_degree_std": null,
+          "min_edge_weight_pct": 40.0,
+          "remove_ego_nodes": true,
+          "lcc_only": false
+        },
+        "cluster_graph": {
+          "max_cluster_size": 10,
+          "use_lcc": true,
+          "seed": 3735928559
+        },
+        "extract_claims": {
+          "enabled": false,
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "description": "Any claims or facts that could be relevant to information discovery.",
+          "max_gleanings": 1,
+          "strategy": null
+        },
+        "community_reports": {
+          "model_id": "default_chat_model",
+          "graph_prompt": null,
+          "text_prompt": null,
+          "max_length": 2000,
+          "max_input_length": 8000,
+          "strategy": null
+        },
+        "embed_graph": {
+          "enabled": false,
+          "dimensions": 1536,
+          "num_walks": 10,
+          "walk_length": 40,
+          "window_size": 2,
+          "iterations": 3,
+          "random_seed": 597832,
+          "use_lcc": true
+        },
+        "umap": {
+          "enabled": false
+        },
+        "snapshots": {
+          "embeddings": false,
+          "graphml": false,
+          "raw_graph": true
+        },
+        "local_search": {
+          "prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "text_unit_prop": 0.5,
+          "community_prop": 0.15,
+          "conversation_history_max_turns": 0,
+          "top_k_entities": 10,
+          "top_k_relationships": 10,
+          "max_context_tokens": 65536
+        },
+        "global_search": {
+          "map_prompt": null,
+          "reduce_prompt": null,
+          "chat_model_id": "default_chat_model",
+          "knowledge_prompt": null,
+          "max_context_tokens": 12000,
+          "data_max_tokens": 12000,
+          "map_max_length": 1000,
+          "reduce_max_length": 2000,
+          "dynamic_search_threshold": 1,
+          "dynamic_search_keep_parent": false,
+          "dynamic_search_num_repeats": 1,
+          "dynamic_search_use_summary": false,
+          "dynamic_search_max_level": 2
+        },
+        "drift_search": {
+          "prompt": null,
+          "reduce_prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "data_max_tokens": 12000,
+          "reduce_max_tokens": null,
+          "reduce_temperature": 0.0,
+          "reduce_max_completion_tokens": null,
+          "concurrency": 32,
+          "drift_k_followups": 20,
+          "primer_folds": 5,
+          "primer_llm_max_tokens": 12000,
+          "n_depth": 3,
+          "local_search_text_unit_prop": 0.9,
+          "local_search_community_prop": 0.1,
+          "local_search_top_k_mapped_entities": 10,
+          "local_search_top_k_relationships": 10,
+          "local_search_max_data_tokens": 12000,
+          "local_search_temperature": 0.0,
+          "local_search_top_p": 1.0,
+          "local_search_n": 1,
+          "local_search_llm_max_gen_tokens": null,
+          "local_search_llm_max_gen_completion_tokens": null
+        },
+        "basic_search": {
+          "prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "k": 10,
+          "max_context_tokens": 12000
+        }
+      },
+      "online": {
+        "root_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944",
+        "models": {
+          "default_chat_model": {
+            "api_key": "unused-by-adapter",
+            "auth_type": "api_key",
+            "type": "ect_chat",
+            "model_provider": null,
+            "model": "gpt-5.6-terra",
+            "encoding_model": "o200k_base",
+            "api_base": null,
+            "api_version": null,
+            "deployment_name": null,
+            "organization": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "none",
+            "max_retries": 1,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 1,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0.0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1.0,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+          },
+          "default_embedding_model": {
+            "api_key": "unused-by-adapter",
+            "auth_type": "api_key",
+            "type": "ect_bge_m3",
+            "model_provider": null,
+            "model": "BAAI/bge-m3",
+            "encoding_model": "o200k_base",
+            "api_base": null,
+            "api_version": null,
+            "deployment_name": null,
+            "organization": null,
+            "proxy": null,
+            "audience": null,
+            "model_supports_json": null,
+            "request_timeout": 180.0,
+            "tokens_per_minute": null,
+            "requests_per_minute": null,
+            "rate_limit_strategy": "static",
+            "retry_strategy": "none",
+            "max_retries": 1,
+            "max_retry_wait": 10.0,
+            "concurrent_requests": 1,
+            "async_mode": "threaded",
+            "responses": null,
+            "max_tokens": null,
+            "temperature": 0.0,
+            "max_completion_tokens": null,
+            "reasoning_effort": null,
+            "top_p": 1.0,
+            "n": 1,
+            "frequency_penalty": 0.0,
+            "presence_penalty": 0.0
+          }
+        },
+        "input": {
+          "storage": {
+            "type": "file",
+            "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\input",
+            "connection_string": null,
+            "container_name": null,
+            "storage_account_blob_url": null,
+            "cosmosdb_account_url": null
+          },
+          "file_type": "text",
+          "encoding": "utf-8",
+          "file_pattern": ".*\\.txt$",
+          "file_filter": null,
+          "text_column": "text",
+          "title_column": null,
+          "metadata": null
+        },
+        "chunks": {
+          "size": 3000,
+          "overlap": 300,
+          "group_by_columns": [
+            "id"
+          ],
+          "strategy": "tokens",
+          "encoding_model": "o200k_base",
+          "prepend_metadata": false,
+          "chunk_size_includes_metadata": false
+        },
+        "output": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\graph",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "outputs": null,
+        "update_index_output": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\update_output",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "cache": {
+          "type": "file",
+          "base_dir": "cache",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null,
+          "cosmosdb_account_url": null
+        },
+        "reporting": {
+          "type": "file",
+          "base_dir": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\logs",
+          "connection_string": null,
+          "container_name": null,
+          "storage_account_blob_url": null
+        },
+        "vector_store": {
+          "default_vector_store": {
+            "type": "lancedb",
+            "db_uri": "D:\\Desktop\\jxc实验\\GraphRAG-L_ECTQA656\\results\\GraphRAG-L_ECTQA656_shared_mixed_full_20261226_120944\\db",
+            "url": null,
+            "api_key": null,
+            "audience": null,
+            "container_name": "default",
+            "database_name": null,
+            "overwrite": true,
+            "embeddings_schema": {
+              "entity.description": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              },
+              "community.full_content": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              },
+              "text_unit.text": {
+                "id_field": "id",
+                "vector_field": "vector",
+                "text_field": "text",
+                "attributes_field": "attributes",
+                "vector_size": 1024,
+                "index_name": null
+              }
+            }
+          }
+        },
+        "workflows": [
+          "load_input_documents",
+          "ect_fixed_windows",
+          "create_final_documents",
+          "extract_graph",
+          "finalize_graph",
+          "extract_covariates",
+          "create_communities",
+          "create_final_text_units",
+          "create_community_reports",
+          "generate_text_embeddings"
+        ],
+        "embed_text": {
+          "model_id": "default_embedding_model",
+          "vector_store_id": "default_vector_store",
+          "batch_size": 1,
+          "batch_max_tokens": 8192,
+          "names": [
+            "entity.description",
+            "community.full_content",
+            "text_unit.text"
+          ],
+          "strategy": null
+        },
+        "extract_graph": {
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "entity_types": [
+            "organization",
+            "person",
+            "geo",
+            "event"
+          ],
+          "max_gleanings": 0,
+          "strategy": null
+        },
+        "summarize_descriptions": {
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "max_length": 500,
+          "max_input_tokens": 4000,
+          "strategy": null
+        },
+        "extract_graph_nlp": {
+          "normalize_edge_weights": true,
+          "text_analyzer": {
+            "extractor_type": "regex_english",
+            "model_name": "en_core_web_md",
+            "max_word_length": 15,
+            "word_delimiter": " ",
+            "include_named_entities": true,
+            "exclude_nouns": [
+              "stuff",
+              "thing",
+              "things",
+              "bunch",
+              "bit",
+              "bits",
+              "people",
+              "person",
+              "okay",
+              "hey",
+              "hi",
+              "hello",
+              "laughter",
+              "oh"
+            ],
+            "exclude_entity_tags": [
+              "DATE"
+            ],
+            "exclude_pos_tags": [
+              "DET",
+              "PRON",
+              "INTJ",
+              "X"
+            ],
+            "noun_phrase_tags": [
+              "PROPN",
+              "NOUNS"
+            ],
+            "noun_phrase_grammars": {
+              "PROPN,PROPN": "PROPN",
+              "NOUN,NOUN": "NOUNS",
+              "NOUNS,NOUN": "NOUNS",
+              "ADJ,ADJ": "ADJ",
+              "ADJ,NOUN": "NOUNS"
+            }
+          },
+          "concurrent_requests": 25,
+          "async_mode": "threaded"
+        },
+        "prune_graph": {
+          "min_node_freq": 2,
+          "max_node_freq_std": null,
+          "min_node_degree": 1,
+          "max_node_degree_std": null,
+          "min_edge_weight_pct": 40.0,
+          "remove_ego_nodes": true,
+          "lcc_only": false
+        },
+        "cluster_graph": {
+          "max_cluster_size": 10,
+          "use_lcc": true,
+          "seed": 3735928559
+        },
+        "extract_claims": {
+          "enabled": false,
+          "model_id": "default_chat_model",
+          "prompt": null,
+          "description": "Any claims or facts that could be relevant to information discovery.",
+          "max_gleanings": 1,
+          "strategy": null
+        },
+        "community_reports": {
+          "model_id": "default_chat_model",
+          "graph_prompt": null,
+          "text_prompt": null,
+          "max_length": 2000,
+          "max_input_length": 8000,
+          "strategy": null
+        },
+        "embed_graph": {
+          "enabled": false,
+          "dimensions": 1536,
+          "num_walks": 10,
+          "walk_length": 40,
+          "window_size": 2,
+          "iterations": 3,
+          "random_seed": 597832,
+          "use_lcc": true
+        },
+        "umap": {
+          "enabled": false
+        },
+        "snapshots": {
+          "embeddings": false,
+          "graphml": false,
+          "raw_graph": true
+        },
+        "local_search": {
+          "prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "text_unit_prop": 0.5,
+          "community_prop": 0.15,
+          "conversation_history_max_turns": 0,
+          "top_k_entities": 10,
+          "top_k_relationships": 10,
+          "max_context_tokens": 65536
+        },
+        "global_search": {
+          "map_prompt": null,
+          "reduce_prompt": null,
+          "chat_model_id": "default_chat_model",
+          "knowledge_prompt": null,
+          "max_context_tokens": 12000,
+          "data_max_tokens": 12000,
+          "map_max_length": 1000,
+          "reduce_max_length": 2000,
+          "dynamic_search_threshold": 1,
+          "dynamic_search_keep_parent": false,
+          "dynamic_search_num_repeats": 1,
+          "dynamic_search_use_summary": false,
+          "dynamic_search_max_level": 2
+        },
+        "drift_search": {
+          "prompt": null,
+          "reduce_prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "data_max_tokens": 12000,
+          "reduce_max_tokens": null,
+          "reduce_temperature": 0.0,
+          "reduce_max_completion_tokens": null,
+          "concurrency": 32,
+          "drift_k_followups": 20,
+          "primer_folds": 5,
+          "primer_llm_max_tokens": 12000,
+          "n_depth": 3,
+          "local_search_text_unit_prop": 0.9,
+          "local_search_community_prop": 0.1,
+          "local_search_top_k_mapped_entities": 10,
+          "local_search_top_k_relationships": 10,
+          "local_search_max_data_tokens": 12000,
+          "local_search_temperature": 0.0,
+          "local_search_top_p": 1.0,
+          "local_search_n": 1,
+          "local_search_llm_max_gen_tokens": null,
+          "local_search_llm_max_gen_completion_tokens": null
+        },
+        "basic_search": {
+          "prompt": null,
+          "chat_model_id": "default_chat_model",
+          "embedding_model_id": "default_embedding_model",
+          "k": 10,
+          "max_context_tokens": 12000
+        }
+      }
+    },
+    "build_max_attempts": 10,
+    "online_max_attempts": 1,
+    "http_transport_retries": 0,
+    "retry_protocol_change": true,
+    "vector_search": "LanceDB exact cosine",
+    "bge_batch_size": 1,
+    "note": "Build uses up to 10 total explicit HTTP attempts per logical item in this run. Exhausted items receive empty native output, are recorded and processing continues. Original handoff required zero automatic retries; this is a user-directed protocol change. GraphRAG validates max_retries >= 1, while its HTTP SDK retry middleware is bypassed. Original general knowledge clause retained."
+  },
+  "run_binding": "b8ae30dd63d87279174b8cebc66ce1d9604dcb6b7cefa58926520a072d1bd6d8",
+  "script_sha256": "b5de5b24dd12c200ed1115db28c277070018c154276e42d16b4979aa08354c3d",
+  "workers": 4,
+  "policy": "Replay validated identical requests. GLM 1301 triggers one GPT supplement. No fresh extraction."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "dc2464ab9be7fe18dd7e55f345c78f21008408226508a2838b568cd736c8fa0c",
+  "request_sha256": "2643cb0e3e62216076f33d2e363b6311eda8be365522aba848cda7c169898053",
+  "logical_id": "f71a64e227d1f5a30c459980116cab38d49c8036c5b94cdddaea79c23ea10c4a",
+  "attempt": 0,
+  "sample_id": "description-[\"SANTA MONICA PLACE\", \"BLOOMINGDALE'S\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1330843,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SANTA MONICA PLACE\", \"BLOOMINGDALE'S\"]\nDescription List: [\"Bloomingdale's closed its 100,000 square foot store at Santa Monica Place in 2021\", \"Bloomingdale's formerly occupied the east end of Santa Monica Place\", \"Bloomingdale's was a store at Santa Monica Place that closed in 2021\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 316,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230699.2856205,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Bloomingdale's was a store located at Santa Monica Place, where it formerly occupied the east end of the shopping center. The store, which spanned 100,000 square feet, closed in 2021.\",\"role\":\"assistant\"}}],\"created\":1798230699,\"id\":\"202612260431376e753a573b6b46a6\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260431376e753a573b6b46a6\",\"usage\":{\"completion_tokens\":46,\"completion_tokens_details\":{\"reasoning_tokens\":45},\"prompt_tokens\":211,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":257}}",
+  "provider_request_id": "b5eca133-1509-4904-8a7e-edadb3d55b6f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 46,
+    "completion_tokens_details": {
+      "reasoning_tokens": 45
+    },
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 257
+  },
+  "provider_id": "202612260431376e753a573b6b46a6",
+  "content": "Bloomingdale's was a store located at Santa Monica Place, where it formerly occupied the east end of the shopping center. The store, which spanned 100,000 square feet, closed in 2021.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5338504314422607,
+  "queue_s": 0.003156423568725586,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SANTA MONICA PLACE\", \"BLOOMINGDALE'S\"]",
+  "reused": true,
+  "original_receipt_id": "09875774ceec6fbcf5b33bb239bbed72de96658bd4520bc74290bbca5516e801"
+}

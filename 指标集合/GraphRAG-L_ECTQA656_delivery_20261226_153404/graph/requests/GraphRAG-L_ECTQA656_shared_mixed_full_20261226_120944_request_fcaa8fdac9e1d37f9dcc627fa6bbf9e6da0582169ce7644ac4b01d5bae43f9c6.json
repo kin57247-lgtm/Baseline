@@ -1,0 +1,63 @@
+{
+  "id": "fcaa8fdac9e1d37f9dcc627fa6bbf9e6da0582169ce7644ac4b01d5bae43f9c6",
+  "request_sha256": "54663cc9aa88d205768a2e3d12457d97deed71a1823b0db3341a0ab250430c91",
+  "logical_id": "33560ae7bc8a7e3ac72383cfbe193d7259f1bcbb6b5a4c3e28199e315d22a52e",
+  "attempt": 0,
+  "sample_id": "description-[\"CHINA\", \"COVID\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8369184,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CHINA\", \"COVID\"]\nDescription List: [\"COVID preventive health measures affected the company's stores and operations in China\", \"COVID regional outbreaks and containment occurred in China, affecting business recovery\", \"COVID-related disruptions in China caused store closures and sales declines\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 291,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229210.364278,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**CHINA & COVID:** COVID significantly impacted the company's operations in China through preventive health measures that affected its stores and day-to-day operations. Regional COVID outbreaks and subsequent containment efforts in China further hindered the company's business recovery. These COVID-related disruptions resulted in store closures and declines in sales across the region. Overall, the combination of preventive measures, recurring outbreaks, containment protocols, and temporary store closures created ongoing challenges for the company's performance and recovery in the Chinese market.\",\"role\":\"assistant\"}}],\"created\":1798229210,\"id\":\"20261226040648e9847114500547c0\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040648e9847114500547c0\",\"usage\":{\"completion_tokens\":98,\"completion_tokens_details\":{\"reasoning_tokens\":97},\"prompt_tokens\":187,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":285}}",
+  "provider_request_id": "5e2f081f-1d30-4611-a6e0-4601b8a4c9b7",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 98,
+    "completion_tokens_details": {
+      "reasoning_tokens": 97
+    },
+    "prompt_tokens": 187,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 285
+  },
+  "provider_id": "20261226040648e9847114500547c0",
+  "content": "**CHINA & COVID:** COVID significantly impacted the company's operations in China through preventive health measures that affected its stores and day-to-day operations. Regional COVID outbreaks and subsequent containment efforts in China further hindered the company's business recovery. These COVID-related disruptions resulted in store closures and declines in sales across the region. Overall, the combination of preventive measures, recurring outbreaks, containment protocols, and temporary store closures created ongoing challenges for the company's performance and recovery in the Chinese market.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.042829990386963,
+  "queue_s": 0.0013208389282226562,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CHINA\", \"COVID\"]",
+  "reused": true,
+  "original_receipt_id": "d9319eaf76168c40e4441789d6eef3b6c205bce47898d329add5cca86ada1611"
+}

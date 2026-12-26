@@ -1,0 +1,63 @@
+{
+  "id": "a48c41926497ecdf4ae6a6d19bbf902986fdb4501e81611940b537186692db19",
+  "request_sha256": "294630d432fbaeaf511fa52182a74eaca5f47a249310b3c2fe68c7626a478ac3",
+  "logical_id": "3ceb383b12f32fcd0aee244b0c1dbfd73710db5b88f35c74e963cfcee3033456",
+  "attempt": 0,
+  "sample_id": "description-[\"ANDY\", \"MICHELLE SHEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ANDY\", \"MICHELLE SHEN\"]\nDescription List: [\"Andy passed the call back to Michelle Shen to start the Q&A\", \"Andy passed the call to Michelle Shen to start the Q&A\", \"Andy passed the discussion back to Michelle to start the Q&A\", \"Michelle Shen moderated the call after Andy's presentation and opened the Q&A session\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 314,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229288.7277908,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Andy and Michelle Shen were both participants in a call, likely an earnings or investor call. Andy handled the presentation portion of the call, delivering prepared remarks to the audience. Once Andy's presentation concluded, he passed the call back to Michelle Shen, who then moderated the discussion and opened the Q&A session, inviting questions from participants.\",\"role\":\"assistant\"}}],\"created\":1798229288,\"id\":\"20261226040807f8c22220a87a4345\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040807f8c22220a87a4345\",\"usage\":{\"completion_tokens\":68,\"completion_tokens_details\":{\"reasoning_tokens\":67},\"prompt_tokens\":209,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":277}}",
+  "provider_request_id": "b379d4d0-aa94-4518-bf87-f5974196625b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 68,
+    "completion_tokens_details": {
+      "reasoning_tokens": 67
+    },
+    "prompt_tokens": 209,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 277
+  },
+  "provider_id": "20261226040807f8c22220a87a4345",
+  "content": "Andy and Michelle Shen were both participants in a call, likely an earnings or investor call. Andy handled the presentation portion of the call, delivering prepared remarks to the audience. Once Andy's presentation concluded, he passed the call back to Michelle Shen, who then moderated the discussion and opened the Q&A session, inviting questions from participants.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7340607643127441,
+  "queue_s": 0.011408567428588867,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ANDY\", \"MICHELLE SHEN\"]",
+  "reused": true,
+  "original_receipt_id": "8ec781b0b28e99c161258f7d3b0fc00e3a6a73bd5776e3c7bb0846faade2dc90"
+}

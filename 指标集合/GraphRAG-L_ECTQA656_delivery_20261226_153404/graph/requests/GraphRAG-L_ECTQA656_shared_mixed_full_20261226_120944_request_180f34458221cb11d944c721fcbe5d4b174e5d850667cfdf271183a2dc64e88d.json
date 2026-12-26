@@ -1,0 +1,63 @@
+{
+  "id": "180f34458221cb11d944c721fcbe5d4b174e5d850667cfdf271183a2dc64e88d",
+  "request_sha256": "dceea7451b9319b7b70779a75e1d90b66655329f6b02ff92b8280a844a249874",
+  "logical_id": "b2612d0fca3ea8404c5380f7894106fcbf2963275aace99da9400e0e0f847ec3",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"WALT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8478055,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"WALT\"]\nDescription List: [\"Walt is an executive at ONEOK acknowledged during the call\", \"Walt is an executive speaking on ONEOK's behalf during the earnings call\", \"Walt is associated with the company's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 293,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229599.5234025,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Walt is an executive at ONEOK, a company for which he speaks on its behalf during earnings calls. He is acknowledged during ONEOK's earnings call and is associated with the company's earnings call activities, serving as a representative voice for the organization.\",\"role\":\"assistant\"}}],\"created\":1798229599,\"id\":\"2026122604131821300fb6757c453c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604131821300fb6757c453c\",\"usage\":{\"completion_tokens\":53,\"completion_tokens_details\":{\"reasoning_tokens\":52},\"prompt_tokens\":189,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":242}}",
+  "provider_request_id": "5f7ae207-4624-4dcf-b6de-d3d65ebffbad",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 53,
+    "completion_tokens_details": {
+      "reasoning_tokens": 52
+    },
+    "prompt_tokens": 189,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 242
+  },
+  "provider_id": "2026122604131821300fb6757c453c",
+  "content": "Walt is an executive at ONEOK, a company for which he speaks on its behalf during earnings calls. He is acknowledged during ONEOK's earnings call and is associated with the company's earnings call activities, serving as a representative voice for the organization.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5024363994598389,
+  "queue_s": 0.0024652481079101562,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"WALT\"]",
+  "reused": true,
+  "original_receipt_id": "e122ece7653e74a8b477d8b253cd4767f4c70f98b3e36695306e8c75d022e495"
+}

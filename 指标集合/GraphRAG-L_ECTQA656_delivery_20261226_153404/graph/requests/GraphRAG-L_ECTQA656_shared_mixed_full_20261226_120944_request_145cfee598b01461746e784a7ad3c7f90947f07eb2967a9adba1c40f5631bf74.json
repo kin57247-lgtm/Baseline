@@ -1,0 +1,63 @@
+{
+  "id": "145cfee598b01461746e784a7ad3c7f90947f07eb2967a9adba1c40f5631bf74",
+  "request_sha256": "6b776a23454951da23178c335d3928c43c0d9f5314c74040fcc5e27241b0b2ac",
+  "logical_id": "988c34d2c610205ffa5cd80bc8cca884da6ac2f347cbca304eb73019caf9f9c2",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS INC.\", \"ANDREW REES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6002064,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS INC.\", \"ANDREW REES\"]\nDescription List: [\"Andrew Rees is the CEO and Director of Crocs Inc.\", \"Andrew Rees is the CEO of Crocs Inc.\", \"Andrew Rees is the Director and CEO of Crocs Inc.\", \"Andrew Rees is the President and CEO of Crocs who presented Q2 2021 results\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 321,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228843.4699445,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Andrew Rees is the CEO, President, and Director of Crocs Inc. He served as the President and CEO of Crocs who presented the company's Q2 2021 results.\",\"role\":\"assistant\"}}],\"created\":1798228842,\"id\":\"2026122604004202b93e62b97e44f3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604004202b93e62b97e44f3\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"reasoning_tokens\":39},\"prompt_tokens\":211,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":251}}",
+  "provider_request_id": "6fc905c3-0f35-40ef-b48b-a0dcbef9f2de",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    },
+    "prompt_tokens": 211,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 251
+  },
+  "provider_id": "2026122604004202b93e62b97e44f3",
+  "content": "Andrew Rees is the CEO, President, and Director of Crocs Inc. He served as the President and CEO of Crocs who presented the company's Q2 2021 results.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2741756439208984,
+  "queue_s": 0.006856679916381836,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS INC.\", \"ANDREW REES\"]",
+  "reused": true,
+  "original_receipt_id": "24ea8da8591fbcfe86eb906ec30cdd9d8bec9e4a3f14b21d9aec241d8bbb5f1d"
+}

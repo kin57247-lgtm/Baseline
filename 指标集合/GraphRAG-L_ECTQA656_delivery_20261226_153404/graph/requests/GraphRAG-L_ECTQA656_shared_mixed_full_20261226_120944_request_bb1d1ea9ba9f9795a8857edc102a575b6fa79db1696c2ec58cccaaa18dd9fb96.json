@@ -1,0 +1,63 @@
+{
+  "id": "bb1d1ea9ba9f9795a8857edc102a575b6fa79db1696c2ec58cccaaa18dd9fb96",
+  "request_sha256": "f65bd3c17ecb8a543e6872e8e7327a992cc8b9c9d96e8a6ec570f47560096bd9",
+  "logical_id": "c6c12a3430b34b03ee2f22946abda513cc03c5878bd12762d85515c1220db397",
+  "attempt": 0,
+  "sample_id": "description-[\"EOG\", \"KEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.9369538,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EOG\", \"KEN\"]\nDescription List: [\"Ken is an EOG executive discussing the company's emissions and operations performance\", \"Ken is an EOG executive presenting the company's environmental initiatives\", \"Ken is an executive presenting on EOG's behalf during the call\", \"Ken is an executive speaking on behalf of EOG during the call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 308,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229355.7831244,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Ken is an executive representing EOG who spoke on the company's behalf during a call. In his role as an EOG executive, Ken presented information about the company's emissions and operations performance, as well as its environmental initiatives.\",\"role\":\"assistant\"}}],\"created\":1798229355,\"id\":\"202612260409145d8549cdb6bd4818\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260409145d8549cdb6bd4818\",\"usage\":{\"completion_tokens\":48,\"completion_tokens_details\":{\"reasoning_tokens\":47},\"prompt_tokens\":205,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":253}}",
+  "provider_request_id": "4307c42a-8db6-4fbe-ab0d-1bf686362987",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 48,
+    "completion_tokens_details": {
+      "reasoning_tokens": 47
+    },
+    "prompt_tokens": 205,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 253
+  },
+  "provider_id": "202612260409145d8549cdb6bd4818",
+  "content": "Ken is an executive representing EOG who spoke on the company's behalf during a call. In his role as an EOG executive, Ken presented information about the company's emissions and operations performance, as well as its environmental initiatives.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4710321426391602,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EOG\", \"KEN\"]",
+  "reused": true,
+  "original_receipt_id": "494dac0f09c0e1805bb6f6b7a7639d07d49d892eec099d9f882307189d9eeaa1"
+}

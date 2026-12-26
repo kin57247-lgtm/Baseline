@@ -1,0 +1,63 @@
+{
+  "id": "d9820d05a7cde4fffb5bb824ac8f08bb3b75b0d9450762818096e6214889dd81",
+  "request_sha256": "b2abe3a9c6f0198761bee7ac3c2d8e23a21fec9b9002674b123ac97661dbe496",
+  "logical_id": "29f8364f296995fec29bac46bc9c1ebd1dd11012f4d513b756933935a20a3473",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"IAN SHAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.750937,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"IAN SHAN\"]\nDescription List: [\"Ian Shan is the CFO of JD.com\", \"Ian Shan is the CFO of JD.com and presented the financial results\", \"Ian Shan is the Chief Financial Officer of JD.com\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 289,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229065.337142,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Ian Shan serves as the Chief Financial Officer (CFO) of JD.com. In this role, he presented the company's financial results, indicating his active involvement in communicating JD.com's financial performance to stakeholders.\",\"role\":\"assistant\"}}],\"created\":1798229064,\"id\":\"20261226040423b880b1cdf9124748\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040423b880b1cdf9124748\",\"usage\":{\"completion_tokens\":44,\"completion_tokens_details\":{\"reasoning_tokens\":43},\"prompt_tokens\":184,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":228}}",
+  "provider_request_id": "eae9a2fb-22f7-407e-9600-797156a659f3",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 44,
+    "completion_tokens_details": {
+      "reasoning_tokens": 43
+    },
+    "prompt_tokens": 184,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 228
+  },
+  "provider_id": "20261226040423b880b1cdf9124748",
+  "content": "Ian Shan serves as the Chief Financial Officer (CFO) of JD.com. In this role, he presented the company's financial results, indicating his active involvement in communicating JD.com's financial performance to stakeholders.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4042248725891113,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"IAN SHAN\"]",
+  "reused": true,
+  "original_receipt_id": "3cbdb4066a38f4db0606d99d0cf3fdc4fd5c0a54f127e244ea8dc9b0774d4319"
+}

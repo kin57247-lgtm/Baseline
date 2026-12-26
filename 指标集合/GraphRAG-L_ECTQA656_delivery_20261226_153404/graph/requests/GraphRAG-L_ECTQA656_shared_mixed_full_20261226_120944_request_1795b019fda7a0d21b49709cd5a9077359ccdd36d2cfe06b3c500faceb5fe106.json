@@ -1,0 +1,63 @@
+{
+  "id": "1795b019fda7a0d21b49709cd5a9077359ccdd36d2cfe06b3c500faceb5fe106",
+  "request_sha256": "23dbc6b2bd4674ce163be9f491e9e8e1f690b5578911b56797abdd3eac02fbe0",
+  "logical_id": "7e830b0518a53568cebc0a6f9f7c3b03b876d6942c352000d42c1e4c9c1fe250",
+  "attempt": 0,
+  "sample_id": "description-[\"THE MACERICH COMPANY\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0680614,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"THE MACERICH COMPANY\", \"COVID-19\"]\nDescription List: [\"COVID-19 adversely impacted Macerich's operations, causing mall closures, rent relief, and bad debt expense\", \"COVID-19 caused mall closures, rent abatements, bad debt, and occupancy declines at Macerich in 2020\", \"COVID-19 caused rent abatements, occupancy declines, and reduced NOI for Macerich\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 326,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230633.0592945,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"THE MACERICH COMPANY was adversely impacted by COVID-19, which caused mall closures, rent abatements/relief, bad debt expense, occupancy declines, and reduced net operating income (NOI), particularly during 2020.\",\"role\":\"assistant\"}}],\"created\":1798230632,\"id\":\"2026122604303132017f60629a42af\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604303132017f60629a42af\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":223,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":273}}",
+  "provider_request_id": "baf9a534-219b-4456-986e-2502ec91fc00",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 273
+  },
+  "provider_id": "2026122604303132017f60629a42af",
+  "content": "THE MACERICH COMPANY was adversely impacted by COVID-19, which caused mall closures, rent abatements/relief, bad debt expense, occupancy declines, and reduced net operating income (NOI), particularly during 2020.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5624415874481201,
+  "queue_s": 0.011963129043579102,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"THE MACERICH COMPANY\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "045897925cef3e5c60a5ba9a95c21c8c7ab2f67318088ac1f86eb14309d59c0a"
+}

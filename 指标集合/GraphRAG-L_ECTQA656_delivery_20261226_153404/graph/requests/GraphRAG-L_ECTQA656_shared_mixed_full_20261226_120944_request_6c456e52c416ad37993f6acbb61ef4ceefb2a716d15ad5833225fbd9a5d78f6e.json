@@ -1,0 +1,63 @@
+{
+  "id": "6c456e52c416ad37993f6acbb61ef4ceefb2a716d15ad5833225fbd9a5d78f6e",
+  "request_sha256": "61aa467c60897628db23034af5caa9717e6b2f90cbea79bdef12049b30d139ad",
+  "logical_id": "7b9d11e3968d1254d98bfdbea6580c1c73172be29525b9f1154867316dbeaeee",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"HD SUPPLY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6792796,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"HD SUPPLY\"]\nDescription List: [\"HD Supply associates were welcomed back to the Home Depot family, indicating acquisition/reintegration\", \"HD Supply is a subsidiary of Home Depot that acquired Redi Carpet\", \"Home Depot acquired HD Supply for approximately $8 billion, completed December 24\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 303,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228963.0400105,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot and HD Supply share a corporate relationship in which HD Supply is a subsidiary of Home Depot. Home Depot acquired HD Supply for approximately $8 billion, with the transaction completed on December 24, 2020. As part of this acquisition, HD Supply associates were welcomed back to the Home Depot family, marking a reintegration of HD Supply into the Home Depot organization. Following its reintegration, HD Supply, operating as a Home Depot subsidiary, acquired Redi Carpet, further expanding its business portfolio.\",\"role\":\"assistant\"}}],\"created\":1798228963,\"id\":\"20261226040241be642500f7904de2\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040241be642500f7904de2\",\"usage\":{\"completion_tokens\":103,\"completion_tokens_details\":{\"reasoning_tokens\":102},\"prompt_tokens\":199,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":302}}",
+  "provider_request_id": "9ffb1e1e-5c61-4f88-8274-742d24288f9e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 103,
+    "completion_tokens_details": {
+      "reasoning_tokens": 102
+    },
+    "prompt_tokens": 199,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 302
+  },
+  "provider_id": "20261226040241be642500f7904de2",
+  "content": "Home Depot and HD Supply share a corporate relationship in which HD Supply is a subsidiary of Home Depot. Home Depot acquired HD Supply for approximately $8 billion, with the transaction completed on December 24, 2020. As part of this acquisition, HD Supply associates were welcomed back to the Home Depot family, marking a reintegration of HD Supply into the Home Depot organization. Following its reintegration, HD Supply, operating as a Home Depot subsidiary, acquired Redi Carpet, further expanding its business portfolio.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.9540824890136719,
+  "queue_s": 0.009320497512817383,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"HD SUPPLY\"]",
+  "reused": true,
+  "original_receipt_id": "b89f77b3ee5d038029399d0572c2bf6aa772e20fde3baa5921e1394ac8383dfc"
+}

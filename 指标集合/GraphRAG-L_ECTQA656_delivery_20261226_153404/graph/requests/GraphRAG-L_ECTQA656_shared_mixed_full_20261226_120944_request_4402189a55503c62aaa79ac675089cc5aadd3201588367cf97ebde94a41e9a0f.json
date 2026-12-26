@@ -1,0 +1,63 @@
+{
+  "id": "4402189a55503c62aaa79ac675089cc5aadd3201588367cf97ebde94a41e9a0f",
+  "request_sha256": "49511b0aaae4657750913a9c7a187261ac76f0bb936349b5bdbc5f39d733d79c",
+  "logical_id": "010595834eafe51414f6fa3bdadcbef8306b8ac149c810d8d745009d7812657b",
+  "attempt": 0,
+  "sample_id": "description-[\"SCOTTSDALE FASHION SQUARE\", \"GUCCI MEN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.1382337,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SCOTTSDALE FASHION SQUARE\", \"GUCCI MEN\"]\nDescription List: [\"Gucci Men signed a lease at Scottsdale Fashion Square\", \"Gucci Men store opened at Scottsdale Fashion Square\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 282,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230705.228715,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"GUCCI MEN is a retail store that signed a lease at SCOTTSDALE FASHION SQUARE and subsequently opened its store at that location. SCOTTSDALE FASHION SQUARE thus serves as the shopping center where the Gucci Men store is located, with the lease agreement preceding the store's opening.\",\"role\":\"assistant\"}}],\"created\":1798230705,\"id\":\"2026122604314392a1f6b491a74a0b\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604314392a1f6b491a74a0b\",\"usage\":{\"completion_tokens\":64,\"completion_tokens_details\":{\"reasoning_tokens\":63},\"prompt_tokens\":178,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":242}}",
+  "provider_request_id": "cbb5fd0a-89f3-4978-aa60-e2313037319b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 64,
+    "completion_tokens_details": {
+      "reasoning_tokens": 63
+    },
+    "prompt_tokens": 178,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 242
+  },
+  "provider_id": "2026122604314392a1f6b491a74a0b",
+  "content": "GUCCI MEN is a retail store that signed a lease at SCOTTSDALE FASHION SQUARE and subsequently opened its store at that location. SCOTTSDALE FASHION SQUARE thus serves as the shopping center where the Gucci Men store is located, with the lease agreement preceding the store's opening.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6428236961364746,
+  "queue_s": 0.021659374237060547,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SCOTTSDALE FASHION SQUARE\", \"GUCCI MEN\"]",
+  "reused": true,
+  "original_receipt_id": "06785b1defa0dd2bc381ea1eb78ef014f90d98608376b3d2f4cec6f7ef2eb3ed"
+}

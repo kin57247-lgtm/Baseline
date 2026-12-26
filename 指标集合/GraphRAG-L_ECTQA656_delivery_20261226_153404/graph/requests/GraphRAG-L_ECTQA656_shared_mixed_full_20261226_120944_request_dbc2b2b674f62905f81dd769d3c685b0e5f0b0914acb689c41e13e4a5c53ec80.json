@@ -1,0 +1,63 @@
+{
+  "id": "dbc2b2b674f62905f81dd769d3c685b0e5f0b0914acb689c41e13e4a5c53ec80",
+  "request_sha256": "30fd40545aeea5f96b8e4378aeab68df702d84c49f59cdba252d689e5c0001c3",
+  "logical_id": "fe22bf4d6f5939be79b9455fd538cf5a8d45f8f07e978b1c3417896a14399a04",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM SYSTEMS\", \"COVID-19 PANDEMIC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258243.19896,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM SYSTEMS\", \"COVID-19 PANDEMIC\"]\nDescription List: [\"EPAM leadership acknowledged the pandemic's impact and supported employees and communities while digitization demand increased\", \"The pandemic disrupted EPAM's operations, forced work-from-home transition, and led to suspension of full-year 2020 guidance\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 304,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230369.1701148,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EPAM Systems was significantly affected by the COVID-19 pandemic, which disrupted its operations and forced the company to transition its workforce to a work-from-home model. Due to the uncertainty caused by the pandemic, EPAM suspended its full-year 2020 financial guidance. Despite these challenges, EPAM's leadership acknowledged the pandemic's impact and took steps to support its employees and communities during this period. At the same time, the pandemic increased demand for digitization services, which benefited EPAM's business as clients sought help with digital transformation.\",\"role\":\"assistant\"}}],\"created\":1798230369,\"id\":\"20261226042607f702152119234cca\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042607f702152119234cca\",\"usage\":{\"completion_tokens\":109,\"completion_tokens_details\":{\"reasoning_tokens\":108},\"prompt_tokens\":199,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":308}}",
+  "provider_request_id": "26fdde13-6da4-40bd-a1ac-1203284406dc",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "prompt_tokens": 199,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 308
+  },
+  "provider_id": "20261226042607f702152119234cca",
+  "content": "EPAM Systems was significantly affected by the COVID-19 pandemic, which disrupted its operations and forced the company to transition its workforce to a work-from-home model. Due to the uncertainty caused by the pandemic, EPAM suspended its full-year 2020 financial guidance. Despite these challenges, EPAM's leadership acknowledged the pandemic's impact and took steps to support its employees and communities during this period. At the same time, the pandemic increased demand for digitization services, which benefited EPAM's business as clients sought help with digital transformation.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.857424259185791,
+  "queue_s": 0.0036139488220214844,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM SYSTEMS\", \"COVID-19 PANDEMIC\"]",
+  "reused": true,
+  "original_receipt_id": "590b2f0ee611ec95e47e6d067a28d019c5deaaa3257031f8fbfd87a604f8652f"
+}

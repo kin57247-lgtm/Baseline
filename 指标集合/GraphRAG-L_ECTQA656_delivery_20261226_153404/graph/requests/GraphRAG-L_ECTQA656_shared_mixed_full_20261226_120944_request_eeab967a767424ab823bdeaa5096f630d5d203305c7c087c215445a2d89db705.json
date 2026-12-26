@@ -1,0 +1,63 @@
+{
+  "id": "eeab967a767424ab823bdeaa5096f630d5d203305c7c087c215445a2d89db705",
+  "request_sha256": "69778406db49b0bcbdbd77b41dfb89d37ab95d84dfdbc6aded2338377a932e6c",
+  "logical_id": "080976033ddf1564683b88de906e6fc4e53439e4347393738ac182f6973a7e05",
+  "attempt": 0,
+  "sample_id": "description-[\"DANBURY FAIR\", \"PRIMARK\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0680614,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DANBURY FAIR\", \"PRIMARK\"]\nDescription List: [\"Danbury Fair is fully leased to Primark (along with Target)\", \"Primark at Danbury is the No. 1 store in its region since reopening after COVID closures\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 293,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230624.110947,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Primark is a major tenant at Danbury Fair, which is fully leased, with Primark occupying space alongside Target. The Primark store at Danbury Fair has performed strongly, ranking as the No. 1 store in its region since reopening following COVID-19 closures, demonstrating its status as a key retail anchor within the mall.\",\"role\":\"assistant\"}}],\"created\":1798230624,\"id\":\"202612260430227b640f8d35764703\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260430227b640f8d35764703\",\"usage\":{\"completion_tokens\":69,\"completion_tokens_details\":{\"reasoning_tokens\":68},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":257}}",
+  "provider_request_id": "360745a4-f2fb-4700-9cba-7a37bc3dc3f4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 69,
+    "completion_tokens_details": {
+      "reasoning_tokens": 68
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 257
+  },
+  "provider_id": "202612260430227b640f8d35764703",
+  "content": "Primark is a major tenant at Danbury Fair, which is fully leased, with Primark occupying space alongside Target. The Primark store at Danbury Fair has performed strongly, ranking as the No. 1 store in its region since reopening following COVID-19 closures, demonstrating its status as a key retail anchor within the mall.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.774322509765625,
+  "queue_s": 0.012054920196533203,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DANBURY FAIR\", \"PRIMARK\"]",
+  "reused": true,
+  "original_receipt_id": "292182085bf45b62378c67d2e03522a2cefcc4e563fc7b3d30734d95f26cd518"
+}

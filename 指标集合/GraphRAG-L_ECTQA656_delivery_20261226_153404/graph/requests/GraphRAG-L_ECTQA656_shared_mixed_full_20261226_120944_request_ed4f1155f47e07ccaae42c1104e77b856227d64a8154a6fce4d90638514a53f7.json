@@ -1,0 +1,63 @@
+{
+  "id": "ed4f1155f47e07ccaae42c1104e77b856227d64a8154a6fce4d90638514a53f7",
+  "request_sha256": "bd5333f55500080bf850c35a2dca8da4b4435925ecec79576fb07cab6a034b54",
+  "logical_id": "ebc7741c9380444c140a8f07ebfcd8e67cd93cc385a786cc264ec0615479649b",
+  "attempt": 0,
+  "sample_id": "description-[\"MARKEL CORPORATION\", \"LANSLING BUILDING PRODUCTS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2377505,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARKEL CORPORATION\", \"LANSLING BUILDING PRODUCTS\"]\nDescription List: [\"Markel acquired Lansing Building Products in late April 2020\", \"Markel has a pending acquisition of Lansing Building Products\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229847.003775,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Markel Corporation and Lansing Building Products are connected through an acquisition. Markel acquired Lansing Building Products in late April 2020. One description refers to the acquisition as pending, while another confirms it was completed in late April 2020; the completed acquisition is the accurate final state. Thus, Markel Corporation is the acquirer, and Lansing Building Products is the acquired company, with the acquisition finalized in late April 2020.\",\"role\":\"assistant\"}}],\"created\":1798229846,\"id\":\"20261226041725e2b9575cb73e4ad5\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041725e2b9575cb73e4ad5\",\"usage\":{\"completion_tokens\":89,\"completion_tokens_details\":{\"reasoning_tokens\":88},\"prompt_tokens\":177,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":266}}",
+  "provider_request_id": "eb82bc8b-a6d0-416f-88f9-b4f4ace07b66",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 89,
+    "completion_tokens_details": {
+      "reasoning_tokens": 88
+    },
+    "prompt_tokens": 177,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 266
+  },
+  "provider_id": "20261226041725e2b9575cb73e4ad5",
+  "content": "Markel Corporation and Lansing Building Products are connected through an acquisition. Markel acquired Lansing Building Products in late April 2020. One description refers to the acquisition as pending, while another confirms it was completed in late April 2020; the completed acquisition is the accurate final state. Thus, Markel Corporation is the acquirer, and Lansing Building Products is the acquired company, with the acquisition finalized in late April 2020.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7390718460083008,
+  "queue_s": 0.015916824340820312,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARKEL CORPORATION\", \"LANSLING BUILDING PRODUCTS\"]",
+  "reused": true,
+  "original_receipt_id": "d26ec0d8b115af85a8cc0fb78f840d9edd1c282b0c72cc659ebd254b074b3fcd"
+}

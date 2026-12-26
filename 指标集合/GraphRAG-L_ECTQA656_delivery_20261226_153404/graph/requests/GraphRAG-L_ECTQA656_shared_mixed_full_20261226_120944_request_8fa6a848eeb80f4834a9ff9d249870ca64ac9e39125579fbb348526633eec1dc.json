@@ -1,0 +1,63 @@
+{
+  "id": "8fa6a848eeb80f4834a9ff9d249870ca64ac9e39125579fbb348526633eec1dc",
+  "request_sha256": "85ac3ee08605a9fe520c05d08acbaa596b458138c50276ae60f2942739d04cae",
+  "logical_id": "25afd85388e4167003cef3c8ebc9123f259daa5f86b8c605296484a26cfdee5a",
+  "attempt": 0,
+  "sample_id": "description-[\"LAVAZZA\", \"SHANGHAI\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8752642,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"LAVAZZA\", \"SHANGHAI\"]\nDescription List: [\"Lavazza has 14 stores in Shanghai\", \"Lavazza has five stores in Shanghai\", \"Lavazza stores operate in Shanghai\", \"The first three Lavazza coffee stores are located in Shanghai\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 295,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229273.4438446,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"LAVAZZA is a coffee brand that operates stores in SHANGHAI. Lavazza's presence in Shanghai began with its first three coffee stores located in the city, marking its initial entry into this market. The number of Lavazza stores in Shanghai has since grown, with reports indicating the brand currently operates between five and 14 stores in the city, demonstrating its expanding retail footprint in Shanghai.\",\"role\":\"assistant\"}}],\"created\":1798229273,\"id\":\"20261226040752af5725665b6e44b6\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040752af5725665b6e44b6\",\"usage\":{\"completion_tokens\":84,\"completion_tokens_details\":{\"reasoning_tokens\":83},\"prompt_tokens\":197,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":281}}",
+  "provider_request_id": "f46dbb37-db90-4b41-8f94-523a28b3115c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 84,
+    "completion_tokens_details": {
+      "reasoning_tokens": 83
+    },
+    "prompt_tokens": 197,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 281
+  },
+  "provider_id": "20261226040752af5725665b6e44b6",
+  "content": "LAVAZZA is a coffee brand that operates stores in SHANGHAI. Lavazza's presence in Shanghai began with its first three coffee stores located in the city, marking its initial entry into this market. The number of Lavazza stores in Shanghai has since grown, with reports indicating the brand currently operates between five and 14 stores in the city, demonstrating its expanding retail footprint in Shanghai.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.825622320175171,
+  "queue_s": 0.017818927764892578,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"LAVAZZA\", \"SHANGHAI\"]",
+  "reused": true,
+  "original_receipt_id": "e84e64d609054936bd08aa7176fa18129cb23e8650e77c2304a1d671162132c6"
+}

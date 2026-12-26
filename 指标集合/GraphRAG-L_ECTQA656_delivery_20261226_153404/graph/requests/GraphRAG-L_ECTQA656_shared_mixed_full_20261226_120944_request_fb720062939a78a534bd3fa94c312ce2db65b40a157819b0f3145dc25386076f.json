@@ -1,0 +1,63 @@
+{
+  "id": "fb720062939a78a534bd3fa94c312ce2db65b40a157819b0f3145dc25386076f",
+  "request_sha256": "a201f60d4f9cf37d1ec0aa59b46726b6d5d7bb40dcd665426f4f9452fbdaae51",
+  "logical_id": "c42bebccbdec08e89ffd442fdc8ccd9a2ce6d68f184526fc99f5109f97a630f4",
+  "attempt": 0,
+  "sample_id": "description-[\"WELD COUNTY\", \"COLORADO\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1170335,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WELD COUNTY\", \"COLORADO\"]\nDescription List: [\"Weld County is a county in Colorado where Oxy received additional permit approvals\", \"Weld County is located in Colorado\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 279,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229694.951481,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Weld County is a county located in the state of Colorado. It is notable as the location where Oxy received additional permit approvals.\",\"role\":\"assistant\"}}],\"created\":1798229694,\"id\":\"202612260414534c370f2be58d4a4a\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260414534c370f2be58d4a4a\",\"usage\":{\"completion_tokens\":29,\"completion_tokens_details\":{\"reasoning_tokens\":28},\"prompt_tokens\":174,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":203}}",
+  "provider_request_id": "854efb18-3453-42c5-a80f-6be59128cd3b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 29,
+    "completion_tokens_details": {
+      "reasoning_tokens": 28
+    },
+    "prompt_tokens": 174,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 203
+  },
+  "provider_id": "202612260414534c370f2be58d4a4a",
+  "content": "Weld County is a county located in the state of Colorado. It is notable as the location where Oxy received additional permit approvals.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3296663761138916,
+  "queue_s": 0.000637054443359375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WELD COUNTY\", \"COLORADO\"]",
+  "reused": true,
+  "original_receipt_id": "914db148f947eb638869832d4eefc9a8b7d0f4af2fce0ce081c595506c453824"
+}

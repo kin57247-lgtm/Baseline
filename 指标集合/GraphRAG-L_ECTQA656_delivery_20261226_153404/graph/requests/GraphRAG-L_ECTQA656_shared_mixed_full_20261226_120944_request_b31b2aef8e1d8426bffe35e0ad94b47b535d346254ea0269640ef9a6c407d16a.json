@@ -1,0 +1,63 @@
+{
+  "id": "b31b2aef8e1d8426bffe35e0ad94b47b535d346254ea0269640ef9a6c407d16a",
+  "request_sha256": "051c413fc7e25a8bdb6294c2c1d4a4f2c36c58c2de589231c736c0be2baabe74",
+  "logical_id": "a3e13f9e57310044209c5d15ecf6935eb62b78d373f0942f22eb1ecd70aad291",
+  "attempt": 0,
+  "sample_id": "description-[\"ANDREW REES\", \"ANNE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6113465,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ANDREW REES\", \"ANNE\"]\nDescription List: [\"Anne presented the financial results and turned the call back over to Andrew for final thoughts\", \"Anne turned the call back over to Andrew Rees for his final thoughts\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 288,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228859.3366275,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ANNE and ANDREW REES participated in a call where Anne presented the financial results. After concluding her presentation, Anne turned the call back over to Andrew Rees, who then provided his final thoughts.\",\"role\":\"assistant\"}}],\"created\":1798228858,\"id\":\"202612260400571e363b345abb4ac3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260400571e363b345abb4ac3\",\"usage\":{\"completion_tokens\":43,\"completion_tokens_details\":{\"reasoning_tokens\":42},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":225}}",
+  "provider_request_id": "22f36bd0-5997-4a76-9248-232b3a266ad5",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 43,
+    "completion_tokens_details": {
+      "reasoning_tokens": 42
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 225
+  },
+  "provider_id": "202612260400571e363b345abb4ac3",
+  "content": "ANNE and ANDREW REES participated in a call where Anne presented the financial results. After concluding her presentation, Anne turned the call back over to Andrew Rees, who then provided his final thoughts.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4141035079956055,
+  "queue_s": 0.006355762481689453,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ANDREW REES\", \"ANNE\"]",
+  "reused": true,
+  "original_receipt_id": "311736a8dbda6e5c85fa3c273f0d743da72000ca240a2e6f99f5ee22258b2e70"
+}

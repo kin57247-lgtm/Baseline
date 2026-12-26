@@ -1,0 +1,63 @@
+{
+  "id": "01bbf471b02f983b2414159e0725c758386b3fb61e375a58f6a0c9c2bf1e63e3",
+  "request_sha256": "9f9aabeeb5e07609281fdb30fea7bd1f38befe2d1f7d11ebe3b0b05e77cc225b",
+  "logical_id": "b92803a9db797239b80d643f2649974424c7b5c75ed5de48f9ea372774d434f3",
+  "attempt": 0,
+  "sample_id": "description-[\"EPAM\", \"Q3 EARNINGS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258245.4488902,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"EPAM\", \"Q3 EARNINGS\"]\nDescription List: [\"EPAM reported strong Q3 results including revenue, EPS, cash flow, and operational metrics\", \"Q3 earnings are EPAM's financial results for the third quarter of 2021\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 293,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230392.2460978,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"EPAM's Q3 earnings refer to the financial results the company reported for the third quarter of 2021. These results were strong across multiple areas, including revenue, earnings per share (EPS), cash flow, and various operational metrics, reflecting solid overall performance during the quarter.\",\"role\":\"assistant\"}}],\"created\":1798230391,\"id\":\"20261226042630685e46125aff494c\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042630685e46125aff494c\",\"usage\":{\"completion_tokens\":58,\"completion_tokens_details\":{\"reasoning_tokens\":57},\"prompt_tokens\":188,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":246}}",
+  "provider_request_id": "6888d4c8-503c-424c-a82c-ec12a1fe410c",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 58,
+    "completion_tokens_details": {
+      "reasoning_tokens": 57
+    },
+    "prompt_tokens": 188,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 246
+  },
+  "provider_id": "20261226042630685e46125aff494c",
+  "content": "EPAM's Q3 earnings refer to the financial results the company reported for the third quarter of 2021. These results were strong across multiple areas, including revenue, earnings per share (EPS), cash flow, and various operational metrics, reflecting solid overall performance during the quarter.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4818840026855469,
+  "queue_s": 0.0021495819091796875,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"EPAM\", \"Q3 EARNINGS\"]",
+  "reused": true,
+  "original_receipt_id": "a82e1c4f918497db4f00eb20922937d9fdc8de341fefa7f68c1cef8abe8adac4"
+}

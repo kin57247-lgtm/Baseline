@@ -1,0 +1,63 @@
+{
+  "id": "1a6452488c1876b8b6781650065f1d398dc21dbdb47e2c45254c20b772f94edd",
+  "request_sha256": "1c9ed56479d2fde8eb86ad70919475da2690a04ab3e7dd348c1786a72bde4d9d",
+  "logical_id": "d9d16a58f4fedc05ee4008566c40d3f5759d50bd5f583e82607365f4ef25d5ce",
+  "attempt": 0,
+  "sample_id": "description-[\"WESTERN DIGITAL\", \"APOLLO GLOBAL MANAGEMENT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.97038,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WESTERN DIGITAL\", \"APOLLO GLOBAL MANAGEMENT\"]\nDescription List: [\"Apollo Global Management entered into a $900 million convertible preferred investment agreement with Western Digital\", \"Apollo Global Management entered into a convertible preferred equity investment agreement with Western Digital, and its partner Reed Rayman joined Western Digital's board\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 301,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230486.95554,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Apollo Global Management entered into a $900 million convertible preferred equity investment agreement with Western Digital. In connection with this investment, Apollo's partner Reed Rayman joined Western Digital's board of directors.\",\"role\":\"assistant\"}}],\"created\":1798230486,\"id\":\"20261226042805408b691ffc2c4599\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042805408b691ffc2c4599\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"reasoning_tokens\":39},\"prompt_tokens\":197,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":237}}",
+  "provider_request_id": "81a17b6e-611e-4221-a077-c8f9ab19df4f",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    },
+    "prompt_tokens": 197,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 237
+  },
+  "provider_id": "20261226042805408b691ffc2c4599",
+  "content": "Apollo Global Management entered into a $900 million convertible preferred equity investment agreement with Western Digital. In connection with this investment, Apollo's partner Reed Rayman joined Western Digital's board of directors.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6494619846343994,
+  "queue_s": 0.0062482357025146484,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WESTERN DIGITAL\", \"APOLLO GLOBAL MANAGEMENT\"]",
+  "reused": true,
+  "original_receipt_id": "aa0698f2b95fda40f695465f58baf701e2ad25adc2b01e4dcf8522380bf90ff5"
+}

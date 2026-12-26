@@ -1,0 +1,63 @@
+{
+  "id": "2c776b9f737b67a16e01605ca6c3d8fe64d0e214d2f1292f5f9974b802478a24",
+  "request_sha256": "fd1797d02b23435ad571dd3d3db1162dee38421c0fea8b9d65f7caabfa207d3f",
+  "logical_id": "86ab1ade4c423d205a3ef4f2d85f1bd508e33e53567b1c494de9c73dab680d37",
+  "attempt": 0,
+  "sample_id": "description-[\"WILLISTON BASIN\", \"DUNN COUNTY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8170397,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WILLISTON BASIN\", \"DUNN COUNTY\"]\nDescription List: [\"Dunn County is an area within the Williston Basin\", \"Dunn County is located in the Williston Basin where producer activity is increasing\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 287,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229563.6766045,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Dunn County is an area located within the Williston Basin, a region where producer activity is increasing.\",\"role\":\"assistant\"}}],\"created\":1798229563,\"id\":\"202612260412426430bdaf5c744033\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260412426430bdaf5c744033\",\"usage\":{\"completion_tokens\":23,\"completion_tokens_details\":{\"reasoning_tokens\":22},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":205}}",
+  "provider_request_id": "c2cc2081-1309-47ba-983c-8baf216dc3d5",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 23,
+    "completion_tokens_details": {
+      "reasoning_tokens": 22
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 205
+  },
+  "provider_id": "202612260412426430bdaf5c744033",
+  "content": "Dunn County is an area located within the Williston Basin, a region where producer activity is increasing.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.179347276687622,
+  "queue_s": 0.002180814743041992,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WILLISTON BASIN\", \"DUNN COUNTY\"]",
+  "reused": true,
+  "original_receipt_id": "3f34c196cb6779c1e3752dc7d3aa69de1b978de23b35874d3efcc7b33b133ec6"
+}

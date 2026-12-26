@@ -1,0 +1,63 @@
+{
+  "id": "f12a024c3171e0d4788ab7662011d53cf682c38ede6f787fda130d620742a267",
+  "request_sha256": "abe1de22d43e7b92c09ac5261261b1d3526508397301ae8c48cf6698c832c90b",
+  "logical_id": "94d9c376eff3ce1f6643af8c56c1a78525f2d69354298ba395bb1c2678301490",
+  "attempt": 0,
+  "sample_id": "description-[\"BAIDU\", \"ROBIN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258234.3033395,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"BAIDU\", \"ROBIN\"]\nDescription List: [\"Robin is a Baidu executive presenting the company's business results on the call\", \"Robin is a Baidu executive presenting the company's strategy and handing over to the CFO\", \"Robin is a Baidu executive who opened the earnings call and discussed strategy\", \"Robin is a Baidu executive who presented business highlights on the call\", \"Robin is a Baidu executive who spoke about Apollo Go and mobile ecosystem results\", \"Robin is a Baidu executive who spoke on the earnings call\", \"Robin is a senior leader at Baidu who opened the earnings call and handed over to the CFO\", \"Robin is an executive at Baidu hosting the earnings call\", \"Robin is an executive of Baidu speaking on the earnings call\", \"Robin is an executive presenting on Baidu's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 409,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230189.7187865,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Robin is a senior executive at Baidu (BAIDU) who hosts and opens the company's earnings calls. During these calls, Robin presents Baidu's business results and highlights, discusses the company's strategy, and covers specific topics including Apollo Go and mobile ecosystem results. After delivering these presentations and opening remarks, Robin hands over to the CFO to continue the call.\",\"role\":\"assistant\"}}],\"created\":1798230189,\"id\":\"20261226042308f08c237beb144396\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042308f08c237beb144396\",\"usage\":{\"completion_tokens\":76,\"completion_tokens_details\":{\"reasoning_tokens\":75},\"prompt_tokens\":306,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":382}}",
+  "provider_request_id": "143d1124-436d-4131-8a7a-fdaa5353a821",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 76,
+    "completion_tokens_details": {
+      "reasoning_tokens": 75
+    },
+    "prompt_tokens": 306,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 382
+  },
+  "provider_id": "20261226042308f08c237beb144396",
+  "content": "Robin is a senior executive at Baidu (BAIDU) who hosts and opens the company's earnings calls. During these calls, Robin presents Baidu's business results and highlights, discusses the company's strategy, and covers specific topics including Apollo Go and mobile ecosystem results. After delivering these presentations and opening remarks, Robin hands over to the CFO to continue the call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6393177509307861,
+  "queue_s": 0.0010883808135986328,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"BAIDU\", \"ROBIN\"]",
+  "reused": true,
+  "original_receipt_id": "bb28b7b433b7196647f7be7ee86f2589485a93f4a218340360c92de4f867c4d1"
+}

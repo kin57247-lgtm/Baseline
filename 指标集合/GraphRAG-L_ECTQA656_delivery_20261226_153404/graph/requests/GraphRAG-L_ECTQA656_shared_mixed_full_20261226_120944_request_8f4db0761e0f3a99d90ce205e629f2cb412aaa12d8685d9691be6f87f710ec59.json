@@ -1,0 +1,63 @@
+{
+  "id": "8f4db0761e0f3a99d90ce205e629f2cb412aaa12d8685d9691be6f87f710ec59",
+  "request_sha256": "7b0d3778d763ec8d25bc71c27ae07d6e9bb6a1a1185e541d6b25ee410af28611",
+  "logical_id": "0e56dd3492113fe8e36c3e62b41e5376ece0ad8b5dfb60572e5fa525efb2b49d",
+  "attempt": 0,
+  "sample_id": "description-[\"MARKEL\", \"STATE NATIONAL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2509332,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARKEL\", \"STATE NATIONAL\"]\nDescription List: [\"State National is Markel's program services and fronting operation reported within other operations\", \"State National is Markel's program services business within its insurance engine\", \"State National is Markel's program services operation reported within other operations\", \"State National operates Markel's Program Services operations\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 310,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229884.8717213,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"State National is Markel's program services and fronting operation, operating within Markel's other operations segment, sometimes described as part of Markel's insurance engine. State National operates Markel's Program Services operations.\",\"role\":\"assistant\"}}],\"created\":1798229884,\"id\":\"2026122604180359036007dc3a416e\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604180359036007dc3a416e\",\"usage\":{\"completion_tokens\":45,\"completion_tokens_details\":{\"reasoning_tokens\":44},\"prompt_tokens\":205,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":250}}",
+  "provider_request_id": "c01c5856-54ce-4f62-96e1-d8362d198a02",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+      "reasoning_tokens": 44
+    },
+    "prompt_tokens": 205,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 250
+  },
+  "provider_id": "2026122604180359036007dc3a416e",
+  "content": "State National is Markel's program services and fronting operation, operating within Markel's other operations segment, sometimes described as part of Markel's insurance engine. State National operates Markel's Program Services operations.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.475276231765747,
+  "queue_s": 0.018476486206054688,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARKEL\", \"STATE NATIONAL\"]",
+  "reused": true,
+  "original_receipt_id": "277706a0db2a1575d7b86ba3b31ffa33649e36d2e0238bb66c78012505ea3a7a"
+}

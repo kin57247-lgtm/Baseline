@@ -1,0 +1,63 @@
+{
+  "id": "573328341f1a075b619c032359efc6597dd7df8cdcfc94b7b6ac896836ce04cb",
+  "request_sha256": "7ac141464cab65f9a298b2c2db449a3146a4a0554f08264133d44a46e967b894",
+  "logical_id": "9b7eec77a92ef9b8dfaa69d74fcc83b70f7219f9e385367228f8cffddc19e639",
+  "attempt": 0,
+  "sample_id": "description-[\"SKECHERS\", \"JOHN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.7752717,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SKECHERS\", \"JOHN\"]\nDescription List: [\"John discussed Skechers' financial results on the earnings call\", \"John is a SKECHERS executive presenting financial results on the earnings call\", \"John is an executive presenting Skechers financial results on the earnings call\", \"John is an executive presenting Skechers' financial results on the earnings call\", \"John is an executive who spoke on the SKECHERS earnings call and handed over to David Weinberg\", \"John presented Skechers financial results and guidance on the earnings call\", \"John presented Skechers' financial results and 2021 guidance on the earnings call\", \"John presented Skechers' financial results and 2024 guidance on the earnings call\", \"John presented Skechers' financial results and guidance before handing over the call to David Weinberg\", \"John presented financial results and guidance on Skechers' earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 421,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229104.0133426,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"**Entities: SKECHERS, JOHN**\\n\\nJohn is an executive at Skechers who presented the company's financial results and guidance on the Skechers earnings call. His presentation included discussions of the financial results and forward-looking guidance; sources variously cite this guidance as relating to 2021 or 2024, with the most consistent characterization being that he presented financial results along with the company's guidance for the year ahead. After completing his presentation of the financial results and guidance, John handed over the earnings call to David Weinberg.\",\"role\":\"assistant\"}}],\"created\":1798229104,\"id\":\"202612260405028c74e8f6e1604c35\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260405028c74e8f6e1604c35\",\"usage\":{\"completion_tokens\":109,\"completion_tokens_details\":{\"reasoning_tokens\":108},\"prompt_tokens\":316,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":425}}",
+  "provider_request_id": "d7a4cc76-75ef-4e34-9b93-cf71e6a27b16",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 109,
+    "completion_tokens_details": {
+      "reasoning_tokens": 108
+    },
+    "prompt_tokens": 316,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 425
+  },
+  "provider_id": "202612260405028c74e8f6e1604c35",
+  "content": "**Entities: SKECHERS, JOHN**\n\nJohn is an executive at Skechers who presented the company's financial results and guidance on the Skechers earnings call. His presentation included discussions of the financial results and forward-looking guidance; sources variously cite this guidance as relating to 2021 or 2024, with the most consistent characterization being that he presented financial results along with the company's guidance for the year ahead. After completing his presentation of the financial results and guidance, John handed over the earnings call to David Weinberg.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.472519874572754,
+  "queue_s": 0.004051685333251953,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SKECHERS\", \"JOHN\"]",
+  "reused": true,
+  "original_receipt_id": "f1e484c4d8ceca60f1cafbe181763b1a536dc2fec34c02a2f9356f7b136dc958"
+}

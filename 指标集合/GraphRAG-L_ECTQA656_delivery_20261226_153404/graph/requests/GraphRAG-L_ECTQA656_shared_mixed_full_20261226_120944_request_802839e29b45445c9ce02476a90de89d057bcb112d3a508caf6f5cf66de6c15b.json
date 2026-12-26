@@ -1,0 +1,63 @@
+{
+  "id": "802839e29b45445c9ce02476a90de89d057bcb112d3a508caf6f5cf66de6c15b",
+  "request_sha256": "a454984afcbd2ca9d8bf0ff66930e458d4ea8f95bcd65066cafbc0ee4e9fcc43",
+  "logical_id": "77dd7d1eebb037d9ac49f007d069631d906eb13f038de352751ca80e3dfd9099",
+  "attempt": 0,
+  "sample_id": "description-[\"DAVID STRAUBE\", \"ARKADIY DOBKIN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258243.206798,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DAVID STRAUBE\", \"ARKADIY DOBKIN\"]\nDescription List: [\"Both are executives of EPAM Systems presenting at the same earnings call\", \"David Straube introduced Ark Dobkin on the earnings call\", \"Straube introduced Dobkin on the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 296,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230380.1214554,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DAVID STRAUBE and ARKADIY DOBKIN are both executives of EPAM Systems, Inc. The two appeared together on the company's earnings call, where David Straube introduced Arkadiy (Ark) Dobkin.\",\"role\":\"assistant\"}}],\"created\":1798230379,\"id\":\"202612260426187cb2d6f5a4584216\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260426187cb2d6f5a4584216\",\"usage\":{\"completion_tokens\":50,\"completion_tokens_details\":{\"reasoning_tokens\":49},\"prompt_tokens\":192,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":242}}",
+  "provider_request_id": "a9b3b88d-802a-4f34-a5e5-3773c5d38620",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 50,
+    "completion_tokens_details": {
+      "reasoning_tokens": 49
+    },
+    "prompt_tokens": 192,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 242
+  },
+  "provider_id": "202612260426187cb2d6f5a4584216",
+  "content": "DAVID STRAUBE and ARKADIY DOBKIN are both executives of EPAM Systems, Inc. The two appeared together on the company's earnings call, where David Straube introduced Arkadiy (Ark) Dobkin.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3369028568267822,
+  "queue_s": 0.01616978645324707,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DAVID STRAUBE\", \"ARKADIY DOBKIN\"]",
+  "reused": true,
+  "original_receipt_id": "29d5d06a45cb3ae45a8b47f4e084b40f0e2d3c71988c5fa78d232991e8300071"
+}

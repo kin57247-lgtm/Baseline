@@ -1,0 +1,63 @@
+{
+  "id": "c7e6b59bca2553fc3d498305001a4d3ce57a6560a702607044299fe251c50d62",
+  "request_sha256": "a8f1b5dfb3dd9621bddacbd451ac554625cc692bef6fd0d13f6e38102a7d98b5",
+  "logical_id": "d2164ca5260c9f275adfe2a9e697c33b6f91e2c9152b1e2985f596decb89f55e",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS\", \"ANNE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5617294,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS\", \"ANNE\"]\nDescription List: [\"Anne is an executive at Crocs presenting the company's financial results\", \"Anne is an executive presenting Crocs' financial results and outlook\", \"Anne is an executive presenting Crocs' financial results on the earnings call\", \"Anne presented Crocs financial results and outlook on the earnings call\", \"Anne presented Crocs' financial results and outlook on the earnings call\", \"Anne presented Crocs' third-quarter financial results and outlook on the earnings call\", \"Anne presented the company's financial results and outlook and handed the call back to Andrew\", \"Anne presented the company's financial results including Crocs brand performance\", \"Anne presented the financial results on the company's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 384,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228782.3320365,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Anne is an executive at Crocs who presented the company's financial results and outlook on the earnings call. Specifically, she presented Crocs' third-quarter financial results, which included coverage of Crocs brand performance. After presenting the financial results and outlook, Anne handed the call back to Andrew.\",\"role\":\"assistant\"}}],\"created\":1798228781,\"id\":\"202612260359405ebdfc59be044667\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260359405ebdfc59be044667\",\"usage\":{\"completion_tokens\":60,\"completion_tokens_details\":{\"reasoning_tokens\":59},\"prompt_tokens\":283,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":343}}",
+  "provider_request_id": "ca7a5f41-3b7a-4193-ab9c-7ea9770bda48",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 60,
+    "completion_tokens_details": {
+      "reasoning_tokens": 59
+    },
+    "prompt_tokens": 283,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 343
+  },
+  "provider_id": "202612260359405ebdfc59be044667",
+  "content": "Anne is an executive at Crocs who presented the company's financial results and outlook on the earnings call. Specifically, she presented Crocs' third-quarter financial results, which included coverage of Crocs brand performance. After presenting the financial results and outlook, Anne handed the call back to Andrew.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3873183727264404,
+  "queue_s": 0.01251363754272461,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS\", \"ANNE\"]",
+  "reused": true,
+  "original_receipt_id": "6ef5b957a2f3f6a14caaea3132f4ed8687ec78838746100a070a10da621f53ee"
+}

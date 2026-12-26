@@ -1,0 +1,63 @@
+{
+  "id": "940b8793bd300cd4e7c227ad489396fd2f6f7db8f09689b45d78adf2641ac74c",
+  "request_sha256": "01d49ebb73d46c24152d43bf70ee983404be42a1d6f8d34710e2799635044cd3",
+  "logical_id": "f46a4c835e2b87863791c3fd73eae12c90ddc96dc4ea56598043306cc0c6c2b5",
+  "attempt": 0,
+  "sample_id": "description-[\"MACERICH COMPANY\", \"TOM O'HERN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0501432,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MACERICH COMPANY\", \"TOM O'HERN\"]\nDescription List: [\"Tom O'Hern is the CEO of Macerich\", \"Tom O'Hern is the CEO of Macerich and led the earnings call\", \"Tom O'Hern is the CEO of Macerich and led the earnings call discussion of results\", \"Tom O'Hern is the Chief Executive Officer of Macerich\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 323,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230599.9106042,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Tom O'Hern serves as the Chief Executive Officer of The Macerich Company. In his role as CEO, O'Hern led the company's earnings call, during which he guided the discussion of Macerich's results.\",\"role\":\"assistant\"}}],\"created\":1798230599,\"id\":\"202612260429582ed60768c4c94632\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260429582ed60768c4c94632\",\"usage\":{\"completion_tokens\":48,\"completion_tokens_details\":{\"reasoning_tokens\":47},\"prompt_tokens\":219,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":267}}",
+  "provider_request_id": "730ee6fa-4145-4438-9541-5b733fb3a18d",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 48,
+    "completion_tokens_details": {
+      "reasoning_tokens": 47
+    },
+    "prompt_tokens": 219,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 267
+  },
+  "provider_id": "202612260429582ed60768c4c94632",
+  "content": "Tom O'Hern serves as the Chief Executive Officer of The Macerich Company. In his role as CEO, O'Hern led the company's earnings call, during which he guided the discussion of Macerich's results.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3477578163146973,
+  "queue_s": 0.004097938537597656,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MACERICH COMPANY\", \"TOM O'HERN\"]",
+  "reused": true,
+  "original_receipt_id": "7979b48b32bac716835d2217303a9c095995b897056d539235ac5223007e5372"
+}

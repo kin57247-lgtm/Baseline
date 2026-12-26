@@ -1,0 +1,63 @@
+{
+  "id": "b595985524764552a59bb924fe8cd3527ffab9f557398de8f683dacc4a39c9fe",
+  "request_sha256": "e5718cdbfb707ae485917ad73e624ed748671d3bd6856981e2bd32341a4b212f",
+  "logical_id": "c404e2b8acc31bdffc546e823dcfcc00d0530df4490e1fa04cf39fefe6db43ec",
+  "attempt": 0,
+  "sample_id": "description-[\"YUM CHINA\", \"HANGZHOU KFC\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8842747,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"YUM CHINA\", \"HANGZHOU KFC\"]\nDescription List: [\"Hangzhou KFC was consolidated into Yum China's financial results\", \"Hangzhou KFC was consolidated into Yum China's second quarter revenue\", \"Hangzhou KFC's consolidation contributed to Yum China's revenue growth\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 298,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229300.9758074,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"YUM CHINA and HANGZHOU KFC are related entities in a corporate consolidation arrangement. Hangzhou KFC, a KFC operation based in Hangzhou, has been consolidated into Yum China's financial results. This consolidation is specifically reflected in Yum China's second quarter revenue, where Hangzhou KFC's results were included. The consolidation of Hangzhou KFC contributed positively to Yum China's revenue growth, indicating that incorporating Hangzhou KFC's operations into Yum China's reported financials served as a driver of the company's top-line expansion during that period.\",\"role\":\"assistant\"}}],\"created\":1798229301,\"id\":\"2026122604081946e6f7434a6c4032\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604081946e6f7434a6c4032\",\"usage\":{\"completion_tokens\":120,\"completion_tokens_details\":{\"reasoning_tokens\":119},\"prompt_tokens\":199,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":319}}",
+  "provider_request_id": "470c65b6-1f7a-42fb-b397-23c207a9834b",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 120,
+    "completion_tokens_details": {
+      "reasoning_tokens": 119
+    },
+    "prompt_tokens": 199,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 319
+  },
+  "provider_id": "2026122604081946e6f7434a6c4032",
+  "content": "YUM CHINA and HANGZHOU KFC are related entities in a corporate consolidation arrangement. Hangzhou KFC, a KFC operation based in Hangzhou, has been consolidated into Yum China's financial results. This consolidation is specifically reflected in Yum China's second quarter revenue, where Hangzhou KFC's results were included. The consolidation of Hangzhou KFC contributed positively to Yum China's revenue growth, indicating that incorporating Hangzhou KFC's operations into Yum China's reported financials served as a driver of the company's top-line expansion during that period.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 2.0666892528533936,
+  "queue_s": 0.010830163955688477,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"YUM CHINA\", \"HANGZHOU KFC\"]",
+  "reused": true,
+  "original_receipt_id": "8eb822b9ecaa688b8c5ac5731e3c804780ac56ecfefea5f3891e11366ac10862"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "2e3e2eb6ee70fcebb829387f15f0050818f6fbcfd4ba51765834f50112c04379",
+  "request_sha256": "d29d4438fe7398b960fc949b0f3f8555fb7f7a7d6b951b781d2184f99f83dfda",
+  "logical_id": "48a3e61a782f69e95eef1d10acbd0a73a6e70a6f5ac332432d14c7f06f7b5cb8",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI RE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2044125,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI RE\"]\nDescription List: [\"Cincinnati Re is a reinsurance business within Cincinnati Financial\", \"Cincinnati Re is a reinsurance subsidiary of Cincinnati Financial\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 289,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229805.1174788,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Cincinnati Re is a reinsurance subsidiary of Cincinnati Financial Corporation, operating as a reinsurance business within the company.\",\"role\":\"assistant\"}}],\"created\":1798229804,\"id\":\"20261226041643b165cc4c3f674716\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041643b165cc4c3f674716\",\"usage\":{\"completion_tokens\":25,\"completion_tokens_details\":{\"reasoning_tokens\":24},\"prompt_tokens\":185,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":210}}",
+  "provider_request_id": "84909a53-fca0-4279-b6a9-ec510ca727c4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 25,
+    "completion_tokens_details": {
+      "reasoning_tokens": 24
+    },
+    "prompt_tokens": 185,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 210
+  },
+  "provider_id": "20261226041643b165cc4c3f674716",
+  "content": "Cincinnati Re is a reinsurance subsidiary of Cincinnati Financial Corporation, operating as a reinsurance business within the company.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.1633687019348145,
+  "queue_s": 0.007253170013427734,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL CORPORATION\", \"CINCINNATI RE\"]",
+  "reused": true,
+  "original_receipt_id": "d15617a6d6be0447db2de2d17d8fb7f041c1960486136aa01620bd9dc932c4d0"
+}

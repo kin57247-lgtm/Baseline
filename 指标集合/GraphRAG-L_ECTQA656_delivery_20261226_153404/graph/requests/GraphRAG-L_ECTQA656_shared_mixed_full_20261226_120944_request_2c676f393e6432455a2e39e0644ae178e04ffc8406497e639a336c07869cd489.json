@@ -1,0 +1,63 @@
+{
+  "id": "2c676f393e6432455a2e39e0644ae178e04ffc8406497e639a336c07869cd489",
+  "request_sha256": "17bf4106414d38d1f215d9c5a0eb8aa1c26a34aa27303094578b9ed1f9a2b8a8",
+  "logical_id": "fb189a6e60866a477819f46e1dbcffc06bc12ebc3ddbf107e85ac7bdc4e25800",
+  "attempt": 0,
+  "sample_id": "description-[\"YUM CHINA\", \"MEITUAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.8514361,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"YUM CHINA\", \"MEITUAN\"]\nDescription List: [\"Yum China held investments in Meituan generating net investment gains\", \"Yum China holds an equity investment in Meituan, which generated a non-taxable mark-to-market loss\", \"Yum China recorded a $29 million net investment gain in Meituan\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 310,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229251.367674,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Yum China holds an equity investment in Meituan, which has generated varying financial results over time, including both net investment gains and a non-taxable mark-to-market loss. At one point, Yum China recorded a $29 million net investment gain in Meituan. Overall, Yum China's investments in Meituan have produced net investment gains, though the investment's value has also experienced non-taxable mark-to-market losses at certain periods.\",\"role\":\"assistant\"}}],\"created\":1798229251,\"id\":\"2026122604072962d731e2f8dc47da\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604072962d731e2f8dc47da\",\"usage\":{\"completion_tokens\":94,\"completion_tokens_details\":{\"reasoning_tokens\":93},\"prompt_tokens\":205,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":299}}",
+  "provider_request_id": "49208243-ed74-405d-abc7-90762d0db0ef",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 94,
+    "completion_tokens_details": {
+      "reasoning_tokens": 93
+    },
+    "prompt_tokens": 205,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 299
+  },
+  "provider_id": "2026122604072962d731e2f8dc47da",
+  "content": "Yum China holds an equity investment in Meituan, which has generated varying financial results over time, including both net investment gains and a non-taxable mark-to-market loss. At one point, Yum China recorded a $29 million net investment gain in Meituan. Overall, Yum China's investments in Meituan have produced net investment gains, though the investment's value has also experienced non-taxable mark-to-market losses at certain periods.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.778655767440796,
+  "queue_s": 0.0041882991790771484,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"YUM CHINA\", \"MEITUAN\"]",
+  "reused": true,
+  "original_receipt_id": "5af4e3bcf99f132bd80e6493cb687845e260c390e1027f009779a162e4e7d9da"
+}

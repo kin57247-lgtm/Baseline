@@ -1,0 +1,63 @@
+{
+  "id": "65d2141ecc716d793deafa1ba58409f5aadfea088560088b3aed6f5959b9e442",
+  "request_sha256": "2752a01be69708b524837dfbce51dc67f1720d51767d813e0136c4acdae66ee6",
+  "logical_id": "b145b67484c6aecaf5145ba8288ff0e09bfd1bef1904aa6893bdce1822265cb0",
+  "attempt": 0,
+  "sample_id": "description-[\"PRUDENTIAL OF KOREA\", \"JAPAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.3166099,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PRUDENTIAL OF KOREA\", \"JAPAN\"]\nDescription List: [\"Prudential of Korea is a business located in Korea being sold by the company that also operates in Japan\", \"Prudential of Korea is part of Prudential's international operations, with related impacts on Japanese solvency and earnings classifications\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 306,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229966.808319,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Prudential of Korea is a business located in Korea that is part of Prudential's international operations. The company selling Prudential of Korea also operates in Japan. Prudential of Korea's status has related impacts on Japanese solvency and earnings classifications, connecting the Korean business to the broader financial and regulatory considerations of the company's Japanese operations.\",\"role\":\"assistant\"}}],\"created\":1798229966,\"id\":\"20261226041925c971a16212c54a65\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041925c971a16212c54a65\",\"usage\":{\"completion_tokens\":74,\"completion_tokens_details\":{\"reasoning_tokens\":73},\"prompt_tokens\":203,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":277}}",
+  "provider_request_id": "097a220d-8cc8-452c-9a85-f4ae2d68bbdc",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 74,
+    "completion_tokens_details": {
+      "reasoning_tokens": 73
+    },
+    "prompt_tokens": 203,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 277
+  },
+  "provider_id": "20261226041925c971a16212c54a65",
+  "content": "Prudential of Korea is a business located in Korea that is part of Prudential's international operations. The company selling Prudential of Korea also operates in Japan. Prudential of Korea's status has related impacts on Japanese solvency and earnings classifications, connecting the Korean business to the broader financial and regulatory considerations of the company's Japanese operations.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4985413551330566,
+  "queue_s": 0.004698991775512695,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PRUDENTIAL OF KOREA\", \"JAPAN\"]",
+  "reused": true,
+  "original_receipt_id": "7603c3fa6461b7ad5a800471092b14ea19a8cbfb400d11b3f2ffefac1f3ba2ff"
+}

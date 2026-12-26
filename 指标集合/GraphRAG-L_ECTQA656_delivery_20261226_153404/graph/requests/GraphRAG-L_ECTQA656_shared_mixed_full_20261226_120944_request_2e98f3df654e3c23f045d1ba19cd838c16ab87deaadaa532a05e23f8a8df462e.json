@@ -1,0 +1,63 @@
+{
+  "id": "2e98f3df654e3c23f045d1ba19cd838c16ab87deaadaa532a05e23f8a8df462e",
+  "request_sha256": "a77317d53e002ccc464f206729c2d46cef94ea31c5229700748400aa7782e825",
+  "logical_id": "f9a8444f5a07158410bc4b58f5ab4b62581f7ea4c9f76b7e82b557533dbf5c21",
+  "attempt": 0,
+  "sample_id": "description-[\"JD.COM\", \"FRESHSTAR\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.737945,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"JD.COM\", \"FRESHSTAR\"]\nDescription List: [\"FreshStar is a business partner in JD's omnichannel business\", \"FreshStar is an offline store business partner included in JD.com's omnichannel business\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 283,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229045.94252,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"FreshStar is an offline store business partner of JD.com (JD.COM). It is included as part of JD.com's omnichannel business, serving as a business partner within that ecosystem.\",\"role\":\"assistant\"}}],\"created\":1798229045,\"id\":\"202612260404044392ad555b7a49b3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260404044392ad555b7a49b3\",\"usage\":{\"completion_tokens\":40,\"completion_tokens_details\":{\"reasoning_tokens\":39},\"prompt_tokens\":181,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":221}}",
+  "provider_request_id": "0e46063f-0d05-4f6d-9dc9-c2716ac2341d",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 40,
+    "completion_tokens_details": {
+      "reasoning_tokens": 39
+    },
+    "prompt_tokens": 181,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 221
+  },
+  "provider_id": "202612260404044392ad555b7a49b3",
+  "content": "FreshStar is an offline store business partner of JD.com (JD.COM). It is included as part of JD.com's omnichannel business, serving as a business partner within that ecosystem.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4552583694458008,
+  "queue_s": 0.020290613174438477,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"JD.COM\", \"FRESHSTAR\"]",
+  "reused": true,
+  "original_receipt_id": "ca707d9f411df3460437f5a05a786dc39ab329cae34c44e0b6b757cb1596971c"
+}

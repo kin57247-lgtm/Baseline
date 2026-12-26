@@ -1,0 +1,63 @@
+{
+  "id": "81e36a2f17b5ab84d423319df7400af955e45f06de2416017e41b3b29e545eaa",
+  "request_sha256": "3a660fb26de33e68762db4742d9d5087a1bc602dfb42ad7a2325501c6fec736e",
+  "logical_id": "65641cd246942671258b3f6eb294ac16eb2f74ed5735a800ba5d1890d65299df",
+  "attempt": 0,
+  "sample_id": "description-[\"CROCS\", \"COVID\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.5842795,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CROCS\", \"COVID\"]\nDescription List: [\"Crocs anniversaried COVID-related store closures in Q2 2020 in its growth outlook, and its guidance depends on the pandemic recovery trend\", \"Crocs' revenue growth outlook is conditional on barring significant additional COVID-related closures\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 300,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228828.226509,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Crocs' growth outlook accounts for the anniversary of COVID-related store closures that occurred in Q2 2020, and its overall guidance depends heavily on the pandemic recovery trend. The company's revenue growth outlook is conditional, remaining valid only in the absence of significant additional COVID-related store closures.\",\"role\":\"assistant\"}}],\"created\":1798228828,\"id\":\"20261226040026ce60c6ce6b154127\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040026ce60c6ce6b154127\",\"usage\":{\"completion_tokens\":60,\"completion_tokens_details\":{\"reasoning_tokens\":59},\"prompt_tokens\":195,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":255}}",
+  "provider_request_id": "8c2d6884-2252-4083-8d15-1e24ee2e2e48",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 60,
+    "completion_tokens_details": {
+      "reasoning_tokens": 59
+    },
+    "prompt_tokens": 195,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 255
+  },
+  "provider_id": "20261226040026ce60c6ce6b154127",
+  "content": "Crocs' growth outlook accounts for the anniversary of COVID-related store closures that occurred in Q2 2020, and its overall guidance depends heavily on the pandemic recovery trend. The company's revenue growth outlook is conditional, remaining valid only in the absence of significant additional COVID-related store closures.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7014565467834473,
+  "queue_s": 0.014540672302246094,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CROCS\", \"COVID\"]",
+  "reused": true,
+  "original_receipt_id": "fd965d1a92f5874a450029320a8c74bdad9a4e2ec214591ba642acad38dc4568"
+}

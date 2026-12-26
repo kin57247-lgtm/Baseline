@@ -1,0 +1,63 @@
+{
+  "id": "aab6d9df2d451515eef0453c9056e18258515bd34ae762bee6229f20068101df",
+  "request_sha256": "496dc9cea132b7c19d4e83b493b3158f379cf6faaed7a7b3ed2ea8406f38f7ad",
+  "logical_id": "6e94788a07d370b4464e6c45e666b925252404ee8727f1ddf3a0fe45191275e5",
+  "attempt": 0,
+  "sample_id": "description-[\"DXC\", \"GIS\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258237.396099,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"DXC\", \"GIS\"]\nDescription List: [\"GIS is a business segment of DXC\", \"GIS is a business segment of DXC reporting quarterly revenue and profit\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 275,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230316.5037847,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"DXC is a company that includes GIS as one of its business segments. GIS operates as a business segment within DXC and is responsible for reporting its quarterly revenue and profit, indicating that it functions as a distinct unit with measurable financial performance tracked on a quarterly basis.\",\"role\":\"assistant\"}}],\"created\":1798230316,\"id\":\"20261226042515bc42af96e0874be4\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226042515bc42af96e0874be4\",\"usage\":{\"completion_tokens\":55,\"completion_tokens_details\":{\"reasoning_tokens\":54},\"prompt_tokens\":170,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":225}}",
+  "provider_request_id": "450b288a-3a4e-43d7-be79-204032251fcd",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 55,
+    "completion_tokens_details": {
+      "reasoning_tokens": 54
+    },
+    "prompt_tokens": 170,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 225
+  },
+  "provider_id": "20261226042515bc42af96e0874be4",
+  "content": "DXC is a company that includes GIS as one of its business segments. GIS operates as a business segment within DXC and is responsible for reporting its quarterly revenue and profit, indicating that it functions as a distinct unit with measurable financial performance tracked on a quarterly basis.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.5647261142730713,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"DXC\", \"GIS\"]",
+  "reused": true,
+  "original_receipt_id": "a03b3e97029d0769e48c99b51d802ba60b9fb5d0769bed65653543463238a354"
+}

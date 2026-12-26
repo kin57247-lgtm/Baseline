@@ -1,0 +1,63 @@
+{
+  "id": "2209ef1176ca535d63d75f7d4a9d0b6ddb8eca6f991641d120f56ae2e41f2f1e",
+  "request_sha256": "3d87174bd5259098e286c26cc1c2ba65f65937202c25a515eee341bdb34cb490",
+  "logical_id": "d5ce42dc2e9383d30ec585cd6d78d6bb6554975536377cc485f492fdea088746",
+  "attempt": 0,
+  "sample_id": "description-[\"PGIM\", \"ANDY SULLIVAN\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.350695,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"PGIM\", \"ANDY SULLIVAN\"]\nDescription List: [\"Andy Sullivan is the head of PGIM\", \"Andy Sullivan leads PGIM in addition to international businesses\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 277,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230029.8231454,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Andy Sullivan is the head of PGIM and leads the company, including its international businesses.\",\"role\":\"assistant\"}}],\"created\":1798230029,\"id\":\"2026122604202836badef53b58481f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604202836badef53b58481f\",\"usage\":{\"completion_tokens\":20,\"completion_tokens_details\":{\"reasoning_tokens\":19},\"prompt_tokens\":172,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":192}}",
+  "provider_request_id": "592e4abb-8311-4b9a-99cf-83ababed66f4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+      "reasoning_tokens": 19
+    },
+    "prompt_tokens": 172,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 192
+  },
+  "provider_id": "2026122604202836badef53b58481f",
+  "content": "Andy Sullivan is the head of PGIM and leads the company, including its international businesses.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2624092102050781,
+  "queue_s": 0.010143756866455078,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"PGIM\", \"ANDY SULLIVAN\"]",
+  "reused": true,
+  "original_receipt_id": "53bfaafcda1c2781f2f291c8e99d790bcc2c433ec016578e458f63d16d5aebb6"
+}

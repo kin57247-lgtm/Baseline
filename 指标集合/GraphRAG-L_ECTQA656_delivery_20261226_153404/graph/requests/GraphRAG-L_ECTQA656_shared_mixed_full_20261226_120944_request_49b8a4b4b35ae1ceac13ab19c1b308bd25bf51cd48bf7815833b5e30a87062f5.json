@@ -1,0 +1,63 @@
+{
+  "id": "49b8a4b4b35ae1ceac13ab19c1b308bd25bf51cd48bf7815833b5e30a87062f5",
+  "request_sha256": "fc1b3bbf5e87601ee032ad35b1a6f28ab851dc254675f7deed36f7839a9d9499",
+  "logical_id": "18d37ad9f9f59052789be96fc99ff62957f5c1521d47413b9d81c16c1556622c",
+  "attempt": 0,
+  "sample_id": "description-[\"CINCINNATI FINANCIAL\", \"DENNIS MCDANIEL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1840758,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"CINCINNATI FINANCIAL\", \"DENNIS MCDANIEL\"]\nDescription List: [\"Dennis McDaniel is the Investor Relations Officer for Cincinnati Financial and hosted the earnings call\", \"Dennis McDaniel is the investor relations officer at Cincinnati Financial\", \"Dennis McDaniel is the investor relations officer at Cincinnati Financial and hosted the call\", \"Dennis McDaniel is the investor relations officer at Cincinnati Financial and hosted the earnings call\", \"Dennis McDaniel is the investor relations officer of Cincinnati Financial\", \"Dennis McDaniel is the investor relations officer of Cincinnati Financial and hosted the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 359,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229784.9198067,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Dennis McDaniel serves as the Investor Relations Officer at Cincinnati Financial. In this role, he hosted the company's earnings call.\",\"role\":\"assistant\"}}],\"created\":1798229784,\"id\":\"20261226041623372f10ed53294b86\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041623372f10ed53294b86\",\"usage\":{\"completion_tokens\":28,\"completion_tokens_details\":{\"reasoning_tokens\":27},\"prompt_tokens\":261,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":289}}",
+  "provider_request_id": "766e430d-5815-4838-ac8f-1e849b8936b1",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 28,
+    "completion_tokens_details": {
+      "reasoning_tokens": 27
+    },
+    "prompt_tokens": 261,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 289
+  },
+  "provider_id": "20261226041623372f10ed53294b86",
+  "content": "Dennis McDaniel serves as the Investor Relations Officer at Cincinnati Financial. In this role, he hosted the company's earnings call.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2164311408996582,
+  "queue_s": 0.020595550537109375,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"CINCINNATI FINANCIAL\", \"DENNIS MCDANIEL\"]",
+  "reused": true,
+  "original_receipt_id": "71b90bee58a602784bf16b7c5b2a5fe14ba2d0a060ec1f98a0de8500693e5175"
+}

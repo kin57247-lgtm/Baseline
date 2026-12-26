@@ -1,0 +1,63 @@
+{
+  "id": "31128f6e93ed173aa81abf3228239f26ddd4723938e042d9445581032a3293cc",
+  "request_sha256": "8ea691dc26f3540d31e97565d966aa00b6cebd250705d376286e54aa48576661",
+  "logical_id": "f8279b72c9f37f4ae80c5abe301ae068a65c00eb8025dc575146776d18213e14",
+  "attempt": 0,
+  "sample_id": "description-[\"WESTERN DIGITAL\", \"ELLIOTT INVESTMENT MANAGEMENT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258257.9713814,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WESTERN DIGITAL\", \"ELLIOTT INVESTMENT MANAGEMENT\"]\nDescription List: [\"Elliott Investment Management entered into a convertible preferred equity investment agreement with Western Digital totaling $900 million\", \"Elliott Investment Management is co-investor with Apollo in the $900 million convertible preferred investment in Western Digital\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 302,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230488.6167147,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Elliott Investment Management entered into a $900 million convertible preferred equity investment agreement with Western Digital. In this investment, Elliott Investment Management acted as a co-investor alongside Apollo.\",\"role\":\"assistant\"}}],\"created\":1798230488,\"id\":\"202612260428078ffd931a3a66444f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260428078ffd931a3a66444f\",\"usage\":{\"completion_tokens\":39,\"completion_tokens_details\":{\"reasoning_tokens\":38},\"prompt_tokens\":200,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":239}}",
+  "provider_request_id": "855804ea-c56c-4c98-a715-b14dacb2ffee",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 39,
+    "completion_tokens_details": {
+      "reasoning_tokens": 38
+    },
+    "prompt_tokens": 200,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 239
+  },
+  "provider_id": "202612260428078ffd931a3a66444f",
+  "content": "Elliott Investment Management entered into a $900 million convertible preferred equity investment agreement with Western Digital. In this investment, Elliott Investment Management acted as a co-investor alongside Apollo.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.2925984859466553,
+  "queue_s": 0.003556489944458008,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WESTERN DIGITAL\", \"ELLIOTT INVESTMENT MANAGEMENT\"]",
+  "reused": true,
+  "original_receipt_id": "9dd6e3586897db313ef66c8a2ad9ce59f23886aed7bc08876b8f4b9569f37c51"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "3e0e7ecec0c5cc7920dd05a363aef6f9662aba9899d853bc39d8da999423d9c4",
+  "request_sha256": "b46079b920870518d2bd55121e4b9e80de89b1da7657c58092272a643b2ba415",
+  "logical_id": "321ea113aa4212a6527a3e9d214eacd145c561ec58806f5e6062cc112fc74ebd",
+  "attempt": 0,
+  "sample_id": "description-[\"HOME DEPOT\", \"MILWAUKEE\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6842785,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HOME DEPOT\", \"MILWAUKEE\"]\nDescription List: [\"Home Depot carries the Milwaukee brand across tools and outdoor power equipment\", \"Milwaukee hand tools were added to Home Depot's electrical tool assortment\", \"Milwaukee is offered in Home Depot's exclusive branded battery platform lineup\", \"Milwaukee's M18 platform features over 200 tools exclusive to Home Depot\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 316,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228973.9324238,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Home Depot carries the Milwaukee brand across a range of products, including tools and outdoor power equipment. Milwaukee hand tools have been added to Home Depot's electrical tool assortment, expanding the brand's presence in that category. Milwaukee is also offered within Home Depot's exclusive branded battery platform lineup. Notably, Milwaukee's M18 platform features over 200 tools that are exclusive to Home Depot, highlighting a strong retail partnership between the two entities.\",\"role\":\"assistant\"}}],\"created\":1798228973,\"id\":\"2026122604025287b5160268e44b7f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"2026122604025287b5160268e44b7f\",\"usage\":{\"completion_tokens\":88,\"completion_tokens_details\":{\"reasoning_tokens\":87},\"prompt_tokens\":213,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":301}}",
+  "provider_request_id": "6e72003d-dc8a-4eac-9627-afade20a6349",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 88,
+    "completion_tokens_details": {
+      "reasoning_tokens": 87
+    },
+    "prompt_tokens": 213,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 301
+  },
+  "provider_id": "2026122604025287b5160268e44b7f",
+  "content": "Home Depot carries the Milwaukee brand across a range of products, including tools and outdoor power equipment. Milwaukee hand tools have been added to Home Depot's electrical tool assortment, expanding the brand's presence in that category. Milwaukee is also offered within Home Depot's exclusive branded battery platform lineup. Notably, Milwaukee's M18 platform features over 200 tools that are exclusive to Home Depot, highlighting a strong retail partnership between the two entities.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7212250232696533,
+  "queue_s": 0.013336181640625,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HOME DEPOT\", \"MILWAUKEE\"]",
+  "reused": true,
+  "original_receipt_id": "f3c6f8b39dad4b386cd4c917e1cd975647d0e0bf0c2298a9d50a2a4f5886ad00"
+}

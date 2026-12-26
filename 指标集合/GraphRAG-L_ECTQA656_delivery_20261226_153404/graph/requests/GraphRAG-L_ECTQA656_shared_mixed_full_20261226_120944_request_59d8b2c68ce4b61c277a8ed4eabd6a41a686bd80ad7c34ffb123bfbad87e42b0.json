@@ -1,0 +1,63 @@
+{
+  "id": "59d8b2c68ce4b61c277a8ed4eabd6a41a686bd80ad7c34ffb123bfbad87e42b0",
+  "request_sha256": "286d4d03bf88f441c7a54e09b452d89b837ed05db4224d59501b869dfa0e1822",
+  "logical_id": "d575d681f6d2d6e822ebb26252b782d493511e471b12e9244d050ecb257321c4",
+  "attempt": 0,
+  "sample_id": "description-[\"OXY\", \"ROCKIES\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.141789,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"OXY\", \"ROCKIES\"]\nDescription List: [\"Oxy's Rockies operations drove production growth through operational outperformance\", \"Rockies is one of Oxy's operating regions\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 278,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229724.0538497,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"OXY is an energy company with multiple operating regions, one of which is the Rockies. The Rockies region is notable for driving production growth for OXY, a result achieved through operational outperformance within that region.\",\"role\":\"assistant\"}}],\"created\":1798229723,\"id\":\"202612260415223ea36971429848a3\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260415223ea36971429848a3\",\"usage\":{\"completion_tokens\":44,\"completion_tokens_details\":{\"reasoning_tokens\":43},\"prompt_tokens\":173,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":217}}",
+  "provider_request_id": "4046cb0e-e63c-48af-93f2-26f17227befd",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 44,
+    "completion_tokens_details": {
+      "reasoning_tokens": 43
+    },
+    "prompt_tokens": 173,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 217
+  },
+  "provider_id": "202612260415223ea36971429848a3",
+  "content": "OXY is an energy company with multiple operating regions, one of which is the Rockies. The Rockies region is notable for driving production growth for OXY, a result achieved through operational outperformance within that region.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3704278469085693,
+  "queue_s": 0.019991636276245117,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"OXY\", \"ROCKIES\"]",
+  "reused": true,
+  "original_receipt_id": "fc29e2816e332ffe6390001d71e29b4d1923264156cb19d80ff8a5511224b5f2"
+}

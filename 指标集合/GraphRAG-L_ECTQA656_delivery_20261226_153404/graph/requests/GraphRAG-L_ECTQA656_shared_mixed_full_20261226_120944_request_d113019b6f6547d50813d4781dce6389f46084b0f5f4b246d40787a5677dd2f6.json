@@ -1,0 +1,63 @@
+{
+  "id": "d113019b6f6547d50813d4781dce6389f46084b0f5f4b246d40787a5677dd2f6",
+  "request_sha256": "1bad492056c7d51dff50ac1dca3474a884aaee3cbe14f330191f00e97dff3439",
+  "logical_id": "e047dc73ca801c4c12759012c50a96623d6f59c5ca77d979fb30b2d862b43117",
+  "attempt": 0,
+  "sample_id": "description-[\"HEYDUDE\", \"HEYDUDE ACQUISITION\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258217.6103446,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"HEYDUDE\", \"HEYDUDE ACQUISITION\"]\nDescription List: [\"HEYDUDE is the brand acquired in the acquisition event\", \"HEYDUDE is the target of the acquisition event\", \"HEYDUDE was acquired by Crocs in the acquisition event\", \"HEYDUDE was acquired by Crocs, Inc. in the acquisition event\", \"HEYDUDE was the target of the acquisition by Crocs\", \"The acquisition event involved Crocs, Inc. acquiring the HEYDUDE brand\", \"The acquisition event involved the purchase of the HEYDUDE brand\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 360,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798228857.8442783,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"HEYDUDE is a brand that was the target of an acquisition event. In this event, HEYDUDE was acquired by Crocs, Inc., with the acquisition involving the purchase of the HEYDUDE brand by Crocs, Inc.\",\"role\":\"assistant\"}}],\"created\":1798228857,\"id\":\"20261226040056fbb9c767ba594140\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226040056fbb9c767ba594140\",\"usage\":{\"completion_tokens\":52,\"completion_tokens_details\":{\"reasoning_tokens\":51},\"prompt_tokens\":255,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":307}}",
+  "provider_request_id": "be3b24a4-ce83-41e6-9b71-f4aaf45ddece",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 52,
+    "completion_tokens_details": {
+      "reasoning_tokens": 51
+    },
+    "prompt_tokens": 255,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 307
+  },
+  "provider_id": "20261226040056fbb9c767ba594140",
+  "content": "HEYDUDE is a brand that was the target of an acquisition event. In this event, HEYDUDE was acquired by Crocs, Inc., with the acquisition involving the purchase of the HEYDUDE brand by Crocs, Inc.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4804191589355469,
+  "queue_s": 0.009017467498779297,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"HEYDUDE\", \"HEYDUDE ACQUISITION\"]",
+  "reused": true,
+  "original_receipt_id": "35a7885cf03063fae653ac8c2747ae9b466eca835af4e33c37421cedc667c228"
+}

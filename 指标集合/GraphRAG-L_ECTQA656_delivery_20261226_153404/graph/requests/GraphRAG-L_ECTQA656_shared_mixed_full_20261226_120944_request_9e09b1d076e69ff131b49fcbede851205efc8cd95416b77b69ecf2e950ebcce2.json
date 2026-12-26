@@ -1,0 +1,63 @@
+{
+  "id": "9e09b1d076e69ff131b49fcbede851205efc8cd95416b77b69ecf2e950ebcce2",
+  "request_sha256": "babdc8a512ad8099b1f08ba7c6566c2df3a66f556c86e6f42058e78f31cc2720",
+  "logical_id": "9aa9b729cd10431a0cc915952cff7dc93e8d7887aab6a03ab8cbdbb0db9813ff",
+  "attempt": 0,
+  "sample_id": "description-[\"WILTON MALL\", \"SARATOGA HOSPITAL\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0501432,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"WILTON MALL\", \"SARATOGA HOSPITAL\"]\nDescription List: [\"Saratoga Hospital expanded at Wilton Mall\", \"Saratoga Hospital is under construction and paying rent at Wilton Mall\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 285,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230608.2736187,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Saratoga Hospital has expanded its operations at Wilton Mall, where it currently maintains facilities while the site is under construction. During this construction period, Saratoga Hospital is paying rent to Wilton Mall for the space it occupies.\",\"role\":\"assistant\"}}],\"created\":1798230607,\"id\":\"20261226043006a31f7a23b5d04153\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043006a31f7a23b5d04153\",\"usage\":{\"completion_tokens\":49,\"completion_tokens_details\":{\"reasoning_tokens\":48},\"prompt_tokens\":182,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":231}}",
+  "provider_request_id": "888e1eec-2668-4fa9-8e1e-f6e2d78c7b17",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 49,
+    "completion_tokens_details": {
+      "reasoning_tokens": 48
+    },
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 231
+  },
+  "provider_id": "20261226043006a31f7a23b5d04153",
+  "content": "Saratoga Hospital has expanded its operations at Wilton Mall, where it currently maintains facilities while the site is under construction. During this construction period, Saratoga Hospital is paying rent to Wilton Mall for the space it occupies.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.4195866584777832,
+  "queue_s": 0.015642881393432617,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"WILTON MALL\", \"SARATOGA HOSPITAL\"]",
+  "reused": true,
+  "original_receipt_id": "fd6c7e94bcb70314daea703ee0ef3930621b373833c8d7f25cec1025ec5ff10a"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "6104ba8f51f82534d1e229ff5b2fa8a125871025b5952217dfd93913780fbb27",
+  "request_sha256": "41e71db28fe724e5e8d526e6de8e3edf0dda1ca5868306dd4118d2027dfad3fc",
+  "logical_id": "dec5d389cc468ed684dabef95c1186ae0d5dd383f622414d84eefbbe9f6974b2",
+  "attempt": 0,
+  "sample_id": "description-[\"MARKEL GROUP\", \"TOM GAYNER\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.2840266,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"MARKEL GROUP\", \"TOM GAYNER\"]\nDescription List: [\"Tom Gayner is Co-CEO of Markel Group\", \"Tom Gayner is the CEO of Markel Group and led the earnings conference call\", \"Tom Gayner is the Chief Executive Officer of Markel Group\", \"Tom Gayner is the Co-Chief Executive Officer of Markel Group and hosted the earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 320,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229927.5557747,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Tom Gayner is the Chief Executive Officer of Markel Group, having been described both as CEO and Co-CEO in various sources. He has led and hosted Markel Group's earnings conference calls.\",\"role\":\"assistant\"}}],\"created\":1798229927,\"id\":\"202612260418468f1bee47f2d14e1f\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260418468f1bee47f2d14e1f\",\"usage\":{\"completion_tokens\":42,\"completion_tokens_details\":{\"reasoning_tokens\":41},\"prompt_tokens\":216,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":258}}",
+  "provider_request_id": "85833e1c-faa4-464f-b02f-18fbe2473d11",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 42,
+    "completion_tokens_details": {
+      "reasoning_tokens": 41
+    },
+    "prompt_tokens": 216,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 258
+  },
+  "provider_id": "202612260418468f1bee47f2d14e1f",
+  "content": "Tom Gayner is the Chief Executive Officer of Markel Group, having been described both as CEO and Co-CEO in various sources. He has led and hosted Markel Group's earnings conference calls.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.3402135372161865,
+  "queue_s": 0.005415916442871094,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"MARKEL GROUP\", \"TOM GAYNER\"]",
+  "reused": true,
+  "original_receipt_id": "6f5d7d0318a89f3f539e0305a9526fe153fa29b64f49d0fa6ebc90b8c067a34d"
+}

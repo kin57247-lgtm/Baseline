@@ -1,0 +1,63 @@
+{
+  "id": "1cfbd12e7d84fc903c416c9b11b733e1fb92aa4e2a18d1aeb221bd267a08d2e3",
+  "request_sha256": "f024b4c00c1a5e12b061d9076aaf177b497421220b0bf863f63737b5648aefb8",
+  "logical_id": "42f483c92ba6c6bb9f20279ee8eff098ddacbe6593053f444a8fd8a70ac4481f",
+  "attempt": 0,
+  "sample_id": "description-[\"SCOTT\", \"DOUG HEALEY\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.0501432,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"SCOTT\", \"DOUG HEALEY\"]\nDescription List: [\"Doug Healey thanked Scott and took over the discussion of leasing and operations\", \"Scott concluded his remarks and turned the call over to Doug Healey\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 285,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230606.5736737,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Scott and Doug Healey participated in a call together. Scott delivered remarks during the call, concluding his portion of the discussion. After Scott finished his remarks, he handed the call over to Doug Healey. Doug Healey thanked Scott for his contribution and then took over the discussion, focusing on the topics of leasing and operations.\",\"role\":\"assistant\"}}],\"created\":1798230606,\"id\":\"20261226043005ed694d62c7214039\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226043005ed694d62c7214039\",\"usage\":{\"completion_tokens\":67,\"completion_tokens_details\":{\"reasoning_tokens\":66},\"prompt_tokens\":180,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":247}}",
+  "provider_request_id": "4dff1c11-6f19-426f-9297-62c1f88d9981",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 67,
+    "completion_tokens_details": {
+      "reasoning_tokens": 66
+    },
+    "prompt_tokens": 180,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 247
+  },
+  "provider_id": "20261226043005ed694d62c7214039",
+  "content": "Scott and Doug Healey participated in a call together. Scott delivered remarks during the call, concluding his portion of the discussion. After Scott finished his remarks, he handed the call over to Doug Healey. Doug Healey thanked Scott for his contribution and then took over the discussion, focusing on the topics of leasing and operations.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6757676601409912,
+  "queue_s": 0.013426780700683594,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"SCOTT\", \"DOUG HEALEY\"]",
+  "reused": true,
+  "original_receipt_id": "3498fc2531f981c44519122730f7368da547252506825e4a6e45e4135ffdda16"
+}

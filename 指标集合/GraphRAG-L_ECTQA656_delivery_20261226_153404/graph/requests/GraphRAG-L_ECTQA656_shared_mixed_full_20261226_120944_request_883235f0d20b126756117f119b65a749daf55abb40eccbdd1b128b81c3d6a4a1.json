@@ -1,0 +1,63 @@
+{
+  "id": "883235f0d20b126756117f119b65a749daf55abb40eccbdd1b128b81c3d6a4a1",
+  "request_sha256": "4563a962777ded28b2ef1ad8e9d3e3844d1ad04a6cbf5c794a7faa6b8f85a2c7",
+  "logical_id": "95c18a030206f02f110a52c02554bb8179fe893c287223804dec254b47481a4b",
+  "attempt": 0,
+  "sample_id": "description-[\"VICI PROPERTIES\", \"COVID-19\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258258.271332,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"VICI PROPERTIES\", \"COVID-19\"]\nDescription List: [\"Despite the COVID-19 crisis, VICI collected 100% of rent and posted remarkable growth, while the crisis degraded other REITs\", \"The COVID-19 pandemic closed all 28 of VICI's assets and affected its CECL allowance\", \"VICI's business model proved resilient during COVID-19, collecting 100% of rent on time\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 328,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798230893.8055346,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"VICI PROPERTIES demonstrated notable resilience during the COVID-19 pandemic. Despite the crisis degrading many other REITs, VICI collected 100% of its rent on time and posted remarkable growth. The pandemic did temporarily close all 28 of VICI's assets and affected its CECL allowance, but overall its business model proved resilient, with rent collection remaining intact throughout the crisis.\",\"role\":\"assistant\"}}],\"created\":1798230893,\"id\":\"202612260434523b2648ee622d4060\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260434523b2648ee622d4060\",\"usage\":{\"completion_tokens\":80,\"completion_tokens_details\":{\"reasoning_tokens\":79},\"prompt_tokens\":223,\"prompt_tokens_details\":{\"cached_tokens\":0},\"total_tokens\":303}}",
+  "provider_request_id": "3212bcd4-a431-42f1-b5d8-f4f6457c88f0",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 80,
+    "completion_tokens_details": {
+      "reasoning_tokens": 79
+    },
+    "prompt_tokens": 223,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 303
+  },
+  "provider_id": "202612260434523b2648ee622d4060",
+  "content": "VICI PROPERTIES demonstrated notable resilience during the COVID-19 pandemic. Despite the crisis degrading many other REITs, VICI collected 100% of its rent on time and posted remarkable growth. The pandemic did temporarily close all 28 of VICI's assets and affected its CECL allowance, but overall its business model proved resilient, with rent collection remaining intact throughout the crisis.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.6881976127624512,
+  "queue_s": 0.0,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"VICI PROPERTIES\", \"COVID-19\"]",
+  "reused": true,
+  "original_receipt_id": "3d14b83c9cf67e8ba1c1212aaf43dc7bf669f7e144fe4f9016b51fa4b4a8a6ee"
+}

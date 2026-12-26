@@ -1,0 +1,63 @@
+{
+  "id": "08525e2317d45c2401ca1250ff92b61463030bed445163ce292e5f8c8f0552b8",
+  "request_sha256": "c677cfe504ab1723c54449c6aaf5548a14a2149b7a6638faf3006d00ebd4525b",
+  "logical_id": "ea2c45558f2febf46c89697e3b5ebb5b3ce50d27518e5dc4091155c6fe1e20e0",
+  "attempt": 0,
+  "sample_id": "description-[\"ONEOK\", \"MEDFORD INCIDENT\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258227.8513553,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"ONEOK\", \"MEDFORD INCIDENT\"]\nDescription List: [\"The Medford incident caused losses and insurance recoveries for ONEOK\", \"The Medford incident was a significant operational incident experienced by ONEOK, settled with insurers for $930 million\", \"The fire occurred at ONEOK's facility and affected its fractionation capacity and financials\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 309,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229602.2136047,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"ONEOK experienced a significant operational incident known as the Medford incident, which involved a fire occurring at one of its facilities. This incident affected the company's fractionation capacity and had a negative impact on its financials, resulting in losses for ONEOK. In response to these losses, ONEOK pursued and ultimately settled with its insurers for $930 million, providing insurance recoveries to offset the damages caused by the incident.\",\"role\":\"assistant\"}}],\"created\":1798229602,\"id\":\"20261226041320550e663ce3924ec8\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"20261226041320550e663ce3924ec8\",\"usage\":{\"completion_tokens\":87,\"completion_tokens_details\":{\"reasoning_tokens\":86},\"prompt_tokens\":206,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":293}}",
+  "provider_request_id": "fe6ea20a-89ae-4097-8884-8efba51cef3e",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 87,
+    "completion_tokens_details": {
+      "reasoning_tokens": 86
+    },
+    "prompt_tokens": 206,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 293
+  },
+  "provider_id": "20261226041320550e663ce3924ec8",
+  "content": "ONEOK experienced a significant operational incident known as the Medford incident, which involved a fire occurring at one of its facilities. This incident affected the company's fractionation capacity and had a negative impact on its financials, resulting in losses for ONEOK. In response to these losses, ONEOK pursued and ultimately settled with its insurers for $930 million, providing insurance recoveries to offset the damages caused by the incident.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.7278950214385986,
+  "queue_s": 0.008748054504394531,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"ONEOK\", \"MEDFORD INCIDENT\"]",
+  "reused": true,
+  "original_receipt_id": "61da15ebb5bd277c22705be84e071bcd011e83203097886801f2d8e6ef09f099"
+}

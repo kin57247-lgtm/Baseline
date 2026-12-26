@@ -1,0 +1,63 @@
+{
+  "id": "67bac21ebf0cf0a476d9b05b62a40f4fc11be0337e72c28a8db9f8f7f28b148d",
+  "request_sha256": "1e24bb942c714b054e1048590d82eaca365129de1e8db253179311950346250e",
+  "logical_id": "5528e7e933cbe2c861849e874529fac437c2b5660246728f8619f031d0c45f43",
+  "attempt": 0,
+  "sample_id": "description-[\"OXY\", \"ROB\"]",
+  "stage": "summarize",
+  "role": "build",
+  "query_id": null,
+  "mock": false,
+  "start": 1798258228.1170335,
+  "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+  "body": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "\nYou are a helpful assistant responsible for generating a comprehensive summary of the data provided below.\nGiven one or more entities, and a list of descriptions, all related to the same entity or group of entities.\nPlease concatenate all of these into a single, comprehensive description. Make sure to include information collected from all the descriptions.\nIf the provided descriptions are contradictory, please resolve the contradictions and provide a single, coherent summary.\nMake sure it is written in third person, and include the entity names so we have the full context.\nLimit the final description length to 500 words.\n\n#######\n-Data-\nEntities: [\"OXY\", \"ROB\"]\nDescription List: [\"Rob is an executive at Oxy who presented financial results on the earnings call\", \"Rob is an executive presenting Oxy's financial strategy and balance sheet improvement efforts on the company call\", \"Rob is an executive presenting financial results on OXY's earnings call\"]\n#######\nOutput:\n"
+      }
+    ],
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "n": 1,
+    "stream": false,
+    "thinking": {
+      "type": "enabled"
+    },
+    "max_tokens": 65536
+  },
+  "graph": null,
+  "evidence_tokens": null,
+  "request_tokens": 303,
+  "status": "OK",
+  "billing": 0,
+  "slot": 0,
+  "sent_at": 1798229696.2962506,
+  "http": 200,
+  "receipt_raw": "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"content\":\"Rob is an executive at OXY (Oxy) who presented financial results on the company's earnings call. During the call, he presented OXY's financial strategy and discussed the company's balance sheet improvement efforts.\",\"role\":\"assistant\"}}],\"created\":1798229695,\"id\":\"202612260414542524010fb4194f98\",\"model\":\"glm-5.3-flash\",\"object\":\"chat.completion\",\"request_id\":\"202612260414542524010fb4194f98\",\"usage\":{\"completion_tokens\":45,\"completion_tokens_details\":{\"reasoning_tokens\":44},\"prompt_tokens\":199,\"prompt_tokens_details\":{\"cached_tokens\":128},\"total_tokens\":244}}",
+  "provider_request_id": "13bd9352-61d7-40ef-9696-9765858161f4",
+  "actual_model": "glm-5.3-flash",
+  "usage": {
+    "completion_tokens": 45,
+    "completion_tokens_details": {
+      "reasoning_tokens": 44
+    },
+    "prompt_tokens": 199,
+    "prompt_tokens_details": {
+      "cached_tokens": 128
+    },
+    "total_tokens": 244
+  },
+  "provider_id": "202612260414542524010fb4194f98",
+  "content": "Rob is an executive at OXY (Oxy) who presented financial results on the company's earnings call. During the call, he presented OXY's financial strategy and discussed the company's balance sheet improvement efforts.",
+  "reasoning": null,
+  "refusal": null,
+  "finish_reason": "stop",
+  "elapsed_s": 1.318906307220459,
+  "queue_s": 0.00928354263305664,
+  "validated": true,
+  "source_run": "GraphRAG-L_ECTQA656_full_20261226_005235",
+  "source_sample_id": "description-[\"OXY\", \"ROB\"]",
+  "reused": true,
+  "original_receipt_id": "a9e2d80127957c560f0f690d8c4b1e9fca39693a989ed31bc3533981940b2cfb"
+}
