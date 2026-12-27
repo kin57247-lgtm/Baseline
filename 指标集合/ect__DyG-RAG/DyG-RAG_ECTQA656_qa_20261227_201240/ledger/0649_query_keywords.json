@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:648",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"What were Iron Mountain Incorporated’s cost savings target, revenue decline, adjusted EBITDA, and cash balance circumstances in 2020-Q2?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "6fe16f330d570f7ce413e5055a6eb1fc40858835c1a9370b0cdf6aa68c2b9344",
+  "client_request_id": "72f4411b-1126-47d8-993e-eb61a15a575a",
+  "timestamp": "2026-12-27T22:56:39+08:00",
+  "provider_request_id": "60c71b37-6e49-496f-a073-04ef6a571087, ebec0097-7ace-4907-96d5-29eb7f27c7a7, f5f4ed3e-7233-4517-99ca-7fa83a2eb6d2, 9c140e59-d976-49d8-886e-94d029b5fc0a",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1184,
+  "http_status": 200,
+  "latency_ms": 3279.434,
+  "usage": {
+    "prompt_tokens": 956,
+    "completion_tokens": 79,
+    "total_tokens": 1035
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_2bff566043e3400b9570453cdb1c44f9b802a7ac746a1be0\",\"object\":\"chat.completion\",\"created\":1798383398,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2020-04-01\\\",\\n    \\\"end_time\\\": \\\"2020-06-30\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"Iron Mountain Incorporated\\\",\\n    \\\"cost savings target\\\",\\n    \\\"revenue decline\\\",\\n    \\\"adjusted EBITDA\\\",\\n    \\\"cash balance\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":956,\"completion_tokens\":79,\"total_tokens\":1035},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2020-04-01\",\n    \"end_time\": \"2020-06-30\"\n  },\n  \"entities\": [\n    \"Iron Mountain Incorporated\",\n    \"cost savings target\",\n    \"revenue decline\",\n    \"adjusted EBITDA\",\n    \"cash balance\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2020-04-01\", \"end_time\": \"2020-06-30\"}, \"entities\": [\"Iron Mountain Incorporated\", \"cost savings target\", \"revenue decline\", \"adjusted EBITDA\", \"cash balance\"]}",
+  "finished_at": "2026-12-27T22:56:42+08:00"
+}

@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:268",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"Which company had the highest 2021 AFFO per share guidance among Mitsubishi UFJ Financial Group, Inc., CCL Industries Inc., and Smurfit Westrock Plc?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "811f1f287e2fda4afe979d130df01f747d6d205138fb42927415ff0341d075d7",
+  "client_request_id": "555ab28f-6808-4f0b-8849-5bb8fa5730b9",
+  "timestamp": "2026-12-27T21:24:50+08:00",
+  "provider_request_id": "b6e61cdd-d4fb-427d-b9e5-7e0c7f9e99db, 98e51b35-5eb8-401c-8c53-8cdb7581564c, 880d9e40-c78d-473d-9d79-cd46f798bbe1, 5af7c384-4aec-4b43-bbfb-177d2846bbdd",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1192,
+  "http_status": 200,
+  "latency_ms": 2733.499,
+  "usage": {
+    "prompt_tokens": 964,
+    "completion_tokens": 86,
+    "total_tokens": 1050
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_0bc5a08f97d1b301016b31119fba6887d0bb6e470fcd2d4cfe\",\"object\":\"chat.completion\",\"created\":1798377889,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2021-01-01\\\",\\n    \\\"end_time\\\": \\\"2021-12-31\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"AFFO per share guidance\\\",\\n    \\\"Mitsubishi UFJ Financial Group, Inc.\\\",\\n    \\\"CCL Industries Inc.\\\",\\n    \\\"Smurfit Westrock Plc\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":964,\"completion_tokens\":86,\"total_tokens\":1050},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2021-01-01\",\n    \"end_time\": \"2021-12-31\"\n  },\n  \"entities\": [\n    \"AFFO per share guidance\",\n    \"Mitsubishi UFJ Financial Group, Inc.\",\n    \"CCL Industries Inc.\",\n    \"Smurfit Westrock Plc\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2021-01-01\", \"end_time\": \"2021-12-31\"}, \"entities\": [\"AFFO per share guidance\", \"Mitsubishi UFJ Financial Group, Inc.\", \"CCL Industries Inc.\", \"Smurfit Westrock Plc\"]}",
+  "finished_at": "2026-12-27T21:24:53+08:00"
+}

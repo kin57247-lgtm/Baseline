@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:624",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"In which quarter before 2021-Q2 did EPAM Systems Inc. achieve the highest non-GAAP income from operations as a percentage of revenue?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "c620750f28b7d5815f5c40a687540ebc218e1151b0071746782a8e141fc8519f",
+  "client_request_id": "0c630fe6-0c3d-4bb5-a5a2-53e6c644ed4b",
+  "timestamp": "2026-12-27T22:50:54+08:00",
+  "provider_request_id": "2531c044-7bcd-4c16-a3e1-4c7dd704fd31, 4fbe9259-9aa4-4867-9cc4-5aea16c6b64f, 7a6a72a5-9047-47d6-b5b5-4041bfaeb811, b9554be0-1e54-47c8-9e94-8c38d2e67b05",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1187,
+  "http_status": 200,
+  "latency_ms": 3228.316,
+  "usage": {
+    "prompt_tokens": 959,
+    "completion_tokens": 59,
+    "total_tokens": 1018
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_a76bb08bee364194da2ebd60c0aeada304d1d7bdff2b0c13\",\"object\":\"chat.completion\",\"created\":1798383053,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": null,\\n    \\\"end_time\\\": \\\"2021-04-01\\\"\\n  },\\n  \\\"entities\\\": [\\\"EPAM Systems Inc.\\\", \\\"non-GAAP income from operations\\\", \\\"revenue\\\"]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":959,\"completion_tokens\":59,\"total_tokens\":1018},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": null,\n    \"end_time\": \"2021-04-01\"\n  },\n  \"entities\": [\"EPAM Systems Inc.\", \"non-GAAP income from operations\", \"revenue\"]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": null, \"end_time\": \"2021-04-01\"}, \"entities\": [\"EPAM Systems Inc.\", \"non-GAAP income from operations\", \"revenue\"]}",
+  "finished_at": "2026-12-27T22:50:57+08:00"
+}

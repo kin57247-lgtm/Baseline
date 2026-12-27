@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:174",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"Which company reported the highest adjusted EBITDA among Simon Property Group, Inc., EPAM Systems Inc, Prudential Financial, Inc., Aon plc, VICI Properties Inc., Skechers U.S.A., Inc., and Cincinnati Financial Corporation in 2021-q4?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "4a85d2af2c1faa4498c6abee4c15e964029a963715b8b973641b6c91b8092bbe",
+  "client_request_id": "cf05eb27-53aa-4de3-8148-5d6376c47652",
+  "timestamp": "2026-12-27T20:53:45+08:00",
+  "provider_request_id": "9d8fd952-f119-4472-8895-ae2746ac0af7, aee4208a-b801-4094-b8da-d135f97d9760, f6e67caf-0028-418b-be60-a1167fff0691, b457bd6d-bd66-4166-9f86-d4d8f64ec86e",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1210,
+  "http_status": 200,
+  "latency_ms": 3462.246,
+  "usage": {
+    "prompt_tokens": 982,
+    "completion_tokens": 111,
+    "total_tokens": 1093
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_092cbdcc3d79388e016b310a56448487d0a743a597fb67ea56\",\"object\":\"chat.completion\",\"created\":1798376024,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2021-10-01\\\",\\n    \\\"end_time\\\": \\\"2021-12-31\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"adjusted EBITDA\\\",\\n    \\\"Simon Property Group, Inc.\\\",\\n    \\\"EPAM Systems Inc\\\",\\n    \\\"Prudential Financial, Inc.\\\",\\n    \\\"Aon plc\\\",\\n    \\\"VICI Properties Inc.\\\",\\n    \\\"Skechers U.S.A., Inc.\\\",\\n    \\\"Cincinnati Financial Corporation\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":982,\"completion_tokens\":111,\"total_tokens\":1093},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2021-10-01\",\n    \"end_time\": \"2021-12-31\"\n  },\n  \"entities\": [\n    \"adjusted EBITDA\",\n    \"Simon Property Group, Inc.\",\n    \"EPAM Systems Inc\",\n    \"Prudential Financial, Inc.\",\n    \"Aon plc\",\n    \"VICI Properties Inc.\",\n    \"Skechers U.S.A., Inc.\",\n    \"Cincinnati Financial Corporation\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2021-10-01\", \"end_time\": \"2021-12-31\"}, \"entities\": [\"adjusted EBITDA\", \"Simon Property Group, Inc.\", \"EPAM Systems Inc\", \"Prudential Financial, Inc.\", \"Aon plc\", \"VICI Properties Inc.\", \"Skechers U.S.A., Inc.\", \"Cincinnati Financial Corporation\"]}",
+  "finished_at": "2026-12-27T20:53:48+08:00"
+}

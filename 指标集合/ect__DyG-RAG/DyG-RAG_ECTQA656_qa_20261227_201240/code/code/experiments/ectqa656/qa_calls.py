@@ -1,0 +1,328 @@
+"""ECT-QA native evidence and durable, individually journaled Terra attempts."""
+import asyncio
+import json
+import re
+import time
+import uuid
+
+import httpx2 as httpx
+
+from .controlled_build import bind_time, request_body
+from .inputs import C, COMMON, digest, read, require
+from .run_build_ectqa656 import now, write_json
+
+PLAN = 'query_keywords'  # DyG jointly extracts entities and times, no separate planner.
+ANSWER = 'final_answer_or_global_reduce'
+ONLINE = COMMON['model_roles']['online']
+URL = ONLINE['chat_completions_url']
+# User override for online QA only. Leave the frozen build and handoff defaults intact.
+QA_RETRIES = 10
+
+
+def receipt_ref(i,role,attempt):
+    suffix = '' if attempt==1 else f'_{attempt:02d}'
+    return f'ledger/{i:04d}_{role}{suffix}.json'
+
+
+def retryable(row):
+    if row['attempt']>QA_RETRIES or not row.get('finished_at'):
+        return False
+    code = row['http_status']
+    return (row['status']=='NO_RECEIPT' or
+            (row['status']=='FAILED' and (code in (408,425,429) or 500<=code<600)))
+
+
+def history(run,i,qid):
+    """Validate a contiguous prefix, including an interrupted attempt, without sending."""
+    rows = []
+    for role in (PLAN,ANSWER):
+        if role==ANSWER and (not rows or rows[-1]['status']!='OK'):
+            break
+        for attempt in range(1,QA_RETRIES+2):
+            path = run/receipt_ref(i,role,attempt)
+            if not path.exists():
+                break
+            row = read(path)
+            check_row(row,qid,role)
+            require(row['attempt']==attempt and (attempt==1 or
+                    row['request_sha256']==rows[-1]['request_sha256']), 'Invalid retry sequence')
+            rows.append(row)
+            if not retryable(row):
+                break
+    return rows
+
+
+def proxy(encoder, obj):
+    return len(encoder.encode(json.dumps(obj, ensure_ascii=False, sort_keys=True),
+                              disallowed_special=())) + 32
+
+
+def source(chunks, key):
+    c = chunks[key]
+    return dict(chunk_id=key, document_id=c['source_document_id'], start=c['source_start'],
+                end=c['source_end'], source_sha256=c['source_sha256'])
+
+
+def evidence(trace, chunks, encoder):
+    """Reproduce the native renderer byte for byte before applying the joint budget."""
+    from graphrag.prompt import PROMPTS, GRAPH_FIELD_SEP
+    ranked = [dict(rank=r['rank'], unit_id=r['window_id'], kind='chunk',
+                   score=r['event_frequency'], sources=[source(chunks, r['window_id'])])
+              for r in trace['native_source_ranking']]
+    scores = {r['unit_id']:r['score'] for r in ranked}
+    static = ('static', None, '', 'unknown')
+    events = sorted(trace['final_events'], key=lambda e: '' if e['timestamp'] in static else e['timestamp'])
+    parts = []
+    for i,e in enumerate(events, 1):
+        date = 'Static' if e['timestamp'] in static else e['timestamp']
+        text = f"Event #{i} [{date}]: {e['sentence']}"
+        refs = [source(chunks, k.strip()) for k in e['source_id'].split(GRAPH_FIELD_SEP) if k.strip()]
+        require(refs, 'Unmapped event')
+        parts.append(dict(kind='event', unit_id=e['id'], score=None, sources=refs, text=text))
+    windows = []
+    for c in trace['delivered_evidence']:
+        if c['delivered']:
+            k = c['window_id']
+            require(c['content']==chunks[k]['content'].strip(), 'Window text changed')
+            windows.append(dict(kind='chunk', unit_id=k, score=scores[k], sources=[source(chunks,k)],
+                                text=f"## Chunk {len(windows)+1}\n"+c['content']))
+
+    template = PROMPTS['dynamic_QA']
+    head, tail = template.split('# EVENTS\n')
+    prefix = head.format(question=trace['query'])
+    suffix = tail.split('{chunks_data}')[1]
+    drops = list(trace['capacity_drops'])
+    while True:
+        context = '# EVENTS\n'
+        delivered = []
+        def append(unit):
+            nonlocal context
+            start = len(context)
+            context += unit['text']
+            delivered.append(dict(**unit, rank=len(delivered)+1, context_start=start, context_end=len(context)))
+        for j,item in enumerate(parts):
+            if j:
+                context += '\n'
+            append(item)
+        context += '\n\n# TEXT CHUNKS\n'
+        for item in windows:
+            append(item)
+            context += '\n\n'
+        if not windows:
+            context += 'No relevant chunks found.'
+        prompt = prefix + context + suffix
+        if len(drops)==len(trace['capacity_drops']):
+            require(prompt==trace['context'], 'Native Time-CoT rendering mismatch')
+        size = proxy(encoder, context)
+        body_size = proxy(encoder, request_body(ANSWER, prompt))
+        if size<=COMMON['evidence_proxy_limit'] and body_size<=COMMON['answer_request_proxy_limit']:
+            break
+        require(windows or parts, 'Prompt alone exceeds answer budget')
+        last = (windows or parts).pop()
+        drops.append(dict(unit_id=last['unit_id'], kind=last['kind'], reason='joint_budget',
+                          evidence_tokens=size, request_tokens=body_size))
+    trace.update(capacity_drops=drops, evidence_tokens=size, answer_request_tokens=body_size)
+    return prompt, dict(ranked=ranked, delivered=delivered, answer_context=context,
+                        context_sha256=digest(context), context_message_index=0,
+                        message_start=len(prefix), message_end=len(prefix)+len(context))
+
+
+def signature(request):
+    return digest(json.dumps(request, sort_keys=True, ensure_ascii=False))
+
+
+def check_row(row, qid, role):
+    req = row['request']
+    require(row['query_id']==qid and row['role']==role and req['url']==URL and
+            req['body']==request_body(role,req['body']['messages'][0]['content']) and
+            row['request_sha256']==signature(req), 'Request journal mismatch')
+
+
+def decode(row):
+    data = json.loads(row['provider_response'])
+    row.update(provider_request_id=row['provider_request_id'] or data.get('id'),
+               actual_model=data.get('model'), usage=data.get('usage'))
+    if row['http_status']!=200:
+        return
+    choice = data['choices'][0]
+    msg = choice['message']
+    text = msg.get('content') or msg.get('refusal') or ''
+    require(isinstance(text,str), 'Unexpected content')
+    reason = choice.get('finish_reason')
+    row.update(visible_content=text, finish_reason=reason, refusal=msg.get('refusal'))
+    if not text.strip() or reason=='length':
+        row.update(status='FAILED', error='empty_or_truncated')
+    elif msg.get('refusal') or reason in ('content_filter','sensitive'):
+        row.update(status='ABSTAIN', error=None)
+    elif row['role']==PLAN:
+        normalized = bind_time(text, PLAN)
+        obj = json.loads(normalized)
+        require(isinstance(obj.get('time_constraints',{}),dict) and
+                isinstance(obj.get('entities',[]),list), 'Invalid native extraction')
+        row.update(status='OK', normalized=normalized, error=None)
+    else:
+        refused = re.match(r"^(?:unknown\b|i (?:do not know|don't know|cannot answer)\b|"
+                           r"not (?:enough information|provided|specified|available)\b|"
+                           r"insufficient (?:information|evidence)\b|cannot be determined\b)",
+                           text.lstrip(' \t\r\n*#'), re.I)
+        row.update(status='ABSTAIN' if refused else 'OK', error=None)
+
+
+class StopQuestion(Exception):
+    pass
+
+
+def observe_retrieval(rag):
+    """Capture intermediate scores and expansion order without changing native selection."""
+    search = rag.events_vdb.time_weighted_query
+    predict = rag.cross_encoder.predict
+    expand = rag.event_dynamic_graph.get_node_edges
+
+    async def timed(**kw):
+        trace = rag.last_query_trace
+        try:
+            rows = await search(**kw)
+        except Exception as exc:
+            trace['retrieval_error'] = type(exc).__name__
+            raise
+        trace.setdefault('time_probes',[]).append(dict(
+            timestamp=kw['timestamp'],time_weight=kw['time_weight'],top_k=kw['top_k'],
+            scores=[[r['id'],r['distance']] for r in rows]))
+        return rows
+
+    def ce(pairs,*args,**kw):
+        trace = rag.last_query_trace
+        try:
+            scores = predict(pairs,*args,**kw)
+        except Exception as exc:
+            trace['retrieval_error'] = type(exc).__name__
+            raise
+        trace.setdefault('ce_batches',[]).append(dict(
+            size=len(pairs),text_sha256=[digest(pair[1]) for pair in pairs],scores=scores))
+        return scores
+
+    async def neighbors(node):
+        edges = await expand(node)
+        rag.last_query_trace.setdefault('walk_expansions',[]).append(
+            dict(node=node,neighbors=[v if u==node else u for u,v in edges or []]))
+        return edges
+
+    rag.events_vdb.time_weighted_query = timed
+    rag.cross_encoder.predict = ce
+    rag.event_dynamic_graph.get_node_edges = neighbors
+
+
+class Calls:
+    def __init__(self, run, i, q, rag, chunks, encoder, client, token, *, sleep=asyncio.sleep, log=None):
+        self.run, self.i, self.q = run, i, q
+        self.rag, self.chunks, self.encoder = rag, chunks, encoder
+        self.client, self.token = client, token
+        self.rows = []
+        self.proof = None
+        self.reused = []
+        self.retrieval_ms = None
+        self.sleep, self.log = sleep, log
+
+    async def __call__(self, prompt, **kwargs):
+        role = PLAN if not self.rows else ANSWER
+        trace = self.rag.last_query_trace
+        require((not self.rows or self.rows[-1]['role']==PLAN) and
+                trace['query']==self.q['question'], 'Unexpected callback')
+        if role==PLAN:
+            require('Current date for reference: static' in prompt and 'response_format' in kwargs,
+                    'Unexpected time reference or planning prompt')
+        else:
+            self.retrieval_ms = round((time.perf_counter()-self.plan_end)*1000,3)
+            require('retrieval_error' not in trace and
+                    (not trace['native_seed_ranking'] or trace['final_events']),
+                    'Native retrieval failed. Resume after checking the local model and graph.')
+            require(prompt==trace['context'] and trace['prompt_template']=='dynamic_QA', 'Unexpected QA prompt')
+            prompt, self.proof = evidence(trace,self.chunks,self.encoder)
+        req = dict(url=URL, body=request_body(role,prompt))
+        for attempt in range(1,QA_RETRIES+2):
+            path = self.run/receipt_ref(self.i,role,attempt)
+            if path.exists():
+                row = read(path)
+                check_row(row,self.q['query_id'],role)
+                require(row['attempt']==attempt and row['request']==req,'Refusing to replay a different request')
+                self.reused.append(row['client_request_id'])
+                self.rows.append(row)
+                if retryable(row):
+                    continue
+                break
+            require(role!=PLAN or not (self.run/receipt_ref(self.i,ANSWER,1)).exists(),
+                    'Missing previous receipt')
+            if attempt>1:
+                previous = self.rows[-1]
+                delay = max(min(2**(attempt-1),60),previous.get('retry_after_seconds',0))
+                if self.log:
+                    self.log(f"第 {self.i} 题 {role} {previous['error']}，{delay} 秒后重试 {attempt-1}/{QA_RETRIES}")
+                await self.sleep(delay)
+            row = dict(query_id=self.q['query_id'], role=role, request=req, request_sha256=signature(req),
+                       client_request_id=str(uuid.uuid4()), timestamp=now(), provider_request_id=None,
+                       attempt=attempt, retries=attempt-1, max_retries=QA_RETRIES,
+                       input_proxy_tokens=proxy(self.encoder,req['body']), http_status=None,
+                       latency_ms=None, usage=None, status='NO_RECEIPT', error='interrupted_or_pending')
+            write_json(path,row)  # An interrupted reservation must never be billed a second time.
+            start = time.perf_counter()
+            try:
+                resp = await self.client.post(URL,json=req['body'],headers={
+                    'Authorization':'Bearer '+self.token,'X-Client-Request-Id':row['client_request_id']})
+            except httpx.RequestError as exc:
+                row.update(error=type(exc).__name__)
+            else:
+                code = resp.status_code
+                retry_after = resp.headers.get('retry-after','').strip()
+                if retry_after.isdecimal() and len(retry_after)<=5:
+                    row['retry_after_seconds'] = int(retry_after)
+                row.update(http_status=code, provider_response=resp.text.replace(self.token,'[redacted]'),
+                           provider_request_id=resp.headers.get('x-request-id'), status='FAILED',
+                           error='rate_limit' if code==429 else f'http_{code}')
+                try:
+                    decode(row)
+                except (ValueError,TypeError,KeyError,IndexError,AttributeError):
+                    if code==200:
+                        row.update(status='FAILED',error='invalid_response')
+            row.update(finished_at=now(), latency_ms=round((time.perf_counter()-start)*1000,3))
+            write_json(path,row)
+            self.rows.append(row)
+            if not retryable(row):
+                break
+        if row['status']!='OK' and not (role==ANSWER and row['status']=='ABSTAIN'):
+            raise StopQuestion
+        self.plan_end = time.perf_counter()
+        return row['normalized'] if role==PLAN else row['visible_content']
+
+
+async def one(calls, param):
+    start = time.perf_counter()
+    rag = calls.rag
+    rag.best_model_func = rag.cheap_model_func = calls
+    try:
+        await rag.aquery(calls.q['question'],param)
+    except StopQuestion:
+        pass
+    last = calls.rows[-1]
+    answer = last['role']==ANSWER
+    status = last['status']
+    error = last['error']
+    if not answer and status=='ABSTAIN':
+        status, error = 'FAILED', 'time_entity_refusal'
+    raw = last.get('visible_content','') if answer else ''
+    proof = calls.proof or dict(ranked=[],delivered=[],answer_context='',context_sha256=digest(''))
+    if answer and last['http_status'] is None:
+        proof = dict(ranked=proof['ranked'],delivered=[],answer_context='',context_sha256=digest(''))
+    refs = [receipt_ref(calls.i,r['role'],r['attempt']) for r in calls.rows]
+    result = dict(task_id=C['task_id'],**calls.q,status=status,raw_response=raw,
+                  answer=raw if status in ('OK','ABSTAIN') else '',answer_items=None,
+                  ledger_ref=refs[-1],ledger_refs=refs,error=error,usage=last['usage'] if answer else None,
+                  latency_ms=last['latency_ms'] if answer else None, retrieval_ms=calls.retrieval_ms,
+                  retrieval_status='OK' if answer else 'NOT_REACHED',
+                  no_delivery_reason=None if proof['delivered'] else (
+                      'no_answer_request' if not answer else 'delivery_unknown' if last['http_status'] is None
+                      else 'no_native_evidence'), **proof)
+    trace = rag.last_query_trace.copy()
+    trace.pop('context',None)
+    trace.pop('delivered_evidence',None)
+    trace.update(replayed_ids=calls.reused,request_ids=[r['client_request_id'] for r in calls.rows])
+    return result, trace, time.perf_counter()-start

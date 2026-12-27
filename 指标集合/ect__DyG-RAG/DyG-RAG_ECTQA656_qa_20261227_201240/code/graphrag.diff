@@ -1,0 +1,633 @@
+diff --git a/graphrag/_op.py b/graphrag/_op.py
+index 2fb9e50..73d6f1c 100644
+--- a/graphrag/_op.py
++++ b/graphrag/_op.py
+@@ -12,8 +12,6 @@ from enum import Enum
+ 
+ from typing import Union, Optional, List, Dict
+ from collections import Counter, defaultdict
+-from concurrent.futures import ProcessPoolExecutor
+-import multiprocessing as mp
+ from pathlib import Path
+ 
+ import torch
+@@ -77,7 +75,6 @@ class ExtractionConfig:
+     
+     # Relationship computation settings
+     event_relationship_batch_size: int = 100
+-    event_relationship_max_workers: Optional[int] = None
+     
+     @property
+     def ner_model_full_path(self) -> str:
+@@ -439,7 +436,6 @@ async def extract_events(
+         enable_timestamp_encoding=global_config.get("enable_timestamp_encoding", False),
+         if_wri_ents=global_config.get("if_wri_ents", False),
+         event_relationship_batch_size=global_config.get("event_relationship_batch_size", 100),
+-        event_relationship_max_workers=global_config.get("event_relationship_max_workers", None)
+     )
+     
+     phase_times = {
+@@ -478,12 +474,68 @@ async def extract_events(
+     already_processed = 0
+     already_events = 0
+     failed_chunks = 0
++    progress_callback = global_config.get("progress_callback")
+ 
+     async def _process_events_only(chunk_key_dp: tuple[str, TextChunkSchema]):
+-        nonlocal already_processed, already_events
+-        
++        nonlocal already_processed, already_events, failed_chunks
++
++        chunk_key = chunk_key_dp[0]
++        chunk_started = time.perf_counter()
++        record_dir = global_config.get("chunk_record_dir")
++        record_prefix = global_config.get("chunk_record_prefix", "")
++
++        def write_record(status: str, events: dict | None = None, error: str | None = None) -> bool:
++            if not record_dir:
++                return True
++            try:
++                record_path = Path(record_dir) / f"{record_prefix}{chunk_key}.json"
++                record_path.parent.mkdir(parents=True, exist_ok=True)
++                temporary_path = record_path.with_suffix(record_path.suffix + ".tmp")
++                record = {
++                    "sample_id": chunk_key,
++                    "timestamp_local": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++                    "phase": "event_extraction",
++                    "status": status,
++                    "events": events or {},
++                    "error": error,
++                    "elapsed_seconds": round(time.perf_counter() - chunk_started, 3),
++                }
++                temporary_path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
++                temporary_path.replace(record_path)
++                return True
++            except Exception as record_error:
++                logger.exception("Could not write checkpoint for chunk %s: %s", chunk_key, record_error)
++                return False
++
++        def report_completion(status: str, reused: bool = False, error: str | None = None):
++            if progress_callback:
++                try:
++                    progress_callback(
++                        sample_id=chunk_key,
++                        status=status,
++                        elapsed_seconds=round(time.perf_counter() - chunk_started, 3),
++                        reused=reused,
++                        error=error,
++                    )
++                except Exception as progress_error:
++                    logger.exception("Progress callback failed for chunk %s: %s", chunk_key, progress_error)
++
+         try:
+-            chunk_key = chunk_key_dp[0]
++            if record_dir and global_config.get("resume_chunk_records", True):
++                record_path = Path(record_dir) / f"{record_prefix}{chunk_key}.json"
++                if record_path.is_file():
++                    try:
++                        checkpoint = json.loads(record_path.read_text(encoding="utf-8"))
++                        if (checkpoint.get("sample_id") == chunk_key
++                                and checkpoint.get("status") == "success"
++                                and isinstance(checkpoint.get("events"), dict)):
++                            already_processed += 1
++                            already_events += sum(len(items) for items in checkpoint["events"].values())
++                            report_completion("success", reused=True)
++                            return checkpoint["events"]
++                    except (OSError, json.JSONDecodeError, TypeError):
++                        logger.warning("Ignoring invalid checkpoint for chunk %s", chunk_key)
++
+             chunk_dp = chunk_key_dp[1]
+             doc_title = chunk_dp.get("doc_title", "")
+             content = f"Title: {doc_title}\n\n{chunk_dp['content']}" if doc_title else chunk_dp["content"]
+@@ -499,6 +551,10 @@ async def extract_events(
+             if not current_event_result or not str(current_event_result).strip():
+                 logger.error(f"Empty response from LLM for chunk {chunk_key}")
+                 logger.error(f"Raw response: '{current_event_result}'")
++                already_processed += 1
++                failed_chunks += 1
++                write_record("failed", error="empty event-extraction response")
++                report_completion("failed", error="empty event-extraction response")
+                 return {}
+             
+             event_history = pack_user_ass_to_openai_messages(event_hint_prompt, current_event_result, using_amazon_bedrock)
+@@ -616,6 +672,10 @@ async def extract_events(
+             logger.info(f"Successfully processed {len(maybe_events)} unique events for chunk {chunk_key}")
+             
+             already_processed += 1
++
++            extracted = dict(maybe_events)
++            write_record("success", events=extracted)
++            report_completion("success")
+             
+             now_ticks = PROMPTS["process_tickers"][already_processed % len(PROMPTS["process_tickers"])]
+             print(f"{now_ticks} Event extraction: {already_processed}({already_processed*100//len(ordered_chunks)}%) chunks, "
+@@ -625,39 +685,108 @@ async def extract_events(
+             
+         except Exception as e:
+             already_processed += 1
++            failed_chunks += 1
++            error_text = f"{type(e).__name__}: {e}"
++            write_record("failed", error=error_text)
++            report_completion("failed", error=error_text)
+             logger.error(f"Failed to extract events from chunk {chunk_key_dp[0]}: {e}")
+             return {}
+ 
+     event_extraction_start = time.time()
++    task_exceptions = []
+     try:
+-        event_results = await asyncio.gather(
+-            *[_process_events_only(c) for c in ordered_chunks],
+-            return_exceptions=True
++        # Feed one source window to each worker at a time. This avoids
++        # scheduling hundreds of pending LLM coroutines in one gather call.
++        # The configured worker count is also the maximum simultaneous
++        # event-extraction request count for this build.
++        event_queue = asyncio.Queue()
++        for item in ordered_chunks:
++            event_queue.put_nowait(item)
++
++        worker_count = min(
++            max(1, int(global_config.get("event_extraction_concurrency", 2))),
++            len(ordered_chunks),
+         )
++        event_results = []
++
++        async def _event_worker(worker_id: int):
++            nonlocal already_processed, failed_chunks
++            while True:
++                item = await event_queue.get()
++                try:
++                    if item is None:
++                        return
++                    try:
++                        result = await _process_events_only(item)
++                    except Exception as task_error:
++                        # Keep an explicit result for every window even if an
++                        # error escapes the inner per-window handler.
++                        chunk_id = item[0]
++                        error_text = f"{type(task_error).__name__}: {task_error}"
++                        failed_chunks += 1
++                        already_processed += 1
++                        event_results.append((chunk_id, RuntimeError(error_text)))
++                        write_path = global_config.get("chunk_record_dir")
++                        if write_path:
++                            try:
++                                record_file = Path(write_path) / f"{global_config.get('chunk_record_prefix', '')}{chunk_id}.json"
++                                record_file.parent.mkdir(parents=True, exist_ok=True)
++                                record_file.write_text(json.dumps({
++                                    "sample_id": chunk_id,
++                                    "timestamp_local": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
++                                    "phase": "event_extraction",
++                                    "status": "failed",
++                                    "events": {},
++                                    "error": error_text,
++                                }, ensure_ascii=False), encoding="utf-8")
++                            except Exception:
++                                logger.exception("Could not save escaped worker failure for %s", chunk_id)
++                        if progress_callback:
++                            try:
++                                progress_callback(sample_id=chunk_id, status="failed", elapsed_seconds=0.0, error=error_text)
++                            except Exception:
++                                logger.exception("Progress update failed for escaped worker error %s", chunk_id)
++                    else:
++                        event_results.append((item[0], result))
++                finally:
++                    event_queue.task_done()
++
++        workers = [asyncio.create_task(_event_worker(worker_id)) for worker_id in range(worker_count)]
++        await event_queue.join()
++        for _ in workers:
++            event_queue.put_nowait(None)
++        await asyncio.gather(*workers)
+         logger.info(f"\nEvent extraction completed, processing {len(event_results)} results")
+         
+         # Merge all event results
+         all_maybe_events = defaultdict(list)
+-        for result in event_results:
++        for chunk_key, result in event_results:
+             if isinstance(result, Exception):
+-                logger.error(f"Event extraction task failed: {result}")
++                error_text = f"{type(result).__name__}: {result}"
++                task_exceptions.append({"sample_id": chunk_key, "error": error_text})
++                logger.error(f"Event extraction task failed for {chunk_key}: {error_text}")
+                 continue
+                 
+             for k, v in result.items():
+                 all_maybe_events[k].extend(v)
+                 
+-        logger.info(f"Event extraction complete: {len(all_maybe_events)} unique events")
++        logger.info(
++            f"Event extraction complete: {len(all_maybe_events)} unique events, "
++            f"{len(task_exceptions)} uncaught task exceptions"
++        )
+         
+     except Exception as e:
+         logger.error(f"Error during event extraction phase: {e}")
+-        return None, {"failed": True, "phase": "event_extraction"}
++        return None, {"failed": True, "phase": "event_extraction", "task_exceptions": task_exceptions}
+     
+     phase_times["event_extraction"] = time.time() - event_extraction_start
+     
+     ner_extraction_start = time.time()
+     logger.info("=== NER ENTITY EXTRACTION PHASE ===")
+     try:
+-        all_maybe_events = ner_extractor.extract_entities_from_events(all_maybe_events)
++        all_maybe_events = await asyncio.to_thread(
++            ner_extractor.extract_entities_from_events, all_maybe_events
++        )
+         logger.info("NER entity extraction completed")
+         
+         # Build entity node data from entities extracted by NER
+@@ -685,28 +814,19 @@ async def extract_events(
+     phase_times["event_merging"] = time.time() - event_merging_start
+     
+     relationship_computation_start = time.time()
+-    if len(maybe_events) > 1:
+-        # logger.info(f"Starting multiprocess event relationship processing for {len(maybe_events)} events")
+-        
+-        try:
+-            await batch_process_event_relationships_multiprocess(
+-                dyg_inst,
+-                global_config,
+-                batch_size=config.event_relationship_batch_size,
+-                max_workers=config.event_relationship_max_workers
+-            )
+-            # logger.info("Multiprocess event relationship processing completed successfully")
+-        except Exception as e:
+-            logger.error(f"Error in multiprocess event relationship processing: {e}")
+-            logger.warning("Falling back to single-threaded processing if needed")
+-    else:
+-        logger.info("Not enough events for multiprocess relationship processing")
+-    
++    relationship_stats = await build_event_relationships(
++        dyg_inst, global_config, batch_size=config.event_relationship_batch_size
++    )
+     phase_times["relationship_computation"] = time.time() - relationship_computation_start
+     
+     if not len(all_events_data):
+         logger.warning("No events found, maybe your LLM is not working")
+-        return None, {}
++        return None, {
++            "failed": True,
++            "phase": "event_extraction",
++            "error": "no events were extracted",
++            "task_exceptions": task_exceptions,
++        }
+         
+     events_vdb_update_start = time.time()
+     if events_vdb is not None and len(all_events_data) > 0:
+@@ -763,7 +883,9 @@ async def extract_events(
+         "raw_events": already_events,
+         "ner_extracted_entities": len(all_entities),
+         "unique_events": len(maybe_events),
++        "task_exceptions": task_exceptions,
+         "extraction_mode": "event_first_ner",
++        "relationships": relationship_stats,
+         "phase_times": phase_times,
+         "total_extraction_time": total_extraction_time
+     }
+@@ -778,7 +900,6 @@ async def extract_events(
+     
+     if config.if_wri_ents:
+         try:
+-            import datetime
+             with open('debug.txt', 'a', encoding='utf-8') as f:
+                 f.write(f"\n=== EXTRACTED EVENTS DEBUG INFO ({datetime.datetime.now()}) ===\n")
+                 f.write(f"Total extracted events: {len(all_events_data)}\n\n")
+@@ -888,93 +1009,41 @@ async def _merge_event_relations_then_upsert(
+     
+     return True
+ 
+-@monitor_performance
+-async def batch_process_event_relationships_multiprocess(
+-    dyg_inst: BaseGraphStorage,
+-    global_config: dict,
+-    batch_size: int = 100,
+-    max_workers: int = None
+-):
++async def build_event_relationships(
++    dyg_inst: BaseGraphStorage, global_config: dict, batch_size: int = 100
++) -> dict:
++    """Run native batches in order in this process. Never skip a failed batch."""
++    if batch_size < 1:
++        raise ValueError("Relationship batch size must be positive")
+     all_events = await dyg_inst.get_all_nodes()
+-    
+-    valid_events = {}
+-    for event_id, event_data in all_events.items():
+-        timestamp = event_data.get("timestamp", "static")
+-        entities = event_data.get("entities_involved", [])
+-        if timestamp != "static" and entities:
+-            valid_events[event_id] = event_data
+-    
+-    if not valid_events:
+-        logger.info("No valid events found for relationship processing")
+-        return
+-    
+-    logger.info(f"Processing {len(valid_events)} valid events for relationships")
+-    
+-    # Prepare configuration parameters
+-    config_params = {
+-        "ent_factor": global_config.get("ent_factor", 0.2),
+-        "ent_ratio": global_config.get("ent_ratio", 0.6),
+-        "time_ratio": global_config.get("time_ratio", 0.4),
+-        "max_links": global_config.get("max_links", 3),
+-        "time_factor": global_config.get("time_factor", 1.0),
+-        "decay_rate": global_config.get("decay_rate", 0.01)
++    valid = {key: row for key, row in all_events.items()
++             if row.get("timestamp", "static") != "static" and row.get("entities_involved")}
++    config = EventRelationshipConfig.from_dict(global_config)
++    ids = list(valid)
++    total = (len(ids) + batch_size - 1) // batch_size
++    unique_pairs = set()
++    writes = 0
++    for number, start in enumerate(range(0, len(ids), batch_size), 1):
++        batch = {key: valid[key] for key in ids[start:start + batch_size]}
++        stage = "compute"
++        try:
++            updates = compute_event_relationships_batch((batch, valid, config))
++            for src, dst, data in updates:
++                stage = f"upsert {src} -> {dst}"
++                await dyg_inst.upsert_edge(src, dst, edge_data=data)
++                unique_pairs.add(tuple(sorted((src, dst))))
++                writes += 1
++        except Exception as exc:
++            message = f"Relationship batch {number}/{total} ({stage}) failed: {type(exc).__name__}: {exc}"
++            logger.exception(message)
++            raise RuntimeError(message) from exc
++        logger.info("Relationship batch %d/%d, %d cumulative updates", number, total, writes)
++        await asyncio.sleep(0)
++    return {
++        "execution": "sequential", "processes": 1, "batch_size": batch_size,
++        "batches": total, "eligible_nodes": len(valid), "edge_updates": writes,
++        "unique_edges": len(unique_pairs),
+     }
+-    
+-    # Batch events for processing
+-    event_ids = list(valid_events.keys())
+-    batches = []
+-    
+-    for i in range(0, len(event_ids), batch_size):
+-        batch_events = {eid: valid_events[eid] for eid in event_ids[i:i+batch_size]}
+-        batches.append((batch_events, valid_events, config_params))
+-    
+-    logger.info(f"Created {len(batches)} batches for multiprocess processing")
+-    
+-    if max_workers is None:
+-        max_workers = min(mp.cpu_count(), len(batches))
+-    
+-    all_relationships = []
+-    
+-    loop = asyncio.get_event_loop()
+-    with ProcessPoolExecutor(max_workers=max_workers) as executor:
+-        logger.info(f"Starting multiprocess computation with {max_workers} workers")
+-        
+-        futures = [
+-            loop.run_in_executor(executor, compute_event_relationships_batch, batch_data)
+-            for batch_data in batches
+-        ]
+-        
+-        batch_results = await asyncio.gather(*futures, return_exceptions=True)
+-        
+-        for i, result in enumerate(batch_results):
+-            if isinstance(result, Exception):
+-                logger.error(f"Batch {i} failed: {result}")
+-            else:
+-                all_relationships.extend(result)
+-    
+-    logger.info(f"Computed {len(all_relationships)} relationships, now updating graph")
+-    
+-    edge_updates = []
+-    for src_id, tgt_id, edge_data in all_relationships:
+-        edge_updates.append((src_id, tgt_id, edge_data))
+-    
+-    write_batch_size = 1000
+-    total_updates = len(edge_updates)
+-    
+-    for i in range(0, total_updates, write_batch_size):
+-        batch_updates = edge_updates[i:i+write_batch_size]
+-        
+-        update_tasks = [
+-            dyg_inst.upsert_edge(src_id, tgt_id, edge_data=edge_data)
+-            for src_id, tgt_id, edge_data in batch_updates
+-        ]
+-        
+-        await asyncio.gather(*update_tasks, return_exceptions=True)
+-        
+-        progress = min(i + write_batch_size, total_updates)
+-        logger.info(f"Updated {progress}/{total_updates} edges ({progress*100//total_updates}%)")
+-    
+-    logger.info(f"Successfully processed all {total_updates} event relationships")
+ 
+ 
+ class BatchNERExtractor:
+diff --git a/graphrag/_utils.py b/graphrag/_utils.py
+index bd69c66..c6d02f5 100644
+--- a/graphrag/_utils.py
++++ b/graphrag/_utils.py
+@@ -255,9 +255,13 @@ def limit_async_func_call(max_size: int, waitting_time: float = 0.0001):
+             while __current_size >= max_size:
+                 await asyncio.sleep(waitting_time)
+             __current_size += 1
+-            result = await func(*args, **kwargs)
+-            __current_size -= 1
+-            return result
++            try:
++                return await func(*args, **kwargs)
++            finally:
++                # A failed request must release its slot. Without this
++                # finally block, one exception permanently consumes a slot
++                # and can stall the remaining event-extraction tasks.
++                __current_size -= 1
+ 
+         return wait_func
+ 
+diff --git a/graphrag/graphrag.py b/graphrag/graphrag.py
+index 8235b90..be2e371 100644
+--- a/graphrag/graphrag.py
++++ b/graphrag/graphrag.py
+@@ -106,6 +106,8 @@ class GraphRAG:
+     time_weight: float = 0.1  # time retrieval weight
+     time_factor: float = 1.0  # Maximum weight for time-based relationship scoring
+     max_links: int = 6  # Max relationships to create for each event.
++    # Optional fixed date for reproducible temporal parsing/retrieval.
++    query_reference_date: Optional[str] = None
+ 
+     # --- Dynamic Query: Graph Traversal ---
+     # Settings for how we explore the event graph during a query.
+@@ -543,12 +545,30 @@ class GraphRAG:
+ 
+     async def dynamic_query(self, query: str, param: QueryParam):
+         logger.info(f"Executing dynamic event query: {query}")
++        # Reset per-query trace. The controlled Temporal583 runner invokes
++        # queries sequentially so this trace remains isolated per question.
++        self.last_query_trace = {
++            "query": query,
++            "native_candidates": [],
++            "native_seed_ranking": [],
++            "graph_traversal_event_ids": [],
++            "final_events": [],
++            "native_source_ranking": [],
++            "delivered_evidence": [],
++            "context": None,
++            "prompt_template": None,
++            "time_constraints": None,
++            "entities": [],
++            "capacity_drops": [],
++        }
+         
+         time_constraints, entities = await self.parse_query_time_and_entities(
+             query, param, self.llm_response_cache
+         )
+         logger.info(f"Extracted time constraints: {time_constraints}")
+         logger.info(f"Extracted entities: {entities}")
++        self.last_query_trace["time_constraints"] = time_constraints
++        self.last_query_trace["entities"] = entities
+         
+         topk1 = param.topk1 or 2000  
+         et_top_k = param.et_top_k or 20   
+@@ -561,7 +581,7 @@ class GraphRAG:
+ 
+             start_time = time_constraints.get("start_time")
+             end_time = time_constraints.get("end_time")
+-            current_timestamp = datetime.now().strftime("%Y-%m-%d")
++            current_timestamp = self.query_reference_date or datetime.now().strftime("%Y-%m-%d")
+ 
+             if not start_time:
+                 start_time = "0"
+@@ -640,6 +660,7 @@ class GraphRAG:
+                 # logger.info(f"Found {len(found_results)} events using regular query")
+         
+         top_k_seed_events = []
++        self.last_query_trace["native_candidates"] = found_results
+         if found_results:
+             logger.info(f"Starting cross-encoder filtering to select top_{et_top_k} seed events from {len(found_results)} candidates")
+             
+@@ -671,6 +692,7 @@ class GraphRAG:
+                 logger.info(f"No reranking enabled, selected top_{et_top_k} events by distance")
+         else:
+             logger.info("No filtered candidates available for seed selection")
++        self.last_query_trace["native_seed_ranking"] = top_k_seed_events
+ 
+         logger.info(f"Starting graph traversal from {len(top_k_seed_events)} seed events")
+         
+@@ -700,6 +722,7 @@ class GraphRAG:
+             logger.info("Graph traversal is disabled in configuration")
+         else:
+             logger.info("Skipping graph traversal: no valid seeds or graph not available")
++        self.last_query_trace["graph_traversal_event_ids"] = list(graph_traversed_event_ids)
+         
+         final_results = []
+         if graph_traversed_event_ids:
+@@ -744,6 +767,7 @@ class GraphRAG:
+         # logger.info(f"Using {len(final_results)} events from graph traversal for context building")
+         
+         sorted_final_results = sorted(final_results, key=lambda x: x.get('timestamp', '0'))
++        self.last_query_trace["final_events"] = final_results
+         
+         question = query
+ 
+@@ -766,6 +790,15 @@ class GraphRAG:
+         if source_id_frequency:
+             sorted_source_ids = [sid for sid, freq in source_id_frequency.most_common()]
+             limited_source_ids = sorted_source_ids[:param.top_k]
++            self.last_query_trace["native_source_ranking"] = [
++                {"window_id": source_id, "event_frequency": source_id_frequency[source_id], "rank": rank}
++                for rank, source_id in enumerate(sorted_source_ids, 1)
++            ]
++            self.last_query_trace["capacity_drops"] = [
++                {"window_id": source_id, "reason": "native_top_k_source_window_limit", "rank": rank}
++                for rank, source_id in enumerate(sorted_source_ids, 1)
++                if source_id not in set(limited_source_ids)
++            ]
+             
+             logger.info(f"Found {len(source_id_frequency)} unique source_ids")
+             # logger.info(f"Top {len(limited_source_ids)} source_ids by frequency: {dict(source_id_frequency.most_common(param.top_k))}")
+@@ -785,11 +818,27 @@ class GraphRAG:
+                     logger.debug(f"Chunk {i+1}: keys={chunk_keys}, has_content={has_content}, content_length={content_length}")
+             
+             valid_chunks = []
+-            for chunk in retrieved_chunks:
++            delivered_evidence = []
++            for source_id, chunk in zip(limited_source_ids, retrieved_chunks):
+                 if chunk is not None and isinstance(chunk, dict):
+                     content = chunk.get('content', '').strip()
+                     if content:
+                         valid_chunks.append(content)
++                        delivered_evidence.append({
++                            "window_id": chunk.get("source_window_id", source_id),
++                            "document_id": chunk.get("source_document_id", chunk.get("full_doc_id")),
++                            "start": chunk.get("source_start"),
++                            "end": chunk.get("source_end"),
++                            "content": content,
++                        })
++                    else:
++                        self.last_query_trace["capacity_drops"].append({
++                            "window_id": source_id, "reason": "empty_window_content"
++                        })
++                else:
++                    self.last_query_trace["capacity_drops"].append({
++                        "window_id": source_id, "reason": "missing_window_record"
++                    })
+             
+             logger.debug(f"Extracted {len(valid_chunks)} valid chunks with content")
+             
+@@ -799,6 +848,19 @@ class GraphRAG:
+                 max_token_size=param.max_token_for_text_unit
+             )
+             logger.debug(f"After token truncation: {len(truncated_chunks)} chunks remain")
++            truncated_content = set(truncated_chunks)
++            for evidence in delivered_evidence:
++                evidence["delivered"] = evidence["content"] in truncated_content
++                evidence["delivered_order"] = (
++                    next((i for i, chunk_text in enumerate(truncated_chunks, 1)
++                          if chunk_text == evidence["content"]), None)
++                )
++                if not evidence["delivered"]:
++                    self.last_query_trace["capacity_drops"].append({
++                        "window_id": evidence["window_id"],
++                        "reason": "max_token_for_text_unit_capacity",
++                    })
++            self.last_query_trace["delivered_evidence"] = delivered_evidence
+             
+             events_section = ""
+             if final_results and self.if_timeline_events:
+@@ -831,22 +893,15 @@ class GraphRAG:
+                     chunks_data=chunks_section
+                 )
+                 logger.debug("Using dynamic_QA_wo_timeline prompt template with chunks only (ablation study)")
++            self.last_query_trace["context"] = context
++            self.last_query_trace["prompt_template"] = "dynamic_QA" if self.if_timeline_events else "dynamic_QA_wo_timeline"
+         except Exception as e:
+             logger.error(f"Error retrieving chunks: {e}")
+-            # Fall back to original method if chunk retrieval fails
+-            events_section = ""
+-            if final_results:
+-                events_section = self.build_time_CoT(
+-                    events=final_results,
+-                    query=question,
+-                    time_constraints=time_constraints,
+-                    entities=entities
+-                )
+-            
+-            context = PROMPTS["short_answer"].format(
+-                content_data=events_section, 
+-                response_type=param.response_type
+-            )
++            # The pinned native prompt set has no short_answer template. Do
++            # not substitute a fabricated fallback prompt when evidence
++            # assembly fails. Preserve the native dynamic-QA protocol and let
++            # the outer runner record this question as a failure.
++            raise RuntimeError(f"Native DyG evidence assembly failed: {e}") from e
+         
+         response = await self.best_model_func(context)
+         return response
+@@ -1550,7 +1605,7 @@ class GraphRAG:
+             else:
+                 examples = "\n".join(PROMPTS["time_entity_extraction_examples"])
+         
+-        current_date = datetime.now().strftime("%Y-%m-%d")
++        current_date = self.query_reference_date or datetime.now().strftime("%Y-%m-%d")
+         
+         te_prompt = PROMPTS["time_entity_extraction"]
+         te_prompt = te_prompt.replace("{query}", query)

@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:646",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"Which company had the highest adjusted EBITDA in 2021-q3 among ONEOK, Inc., Enterprise Products Partners L.P., and Marathon Petroleum Corporation?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "ea87f9695f6ac1b6cf9cc58525b5c351171664c9f2f8f2ce23507f824ad9b9e1",
+  "client_request_id": "5548aff0-3121-47bf-895c-9e90e1ce686a",
+  "timestamp": "2026-12-27T22:56:15+08:00",
+  "provider_request_id": "19c1672c-122a-43a3-b1b4-34436bd83664, 5e5c788a-62cc-448a-8969-12941d7bc873, 53d1b3ef-e597-4822-99a0-607d7e639e54, cd65612a-966c-43d7-b155-3a73c611ee2c",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1187,
+  "http_status": 200,
+  "latency_ms": 2873.21,
+  "usage": {
+    "prompt_tokens": 959,
+    "completion_tokens": 78,
+    "total_tokens": 1037
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_0f8ce6cfb42877d5016b31270c506887d0bb9078214f84af76\",\"object\":\"chat.completion\",\"created\":1798383374,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2021-07-01\\\",\\n    \\\"end_time\\\": \\\"2021-09-30\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"adjusted EBITDA\\\",\\n    \\\"ONEOK, Inc.\\\",\\n    \\\"Enterprise Products Partners L.P.\\\",\\n    \\\"Marathon Petroleum Corporation\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":959,\"completion_tokens\":78,\"total_tokens\":1037},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2021-07-01\",\n    \"end_time\": \"2021-09-30\"\n  },\n  \"entities\": [\n    \"adjusted EBITDA\",\n    \"ONEOK, Inc.\",\n    \"Enterprise Products Partners L.P.\",\n    \"Marathon Petroleum Corporation\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2021-07-01\", \"end_time\": \"2021-09-30\"}, \"entities\": [\"adjusted EBITDA\", \"ONEOK, Inc.\", \"Enterprise Products Partners L.P.\", \"Marathon Petroleum Corporation\"]}",
+  "finished_at": "2026-12-27T22:56:18+08:00"
+}

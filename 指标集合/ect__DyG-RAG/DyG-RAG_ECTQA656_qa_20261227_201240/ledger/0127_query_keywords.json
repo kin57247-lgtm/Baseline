@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:126",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"What were Western Digital Corporation's non-GAAP earnings per share, operating cash flow, revenue growth in the HDD segment, and earnings per share guidance in 2019-Q2?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "a84f7f7662e558fbb400f5dad66b81b656eec3b71b67337341128f182830aed3",
+  "client_request_id": "764ea91c-13b5-4570-b8e0-f92b6be3f39f",
+  "timestamp": "2026-12-27T20:43:13+08:00",
+  "provider_request_id": "512eac1b-3739-4927-8531-b7a7eddd1d19, cd91ed65-c5ec-40e8-bbef-8dce01f0c270, d3169945-2a2b-444c-a9ea-072d8ec08b5e, 0b93b415-2d05-4978-a3cc-2f370bfec758",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1193,
+  "http_status": 200,
+  "latency_ms": 3069.782,
+  "usage": {
+    "prompt_tokens": 965,
+    "completion_tokens": 92,
+    "total_tokens": 1057
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_07a113b8971b5617016b3107de83d887d0b374c9c469f1d4aa\",\"object\":\"chat.completion\",\"created\":1798375392,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2019-01-01\\\",\\n    \\\"end_time\\\": \\\"2019-03-31\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"Western Digital Corporation\\\",\\n    \\\"non-GAAP earnings per share\\\",\\n    \\\"operating cash flow\\\",\\n    \\\"HDD segment\\\",\\n    \\\"revenue growth\\\",\\n    \\\"earnings per share guidance\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":965,\"completion_tokens\":92,\"total_tokens\":1057},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2019-01-01\",\n    \"end_time\": \"2019-03-31\"\n  },\n  \"entities\": [\n    \"Western Digital Corporation\",\n    \"non-GAAP earnings per share\",\n    \"operating cash flow\",\n    \"HDD segment\",\n    \"revenue growth\",\n    \"earnings per share guidance\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2019-01-01\", \"end_time\": \"2019-03-31\"}, \"entities\": [\"Western Digital Corporation\", \"non-GAAP earnings per share\", \"operating cash flow\", \"HDD segment\", \"revenue growth\", \"earnings per share guidance\"]}",
+  "finished_at": "2026-12-27T20:43:16+08:00"
+}

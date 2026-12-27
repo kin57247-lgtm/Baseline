@@ -1,0 +1,129 @@
+{
+  "task_id": "ect__DyG-RAG",
+  "release": {
+    "commit": "ca37e449f0bfba188644bd5e66809473578c30bf",
+    "code_sha256": "ea3608f8a9de5630bbf2d5308466b7fb3ed31f00b3efe2b609ee0502cf5d58e9",
+    "patch_sha256": "6f0b9332d21b0f743e3e1a2ef27f6ccdaf209d7893c0053b542fe0756b269b3b",
+    "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+    "executable": "D:\\Software\\Anaconda\\envs\\DyG-RAG\\python.exe",
+    "versions": {
+      "torch": "2.12.1+cu130",
+      "transformers": "4.57.6",
+      "sentence-transformers": "3.4.1",
+      "numpy": "1.26.4",
+      "tiktoken": "0.14.0",
+      "openai": "3.72.0",
+      "networkx": "3.6.1",
+      "nano-vectordb": "0.0.4.3"
+    },
+    "version_differences": {},
+    "input_sha256": {
+      "data/ect384/documents.jsonl": "a4f57bcfd431638e7289cb564b9a573bf19b7aae3f155ccf002adb252727cf73",
+      "data/ect384/windows.jsonl": "2c2f74838e5e6943780be95a3413208dd9fc24f6e8ce2de523a377d49437113f"
+    },
+    "config_sha256": "cc42b280338008fb03586d199d6c9b14c64974ed8007e0201233cc17c6365b01",
+    "manifest_sha256": "3057212701c83e5f68fb9d37d9942fe5decc2a2816eda56b1491d16a1314b78e"
+  },
+  "models": {
+    "embedding": {
+      "path": "D:\\Desktop\\jxc实验\\models\\BAAI\\bge-m3\\5617a9f61b028005a4858fdac845db406aefb181",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "hashes": {
+        "pytorch_model.bin": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+        "1_Pooling/config.json": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+      }
+    },
+    "ce": {
+      "path": "D:\\Desktop\\jxc实验\\DyG-RAG\\models\\cross-encoder_ms-marco-TinyBERT-L-2-v2",
+      "revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc",
+      "manifest": "2778b41d524c9a26c3509c06927118343c634daa114390f02516a7ba5d850e22",
+      "files_verified": 6
+    },
+    "ner": {
+      "path": "D:\\Desktop\\jxc实验\\DyG-RAG\\models\\dslim_bert_base_ner",
+      "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc",
+      "manifest": "44b2df7b2047d15f26853e9186269dd106d5b095520e6debc6c4218cd1fa2617",
+      "files_verified": 6
+    }
+  },
+  "graph": {
+    "event_extract_max_gleaning": 0,
+    "enable_graph_traversal": true,
+    "walk_depth": 2,
+    "walk_nodes": 5,
+    "walk_n": 3,
+    "max_links": 6,
+    "ent_factor": 0.3,
+    "ent_ratio": 0.75,
+    "time_ratio": 0.25,
+    "decay_rate": 0.02,
+    "time_weight": 0.1,
+    "time_factor": 1,
+    "enable_bm25_reranking": false,
+    "enable_ce_rerank": true,
+    "ce_weight": 0.8,
+    "ce_ent_weight": 0.2,
+    "ce_max_len": 512,
+    "ce_truncate_len": 400,
+    "ce_batch_size": 16,
+    "ce_dynamic_batch": true,
+    "ce_model": "cross-encoder/ms-marco-TinyBERT-L-2-v2",
+    "ce_device": "cpu",
+    "ner_device": "cpu",
+    "ner_batch_size": 32,
+    "model_path": "D:\\Desktop\\jxc实验\\DyG-RAG\\models",
+    "ner_model_name": "dslim_bert_base_ner",
+    "query_reference_date": "static",
+    "random_seed": 42,
+    "if_timeline_events": true,
+    "enable_timestamp_encoding": true,
+    "enable_llm_cache": false,
+    "embedding_batch_num": 16,
+    "embedding_func_max_async": 1,
+    "best_model_max_async": 2,
+    "cheap_model_max_async": 2,
+    "best_model_max_token_size": 65536,
+    "cheap_model_max_token_size": 65536,
+    "chunk_token_size": 3000,
+    "chunk_overlap_token_size": 300,
+    "tiktoken_model_name": "o200k_base"
+  },
+  "execution": {
+    "seed": 42,
+    "build_workers": 2,
+    "qa_workers": 1,
+    "windows_per_request": 1,
+    "sdk_retries": 0,
+    "application_retries": 0,
+    "build_retries": 10,
+    "build_retry_policy": "User override for event extraction only. One initial attempt plus at most ten application retries, transport retries disabled. QA remains unchanged.",
+    "relationship_processes": 1,
+    "credentials": {
+      "build": "GRAPH_BUILD_API_KEY",
+      "online": "ANSWER_API_KEY"
+    },
+    "response": "full_visible_native_answer",
+    "credential_source": "workspace_dotenv_then_environment"
+  },
+  "model": {
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "thinking": {
+      "type": "enabled"
+    },
+    "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+    "output_limit_wire_field": "max_tokens",
+    "keep_native_description_length_targets": true,
+    "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK",
+    "n": 1,
+    "stream": false,
+    "physical_output_limit": 65536
+  },
+  "upstream_retries": 0,
+  "effective_build_retries": 10,
+  "automatic_fallback": false,
+  "reads_queries": false,
+  "reads_labels": false,
+  "documents": 384,
+  "windows": 697
+}

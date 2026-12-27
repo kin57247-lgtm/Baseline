@@ -1,0 +1,47 @@
+{
+  "query_id": "ectqa:local:base:423",
+  "role": "query_keywords",
+  "request": {
+    "url": "https://sub2.de5.net/v1/chat/completions",
+    "body": {
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "stream": false,
+      "reasoning_effort": "low",
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are an expert at analyzing queries to extract temporal constraints and named entities.\n\nGiven the following query: \"Which company had the highest free cash flow in 2018-q1 among Autodesk Inc, DXC Technology Company, Western Digital Corporation, Baidu Inc, and EPAM Systems Inc?\"\n\nExtract:\n1. Time constraints: Any temporal constraints mentioned in the query, including explicit dates, relative time references, or time periods.\n2. Entities: Any named entities mentioned in the query that the user might be interested in.\n\nPlease return your analysis in JSON format with the following structure:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"YYYY-MM-DD or null if not mentioned\", \n    \"end_time\": \"YYYY-MM-DD or null if not mentioned\"\n  },\n  \"entities\": [\"entity1\", \"entity2\", ...]\n}\n```\n\nNotes:\n- For time constraints, normalize to ISO date formats (YYYY-MM-DD) when possible\n- For single time points (like \"in 2010\" or \"May 2023\"):\n  * If the context implies events AT or DURING this time, set both start_time and end_time to cover that specific period\n  * If the context implies events AFTER this time, set start_time to this time and end_time to null\n  * If the context implies events BEFORE this time, set start_time to null and end_time to this time\n- For directional time expressions:\n  * \"after 2020\" → set start_time: \"2020-01-01\", end_time: null\n  * \"before 2020\" → set start_time: null, end_time: \"2020-01-01\"  \n  * \"since 2020\" → set start_time: \"2020-01-01\", end_time: null\n- For relative times (like \"last week\"), convert to absolute dates based on the current date\n- For time expressions like \"in the 1990s\", use the appropriate start and end dates (1990-01-01 and 1999-12-31)\n- For entities, extract proper nouns, organizations, people, and key concepts\n- Use null for time values that aren't specified\n\nCurrent date for reference: static\n\nExample 1:\nQuery: \"What happened to Apple stock between January 2020 and March 2021?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2020-01-01\",\n    \"end_time\": \"2021-03-31\"\n  },\n  \"entities\": [\"Apple\", \"stock\"]\n}\n```\nExample 2:\nQuery: \"Tell me about Microsoft's acquisitions in the last decade\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2013-01-01\",\n    \"end_time\": \"2023-12-31\"\n  },\n  \"entities\": [\"Microsoft\", \"acquisitions\"]\n}\n```\nExample 3:\nQuery: \"What were Tesla's major challenges in 2022?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2022-01-01\",\n    \"end_time\": \"2022-12-31\"\n  },\n  \"entities\": [\"Tesla\", \"challenges\"]\n}\n```\nExample 4:\nQuery: \"How did COVID-19 affect global economies?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-12-01\",\n    \"end_time\": null\n  },\n  \"entities\": [\"COVID-19\", \"global economies\"]\n}\n```\nExample 5:\nQuery: \"What happened after Google's IPO in August 2004?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2004-08-01\", \n    \"end_time\": null\n  },\n  \"entities\": [\"Google\", \"IPO\"]\n}\n```\nExample 6:\nQuery: \"Tell me about events before the 2008 financial crisis.\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": null, \n    \"end_time\": \"2008-09-15\"\n  },\n  \"entities\": [\"financial crisis\"]\n}\n```\nExample 7:\nQuery: \"What innovations were made in May 2019?\"\nJSON Response:\n```json\n{\n  \"time_constraints\": {\n    \"start_time\": \"2019-05-01\", \n    \"end_time\": \"2019-05-31\"\n  },\n  \"entities\": [\"innovations\"]\n}\n```\n\nJSON Response:\n"
+        }
+      ],
+      "max_completion_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    }
+  },
+  "request_sha256": "7248777c8d379b721b1e77a89a62efeff4826d0b1dbb16d248b8a84db73e2126",
+  "client_request_id": "4dcecaf5-f1a6-4c47-90a3-9cf4e3cb97e9",
+  "timestamp": "2026-12-27T22:09:03+08:00",
+  "provider_request_id": "596f3cf4-d4df-4800-a06e-4a1e0ebf9232, e7bf90bd-7fa6-4616-9b01-fb20bde4ee7d, 90f72986-c27a-42ff-b6a0-1a50663b16f2, 1cce25fe-d392-4aed-99dc-41e7eb39c860",
+  "attempt": 1,
+  "retries": 0,
+  "max_retries": 10,
+  "input_proxy_tokens": 1194,
+  "http_status": 200,
+  "latency_ms": 2682.781,
+  "usage": {
+    "prompt_tokens": 966,
+    "completion_tokens": 88,
+    "total_tokens": 1054
+  },
+  "status": "OK",
+  "error": null,
+  "provider_response": "{\"id\":\"resp_66575f66bce688fd6d555d80c0e19d01edd25cd5407ed173\",\"object\":\"chat.completion\",\"created\":1798380542,\"model\":\"gpt-5.6-terra\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\n  \\\"time_constraints\\\": {\\n    \\\"start_time\\\": \\\"2018-01-01\\\",\\n    \\\"end_time\\\": \\\"2018-03-31\\\"\\n  },\\n  \\\"entities\\\": [\\n    \\\"free cash flow\\\",\\n    \\\"Autodesk Inc\\\",\\n    \\\"DXC Technology Company\\\",\\n    \\\"Western Digital Corporation\\\",\\n    \\\"Baidu Inc\\\",\\n    \\\"EPAM Systems Inc\\\"\\n  ]\\n}\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":966,\"completion_tokens\":88,\"total_tokens\":1054},\"service_tier\":\"default\"}",
+  "actual_model": "gpt-5.6-terra",
+  "visible_content": "{\n  \"time_constraints\": {\n    \"start_time\": \"2018-01-01\",\n    \"end_time\": \"2018-03-31\"\n  },\n  \"entities\": [\n    \"free cash flow\",\n    \"Autodesk Inc\",\n    \"DXC Technology Company\",\n    \"Western Digital Corporation\",\n    \"Baidu Inc\",\n    \"EPAM Systems Inc\"\n  ]\n}",
+  "finish_reason": "stop",
+  "refusal": null,
+  "normalized": "{\"time_constraints\": {\"start_time\": \"2018-01-01\", \"end_time\": \"2018-03-31\"}, \"entities\": [\"free cash flow\", \"Autodesk Inc\", \"DXC Technology Company\", \"Western Digital Corporation\", \"Baidu Inc\", \"EPAM Systems Inc\"]}",
+  "finished_at": "2026-12-27T22:09:06+08:00"
+}
