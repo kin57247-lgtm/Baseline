@@ -1,0 +1,453 @@
+{
+  "actual": {
+    "embedding_batch": 4,
+    "external_reranker": false,
+    "extra_glm_attempts_per_failed_window": 10,
+    "extra_gpt_attempts_after_glm": 1,
+    "gleaning": 0,
+    "initial_actual_window_attempts": 1,
+    "initial_max_window_attempts": 10,
+    "judge": false,
+    "normal_build_concurrency": 1,
+    "online_initial_concurrency": 1,
+    "query_retry_per_failed_stage": 1,
+    "repair_concurrency_caps": [
+      8,
+      6
+    ],
+    "sdk_retries": 0,
+    "second_chunking": false,
+    "web_search": false
+  },
+  "actual_graph": {
+    "build_id": "HyperGraphRAG_ECTQA656_build_full_20261227_131928",
+    "documents": 384,
+    "edges": 33611,
+    "entities": 14285,
+    "graph_sha256": {
+      "graph_chunk_entity_relation.graphml": "43aeb865cc4cfd4c09083b0aff4ab0e5380d1eee5bcc0452ac6a4d96854f122e",
+      "kv_store_full_docs.json": "9dedbe46919f3e1640862b788ca96d484d67223b266f86c4506d38b75f11dea1",
+      "kv_store_text_chunks.json": "003699f4d4ceb15c78d6d7c215c16f42673d4b6fc0c3832e9bc8b84760ba133b",
+      "vdb_chunks.json": "d38d26ea4a91bad797e3091e3d068cf1b98f3cb829176c050ab714dee06b5159",
+      "vdb_entities.json": "e607b53ec803739a5390bee3aeaa26b8db779ac764f3db786eb040942649df81",
+      "vdb_hyperedges.json": "f81e259cb981daa666e5fa16b94d2e7817f867e9fe477fd125efa6ff7fa81f7d"
+    },
+    "hyperedges": 17559,
+    "nodes": 31844,
+    "repair": {
+      "concurrency_limit": 6,
+      "gpt_attempts": 1,
+      "max_new_glm_attempts": 10,
+      "original": "HyperGraphRAG_ECTQA656_build_full_20261226_133539",
+      "parent": "HyperGraphRAG_ECTQA656_build_full_20261227_131350",
+      "policy": "Explicit retry of original ConnectError and HTTP 400/1301, GLM first, GPT only after 10 failures",
+      "script_sha256": "5c7b2ee6fdcefdeb9e1b4e7c5662bdd997e287a4cda207cbc32d30a362c0f5af",
+      "successful_by_vendor": {
+        "glm": 56,
+        "gpt": 10
+      },
+      "targets": [
+        14,
+        15,
+        94,
+        100,
+        102,
+        134,
+        161,
+        182,
+        194,
+        199,
+        200,
+        210,
+        219,
+        220,
+        221,
+        222,
+        226,
+        239,
+        295,
+        323,
+        371,
+        377,
+        381,
+        383,
+        385,
+        391,
+        395,
+        400,
+        401,
+        403,
+        419,
+        426,
+        429,
+        431,
+        432,
+        434,
+        457,
+        489,
+        490,
+        502,
+        503,
+        504,
+        505,
+        512,
+        516,
+        518,
+        520,
+        524,
+        525,
+        526,
+        558,
+        560,
+        562,
+        568,
+        655,
+        664,
+        669,
+        676,
+        678,
+        680,
+        681,
+        682,
+        683,
+        684,
+        685,
+        687
+      ]
+    },
+    "windows": 697
+  },
+  "actual_query_param": {
+    "max_token_for_global_context": 4000,
+    "max_token_for_local_context": 4000,
+    "max_token_for_text_unit": 4000,
+    "mode": "hybrid",
+    "only_need_context": false,
+    "only_need_prompt": false,
+    "response_type": "Multiple Paragraphs",
+    "stream": false,
+    "top_k": 60
+  },
+  "adapter_version": "37c81d164d4d46e52aeb2eb50b8d3e3bc4400071e2adbbb46bab4bef3f3f1dd2",
+  "answer_request_budget": 81920,
+  "billing_amount": null,
+  "costs": "costs.json",
+  "counts": {
+    "OK": 656
+  },
+  "dataset": "ect384",
+  "differences": [
+    "Explicitly authorized repair overrides shared no-retry policy. 66 build windows were retried, 56 recovered via GLM and 10 via GPT after 10 GLM repair attempts.",
+    "Mixed build. First repair interrupted on throttling. 52 RESERVED rows are retained without inferred usage. Exact successful request hashes were reused.",
+    "13 targeted GPT retries, including 12 no-receipt cases and one empty keyword result. No additional answer normalization.",
+    "No unified native pre-budget rank. Separate entity and hyperedge routes and quotas are in the per-query ledger.",
+    "Private provider weights and model revisions are not available. Model labels and actual requests are recorded. No seed was set."
+  ],
+  "embedding_batch_size": 4,
+  "ended": "2026-12-27T19:50:26.977+08:00",
+  "environment": {
+    "cuda": "13.0",
+    "dtype": "float32",
+    "embedding_shape": [
+      2,
+      1024
+    ],
+    "gpu": "NVIDIA GeForce RTX 4060 Ti",
+    "lock_sha256": "a80bbf1cee61e6a71cb7927985ba06fadeea9b69e821abfc7f276c3e0e78800f",
+    "python": "3.11.14",
+    "tiktoken": "0.14.0",
+    "torch": "2.12.1+cu130"
+  },
+  "evidence_audit": {
+    "delivered_units": 139774,
+    "empty_delivery": 0,
+    "empty_retrieval": 0,
+    "has_time_expression": 655,
+    "max_evidence_tokens": 33362,
+    "max_request_tokens": 33635,
+    "multiple_sources": 656,
+    "no_mapping": 0,
+    "possible_insufficient_evidence": 132,
+    "questions": 656,
+    "quota_truncation": 656
+  },
+  "evidence_budget": 65536,
+  "examples_sha256": "f7f64c60a5f26ec90bc3facd50662c8cc281f25035832918afe65b5678b1bef7",
+  "inputs": {
+    "data/ect384/documents.jsonl": "a4f57bcfd431638e7289cb564b9a573bf19b7aae3f155ccf002adb252727cf73",
+    "data/ect384/queries.jsonl": "d27066e4ac83d8ad887537289726d35c355cb5cc845b80854a06ca1cbc0979ca",
+    "data/ect384/windows.jsonl": "2c2f74838e5e6943780be95a3413208dd9fc24f6e8ce2de523a377d49437113f"
+  },
+  "ledger": "ledger/attempts.jsonl",
+  "manifest_sha256": "3057212701c83e5f68fb9d37d9942fe5decc2a2816eda56b1491d16a1314b78e",
+  "method": "HyperGraphRAG",
+  "method_config": {
+    "commit": "d587cdf8c3fe2be7719557f845324cb3a321f5e2",
+    "cosine_threshold": 0.2,
+    "entity_summary_target": 500,
+    "extra_reranker": false,
+    "gleaning": 0,
+    "global_context_budget": 4000,
+    "local_context_budget": 4000,
+    "mode": "hybrid",
+    "repository": "https://github.com/LHRLAB/HyperGraphRAG",
+    "response_type": "Multiple Paragraphs",
+    "text_unit_budget": 4000,
+    "top_k": 60
+  },
+  "models_wire_by_stage": {
+    "answer/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "extract/glm-5.3-flash": {
+      "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "max_tokens": 65536,
+      "model": "glm-5.3-flash",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false,
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "extract/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "keywords/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 8192,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "summary/glm-5.3-flash": {
+      "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "max_tokens": 65536,
+      "model": "glm-5.3-flash",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false,
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "summary/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    }
+  },
+  "phases": {
+    "build_final": {
+      "counts": {
+        "OK": 697
+      },
+      "elapsed_seconds": 1842.734,
+      "ended": "2026-12-27T13:50:10.886+08:00",
+      "run_id": "HyperGraphRAG_ECTQA656_build_full_20261227_131928",
+      "started": "2026-12-27T13:19:28.150+08:00",
+      "status": "COMPLETE"
+    },
+    "build_initial": {
+      "counts": {
+        "FAILED": 16,
+        "NO_RECEIPT": 50,
+        "OK": 631
+      },
+      "elapsed_seconds": 24696.625,
+      "ended": "2026-12-26T20:27:16.163+08:00",
+      "run_id": "HyperGraphRAG_ECTQA656_build_full_20261226_133539",
+      "started": "2026-12-26T13:35:39.543+08:00",
+      "status": "COMPLETE_WITH_FAILURES"
+    },
+    "build_interrupted": {
+      "counts": null,
+      "elapsed_seconds": null,
+      "ended": null,
+      "original_status": "RUNNING",
+      "run_id": "HyperGraphRAG_ECTQA656_build_full_20261227_131350",
+      "started": "2026-12-27T13:13:50.765+08:00",
+      "status": "INTERRUPTED"
+    },
+    "query_final": {
+      "counts": {
+        "OK": 656
+      },
+      "counts_before_retry": {
+        "FAILED": 1,
+        "NO_RECEIPT": 12,
+        "OK": 643
+      },
+      "elapsed_seconds": 12773.875,
+      "ended": "2026-12-27T17:24:08.174+08:00",
+      "merged_at": "2026-12-27T19:50:24.106+08:00",
+      "run_id": "HyperGraphRAG_ECTQA656_query_full_20261227_135114",
+      "started": "2026-12-27T13:51:14.310+08:00",
+      "status": "COMPLETE"
+    },
+    "query_repair": {
+      "counts": {
+        "OK": 13
+      },
+      "elapsed_seconds": 240.46899999999732,
+      "ended": "2026-12-27T19:50:26.977+08:00",
+      "run_id": "HyperGraphRAG_ECTQA656_retry13_full_20261227_194626",
+      "started": "2026-12-27T19:46:26.500+08:00",
+      "status": "COMPLETE"
+    }
+  },
+  "prompt_file_sha256": "2730b18d849641d9dedafad2374034bd5ed90d403402a1991ea0596e869b085e",
+  "query_fingerprint": "02b581b132473bdd9198f41494322371e31e186bbaddad347c6cb2de5d295575",
+  "repository": "https://github.com/LHRLAB/HyperGraphRAG",
+  "results_sha256": "1682306cf8daa132e3d2bfe2a0661970394649959ef8701c0a9c0bcb34c685de",
+  "retry13": {
+    "merged_at": "2026-12-27T19:50:24.106+08:00",
+    "merged_sha256": "1682306cf8daa132e3d2bfe2a0661970394649959ef8701c0a9c0bcb34c685de",
+    "original_sha256": "93dd6723520ee2cd25d3032241c6d74083163f9a7a95e1ebe51422e5640c900b",
+    "replaced": [
+      500,
+      576,
+      577,
+      578,
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585,
+      586,
+      587
+    ],
+    "retry_run": "HyperGraphRAG_ECTQA656_retry13_full_20261227_194626"
+  },
+  "roles": {
+    "build": {
+      "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "keep_native_description_length_targets": true,
+      "model": "glm-5.3-flash",
+      "n": 1,
+      "output_limit_wire_field": "max_tokens",
+      "physical_output_limit": 65536,
+      "reasoning_effort": "low",
+      "stream": false,
+      "thinking": {
+        "type": "enabled"
+      },
+      "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK"
+    },
+    "credentials": {
+      "automatic_endpoint_or_model_fallback": false,
+      "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS",
+      "include_secrets_in_returned_artifacts": false,
+      "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+      "read_research_workspace_or_historical_credentials": false
+    },
+    "embedding": {
+      "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+      "dimension": 1024,
+      "dtype": "float32",
+      "external_reranker": null,
+      "l2_normalization": true,
+      "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+      "max_seq_length_bge_tokens": 8192,
+      "output_mode": "dense_only",
+      "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+      "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+      "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "query_instruction": null,
+      "reference_encoding_environment": {
+        "batch_size": 16,
+        "numpy": "1.26.4",
+        "sentence-transformers": "3.4.1",
+        "torch": "2.12.1+cu130",
+        "transformers": "4.57.6"
+      },
+      "repo_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "same_query_document_weights": true,
+      "silent_truncation": false,
+      "similarity": "cosine",
+      "trust_remote_code": false
+    },
+    "online": {
+      "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+      "do_not_send_fields": [
+        "thinking",
+        "max_tokens"
+      ],
+      "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+      "max_completion_tokens_by_role": {
+        "final_answer_or_global_reduce": 65536,
+        "global_map": 8192,
+        "query_keywords": 8192,
+        "subtopic_navigation": 8192,
+        "topic_navigation": 4096
+      },
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "official_OpenAI_endpoint": false,
+      "reasoning_effort": "low",
+      "stream": false,
+      "temperature": "OMIT_FIELD",
+      "top_p": "OMIT_FIELD"
+    }
+  },
+  "run_id": "HyperGraphRAG_ECTQA656_query_full_20261227_135114",
+  "seed": null,
+  "shared_targets": {
+    "automatic_retries": 0,
+    "fixed_windows": 697,
+    "gleaning": 0,
+    "reference_embedding_batch": 16
+  },
+  "started": "2026-12-26T13:35:39.543+08:00",
+  "status": "COMPLETE",
+  "status_counts": {
+    "ABSTAIN": 0,
+    "FAILED": 0,
+    "NO_RECEIPT": 0,
+    "OK": 656
+  },
+  "status_scope": "Native response status. Textual abstentions remain in the answer. No semantic grading.",
+  "subset": "ECT-QA Local base",
+  "summary_dependencies": {
+    "clipped_inputs": 0,
+    "merged_summary_calls": 1459
+  },
+  "task_id": "ect__HyperGraphRAG",
+  "template_keys": {
+    "answer": "rag_response",
+    "extract": "entity_extraction",
+    "keywords": "entity_extraction",
+    "summary": "summarize_entity_descriptions"
+  },
+  "template_sha256": {
+    "answer": "eed4e03cb807985adcaf503031a28a17ef38a81b543ec16caaf9731957b1a5bb",
+    "extract": "b4cbbc427ec790183865806475258ccce630fca2629ddfd4d2d60fc5e6558354",
+    "keywords": "b4cbbc427ec790183865806475258ccce630fca2629ddfd4d2d60fc5e6558354",
+    "summary": "2f7ac232b384a78884b906888ee61c8c62e847691bb738c6bf3dc62bc1afdc48"
+  },
+  "tokenizer": "o200k_base",
+  "upstream_commit": "d587cdf8c3fe2be7719557f845324cb3a321f5e2",
+  "upstream_defaults": {
+    "chunk_size": 1200,
+    "embedding_batch_size": 32,
+    "gleaning": 2,
+    "overlap": 100
+  }
+}

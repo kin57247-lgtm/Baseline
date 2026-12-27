@@ -1,0 +1,132 @@
+diff --git a/hypergraphrag/operate.py b/hypergraphrag/operate.py
+index 7269146..7f9f350 100644
+--- a/hypergraphrag/operate.py
++++ b/hypergraphrag/operate.py
+@@ -1,4 +1,5 @@
+ import asyncio
++from contextvars import ContextVar
+ import json
+ import re
+ from tqdm.asyncio import tqdm as tqdm_async
+@@ -31,6 +32,21 @@ from .base import (
+ )
+ from .prompt import GRAPH_FIELD_SEP, PROMPTS
+ 
++# Optional, task-local telemetry. The native templates and ranking remain unchanged.
++observer = ContextVar("observer", default=None)
++
++
++def observe(event, **fields):
++    callback = observer.get()
++    if callback is not None:
++        callback(event, fields)
++
++
++def measured_limit(category, items, key, max_token_size):
++    kept = truncate_list_by_token_size(items, key=key, max_token_size=max_token_size)
++    observe("quota", category=category, items=items, kept=len(kept), limit=max_token_size)
++    return kept
++
+ 
+ def chunking_by_token_size(
+     content: str, overlap_token_size=128, max_token_size=1024, tiktoken_model="gpt-4o"
+@@ -80,6 +96,7 @@ async def _handle_entity_relation_summary(
+     )
+     use_prompt = prompt_template.format(**context_base)
+     logger.debug(f"Trigger summary: {entity_or_relation_name}")
++    observe("summary", item=entity_or_relation_name, input_tokens=len(tokens), clipped=max(0, len(tokens)-llm_max_tokens))
+     summary = await use_llm_func(use_prompt, max_tokens=summary_max_tokens)
+     return summary
+ 
+@@ -321,6 +338,7 @@ async def extract_entities(
+             **context_base, input_text="{input_text}"
+         ).format(**context_base, input_text=content)
+ 
++        observe("extract", item=chunk_key)
+         final_result = await use_llm_func(hint_prompt)
+         history = pack_user_ass_to_openai_messages(hint_prompt, final_result)
+         for now_glean_index in range(entity_extract_max_gleaning):
+@@ -381,6 +399,7 @@ async def extract_entities(
+             end="",
+             flush=True,
+         )
++        observe("structured", item=chunk_key, entities=len(maybe_nodes), hyperedges=len(maybe_edges))
+         return dict(maybe_nodes), dict(maybe_edges)
+ 
+     results = []
+@@ -593,6 +612,7 @@ async def kg_query(
+         query_param,
+     )
+ 
++    observe("context", context=context, mode=query_param.mode)
+     if query_param.only_need_context:
+         return context
+     if context is None:
+@@ -741,6 +761,7 @@ async def _get_node_data(
+ ):
+     # get similar entities
+     results = await entities_vdb.query(query, top_k=query_param.top_k)
++    observe("ranking", kind="entities", results=results)
+     if not len(results):
+         return "", "", ""
+     # get entity information
+@@ -868,7 +889,7 @@ async def _find_most_related_text_unit_from_entities(
+         all_text_units, key=lambda x: (x["order"], -x["relation_counts"])
+     )
+ 
+-    all_text_units = truncate_list_by_token_size(
++    all_text_units = measured_limit("local_sources",
+         all_text_units,
+         key=lambda x: x["data"]["content"],
+         max_token_size=query_param.max_token_for_text_unit,
+@@ -910,7 +931,7 @@ async def _find_most_related_edges_from_entities(
+     all_edges_data = sorted(
+         all_edges_data, key=lambda x: (x["rank"], x["weight"]), reverse=True
+     )
+-    all_edges_data = truncate_list_by_token_size(
++    all_edges_data = measured_limit("local_relationships",
+         all_edges_data,
+         key=lambda x: x["description"],
+         max_token_size=query_param.max_token_for_global_context,
+@@ -936,6 +957,7 @@ async def _get_edge_data(
+     query_param: QueryParam,
+ ):
+     results = await hyperedges_vdb.query(keywords, top_k=query_param.top_k)
++    observe("ranking", kind="hyperedges", results=results)
+ 
+     if not len(results):
+         return "", "", ""
+@@ -957,7 +979,7 @@ async def _get_edge_data(
+     edge_datas = sorted(
+         edge_datas, key=lambda x: (x["rank"], x["weight"]), reverse=True
+     )
+-    edge_datas = truncate_list_by_token_size(
++    edge_datas = measured_limit("global_hyperedges",
+         edge_datas,
+         key=lambda x: x["hyperedge"],
+         max_token_size=query_param.max_token_for_global_context,
+@@ -1046,7 +1068,7 @@ async def _find_most_related_entities_from_relationships(
+         for k, n, d in zip(entity_names, node_datas, node_degrees)
+     ]
+ 
+-    node_datas = truncate_list_by_token_size(
++    node_datas = measured_limit("global_entities",
+         node_datas,
+         key=lambda x: x["description"],
+         max_token_size=query_param.max_token_for_local_context,
+@@ -1094,7 +1116,7 @@ async def _find_related_text_unit_from_relationships(
+         logger.warning("No valid text chunks after filtering")
+         return []
+ 
+-    truncated_text_units = truncate_list_by_token_size(
++    truncated_text_units = measured_limit("global_sources",
+         valid_text_units,
+         key=lambda x: x["data"]["content"],
+         max_token_size=query_param.max_token_for_text_unit,
+@@ -1121,4 +1143,4 @@ def combine_contexts(entities, relationships, sources):
+     # Combine and deduplicate the sources
+     combined_sources = process_combine_contexts(hl_sources, ll_sources)
+ 
+-    return combined_entities, combined_relationships, combined_sources
+\ No newline at end of file
++    return combined_entities, combined_relationships, combined_sources

@@ -1,0 +1,134 @@
+{
+  "actual": {
+    "embedding_batch": 4,
+    "external_reranker": false,
+    "extra_glm_attempts_per_failed_window": 10,
+    "extra_gpt_attempts_after_glm": 1,
+    "gleaning": 0,
+    "initial_actual_window_attempts": 1,
+    "initial_max_window_attempts": 10,
+    "judge": false,
+    "normal_build_concurrency": 1,
+    "online_initial_concurrency": 1,
+    "query_retry_per_failed_stage": 1,
+    "repair_concurrency_caps": [
+      8,
+      6
+    ],
+    "sdk_retries": 0,
+    "second_chunking": false,
+    "web_search": false
+  },
+  "actual_query_param": {
+    "max_token_for_global_context": 4000,
+    "max_token_for_local_context": 4000,
+    "max_token_for_text_unit": 4000,
+    "mode": "hybrid",
+    "only_need_context": false,
+    "only_need_prompt": false,
+    "response_type": "Multiple Paragraphs",
+    "stream": false,
+    "top_k": 60
+  },
+  "differences": [
+    "Explicitly authorized repair overrides shared no-retry policy. 66 build windows were retried, 56 recovered via GLM and 10 via GPT after 10 GLM repair attempts.",
+    "Mixed build. First repair interrupted on throttling. 52 RESERVED rows are retained without inferred usage. Exact successful request hashes were reused.",
+    "13 targeted GPT retries, including 12 no-receipt cases and one empty keyword result. No additional answer normalization.",
+    "No unified native pre-budget rank. Separate entity and hyperedge routes and quotas are in the per-query ledger.",
+    "Private provider weights and model revisions are not available. Model labels and actual requests are recorded. No seed was set."
+  ],
+  "method_config": {
+    "commit": "d587cdf8c3fe2be7719557f845324cb3a321f5e2",
+    "cosine_threshold": 0.2,
+    "entity_summary_target": 500,
+    "extra_reranker": false,
+    "gleaning": 0,
+    "global_context_budget": 4000,
+    "local_context_budget": 4000,
+    "mode": "hybrid",
+    "repository": "https://github.com/LHRLAB/HyperGraphRAG",
+    "response_type": "Multiple Paragraphs",
+    "text_unit_budget": 4000,
+    "top_k": 60
+  },
+  "models_wire_by_stage": {
+    "answer/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "extract/glm-5.3-flash": {
+      "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "max_tokens": 65536,
+      "model": "glm-5.3-flash",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false,
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "extract/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "keywords/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 8192,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    },
+    "summary/glm-5.3-flash": {
+      "endpoint": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+      "max_tokens": 65536,
+      "model": "glm-5.3-flash",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false,
+      "thinking": {
+        "type": "enabled"
+      }
+    },
+    "summary/gpt-5.6-terra": {
+      "endpoint": "https://sub2.de5.net/v1/chat/completions",
+      "max_completion_tokens": 65536,
+      "model": "gpt-5.6-terra",
+      "n": 1,
+      "reasoning_effort": "low",
+      "stream": false
+    }
+  },
+  "shared_targets": {
+    "automatic_retries": 0,
+    "fixed_windows": 697,
+    "gleaning": 0,
+    "reference_embedding_batch": 16
+  },
+  "template_keys": {
+    "answer": "rag_response",
+    "extract": "entity_extraction",
+    "keywords": "entity_extraction",
+    "summary": "summarize_entity_descriptions"
+  },
+  "template_sha256": {
+    "answer": "eed4e03cb807985adcaf503031a28a17ef38a81b543ec16caaf9731957b1a5bb",
+    "extract": "b4cbbc427ec790183865806475258ccce630fca2629ddfd4d2d60fc5e6558354",
+    "keywords": "b4cbbc427ec790183865806475258ccce630fca2629ddfd4d2d60fc5e6558354",
+    "summary": "2f7ac232b384a78884b906888ee61c8c62e847691bb738c6bf3dc62bc1afdc48"
+  },
+  "upstream_defaults": {
+    "chunk_size": 1200,
+    "embedding_batch_size": 32,
+    "gleaning": 2,
+    "overlap": 100
+  }
+}
