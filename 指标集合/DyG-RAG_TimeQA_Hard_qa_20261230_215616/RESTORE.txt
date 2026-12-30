@@ -1,0 +1,98 @@
+DyG-RAG × TimeQA-Hard ｜ 精简目录校验与恢复
+
+1. 目录校验
+
+在交付目录中打开 PowerShell，先用 Python 3.11 或更高版本检查文件。
+以下命令以当前目录为基准，不依赖本机的实验路径。
+
+$delivery = (Get-Location).Path
+@'
+from pathlib import Path
+import hashlib
+lines = Path('checksums.sha256').read_text(encoding='utf-8').splitlines()
+for line in lines:
+    expected, name = line.split('  ', 1)
+    with Path(name).open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != expected:
+            raise SystemExit('Checksum mismatch: ' + name)
+print('SHA-256 OK', len(lines))
+'@ | python -B -X utf8 -
+
+在同一 PowerShell 窗口中进入包含 verify.py、manifest.json 和 data 的原始 TimeQA_Hard_DyG 交接目录，再执行下列命令。该校验不调用模型。
+
+python -B -X utf8 .\verify.py timeqa__DyG-RAG "$delivery\results.jsonl"
+
+原始交接 manifest.json 的 SHA-256
+c9be65d4c37620df35c1b325e45e6e3c2ca69f6914e1c27176bfe97104c07bf4
+
+2. 另存证据与恢复
+
+精简目录中的 results.jsonl 保留了全部答案、证据文本、来源偏移与检索排序。只校验结果时无需另取账本或索引。metrics.json 和 failures.json 分别对应原运行目录中以运行编号开头的 *_metrics.json 和 *_failures.json，内容未改动。
+
+实验方本机完整运行目录
+D:\Desktop\jxc实验\DyG-RAG\runs\timeqa__DyG-RAG\DyG-RAG_TimeQA_Hard_qa_20261230_215616
+
+证据校验清单目录
+D:\Desktop\jxc实验\DyG-RAG\runs\timeqa__DyG-RAG\delivery_manifests\DyG-RAG_TimeQA_Hard_qa_20261230_215616
+
+需要核对原始请求或加载索引时，向实验方索取下面的两个子目录和对应清单。清单每行是文件的 SHA-256、两个空格及相对运行目录的路径。以下哈希对应 UTF-8 编码、LF 换行并按相对路径排序的清单。
+
+ledger/           5,233 个文件，含原始构图账本和各题请求回执
+4968e1ad3d4c0e632508a1a33c61712ec15e1fd50f81fd71d043d4a5cab05ad0  ledger.sha256
+
+provenance/       2,619 个文件，含检索轨迹、封存记录、事件图与向量
+f2fe958ece4d30a21f82341bdaed1840066b0cf9c66cd0dbeb0f579af99b1e72  provenance.sha256
+
+原始运行目录完整清单的 SHA-256
+6e8e653a1ed5f613b7d5343d5d7c9746efc341d5078b0a989a836c169e766cc8  checksums.sha256
+
+在工作副本中保留原始目录层级，将 ledger/ 和 provenance/ 放在 results.jsonl 旁。不要覆盖精简目录的 checksums.sha256。将 ledger.sha256 和 provenance.sha256 放到工作副本根目录，核对上方清单哈希后，分别用这两个文件名替换第 1 节 Python 校验命令中的 checksums.sha256 并运行。逐题的 ledger_ref 和 ledger_refs 随即可按相对路径解析。原始运行目录的 provenance/build/index 下另有两个 kv_store 文件，不列入上述证据清单。
+
+若只需从实验方原始运行目录导出上述证据，可在空的工作目录中使用 Python 3.11 或以上版本执行以下离线命令。该命令仅复制清单内的文件，已存在的同名文件不会被覆盖。
+
+@'
+import hashlib, shutil
+from pathlib import Path
+source = Path(r'D:\Desktop\jxc实验\DyG-RAG\runs\timeqa__DyG-RAG\DyG-RAG_TimeQA_Hard_qa_20261230_215616')
+lists = Path(r'D:\Desktop\jxc实验\DyG-RAG\runs\timeqa__DyG-RAG\delivery_manifests\DyG-RAG_TimeQA_Hard_qa_20261230_215616')
+for group, expected in [('ledger', '4968e1ad3d4c0e632508a1a33c61712ec15e1fd50f81fd71d043d4a5cab05ad0'),
+                        ('provenance', 'f2fe958ece4d30a21f82341bdaed1840066b0cf9c66cd0dbeb0f579af99b1e72')]:
+    path = lists / (group + '.sha256')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected:
+        raise SystemExit('Manifest mismatch: ' + group)
+    for line in data.decode('utf-8').splitlines():
+        digest, name = line.split('  ', 1)
+        target = Path(name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with (source / name).open('rb') as src, target.open('xb') as out:
+            shutil.copyfileobj(src, out)
+        with target.open('rb') as stream:
+            if hashlib.file_digest(stream, 'sha256').hexdigest() != digest:
+                raise SystemExit('Checksum mismatch: ' + name)
+    with Path(path.name).open('xb') as out:
+        out.write(data)
+'@ | python -B -X utf8 -
+
+3. 固定语料存储恢复
+
+本步骤仅在已取得上述图和向量且需要重新加载完整索引时使用。原始语料、模型权重、虚拟环境和本地断点不随目录交付。
+
+使用 DyG-RAG 提交 ca37e449f0bfba188644bd5e66809473578c30bf，在干净工作副本中应用 code/graphrag.diff，将 code/code/ 下的 experiments 目录合并到仓库根。依据 code/requirements.lock.txt 配置环境，并按 code/code/experiments/timeqa_hard/config.json 中的 handoff 路径相对仓库父目录放置原交接数据。保持输入版本和窗口边界不变。
+
+在仓库根目录的 DyG-RAG 环境中执行以下命令，将参数替换为交付目录工作副本的绝对路径。脚本从原始交接语料恢复并检查两份文件，无模型请求。
+
+python -B -X utf8 -m experiments.timeqa_hard.restore '交付目录工作副本的绝对路径'
+
+恢复文件的 SHA-256
+0e1934bd279f23382ba64a6e7b34e2f4e47547e07c0a25d3e896d380d92bd24e  provenance/build/index/kv_store_full_docs.json
+9b8a484d6f44f3c4fba252f415e0186cb608b39574f9d07b4c053958068f6316  provenance/build/index/kv_store_text_chunks.json
+
+4. 原运行参数及等效命令
+
+下列命令仅用于追溯实验，包含外部付费请求。交付校验和索引恢复无需执行。重新开展实验时需替换为新运行的目录及新核准的账本哈希。原始账本哈希位于 provenance/build/run.json 的 followup.ledger_sha256 字段，合并账本另有独立哈希。
+
+.\experiments\timeqa_hard\run_build_timeqa_hard_glm-5.3-flash.ps1 -Build
+.\experiments\timeqa_hard\run_build_timeqa_hard_glm-5.3-flash.ps1 -Build -SupplementFrom '.\runs\timeqa__DyG-RAG\DyG-RAG_TimeQA_Hard_full_20261230_002300' -ApprovedLedger 'ac6f6c870aef788deb23207dbccb22b581cd43ccd3ff7dc8f29a7d584a8abf53'
+.\experiments\timeqa_hard\run_qa_timeqa_hard_gpt-6.1-terra.ps1 -Run -BuildDir '.\runs\timeqa__DyG-RAG\DyG-RAG_TimeQA_Hard_full_20261230_144428'
+.\experiments\timeqa_hard\run_qa_timeqa_hard_gpt-6.1-terra.ps1 -Run -ResumeDir '.\runs\timeqa__DyG-RAG\DyG-RAG_TimeQA_Hard_qa_20261230_154417'

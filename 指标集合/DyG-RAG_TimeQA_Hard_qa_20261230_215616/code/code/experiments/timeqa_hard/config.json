@@ -1,0 +1,213 @@
+{
+  "task_id": "timeqa__DyG-RAG",
+  "dataset": "timeqa3159",
+  "protocol": "timeqa-hard-dyg-20261229-v1",
+  "handoff": "20261229说要加的实验/TimeQA_Hard_DyG/TimeQA_Hard_DyG",
+  "manifest_sha256": "c9be65d4c37620df35c1b325e45e6e3c2ca69f6914e1c27176bfe97104c07bf4",
+  "counts": {
+    "documents": 3159,
+    "windows": 3324,
+    "queries": 2613
+  },
+  "method": {
+    "repository": "https://github.com/RingBDStack/DyG-RAG",
+    "commit": "ca37e449f0bfba188644bd5e66809473578c30bf",
+    "mode": "dynamic",
+    "top_k": 20,
+    "et_top_k": 20,
+    "topk1": 500,
+    "max_token_for_text_unit": 65536,
+    "event_extract_max_gleaning": 0,
+    "enable_graph_traversal": true,
+    "walk_depth": 2,
+    "walk_nodes": 5,
+    "walk_n": 3,
+    "max_links": 6,
+    "ent_factor": 0.3,
+    "ent_ratio": 0.75,
+    "time_ratio": 0.25,
+    "decay_rate": 0.02,
+    "time_weight": 0.1,
+    "time_factor": 1.0,
+    "enable_bm25_reranking": false,
+    "enable_ce_rerank": true,
+    "ce_weight": 0.8,
+    "ce_ent_weight": 0.2,
+    "ce_max_len": 512,
+    "ce_truncate_len": 400,
+    "ce_batch_size": 16,
+    "ce_dynamic_batch": true,
+    "response_type": "short and concise answer",
+    "time_cot": "KEEP_AUTHOR_TEMPLATE",
+    "auxiliary_models": [
+      {
+        "repo_id": "cross-encoder/ms-marco-TinyBERT-L-2-v2",
+        "revision": "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc"
+      },
+      {
+        "repo_id": "dslim/bert-base-NER",
+        "revision": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
+      }
+    ]
+  },
+  "common": {
+    "model_roles": {
+      "build": {
+        "model": "glm-5.3-flash",
+        "reasoning_effort": "low",
+        "thinking": {
+          "type": "enabled"
+        },
+        "chat_completions_url": "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
+        "output_limit_wire_field": "max_tokens",
+        "keep_native_description_length_targets": true,
+        "wire_fields": "EXPLICIT_GLM_FIELDS_IN_THIS_SECTION_NO_AUTOMATIC_MODEL_FALLBACK",
+        "n": 1,
+        "stream": false,
+        "physical_output_limit": 65536,
+        "temperature": 0.0
+      },
+      "online": {
+        "model": "gpt-6.1-terra",
+        "identity_status": "USER_SELECTED_COMPATIBLE_CHANNEL_IDENTIFIER_BACKEND_NOT_INDEPENDENTLY_ATTESTED",
+        "reasoning_effort": "low",
+        "chat_completions_url": "https://sub2.de5.net/v1/chat/completions",
+        "official_OpenAI_endpoint": false,
+        "temperature": "OMIT_FIELD",
+        "top_p": "OMIT_FIELD",
+        "do_not_send_fields": [
+          "thinking",
+          "max_tokens"
+        ],
+        "stream": false,
+        "n": 1,
+        "max_completion_tokens_by_role": {
+          "topic_navigation": 4096,
+          "subtopic_navigation": 8192,
+          "query_keywords": 8192,
+          "global_map": 8192,
+          "final_answer_or_global_reduce": 65536,
+          "planning": 32768,
+          "time_parsing": 32768
+        }
+      },
+      "embedding": {
+        "repo_id": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "dimension": 1024,
+        "output_mode": "dense_only",
+        "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+        "dtype": "float32",
+        "l2_normalization": true,
+        "similarity": "cosine",
+        "max_seq_length_bge_tokens": 8192,
+        "query_instruction": null,
+        "same_query_document_weights": true,
+        "trust_remote_code": false,
+        "silent_truncation": false,
+        "external_reranker": null,
+        "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+        "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+        "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+        "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+        "reference_encoding_environment": {
+          "sentence-transformers": "3.4.1",
+          "transformers": "4.57.6",
+          "numpy": "1.26.4",
+          "torch": "2.12.1+cu130",
+          "batch_size": 16
+        }
+      },
+      "credentials": {
+        "provisioning": "COMMISSIONING_PARTY_SECURE_CHANNEL_OR_SEPARATELY_AGREED_EXECUTOR_ACCOUNT",
+        "read_research_workspace_or_historical_credentials": false,
+        "include_secrets_in_returned_artifacts": false,
+        "automatic_endpoint_or_model_fallback": false,
+        "availability_or_billing_issue": "REPORT_BLOCKER_DO_NOT_ASSUME_UNLIMITED_ACCESS"
+      }
+    },
+    "evidence_proxy_limit": 65536,
+    "answer_request_proxy_limit": 81920,
+    "answer_output_limit": 65536,
+    "planning_output_limit": 32768,
+    "navigation_output_limits": {
+      "topic": 4096,
+      "subtopic": 8192,
+      "keywords": 8192
+    },
+    "tokenizer": "o200k_base",
+    "tiktoken_version": "0.14.0",
+    "source_windows": "USE_BUNDLED_EXACT_WINDOWS_NO_SECOND_CHUNKING",
+    "actual_max_window_tokens": 3000,
+    "actual_overlap_tokens": 300,
+    "build_gleaning": 0,
+    "keep_native_prompt_templates_and_fewshot": true,
+    "preserve_native_response_type": true,
+    "force_json_answer": false,
+    "force_shared_short_answer_prompt": false,
+    "max_concurrent_api_calls_per_account": 8,
+    "automatic_retries": 0,
+    "judge": false,
+    "web_search": false,
+    "additional_external_reranker": false,
+    "native_method_reranker_exception": "DyG native cross-encoder retained",
+    "construction_fallback": "TERRA_ONLY_FOR_SAVED_PROVIDER_REFUSAL; KEEP_NATIVE_PROMPT; RECORD_MIXED_BUILD_AND_EACH_CALL",
+    "do_not_add_parametric_facts_to_corpus": true
+  },
+  "models": {
+    "embedding": {
+      "repo_id": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "dimension": 1024,
+      "output_mode": "dense_only",
+      "pooling": "CLS_FROM_PINNED_SNAPSHOT",
+      "dtype": "float32",
+      "l2_normalization": true,
+      "similarity": "cosine",
+      "max_seq_length_bge_tokens": 8192,
+      "query_instruction": null,
+      "same_query_document_weights": true,
+      "trust_remote_code": false,
+      "silent_truncation": false,
+      "external_reranker": null,
+      "batch_size_policy": "REFERENCE_16_ALLOW_SMALLER_MEMORY_BOUND_BATCHES_RECORD_VALUES_VERIFY_VECTOR_PARITY_NO_DTYPE_OR_TRUNCATION_CHANGE",
+      "local_gpu_role": "EMBEDDING_ONLY_BUILD_AND_ONLINE_LLMS_USE_SPECIFIED_REMOTE_APIS",
+      "pytorch_model_bin_sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38",
+      "pooling_config_sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352",
+      "reference_encoding_environment": {
+        "sentence-transformers": "3.4.1",
+        "transformers": "4.57.6",
+        "numpy": "1.26.4",
+        "torch": "2.12.1+cu130",
+        "batch_size": 16
+      },
+      "local_path": "D:/Desktop/jxc实验/models/BAAI/bge-m3/5617a9f61b028005a4858fdac845db406aefb181",
+      "max_seq_length": 8192
+    },
+    "ce_manifest_sha256": "2778b41d524c9a26c3509c06927118343c634daa114390f02516a7ba5d850e22",
+    "ner_manifest_sha256": "44b2df7b2047d15f26853e9186269dd106d5b095520e6debc6c4218cd1fa2617"
+  },
+  "execution": {
+    "seed": 42,
+    "build_workers": 2,
+    "qa_workers": 1,
+    "windows_per_request": 1,
+    "sdk_retries": 0,
+    "application_retries": 10,
+    "build_retries": 10,
+    "retry_delays_seconds": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+    "protocol_deviation": "Operator selected 0_脚本.md. Handoff automatic_retries=0 overridden to 10 application retries per failed API call, including authorized follow-ups. SDK retries=0. No automatic model fallback.",
+    "relationship_processes": 1,
+    "credentials": {
+      "build": "GRAPH_BUILD_API_KEY",
+      "online": "ANSWER_API_KEY"
+    },
+    "credential_source": "workspace_dotenv_then_environment"
+  },
+  "time_policy": {
+    "publication_time": null,
+    "query_reference_date": "static",
+    "query_source": "One joint time/entity call on the question only. Preserve raw response, normalize explicit unambiguous endpoints independently. Missing or unresolved endpoints use the native zero time vector. No first-year or current-date fallback.",
+    "event_time": "Only explicit event times, keep original precision and raw expressions."
+  }
+}
